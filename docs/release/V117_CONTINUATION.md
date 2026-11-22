@@ -9,11 +9,11 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 | Branch | `v117`, continuation build |
 | File | [qa/candidates/v116-authenticity-candidate.html](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/qa/candidates/v116-authenticity-candidate.html) |
 | Raw | https://raw.githubusercontent.com/cpuhater1234/global-champions-cricket/v117/qa/candidates/v116-authenticity-candidate.html |
-| SHA-256 | `6246E90A339951117268E3DA322E5877C612DE88482ED407DEEF12ABB1011883` |
+| SHA-256 | `4E20B8B61262BCEB4420AA73C7D90A248651AF47C48D2F1ABD8353C74E8B3F95` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-`PLAY_v117.html` and the candidate now contain the same verified build. The builder reproduces the pinned HTML and retains the live selection sentence. [Verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45021960556) covered a career through 2010, a pending toss reload and post-match career recovery in Chromium.
+`PLAY_v117.html` and the candidate now contain the same verified build. Paper sheets no longer inherit the dark-ui muted paragraph or the glass secondary button: those two rules were edited, not overridden. A 19-season run on this SHA finished with 17,036 checks, 266 regular-season matches and `"errors": []`. Chromium checked contrast, live keyboard through the primary actions, and empty player-record and development states at 320, 390 and 1,440 px. The builder reproduces the pinned HTML and retains the live selection sentence. [Verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45021960556) covered a career through 2010, a pending toss reload and post-match career recovery in Chromium.
 
 v116 stays the stable release. This candidate is not a promotion.
 

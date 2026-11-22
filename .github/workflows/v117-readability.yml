@@ -1,0 +1,52 @@
+name: v117 contrast keyboard and empty states
+on:
+  pull_request:
+    branches: [v117]
+    paths:
+      - 'qa/scratch_build_final.mjs'
+      - 'qa/v117_release_readability.py'
+      - '.github/workflows/v117-readability.yml'
+      - 'GCC_v116_release (1).html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Chromium and rebuild the candidate
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+          mkdir -p qa/results
+          node qa/scratch_build_final.mjs
+          expected=$(tr -d '\r\n' < qa/candidates/CANDIDATE_SHA256.txt | tr '[:upper:]' '[:lower:]')
+          printf '%s  %s\n' "$expected" qa/candidates/v116-authenticity-candidate.html | sha256sum -c
+          cmp -s qa/candidates/v116-authenticity-candidate.html PLAY_v117.html
+          printf 'Candidate SHA-256 `%s`\n' "$expected" >> "$GITHUB_STEP_SUMMARY"
+      - name: Capture 2008 screens
+        run: |
+          GCC8_TEST_LAYOUT=1 GCC8_TEST_LAST_YEAR=2008 \
+            GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html \
+            GCC8_TEST_REPORT_DIR=qa/results/v117-readability \
+            node qa/structural-risk/career-run.mjs
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('qa/results/v117-readability/v8_smoke_results.json').read_text())
+          assert r['errors']==[] and r['checks']>0, r
+          print({k:r[k] for k in ('checks','seasons','errors')})
+          PY
+      - name: Contrast, keyboard, and empty states
+        run: |
+          GCC_LAYOUT_BUILD=qa/candidates/v116-authenticity-candidate.html \
+            GCC_LAYOUT_FIXTURES=qa/results/v117-readability/v8_markup_snapshot.json \
+            python qa/v117_release_readability.py

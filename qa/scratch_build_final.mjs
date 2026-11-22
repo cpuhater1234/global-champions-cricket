@@ -497,8 +497,6 @@ if (!content.includes('id="gcc-surface"')) {
 }
 #g8app#g8app#g8app .g8sheet :is(h1,h2,h3),
 #g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){
-  color:var(--ink)!important;
-  -webkit-text-fill-color:var(--ink)!important;
   background:none!important;
 }
 #g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1){
@@ -549,7 +547,6 @@ if (!content.includes('id="gcc-surface"')) {
 #g8app#g8app#g8app :is(button,summary,a):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 #g8app#g8app#g8app .g8button.g8small{min-height:40px!important}
 #g8app#g8app#g8app#g8app :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog#g8dialog :is(h1,h2,h3){font-style:normal!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:none!important;text-shadow:none!important}
-#g8app#g8app#g8app .g8sheet :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){color:#1d2a22!important;-webkit-text-fill-color:#1d2a22!important}
 #g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1,.gccuiHeading h1){color:#f2efe4!important;-webkit-text-fill-color:#f2efe4!important}
 #g8app#g8app#g8app#g8app :is(.gcc-event,.gccuiOverall,.gccuiRating,.gccuiPlayerOverall,.gccuiPlayerOverall strong){text-shadow:none!important;animation:none!important;filter:none!important}
 #g8app#g8app#g8app#g8app :is(.gcc-moment,.gcc-six,.gcc-wicket){box-shadow:none!important}
@@ -558,6 +555,7 @@ if (!content.includes('id="gcc-surface"')) {
 #g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
 #g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
 #g8app#g8app#g8app .g8player h3{min-height:0!important}
+#g8app .g8sheet :is(.g8statrow,.g8statrow span,.g8statrow b){color:#1d2a22}
 
 </style>
 </body></html>`);
@@ -817,6 +815,7 @@ patchOnce('consolidate live scoreboard styles', oldLiveTheme, `
 #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>header>.g8badge {
   display:grid; place-items:center; flex:0 0 38px; width:38px!important; min-width:38px!important;
   height:38px!important; min-height:0!important; padding:0!important; line-height:1!important;
+  background:var(--club); color:var(--clubtext);
 }
 #g8app .gccuiLiveSide>header>div { min-width:0; }
 #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide h2 {
@@ -875,6 +874,29 @@ patchOnce("draft turn leaves the generic banner rule", "#g8stage#g8stage#g8stage
 patchOnce("flat draft turn surface", "#g8stage#g8stage#g8stage .gccuiTurn{border-left-color:var(--vx-glow)!important}", "#g8stage#g8stage#g8stage .gccuiTurn{background:var(--gcc-panel);border:1px solid var(--gcc-line);border-radius:6px;box-shadow:none}");
 patchOnce("remove redundant draft turn pulse", "#g8stage#g8stage#g8stage .gccuiTurn::after{content:\"\";width:10px;height:10px;border-radius:50%;background:var(--vx-glow);\n  position:absolute;right:10px;top:10px;animation:vx-pulse 1.6s ease-in-out infinite}", "");
 patchOnce("remove unused draft pulse keyframes", "@keyframes vx-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--vx-glow) 70%,transparent)}\n                    50%{box-shadow:0 0 0 10px transparent}}", "");
+
+// Paper sheets inherited the dark-ui muted paragraph and the glass button.
+// Edit those rules. A later override cannot beat them without a new specificity war.
+patchOnce('paper sheet paragraphs',
+  '#g8app :is(.g8sheet,.g8draftaside,.g8relationship,.g8dressingroom) :is(p,small,dt,.g8fine,.g8eyebrow),#g8dialog :is(p,small,dt,.g8fine,.g8eyebrow){color:var(--gcc-muted)!important}',
+  '#g8app :is(.g8sheet,.g8draftaside,.g8relationship,.g8dressingroom) :is(small,dt,.g8fine,.g8eyebrow),#g8dialog :is(small,dt,.g8fine,.g8eyebrow){color:var(--gcc-muted)!important}\n#g8app :is(.g8draftaside,.g8relationship,.g8dressingroom) p,#g8app .g8sheet p:not(.g8sheet>p),#g8dialog p:not(.g8sheet>p){color:var(--gcc-muted)!important}\n#g8app .g8sheet>p,#g8dialog .g8sheet:not(.g8clubbrief>.g8sheet)>p{color:#1d2a22!important}'
+);
+patchOnce('paper sheet secondary buttons',
+  `#g8app#g8app#g8app .g8button:not(.g8primary){
+  background:rgba(255,255,255,.045)!important;color:var(--gcc-text)!important}
+#g8app#g8app#g8app .g8button:not(.g8primary):hover:enabled{
+  background:rgba(255,255,255,.09)!important;border-color:var(--vx-glow)!important;transform:translateY(-2px)}`,
+  `#g8app#g8app#g8app .g8button:not(.g8primary){
+  background:rgba(255,255,255,.045)!important;color:var(--gcc-text)!important}
+#g8app#g8app#g8app .g8sheet .g8button:not(.g8primary),
+#g8dialog#g8dialog#g8dialog .g8sheet .g8button:not(.g8primary){
+  background:#1d2a22!important;color:#f2efe4!important}
+#g8app#g8app#g8app .g8button:not(.g8primary):hover:enabled{
+  background:rgba(255,255,255,.09)!important;border-color:var(--vx-glow)!important;transform:translateY(-2px)}
+#g8app#g8app#g8app .g8sheet .g8button:not(.g8primary):hover:enabled,
+#g8dialog#g8dialog#g8dialog .g8sheet .g8button:not(.g8primary):hover:enabled{
+  background:#24382c!important;color:#f2efe4!important}`
+);
 
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
