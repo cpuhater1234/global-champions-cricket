@@ -63,6 +63,19 @@ with temporary_release_server(build) as url, sync_playwright() as pw:
         click('Start match')
         assert page.get_by_text('LIVE',exact=True).count()==0
         assert page.locator('.gcc-moment').bounding_box()['height']<145
+        live=page.locator('.gcc-broadcast')
+        scoreboard=live.locator('.gccuiLiveScoreboard')
+        assert scoreboard.bounding_box()['height']<(245 if width<700 else 215), (width,scoreboard.bounding_box(),scoreboard.evaluate("e=>[...e.children].map(x=>[x.className,x.getBoundingClientRect().height,getComputedStyle(x).padding,getComputedStyle(x).margin])"))
+        print(f'Live scoreboard at {width}px: {scoreboard.bounding_box()["height"]:.1f}px',flush=True)
+        assert scoreboard.locator('.gccuiLiveSide').count()==2
+        assert scoreboard.locator('.gccuiLiveEquation').is_visible()
+        toolbar=live.get_by_role('group',name='Playback')
+        assert toolbar.get_by_role('button').count()==3
+        assert toolbar.bounding_box()['height']<=96, (width,toolbar.bounding_box())
+        assert live.locator('[data-key="live-score-status"]').count()==1
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        if width==1150:
+            assert live.locator('.gcc-currentover').evaluate("(e) => e.getBoundingClientRect().bottom<=722")
         click('Skip to result')
         page.get_by_role('heading',name='Match result').wait_for()
         assert not errors,errors

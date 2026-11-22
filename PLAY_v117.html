@@ -3425,22 +3425,6 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .gccui .gccuiPickedPlayer:focus-visible{outline:2px solid var(--ui-team);outline-offset:-3px}
 #g8app .gccui .gccuiDraftTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 /* Live scores retain home/away order and reveal only the current playback state. */
-#g8app .gccuiLiveScoreboard{padding:18px 20px;background:var(--ui-panel);border:2px solid var(--ui-line);border-radius:7px 7px 0 0}
-#g8app .gccui .gccuiLivePhase{font-size:12px!important;font-weight:700;letter-spacing:.08em!important;text-transform:uppercase!important;margin:0 0 12px!important;color:var(--ui-muted)!important}
-#g8app .gccuiLiveSides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#g8app .gccuiLiveSide{min-width:0;background:var(--ui-inset);border:1px solid var(--ui-line);border-radius:5px;overflow:hidden}
-#g8app .gccuiLiveSide>header{display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 14px;background:var(--side);color:var(--side-ink)}
-#g8app .gccuiLiveSide>header>div{min-width:0}
-#g8app .gccuiLiveSide>header span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.3}
-#g8app .gccuiLiveSide>header h2{font-size:20px!important;line-height:1.2!important;color:inherit!important;margin-top:4px!important;overflow-wrap:normal!important}
-#g8app .gccuiLiveSide>header>.g8badge{width:40px!important;min-width:40px!important;height:40px!important;font-size:12px!important}
-#g8app .gccuiLiveSide>div{display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:96px;padding:14px 16px}
-#g8app .gccuiLiveSide>div>strong{font-size:42px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-#g8app .gccuiLiveSide>div>strong.gccuiWaitingScore{font-size:23px;letter-spacing:0;color:var(--ui-muted)}
-#g8app .gccuiLiveSide>div>span{font-size:12px;line-height:1.4;color:var(--ui-muted);font-variant-numeric:tabular-nums}
-#g8app .gccuiLiveSide.is-batting>div{box-shadow:inset 4px 0 var(--side)}
-#g8app .gccuiLiveEquation{margin:12px 0 0!important;padding:10px 12px!important;background:var(--gcc-raised);border-left:3px solid var(--ui-team);font-size:15px;font-weight:700;line-height:1.4}
-@media(max-width:600px){#g8app .gccuiLiveScoreboard{padding:12px}#g8app .gccuiLiveSides{gap:8px}#g8app .gccuiLiveSide>header{display:block;padding:10px;min-height:94px}#g8app .gccuiLiveSide>header>.g8badge{display:none!important}#g8app .gccuiLiveSide>header h2{font-size:16px!important}#g8app .gccuiLiveSide>div{padding:12px;min-height:85px}#g8app .gccuiLiveSide>div>strong{font-size:32px}#g8app .gccuiLiveSide>div>strong.gccuiWaitingScore{font-size:18px;white-space:normal}#g8app .gccuiLiveSide>div>span{font-size:12px}#g8app .gccuiLiveEquation{font-size:13px}}
 /* One pre-match beat in the existing playback flow; animation is decorative. */
 #g8app .gccuiPreMatch{max-width:1000px;margin:0 auto}
 #g8app .gccuiLiveOrder{font-size:12px;color:var(--ui-muted);line-height:1.4;margin:12px 0 0!important}
@@ -11646,10 +11630,10 @@ function validSave(save){
   const fixtureScore=c=>{if(c.abbr===batClub.abbr)return `${total}/${wickets}`;if(f?.tie){const first=r.superOver.rounds[Math.floor((n-2)/2)]?.innings[0];return n%2===1&&first?.club.abbr===c.abbr?`${first.total}/${first.wickets}`:'Yet to bat';}if(n>0){const complete=r.scorecard.innings[0];if(complete.club.abbr===c.abbr)return `${complete.total}/${complete.wickets}`;}return 'Yet to bat';};
   const target=f?.target,required=target?Math.max(0,target-total):null,remaining=Math.max(0,(f?.tie?6:120)-balls),inningsComplete=f?.type==='inningsEnd'||wickets>=(f?.tie?2:10)||remaining===0||target&&required===0;
   const scoreContext=target?required===0?'Target reached.':inningsComplete?(required===1?'Scores level.':'The chase is over. Target not reached.'):`${required} needed from ${remaining} balls${remaining?' · Required rate '+(required*6/remaining).toFixed(2):''}`:inningsComplete?'The innings is complete.':'Setting the target.';
-  const activeOver=X.overRows(log).at(-1),tag=f?.kind==='notice'?'':last?.wicket?'W':last?.batRuns===6?'6':last?.batRuns===4?'4':last?.extra?last.extra==='wides'?'WD':last.extra==='noBalls'?'NB':'EX':last?String(last.runs):'READY',tone=f?.kind==='notice'?'normal':last?.wicket?'wicket':last?.batRuns===6?'six':last?.batRuns===4?'four':'normal';
+  const activeOver=X.overRows(log).at(-1),tag=f?.kind==='notice'?'':last?.wicket?'W':last?.batRuns===6?'6':last?.batRuns===4?'4':last?.extra?last.extra==='wides'?'WD':last.extra==='noBalls'?'NB':'EX':'',tone=f?.kind==='notice'?'normal':last?.wicket?'wicket':last?.batRuns===6?'six':'normal';
   const currentText=f?.kind==='notice'?f.text:last?`${G.byId(last.bowlerId)?.name||'Bowler'} to ${G.byId(last.batterId)?.name||'batter'}: ${last.wicket?last.dismissal||'out':last.extra==='noBalls'?`no-ball${last.batRuns?' + '+last.batRuns+' off the bat':''}${last.nextStrikerId!=null?' · free hit next':''}`:last.extra?last.runs+' extras':last.runs===0?'dot ball':last.runs+(last.runs===1?' run':' runs')}.`:'The players are ready.';
   const opposition=batClub.abbr===r.home.abbr?r.away:r.home;
-  return `<section class="g8ballarena gcc-broadcast">${X.liveScoreboard(r,batClub,fixtureScore,phase,overText,balls,total,scoreContext)}<div class="g8playbackcontrols"><span>${m?.running?'● Playing':'Ⅱ Paused'}</span><div class="g8actions">${btn(m?.running?'Pause':'Resume','matchRun',[],'g8primary')}${btn(`Speed ${[1,2,4,8][m?.speedIndex||0]}×`,'matchSpeed',[],'g8ghost')}${btn('Skip to result','matchSkip',[],'g8ghost')}</div></div><div class="gcc-livegrid"><section class="gcc-delivery"><div class="gcc-sr" data-key="live-score-status" role="status" aria-atomic="true"><span class="g8liveread">${esc(batClub.name)}: ${total} for ${wickets} after ${overText} overs. ${esc(scoreContext)}${last?.freeHit&&f?.kind==='ball'?' Free hit.':''}${last?.extra==='noBalls'&&last.nextStrikerId!=null&&f?.kind==='ball'?' No-ball. Free hit next.':''}</span></div><div class="gcc-moment gcc-${tone}" data-key="delivery-${n}-${count}">${tag?`<strong class="gcc-event ${tag.length>2?'gcc-word':''}" aria-hidden="true">${tag}</strong>`:''}<div><span class="g8eyebrow">${f?.kind==='notice'||!last?'':`${last.over-1}.${last.ball}${last.freeHit?' · Free hit':''}`}</span><h2>${esc(currentText)}</h2></div></div><div class="gcc-currentover"><h3>This over${activeOver?' · '+activeOver.over:''}</h3><div>${activeOver?activeOver.events.map(d=>`<span class="${d.wicket?'gcc-wicket':d.batRuns===6?'gcc-six':d.batRuns===4?'gcc-four':''}">${d.wicket?'W':d.extra==='wides'?'WD':d.extra==='noBalls'?'NB':d.runs||'·'}</span>`).join(''):'<p>Waiting for the first ball.</p>'}</div></div></section><section class="gcc-crease"><h2>${inningsComplete?'At innings close':'In the middle'}</h2><table><thead><tr><th>Batter</th><th>R</th><th>B</th><th>SR</th></tr></thead><tbody>${ids.map((id,i)=>{const p=G.byId(id),b=stats(id);return `<tr><th>${esc(p?.name||'Batter')}${i===0&&!inningsComplete?' *':''}</th><td><b>${b.runs}</b></td><td>${b.balls}</td><td>${b.balls?(b.runs*100/b.balls).toFixed(0):'–'}</td></tr>`;}).join('')}</tbody></table><div class="gcc-bowler"><span class="g8eyebrow">BOWLING</span><h3>${esc(bowler?.name||'Bowler preparing')}</h3><strong>${credited}/${conceded} <small>(${Math.floor(bowled/6)}.${bowled%6})</small></strong></div><p class="g8fine">${esc(r.home.ground)}</p></section></div>${activeOver&&log.some(d=>d.over!==activeOver.over)?`<div class="gcc-history">${X.overFeed(log.filter(d=>d.over!==activeOver.over))}</div>`:''}</section>`;
+  return `<section class="g8ballarena gcc-broadcast">${X.liveScoreboard(r,batClub,fixtureScore,phase,overText,balls,total,scoreContext)}<div class="g8playbackcontrols" role="group" aria-label="Playback"><div class="g8actions">${btn(m?.running?'Pause':'Resume','matchRun',[],'g8primary')}${btn(`Speed ${[1,2,4,8][m?.speedIndex||0]}×`,'matchSpeed',[],'g8ghost')}${btn('Skip to result','matchSkip',[],'g8ghost')}</div></div><div class="gcc-livegrid"><section class="gcc-delivery"><div class="gcc-sr" data-key="live-score-status" role="status" aria-atomic="true"><span class="g8liveread">${esc(batClub.name)}: ${total} for ${wickets} after ${overText} overs. ${esc(scoreContext)}${last?.freeHit&&f?.kind==='ball'?' Free hit.':''}${last?.extra==='noBalls'&&last.nextStrikerId!=null&&f?.kind==='ball'?' No-ball. Free hit next.':''}</span></div><div class="gcc-moment gcc-${tone}" data-key="delivery-${n}-${count}">${tag?`<strong class="gcc-event ${tag.length>2?'gcc-word':''}" aria-hidden="true">${tag}</strong>`:''}<div><span class="g8eyebrow">${f?.kind==='notice'||!last?'':`${last.over-1}.${last.ball}${last.freeHit?' · Free hit':''}`}</span><h2>${esc(currentText)}</h2></div></div><div class="gcc-currentover"><h3>This over${activeOver?' · '+activeOver.over:''}</h3><div>${activeOver?activeOver.events.map(d=>`<span class="${d.wicket?'gcc-wicket':d.batRuns===6?'gcc-six':d.batRuns===4?'gcc-four':''}">${d.wicket?'W':d.extra==='wides'?'WD':d.extra==='noBalls'?'NB':d.runs||'·'}</span>`).join(''):'<p>Waiting for the first ball.</p>'}</div></div></section><section class="gcc-crease"><h2>${inningsComplete?'At innings close':'In the middle'}</h2><table><thead><tr><th>Batter</th><th>R</th><th>B</th><th>SR</th></tr></thead><tbody>${ids.map((id,i)=>{const p=G.byId(id),b=stats(id);return `<tr><th>${esc(p?.name||'Batter')}${i===0&&!inningsComplete?' *':''}</th><td><b>${b.runs}</b></td><td>${b.balls}</td><td>${b.balls?(b.runs*100/b.balls).toFixed(0):'–'}</td></tr>`;}).join('')}</tbody></table><div class="gcc-bowler"><span class="g8eyebrow">BOWLING</span><h3>${esc(bowler?.name||'Bowler preparing')}</h3><strong>${credited}/${conceded} <small>(${Math.floor(bowled/6)}.${bowled%6})</small></strong></div><p class="g8fine">${esc(r.home.ground)}</p></section></div>${activeOver&&log.some(d=>d.over!==activeOver.over)?`<div class="gcc-history">${X.overFeed(log.filter(d=>d.over!==activeOver.over))}</div>`:''}</section>`;
  };
 })();
 
@@ -13064,30 +13048,61 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 /* 16 ─ Live scoreboard */
 #g8app#g8app#g8app .g8ballarena{border:0!important;background:none!important;box-shadow:none!important}
-#g8app#g8app#g8app .gccuiLiveScoreboard{background:linear-gradient(180deg,rgba(19,40,64,.8),rgba(7,19,30,.96))!important;
-  border:1px solid var(--gcc-line)!important;border-radius:14px!important;padding:1rem!important;
-  box-shadow:0 24px 50px -30px #000}
-#g8app#g8app#g8app .gccuiLivePhase{white-space:nowrap;font-family:var(--vx-display)!important;font-size:1.05rem!important;font-weight:700!important;
-  letter-spacing:.28em!important;color:var(--vx-ink)!important;text-transform:uppercase}
-#g8app#g8app#g8app .gccuiLiveSide{border-radius:10px!important;overflow:hidden;border:1px solid var(--gcc-line)!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.4))!important;
-  transition:box-shadow .3s,border-color .3s}
-#g8app#g8app#g8app .gccuiLiveSide>header{background:linear-gradient(110deg,var(--side),color-mix(in srgb,var(--side) 50%,#000))!important;
-  color:var(--side-ink,#fff)!important}
-#g8app#g8app#g8app .gccuiLiveSide>header h2{font-family:var(--vx-display)!important;font-size:1.6rem!important;font-weight:800;
-  text-transform:uppercase;letter-spacing:.03em;color:inherit!important}
-#g8app#g8app#g8app .gccuiLiveSide>header span:not(.g8badge){letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700}
-#g8app#g8app#g8app .gccuiLiveSide.is-batting{border-color:var(--side)!important;
-  box-shadow:0 0 0 1px var(--side),0 0 46px -14px var(--side)}
-#g8app#g8app#g8app .gccuiLiveSide>div>strong{font-family:var(--vx-display)!important;font-size:3.6rem!important;font-weight:800;
-  line-height:1;letter-spacing:.01em;color:#fff}
-#g8app#g8app#g8app .gccuiLiveSide>div>strong.gccuiWaitingScore{font-size:1.9rem!important;color:var(--gcc-muted)}
-#g8app#g8app#g8app .gccuiLiveOrder{color:var(--gcc-muted)!important}
-#g8app#g8app#g8app .gccuiLiveEquation{background:rgba(255,255,255,.05)!important;border-left:4px solid var(--vx-glow)!important;
-  font-weight:700;border-radius:0 6px 6px 0}
-#g8app#g8app#g8app .g8playbackcontrols{background:rgba(7,19,30,.85)!important;border:1px solid var(--gcc-line)!important;
-  border-radius:10px!important;padding:.6rem .9rem!important;margin-block:.8rem}
-#g8app#g8app#g8app .g8playbackcontrols>span{font-family:var(--vx-display);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#7ef0a8}
+
+#g8app .gccuiLiveScoreboard { padding:12px; background:var(--gcc-panel); border-radius:8px; }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLivePhase {
+  margin:0 0 8px!important; font:700 .75rem/1.25 var(--vx-body,Arial,sans-serif)!important;
+  color:var(--gcc-muted); letter-spacing:.07em!important;
+}
+#g8app .gccuiLiveSides {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+#g8app .gccuiLiveSide {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px;
+  min-width:0; padding:10px; background:var(--gcc-inset); border-left:3px solid transparent;
+}
+#g8app .gccuiLiveSide.is-batting { background:var(--gcc-raised); border-left-color:var(--side); }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>header {
+  display:flex; align-items:center; gap:8px; min-width:0; min-height:0; padding:0; margin:0;
+  background:none!important; color:var(--gcc-text)!important;
+}
+#g8app .gccuiLiveSide>header>div { min-width:0; }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide h2 {
+  margin:2px 0 0!important; padding:0!important; font-size:clamp(.9rem,1.65vw,1.2rem)!important;
+  line-height:1.2!important; color:inherit!important; text-transform:none;
+}
+#g8app .gccuiLiveSide span { display:block; font-size:.75rem; line-height:1.35; color:var(--gcc-muted); }
+#g8app .gccuiLiveSide>div { text-align:right; font-variant-numeric:tabular-nums; }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong {
+  display:block; font:800 clamp(1.6rem,4vw,2.7rem)/1 var(--vx-display,Arial,sans-serif)!important;
+  font-variant-numeric:tabular-nums; color:var(--gcc-text);
+}
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong.gccuiWaitingScore {
+  font-size:.88rem!important; color:var(--gcc-muted);
+}
+#g8app .gccuiLiveEquation {
+  margin:8px 0 0!important; padding:8px 0 0!important;
+  border-top:1px solid var(--gcc-line); font-size:.9rem; font-weight:700;
+}
+#g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols {
+  background:transparent!important; border:0!important; padding:0!important; margin:8px 0;
+}
+#g8app .gcc-broadcast .g8playbackcontrols>.g8actions { margin:0; }
+#g8app .gcc-broadcast .g8playbackcontrols button { min-height:44px; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-moment.gcc-normal {
+  background:var(--gcc-inset)!important; border:0!important;
+}
+@media(max-width:700px) {
+  #g8app .gccuiLiveSides { grid-template-columns:minmax(0,1fr); gap:4px; }
+  #g8app .gccuiLiveSide { gap:8px; padding:6px 8px; }
+  #g8app .gccuiLiveSide>header>.g8badge { display:none!important; }
+  #g8app .gccuiLiveSide>div { text-align:right; }
+  #g8app .gccuiLiveScoreboard { padding:8px; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLivePhase { margin-bottom:4px!important; }
+  #g8app .gccuiLiveEquation { margin-top:4px!important; padding-top:4px!important; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong { font-size:1.6rem!important; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong.gccuiWaitingScore { font-size:.8rem!important; }
+}
 #g8app#g8app#g8app .gcc-livegrid{border:1px solid var(--gcc-line);border-radius:12px;overflow:hidden;
   background:rgba(7,19,30,.7)!important}
 #g8app#g8app#g8app .gcc-delivery,#g8app#g8app#g8app .gcc-crease{background:none!important;border-color:var(--gcc-line)!important}

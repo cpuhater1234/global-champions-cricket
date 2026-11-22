@@ -628,6 +628,77 @@ patchOnce("combine toss heading and outcome",
 
 patchOnce('retired toss page heading typography', '#g8app#g8app#g8app .gccuiPreMatch .gccuiHeading h1{font-size:clamp(2.5rem,5vw,4.4rem)!important}', '');
 patchOnce('retired toss page heading spacing', '#g8app#g8app#g8app .gccuiPreMatch .gccuiHeading{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--gcc-rule)}', '');
+patchOnce('playback state duplication',
+  "<div class=\"g8playbackcontrols\"><span>${m?.running?'● Playing':'Ⅱ Paused'}</span>",
+  '<div class="g8playbackcontrols" role="group" aria-label="Playback">'
+);
+patchOnce('quiet routine delivery marker',
+  "last.extra==='noBalls'?'NB':'EX':last?String(last.runs):'READY'",
+  "last.extra==='noBalls'?'NB':'EX':''"
+);
+patchOnce('quiet routine four', "last?.batRuns===6?'six':last?.batRuns===4?'four':'normal'", "last?.batRuns===6?'six':'normal'");
+
+const oldLiveScoreboard = content.match(/^#g8app \.gccuiLiveScoreboard\{[\s\S]*?(?=\/\* One pre-match beat)/m)?.[0];
+const oldLiveTheme = content.match(/^#g8app#g8app#g8app \.gccuiLiveScoreboard\{[\s\S]*?(?=#g8app#g8app#g8app \.gcc-livegrid)/m)?.[0];
+if (!oldLiveScoreboard || !oldLiveTheme) throw new Error('Live scoreboard styles moved');
+patchOnce('retire layered live scoreboard styles', oldLiveScoreboard, '');
+patchOnce('consolidate live scoreboard styles', oldLiveTheme, `
+#g8app .gccuiLiveScoreboard { padding:12px; background:var(--gcc-panel); border-radius:8px; }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLivePhase {
+  margin:0 0 8px!important; font:700 .75rem/1.25 var(--vx-body,Arial,sans-serif)!important;
+  color:var(--gcc-muted); letter-spacing:.07em!important;
+}
+#g8app .gccuiLiveSides {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+#g8app .gccuiLiveSide {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px;
+  min-width:0; padding:10px; background:var(--gcc-inset); border-left:3px solid transparent;
+}
+#g8app .gccuiLiveSide.is-batting { background:var(--gcc-raised); border-left-color:var(--side); }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>header {
+  display:flex; align-items:center; gap:8px; min-width:0; min-height:0; padding:0; margin:0;
+  background:none!important; color:var(--gcc-text)!important;
+}
+#g8app .gccuiLiveSide>header>div { min-width:0; }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide h2 {
+  margin:2px 0 0!important; padding:0!important; font-size:clamp(.9rem,1.65vw,1.2rem)!important;
+  line-height:1.2!important; color:inherit!important; text-transform:none;
+}
+#g8app .gccuiLiveSide span { display:block; font-size:.75rem; line-height:1.35; color:var(--gcc-muted); }
+#g8app .gccuiLiveSide>div { text-align:right; font-variant-numeric:tabular-nums; }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong {
+  display:block; font:800 clamp(1.6rem,4vw,2.7rem)/1 var(--vx-display,Arial,sans-serif)!important;
+  font-variant-numeric:tabular-nums; color:var(--gcc-text);
+}
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong.gccuiWaitingScore {
+  font-size:.88rem!important; color:var(--gcc-muted);
+}
+#g8app .gccuiLiveEquation {
+  margin:8px 0 0!important; padding:8px 0 0!important;
+  border-top:1px solid var(--gcc-line); font-size:.9rem; font-weight:700;
+}
+#g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols {
+  background:transparent!important; border:0!important; padding:0!important; margin:8px 0;
+}
+#g8app .gcc-broadcast .g8playbackcontrols>.g8actions { margin:0; }
+#g8app .gcc-broadcast .g8playbackcontrols button { min-height:44px; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-moment.gcc-normal {
+  background:var(--gcc-inset)!important; border:0!important;
+}
+@media(max-width:700px) {
+  #g8app .gccuiLiveSides { grid-template-columns:minmax(0,1fr); gap:4px; }
+  #g8app .gccuiLiveSide { gap:8px; padding:6px 8px; }
+  #g8app .gccuiLiveSide>header>.g8badge { display:none!important; }
+  #g8app .gccuiLiveSide>div { text-align:right; }
+  #g8app .gccuiLiveScoreboard { padding:8px; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLivePhase { margin-bottom:4px!important; }
+  #g8app .gccuiLiveEquation { margin-top:4px!important; padding-top:4px!important; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong { font-size:1.6rem!important; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong.gccuiWaitingScore { font-size:.8rem!important; }
+}
+`);
+
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
