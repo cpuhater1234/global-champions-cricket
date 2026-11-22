@@ -198,10 +198,6 @@ patchOnce('strip old result button',
   "body=body.replace(book,'').replace(back,'');",
   "const legacyBack=btn(regular?(next?'Next match':'League wrap-up'):'Back to finals',regular?'matchday':'finalsReturn',[],'g8primary');body=body.replace(book,'').replace(legacyBack,'').replace(back,'');"
 );
-patchOnce('result question',
-  '<div class="gccuiResultActions">${book}${back}</div></div>${body}</div>',
-  '<div class="gccuiResultActions">${book}${back}</div>${openQ?`<p class="gccuiOpenQuestion" role="status">${esc(openQ)}</p>`:\'\'}</div>${body}</div>'
-);
 patchOnce('xi question',
   "X.views.team=()=>{\n  const roster=X.roster()",
   "X.views.team=()=>{\n  const openQ=ui.teamReturn==='finals'?'':(X.nextCommitment()||''),roster=X.roster()"
@@ -434,6 +430,43 @@ content = content.replace(seasonBookKeyAnchor, ` dialog.addEventListener('keydow
 
 const narrowCareerStyles = "<style>\n@media (max-width:390px){\n  #g8app#g8app #g8stage .gccuiCampaignRibbon>div{grid-template-rows:auto minmax(44px,auto) auto;padding:10px 12px}\n  #g8app#g8app #g8stage .gccuiCampaignRibbon>div>span{letter-spacing:.08em}\n  #g8app#g8app#g8app #g8hud .g8careernav .g8navitem{padding-inline:.3rem!important;font-size:.8rem!important;letter-spacing:.03em}\n  #g8app#g8app#g8app .g8careernav .g8navitem:focus-visible{outline-offset:-4px!important}\n}\n</style>";
 content = content.replace('</head>', narrowCareerStyles + "<style>\n@media (max-width:360px){\n  #g8app .gccui .gccuiFilters:has(#g8sort){grid-template-columns:minmax(0,1fr)}\n}\n</style>" + '</head>');
+
+patchOnce('result review order',
+  "+resultCard(r)+continuation+`<div class=\"g8resulttools\">${btn('Scorebook','resultScorecard',[],'g8ghost')}${r?.ladderAfter?`<span>Ladder position ${r.ladderAfter}</span>`:''}</div>`+X.storyResult(r)+X.matchAwards(r)+X.matchWorm(r)",
+  "+resultCard(r)+X.matchWorm(r)+X.matchAwards(r)+continuation+`<div class=\"g8resulttools\">${btn('Scorebook','resultScorecard',[],'g8ghost')}${r?.ladderAfter?`<span>Ladder position ${r.ladderAfter}</span>`:''}</div>`+X.storyResult(r)"
+);
+
+content = content.replace('</head>', `<style>
+@media(max-width:360px){
+  #g8dialog .gcc-batting{table-layout:fixed;width:100%}
+  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:2px!important}
+  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):last-child{width:42px}
+  #g8dialog .gcc-batting tbody th{overflow-wrap:anywhere}
+}
+</style></head>`);
+
+patchOnce('XI swap role rating',
+  "  const options=roster().filter(p=>!s.xi.includes(p.id));ui.swapSelectedId=id;\n  modal(`Replace ${G.byId(id).name}`,",
+  "  const outgoing=G.byId(id),slot=s.battingOrder.indexOf(id)+1,ratings=window.GCC_RATINGS;\n  const keeping=ratings.isKeeper(outgoing),role=keeping?'WK-BAT':outgoing.role;\n  const label=keeping?'Wicketkeeping':role==='BOWL'?'Bowling':role==='AR'?'All-round ability':'Batting';\n  const score=p=>keeping?Math.round(p.keeping):role==='BOWL'&&!ratings.bowlingWorkload(p)?null:Math.round(ratings.roleFit({...p,role}));\n  const options=roster().filter(p=>!s.xi.includes(p.id));ui.swapSelectedId=id;\n  modal(`Replace ${G.byId(id).name}`,"
+);
+patchOnce('XI swap rating explanation', "Choose an available player from your bench. The replacement takes this batting position.", "Ratings compare ${label.toLowerCase()} for this swap. The replacement bats at No. ${slot}.");
+patchOnce('XI swap contextual badge',
+  "<strong style=\"--rating-color:${X.ratingTone(p.overall)}\">${p.overall}</strong></button>`).join('')}</div><div class=\"g8actions\">${btn('Keep my XI'",
+  "<strong aria-label=\"${label}: ${score(p)??'not a bowling option'}\" style=\"--rating-color:${score(p)==null?'inherit':X.ratingTone(score(p))}\">${score(p)??'—'}</strong></button>`).join('')}</div><div class=\"g8actions\">${btn('Keep my XI'"
+);
+
+patchOnce('next fixture advice',
+  "  const continuation=`<section class=\"g8nextstep\"",
+  "  const nextAdvice=next?X.nextCommitment():'';\n  const continuation=`<section class=\"g8nextstep\""
+);
+patchOnce('next fixture advice placement',
+  "</h2></div>${back}</section>`;\n  return heading(`${s.year}",
+  "</h2>${nextAdvice?`<p class=\"gccuiOpenQuestion\">${esc(nextAdvice)}</p>`:''}</div>${back}</section>`;\n  return heading(`${s.year}"
+);
+patchOnce('grand final result review order',
+  'resultCard(f.gf)+X.matchAwards(f.gf)+X.matchWorm(f.gf)',
+  'resultCard(f.gf)+X.matchWorm(f.gf)+X.matchAwards(f.gf)'
+);
 
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');

@@ -1,0 +1,43 @@
+name: v117 rebuilt career regression
+on:
+  pull_request:
+    branches: [v117]
+    paths:
+      - 'qa/scratch_build_final.mjs'
+      - 'qa/structural-risk/**'
+      - '.github/workflows/v117-career-regression.yml'
+      - 'GCC_v116_release (1).html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  career:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GCC8_TEST_BUILD: qa/candidates/v116-authenticity-candidate.html
+      GCC8_TEST_LAST_YEAR: '2026'
+      GCC8_TEST_REPORT_DIR: qa/results/v117-final
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Rebuild and verify the generated candidate
+        run: |
+          mkdir -p qa/results
+          node qa/scratch_build_final.mjs
+          expected=$(tr -d '\r\n' < qa/candidates/CANDIDATE_SHA256.txt | tr '[:upper:]' '[:lower:]')
+          printf '%s  %s\n' "$expected" "$GCC8_TEST_BUILD" | sha256sum -c
+          printf 'Candidate SHA-256 `%s`\n' "$expected" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run all 19 seasons
+        run: node qa/structural-risk/career-run.mjs
+      - name: Verify totals
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('qa/results/v117-final/v8_game_results.json').read_text())
+          assert r['seasons']==19 and r['regularSeasonMatches']==266 and not r['errors'], r
+          print({k:r[k] for k in ('seed','club','checks','seasons','regularSeasonMatches','errors')})
+          PY
