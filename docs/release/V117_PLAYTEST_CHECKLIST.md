@@ -1,55 +1,30 @@
-# Playtest checklist — v117 gameplay-calibrated candidate
+# GCC v117 release playtest
 
-Manual smoke test before promoting v117 over v116 as the stable playable build.
-Focus: does it *feel* right? The audit proves distributions; only play proves feel.
+Use the [pinned playable build](https://github.com/cpuhater1234/global-champions-cricket/blob/1ea4a4cba2cdad9b366f540d4ed97ffb8a956271/PLAY_v117.html) for this review. Download the HTML and open it in a browser. Start a fresh career in a separate browser profile if you have a career in progress.
 
-Time required: ~20 minutes. Build: `qa/candidates/v116-authenticity-candidate.html`
-(works in any browser; no server needed).
+SHA-256 `326f3dabac9d337544b3b40bfd8b250dacca9025e755a89716a862c5f353da6d`
 
-## 1. Fresh career draft (~5 min)
+## Player review
 
-- [ ] Start a new career; complete club selection and the draft
-- [ ] Draft pacing feels unchanged vs v116 (no sudden starvation/surplus of players)
-- [ ] Squad needs strip (keeper/openers/pace/spin) still guides sensibly
+Allow about 20 minutes. Record the club, season and round for any issue.
 
-## 2. Play 3–4 league matches (~10 min)
+- [ ] Choose a club and complete the first draft. Check that the draft pace works and the squad needs display helps you find keepers, openers, pace and spin.
+- [ ] Lodge a manual XI and change the batting order. Check that the selection and order are clear before confirming.
+- [ ] Set captaincy plans, play three or four league matches and review each scorecard. Look for clear consequences from your choices, readable ball-by-ball updates and believable changes of pace through the innings.
+- [ ] Try a noticeably weaker XI against a strong opponent. Record whether the difference shows through in the innings and decisions available to you. Repeat with a stronger XI if time allows.
+- [ ] Reload after a match and choose Continue Career. Check the round, XI, batting order, captaincy plans and latest result.
+- [ ] Record whether the draft, team selection and matchday screens feel coherent. Note any layout or cricket wording that gets in the way.
 
-Watch for the calibrated behaviors:
+Use the short match sample to judge presentation and the feel of individual matches. Use the [gameplay audit in the release handoff](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/docs/release/V117_HANDOFF.md) for chase rates, all-outs and other distribution checks.
 
-- [ ] **Collapses happen but aren't constant.** An all-out innings should be a
-      notable event (roughly 1 in 7 innings), not routine and not rare.
-- [ ] **Chases feel competitive but not automatic.** Roughly half of chases
-      should succeed; a team 40/4 halfway should usually lose but not always.
-- [ ] **Big totals still happen** — a 190+ first-innings total should still
-      occur across a few matches.
-- [ ] Death overs still accelerate (wickets in the shed → big finish).
+## Completed verification
 
-## 3. One "funny result" probe (~3 min)
+| Check | Result |
+| --- | --- |
+| Career from 2008 through 2026 | 17,036 checks passed over 19 seasons. [Full career regression](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44918414963) |
+| Chromium save, reload and stale-tab recovery | Passed on the pinned checksum. [Browser recovery](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44971201190) |
+| Upgrade from an earlier v117 save at the same browser origin | Round 1 restored and the old tab could not overwrite Round 2. [Upgrade test](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44972774781) |
 
-- [ ] Deliberately pick your weakest XI vs the strongest opponent. You *should*
-      lose, but check: does the mismatch still express (big margin), or does the
-      game feel flat/random? Mismatch margins should be visibly larger than
-      even-matchups.
-- [ ] Reverse it: strongest XI vs weakest opponent. Comfortable win expected —
-      verify the game doesn't hand the weak side miracle wins either.
+## Release decision
 
-## 4. Captaincy & saves (~2 min)
-
-- [ ] Set captaincy plans (powerplay/middle/death); confirm they persist to the
-      result screen and survive save → reload → continue
-- [ ] Save mid-season, reload, confirm career state intact
-
-## 5. Feel checkpoint
-
-- [ ] Nothing feels "too uniform" — results across matches vary in margin and
-      pattern (the seed-variance audit already showed ±0.9 AO spread across
-      drafts, but confirm it feels right in play)
-- [ ] No UI/visual differences vs v116 outside match outcomes (visual pixel-diff
-      already confirmed layout unchanged)
-
-## Verdict
-
-Record: pass/concern per section, plus one sentence on overall feel.
-If all sections pass → promote v117 (update V117_HANDOFF.md status line,
-create GitHub Release/tag per owner decision). Any concern → file it against
-v118 with the specific match scenario.
+Player review is pending. Record a verdict for each concern before deciding whether to replace v116 as the stable build.
