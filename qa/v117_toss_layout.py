@@ -19,7 +19,20 @@ with temporary_release_server(build) as url, sync_playwright() as pw:
         page.reload()
         page.get_by_role('button',name='Continue career').click(timeout=12000)
         page.get_by_role('button',name='Match preview',exact=True).wait_for()
+        assert page.get_by_text('A new campaign',exact=True).count()==0
+        page.evaluate("() => { GCC8.storyPanel = () => ''; GCC8.dispatch('matchday', []); }")
+        grid=page.locator('.gccuiMatchGridSingle')
+        assert grid.count()==1 and grid.locator('aside').count()==0
+        assert grid.evaluate("(e) => Math.abs(e.clientWidth-e.firstElementChild.clientWidth)<=4")
         click('Match preview')
+        assert page.get_by_role('heading',name='Captaincy',exact=True).count()==1
+        assert page.get_by_text('MATCH VENUE',exact=True).count()==0
+        preview_buttons=page.locator('.g8preflightactions').evaluate("""row => {
+            const [a,b]=[...row.children].map(btn=>btn.getBoundingClientRect());
+            return [a.toJSON(),b.toJSON(),getComputedStyle(row).gridTemplateColumns];
+        }""")
+        first,second,columns=preview_buttons
+        assert abs(first['y']-second['y'])<1 and abs(first['width']-second['width'])<2 and min(first['height'],second['height'])>=43.9, (width,preview_buttons)
         assert page.get_by_role('combobox',name='Opening powerplay · overs 1–4').count()==1
         page.evaluate("() => { GCC.drawToss = () => GCC.state.userClub.abbr; }")
         click('Play the match')

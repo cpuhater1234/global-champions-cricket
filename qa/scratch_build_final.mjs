@@ -532,6 +532,88 @@ content = content.replace('</head>', `<style>
 #g8app .gcc-moment .g8eyebrow:empty { display:none; }
 </style></head>`);
 
+patchOnce("Matchday and preview 1",
+  "grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:20px;align-items:stretch",
+  "grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;align-items:start"
+);
+patchOnce("Matchday and preview 2",
+  "<div class=\"gccuiMatchGrid\"><section class=\"gccuiPanel gccuiFixture\"",
+  "<div class=\"gccuiMatchGrid${decisions?'':' gccuiMatchGridSingle'}\"><section class=\"gccuiPanel gccuiFixture\""
+);
+patchOnce("Matchday and preview 3",
+  "<aside class=\"gccuiMatchDecisions\" aria-label=\"Your match preparation\">${decisions||`<section class=\"g8dressingroom gccuiQuietRoom\"><header><span class=\"g8eyebrow\">IN THE DRESSING ROOM</span><h2>Squad settled</h2></header><p>No current injuries, role concerns or commitments to review.</p></section>`}</aside>",
+  "${decisions?`<aside class=\"gccuiMatchDecisions\" aria-label=\"Your match preparation\">${decisions}</aside>`:''}"
+);
+patchOnce("Matchday and preview 4",
+  "#g8app .gccuiMatchDecisions{display:flex;flex-direction:column;min-width:0}",
+  "#g8app .gccui .gccuiMatchGridSingle{grid-template-columns:minmax(0,1fr)}\n#g8app .gccuiMatchDecisions{min-width:0}"
+);
+patchOnce("Matchday and preview 5",
+  "#g8app .gccuiMatchDecisions>.g8dressingroom{flex:1 1 auto}",
+  ""
+);
+patchOnce("Matchday and preview 6",
+  "${problem?'Selection needed':'Ready to play'}",
+  "${problem?'Selection needed':'XI named'}"
+);
+patchOnce("Matchday and preview 7",
+  "XI named · ${Math.round(X.profile().overall)} overall",
+  "${Math.round(X.profile().overall)} overall"
+);
+patchOnce("Matchday and preview 8",
+  "<span class=\"g8eyebrow\">${X.icon('building-stadium')} MATCH VENUE</span>",
+  ""
+);
+patchOnce("Matchday and preview 9",
+  "<span class=\"g8eyebrow\">CAPTAINCY</span><h3 id=\"gccCaptaincyHeading\">Set the three phases</h3>",
+  "<h3 id=\"gccCaptaincyHeading\">Captaincy</h3>"
+);
+patchOnce("Matchday and preview 10",
+  "gap:6px 12px!important;align-items:center;text-align:left!important;padding:16px!important;min-height:104px!important",
+  "gap:4px 10px!important;align-items:center;text-align:left!important;padding:10px 12px!important"
+);
+patchOnce("Matchday and preview 11",
+  "text-align:left!important;gap:8px 16px;padding:16px!important",
+  "text-align:left!important;gap:4px 12px;padding:10px 12px!important"
+);
+patchOnce("Matchday and preview 12",
+  "#g8dialog[data-prompt=prepare] .g8previewvenue>.g8eyebrow{grid-column:1/-1!important;display:flex;align-items:center;gap:8px;font-size:12px!important}",
+  ""
+);
+patchOnce("Matchday and preview 13",
+  "grid-column:2;grid-row:2/4;align-self:center;border:1px solid #7c888d!important;background:#3b454b;padding:10px 14px!important",
+  "grid-column:2;grid-row:1/3;align-self:center;border:1px solid #7c888d!important;background:#3b454b;padding:6px 10px!important"
+);
+patchOnce("Matchday and preview 14",
+  ".g8preflightactions{grid-template-columns:minmax(0,1fr)!important}",
+  ""
+);
+patchOnce("Matchday and preview 15",
+  ".g8preflightactions>.g8button{width:100%;min-height:48px;justify-content:center;margin:0}",
+  ".g8preflightactions>.g8button{width:100%;min-width:0;min-height:44px;justify-content:center;margin:0;transform:none!important}"
+);
+patchOnce("Matchday and preview 16",
+  "`<section class=\"gccuiPanel gccuiLatestMatch\" aria-label=\"Latest match\"><header class=\"gccuiPanelHead\"><h2>${icon('cricket-ball')}Opening match</h2></header><div><strong>A new campaign</strong><p>Your first result and recent form will appear here.</p></div></section>`",
+  "''"
+);
+patchOnce("Matchday and preview 17",
+  "grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;margin-top:20px;align-items:stretch",
+  "grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin-top:16px;align-items:start"
+);
+patchOnce("Matchday and preview 18",
+  "#g8app .gccuiMatchdayLower:has(.gccuiMatchdayInfo details[open])",
+  "#g8app .gccuiMatchdayLower:not(:has(.gccuiLatestMatch)),#g8app .gccuiMatchdayLower:has(.gccuiMatchdayInfo details[open])"
+);
+
+patchOnce('preview action grid owner',
+  '#g8dialog .g8preflightactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0 0;padding:0}',
+  '#g8dialog[data-prompt=prepare] .g8preflightactions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:8px;margin:12px 0 0;padding:0}'
+);
+patchOnce('preview action sizing owner',
+  '.g8preflightactions>.g8button{width:100%;min-width:0;min-height:44px;justify-content:center;margin:0;transform:none!important}',
+  '#g8dialog[data-prompt=prepare] .g8preflightactions>.g8button{width:100%;min-width:0;min-height:44px!important;justify-content:center;margin:0;transform:none!important}'
+);
+
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
