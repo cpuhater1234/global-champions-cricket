@@ -24,6 +24,7 @@ Use the short match sample to judge presentation and the feel of individual matc
 | Career from 2008 through 2026 | 17,036 checks passed over 19 seasons. [Full career regression](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44918414963) |
 | Chromium save, reload and stale-tab recovery | Passed on the pinned checksum. [Browser recovery](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44971201190) |
 | Upgrade from an earlier v117 save at the same browser origin | Round 1 restored and the old tab could not overwrite Round 2. [Upgrade test](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44972774781) |
+| Career history and legacy | On the pinned build, the offline runner restored the final checkpoint, opened all 19 Season Books and rendered League Honours, the League Record Book, Club Legends and the legacy view. |
 
 ## Release decision
 
