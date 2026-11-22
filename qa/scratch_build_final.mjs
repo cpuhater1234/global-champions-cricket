@@ -495,6 +495,9 @@ if (!content.includes('id="gcc-surface"')) {
 #g8app#g8app#g8app#g8app :is(.gcc-moment,.gcc-six,.gcc-wicket){box-shadow:none!important}
 #g8app#g8app#g8app .g8clubwatermark{display:none!important}
 #g8app#g8app#g8app :is(.g8disclosure,.g8moredata)>summary{font-style:normal!important}
+#g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
+#g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
+#g8app#g8app#g8app .g8player h3{min-height:0!important}
 </style>
 </body></html>`);
 }
@@ -511,6 +514,7 @@ const cricketCopy = [
 ["Attack · hunt wickets","Hunt wickets"],
 ["The Grand Final matchup","The Grand Final"],
 ["Higher ratings are stronger; conditions still matter.","Fitness included. The pitch still has a say."],
+["<div class=\"g8abilitybars\">${bars}</div>",""],
 ["aria-label=\"Projected XI rating\"", "aria-label=\"Best XI\""],
 ["<h3>Projected XI</h3>", "<h3>Best XI</h3>"],
 ["Role fit ${Math.round(p.roleFit)}", "Roles ${Math.round(p.roleFit)}"],
