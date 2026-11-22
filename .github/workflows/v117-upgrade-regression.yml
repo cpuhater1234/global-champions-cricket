@@ -1,0 +1,92 @@
+name: GCC v117 in-place browser upgrade
+on:
+  pull_request:
+    branches: [v117]
+    paths:
+      - 'qa/scratch_build_final.mjs'
+      - 'qa/native_two_tab_v116.py'
+      - 'captaincy_layer_v116.py'
+      - 'GCC_v116_release (1).html'
+      - '.github/workflows/v117-upgrade-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+concurrency:
+  group: gcc-v117-upgrade-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  captaincy-save-continue:
+    name: Captaincy, save, reload and Continue
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GCC8_TEST_BUILD: qa/candidates/v116-authenticity-candidate.html
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Rebuild and verify the upgrade target
+        run: |
+          mkdir -p qa/results
+          node qa/scratch_build_final.mjs
+          expected=$(tr -d '\r\n' < qa/candidates/CANDIDATE_SHA256.txt | tr '[:upper:]' '[:lower:]')
+          printf '%s  %s\n' "$expected" "$GCC8_TEST_BUILD" | sha256sum -c
+      - name: Fetch and verify the earlier playable build
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/cpuhater1234/global-champions-cricket/e1a09199a52a541ec8c1130262efa6def36cdec2/PLAY_v117.html -o /tmp/gcc-previous.html
+          echo 'd9b21bcf205225375d227e929475e3dcc3a24cb26ce7a5acae599abd46674464  /tmp/gcc-previous.html' | sha256sum -c
+      - name: Adapt the two-tab harness to the rebuilt v117 candidate
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('qa/native_two_tab_v116.py')
+          checksum = Path('qa/candidates/CANDIDATE_SHA256.txt').read_text().strip().lower()
+          source = p.read_text().replace('native.OFFICIAL_SHA256', repr(checksum))
+          marker = "    assert view(p)=='matchReveal', 'Match reveal absent'"
+          assert source.count(marker) == 1
+          source = source.replace(marker, "    if native.click_action(p, 'tossBat'):\n        p.wait_for_timeout(200)\n" + marker)
+          old = "        assert native.click_action(p,'matchday') or native.click_text(p,'Next match'), 'Next match absent'"
+          assert source.count(old) == 1
+          replacement = "        if native.click_action(p, 'nameSide'):\n            assert native.click_action(p, 'lodge'), 'Return to Matchday absent'\n        else:\n    " + old
+          source = source.replace(old, replacement)
+          setup = '                native.setup_to_season(tab_a)'
+          assert source.count(setup) == 1
+          source = source.replace(setup, "                tab_a.route(url, lambda route: route.fulfill(status=200, content_type='text/html; charset=utf-8', path='/tmp/gcc-previous.html'))\n" + setup)
+          marker = '                tab_b=ctx.new_page()'
+          assert source.count(marker) == 1
+          source = source.replace(marker, '                old_career=career_identity(tab_a)\n                tab_a.unroute(url)\n' + marker)
+          marker = '                play(tab_b,TWO)'
+          assert source.count(marker) == 1
+          source = source.replace(marker, "                assert career_identity(tab_b)==old_career, 'Career state changed across the build upgrade'\n                assert tab_b.evaluate('async () => await GCC8_ENGINE_READ.flushSave()'), 'Upgraded autosave failed'\n                upgraded=durable(tab_b,1,ONE)\n                assert checkpoint(tab_b)==upgraded['raw'], 'Upgraded IndexedDB and localStorage differ'\n                print('PASS: earlier-build Round 1 restored at the same origin', flush=True)\n" + marker)
+          p.write_text(source)
+          PY
+      - name: Verify two-tab stale-save protection and recovery
+        run: |
+          python qa/native_two_tab_v116.py \
+            --html "$GCC8_TEST_BUILD" \
+            --out qa/results/v117-native-two-tab.json
+      - name: Summarize two-tab acceptance
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r=json.loads(Path('qa/results/v117-native-two-tab.json').read_text())
+          assert r['status']=='PASS' and r['native_origin']
+          assert r['stale_save_rejected'] and r['indexeddb_preserved']
+          assert r['reloaded_latest'] and r['rounds']==[1,2]
+          line='PASS: native two-tab stale-save rejected, IndexedDB preserved, Continue restored latest Round 2'
+          print(line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              out.write('\n## GCC v117 two-tab acceptance\n\n'+line+'\n')
+          PY
+
