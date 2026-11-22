@@ -128,6 +128,10 @@ A second full offline regression on the same checksum used Surrey (`SUR`), seed 
 
 On the exact playable checksum at `1ea4a4c`, both Chromium post-match save and reload scenarios passed. In the two-tab test, the older tab's write was rejected, the newer IndexedDB save was preserved, and Continue Career restored Round 2. [Passing run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44971201190)
 
+## Earlier v117 save compatibility
+
+The pinned playable build at `1ea4a4c` loaded five saved checkpoints from the earlier v117 trade-review build (SHA-256 beginning `d9b21bcf`) and its predecessor. The checks covered the foundation draft, lodged XI, 2008 season review, 2017 season review and 2026 season review. After Continue Career, the view, year, round, RNG state, club, draft position, squads, XI, batting order, standings, results, archive and offseason state matched the earlier build. All five also survived a second reload after reserializing on the pinned build. A completed career generated from the earlier 2026 save also opened in the legacy view. These checks used the offline save codec and do not extend the browser test to an in-place version upgrade.
+
 ## Definition of done
 
 The recovered summary of Grok's target is a polished, continuous career from the 2008 club reveal through the 2026 season. Drafting, manual XI selection, captaincy plans and their matchday consequences need to be clear and meaningful. Career history should pay off through League Honours, the GCC Record Book, Your Club Legends, all 19 season entries, an openable Season Book and an end-of-career legacy summary. Verify those views against existing career history.
