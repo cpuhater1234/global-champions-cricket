@@ -4156,16 +4156,23 @@ html:has(#g8dialog[open]){overflow:hidden}
   #g8dialog .gcc-batting tbody th{overflow-wrap:anywhere}
 }
 </style><style>
-#g8app .gccuiPreMatch .gccuiPreMatchPanel {
-  padding:clamp(14px,3vw,24px); text-align:left;
-  background:linear-gradient(135deg,#102b3b,#0b1a2a);
-  border:1px solid #426877; border-top:5px solid var(--gcc-action);
+#g8app#g8app#g8app .gccuiPreMatch {
+  width:min(100%,620px); max-width:none; margin-inline:auto; padding-bottom:0;
 }
-#g8app .gccuiPreMatch .gccuiPreMatchPanel>h2 {
-  margin:0; font-size:clamp(1.25rem,3vw,2rem); line-height:1.2;
+#g8app .gccuiPreMatch .gccuiPreMatchPanel {
+  padding:clamp(14px,3vw,22px); text-align:left;
+  background:linear-gradient(135deg,#102b3b,#0b1a2a);
+  border:1px solid #426877; border-top:4px solid var(--gcc-action);
+}
+#g8app#g8app#g8app .gccuiPreMatch .gccuiPreMatchPanel>h1 {
+  margin:4px 0!important; font-size:clamp(1.25rem,2.5vw,1.75rem)!important; line-height:1.2!important;
+  text-transform:none; letter-spacing:normal;
+}
+#g8app .gccuiTossRound,#g8app .gccuiTossVenue {
+  margin:0; color:var(--gcc-muted); font-size:.875rem; line-height:1.35;
 }
 #g8app .gccuiPreMatch .gccuiPreMatchActions {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,360px);
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;
   gap:8px; margin-top:12px;
 }
 #g8app .gccuiPreMatch .gccuiPreMatchActions button { min-width:0; min-height:44px; }
@@ -12085,7 +12092,7 @@ function validSave(save){
   return `<section class="g8scoutsummary gccuiDossierIdentity g8role-${esc(p.role)}"><div class="g8nameandrating"><div class="gccuiIdentityText"><h3>${esc(X.roleLine(p))}</h3><p class="g8scoutmeta"><span>${esc(p.country)}</span><span>Age ${s.year-(p.birthYear||s.year-28)}</span><span>${esc(X.injury(p)?.status||X.form(p))}</span></p></div><span class="gccuiDossierRating"><small>Overall</small>${rate(p.overall)}</span></div></section>${actions?`<div class="gccuiDossierActions">${actions}</div>`:''}<div class="gccuiProfileViews" role="group" aria-label="Player report views">${nav}</div>${selected&&tab!=='management'?`<section class="g8ordereditor"><span>Batting position ${position+1}</span><div class="g8actions">${btn('↑','move',[p.id,-1],'g8small',position===0)}${btn('↓','move',[p.id,1],'g8small',position===s.battingOrder.length-1)}${btn('Move to bench','remove',[p.id],'g8small')}</div></section>`:''}<section class="gccuiProfilePanel" aria-label="${views.find(([key])=>key===tab)[1]} for ${esc(p.name)}">${content}</section>`;
  };
  X.battingOrderNote=r=>{const winner=[r?.home,r?.away].find(c=>c?.abbr===r?.toss?.winner);if(winner&&['bat','bowl'].includes(r.toss.decision))return `${winner.name} won the toss and chose to ${r.toss.decision==='bat'?'bat':'field'}.`;const first=r?.battingFirst||r?.scorecard?.innings?.[0]?.club;return first?`${first.name} bat first.`:'';};
- X.preMatchReveal=()=>{const r=ui.result,call=X.thisSelection?.()||'';return `<div class="gccui gccuiPreMatch">${title(`${s.year} · ${r.round?'Round '+r.round:'Finals'}`,r.toss?'The toss':'Batting order',r.home.ground,'cricket')}<section class="gccuiPanel gccuiPreMatchPanel" aria-label="${r.toss?'Toss result':'Batting order'}"><h2>${esc(X.battingOrderNote(r))}</h2>${call?`<p class="gccuiOpenQuestion" role="status">${esc(call)}</p>`:''}<footer class="gccuiPreMatchActions">${btn('Start match','startPlayback',[],'g8primary')}${btn('Show result','matchSkip',[],'g8ghost')}</footer></section></div>`;};
+ X.preMatchReveal=()=>{const r=ui.result,call=X.thisSelection?.()||'';return `<div class="gccui gccuiPreMatch"><section class="gccuiPanel gccuiPreMatchPanel" aria-label="${r.toss?'Toss result':'Batting order'}"><p class="gccuiTossRound">${s.year} · ${r.round?'Round '+r.round:'Finals'}</p><h1>${esc(X.battingOrderNote(r))}</h1><p class="gccuiTossVenue">${esc(r.home.ground)}</p>${call?`<p class="gccuiOpenQuestion" role="status">${esc(call)}</p>`:''}<footer class="gccuiPreMatchActions">${btn('Start match','startPlayback',[],'g8primary')}${btn('Show result','matchSkip',[],'g8ghost')}</footer></section></div>`;};
  const matchReveal=X.views.matchReveal;X.views.matchReveal=()=>ui.match?.preMatch?X.preMatchReveal():matchReveal();
  X.liveScoreboard=(r,batClub,scoreFor,phase,overText,balls,total,context)=>{
   const side=(club,label)=>{const active=club.abbr===batClub.abbr,score=scoreFor(club),waiting=score==='Yet to bat';return `<section class="gccuiLiveSide ${active?'is-batting':''}" style="--side:${esc(club.c)};--side-ink:${esc(X.clubInk(club))}" aria-label="${esc(label+' · '+club.name)}"><header>${badge(club)}<div><span>${label} · ${active?'Batting':'Bowling'}</span><h2>${esc(club.name)}</h2></div></header><div><strong class="${waiting?'gccuiWaitingScore':''}">${esc(score)}</strong><span>${active?`${overText} overs · CRR ${balls?(total*6/balls).toFixed(2):'0.00'}`:waiting?'Innings to come':'Innings complete'}</span></div></section>`;};
@@ -13817,8 +13824,8 @@ p,li{text-wrap:pretty}
 #g8app#g8app#g8app .g8hero,.gccuiPreMatch{--club-accent:var(--gcc-brand)}
 /* The broadcast header and toss are a composed matchday surface, not a floating sentence. */
 #g8app#g8app#g8app .gccuiPreMatch{max-width:1180px;margin:0 auto;padding-bottom:2rem}
-#g8app#g8app#g8app .gccuiPreMatch .gccuiHeading{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--gcc-rule)}
-#g8app#g8app#g8app .gccuiPreMatch .gccuiHeading h1{font-size:clamp(2.5rem,5vw,4.4rem)!important}
+
+
 /* Signing window: active day is unmistakable and empty wire is an intentional queue. */
 #g8app#g8app#g8app .g8days{gap:.4rem;margin:0 0 1rem}
 #g8app#g8app#g8app .g8days>span{flex:1;text-align:center;background:#10263a!important;border-color:#365667!important;color:#a9cfd7!important}

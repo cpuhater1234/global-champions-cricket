@@ -508,16 +508,23 @@ for (const rule of retiredTossStyles) {
   patchOnce('retired toss CSS rule', rule, '');
 }
 content = content.replace('</head>', `<style>
-#g8app .gccuiPreMatch .gccuiPreMatchPanel {
-  padding:clamp(14px,3vw,24px); text-align:left;
-  background:linear-gradient(135deg,#102b3b,#0b1a2a);
-  border:1px solid #426877; border-top:5px solid var(--gcc-action);
+#g8app#g8app#g8app .gccuiPreMatch {
+  width:min(100%,620px); max-width:none; margin-inline:auto; padding-bottom:0;
 }
-#g8app .gccuiPreMatch .gccuiPreMatchPanel>h2 {
-  margin:0; font-size:clamp(1.25rem,3vw,2rem); line-height:1.2;
+#g8app .gccuiPreMatch .gccuiPreMatchPanel {
+  padding:clamp(14px,3vw,22px); text-align:left;
+  background:linear-gradient(135deg,#102b3b,#0b1a2a);
+  border:1px solid #426877; border-top:4px solid var(--gcc-action);
+}
+#g8app#g8app#g8app .gccuiPreMatch .gccuiPreMatchPanel>h1 {
+  margin:4px 0!important; font-size:clamp(1.25rem,2.5vw,1.75rem)!important; line-height:1.2!important;
+  text-transform:none; letter-spacing:normal;
+}
+#g8app .gccuiTossRound,#g8app .gccuiTossVenue {
+  margin:0; color:var(--gcc-muted); font-size:.875rem; line-height:1.35;
 }
 #g8app .gccuiPreMatch .gccuiPreMatchActions {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,360px);
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;
   gap:8px; margin-top:12px;
 }
 #g8app .gccuiPreMatch .gccuiPreMatchActions button { min-width:0; min-height:44px; }
@@ -614,6 +621,13 @@ patchOnce('preview action sizing owner',
   '#g8dialog[data-prompt=prepare] .g8preflightactions>.g8button{width:100%;min-width:0;min-height:44px!important;justify-content:center;margin:0;transform:none!important}'
 );
 
+patchOnce("combine toss heading and outcome",
+  "${title(`${s.year} \u00b7 ${r.round?'Round '+r.round:'Finals'}`,r.toss?'The toss':'Batting order',r.home.ground,'cricket')}<section class=\"gccuiPanel gccuiPreMatchPanel\" aria-label=\"${r.toss?'Toss result':'Batting order'}\"><h2>${esc(X.battingOrderNote(r))}</h2>",
+  "<section class=\"gccuiPanel gccuiPreMatchPanel\" aria-label=\"${r.toss?'Toss result':'Batting order'}\"><p class=\"gccuiTossRound\">${s.year} \u00b7 ${r.round?'Round '+r.round:'Finals'}</p><h1>${esc(X.battingOrderNote(r))}</h1><p class=\"gccuiTossVenue\">${esc(r.home.ground)}</p>"
+);
+
+patchOnce('retired toss page heading typography', '#g8app#g8app#g8app .gccuiPreMatch .gccuiHeading h1{font-size:clamp(2.5rem,5vw,4.4rem)!important}', '');
+patchOnce('retired toss page heading spacing', '#g8app#g8app#g8app .gccuiPreMatch .gccuiHeading{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--gcc-rule)}', '');
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);

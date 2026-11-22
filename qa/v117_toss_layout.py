@@ -46,10 +46,13 @@ with temporary_release_server(build) as url, sync_playwright() as pw:
         click('Field')
         panel=page.locator('.gccuiPreMatchPanel')
         panel.wait_for()
-        title,actions=panel.evaluate("node => ['h2','footer'].map(s => node.querySelector(s).getBoundingClientRect().toJSON())")
+        title,actions=panel.evaluate("node => ['.gccuiTossVenue','footer'].map(s => node.querySelector(s).getBoundingClientRect().toJSON())")
         assert 0<=title['x']-panel.bounding_box()['x']<=30, (width,title)
         assert 0<=actions['y']-title['y']-title['height']<35, (width,actions,title)
-        assert panel.bounding_box()['height']<230, (width,panel.bounding_box())
+        assert panel.locator('h1').count()==1
+        assert page.locator('.gccuiPreMatch .gccuiHeading').count()==0
+        assert panel.bounding_box()['height']<220 and panel.bounding_box()['width']<=620.1, (width,panel.bounding_box())
+        assert abs(actions['width']-title['width'])<2, (width,actions,title)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         for a,b in [('Start match','Show result')]:
             ra,rb=page.evaluate("""([a,b]) => [a,b].map(name => {
