@@ -74,7 +74,18 @@ with temporary_release_server(build) as url, sync_playwright() as pw:
         assert toolbar.bounding_box()['height']<=96, (width,toolbar.bounding_box())
         assert live.locator('[data-key="live-score-status"]').count()==1
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert live.evaluate("""root => {
+            const x=s=>root.querySelector(s).getBoundingClientRect().left;
+            return Math.abs(x('.gccuiLivePhase')-x('.g8playbackcontrols button'))<2;
+        }"""), f'Playback inset at {width}px'
         if width==1150:
+            assert scoreboard.evaluate("""root => {
+                const [a,b]=root.querySelectorAll('.gccuiLiveSide>div>span');
+                const [first,second]=root.querySelectorAll('.gccuiLiveSide>header>.g8badge');
+                const box=e=>e.getBoundingClientRect();
+                return Math.abs(box(a).top-box(b).top)<1 &&
+                    [first,second].every(e=>Math.abs(box(e).width-box(e).height)<1 && box(e).width<=39);
+            }"""), 'Score captions and desktop badges'
             assert live.locator('.gcc-currentover').evaluate("(e) => e.getBoundingClientRect().bottom<=722")
         click('Skip to result')
         page.get_by_role('heading',name='Match result').wait_for()

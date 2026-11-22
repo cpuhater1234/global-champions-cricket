@@ -13066,13 +13066,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   display:flex; align-items:center; gap:8px; min-width:0; min-height:0; padding:0; margin:0;
   background:none!important; color:var(--gcc-text)!important;
 }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>header>.g8badge {
+  display:grid; place-items:center; flex:0 0 38px; width:38px!important; min-width:38px!important;
+  height:38px!important; min-height:0!important; padding:0!important; line-height:1!important;
+}
 #g8app .gccuiLiveSide>header>div { min-width:0; }
 #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide h2 {
   margin:2px 0 0!important; padding:0!important; font-size:clamp(.9rem,1.65vw,1.2rem)!important;
   line-height:1.2!important; color:inherit!important; text-transform:none;
 }
 #g8app .gccuiLiveSide span { display:block; font-size:.75rem; line-height:1.35; color:var(--gcc-muted); }
-#g8app .gccuiLiveSide>div { text-align:right; font-variant-numeric:tabular-nums; }
+#g8app .gccuiLiveSide>div {
+  display:grid; grid-template-rows:clamp(1.6rem,4vw,2.7rem) auto; align-items:end;
+  text-align:right; font-variant-numeric:tabular-nums;
+}
 #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong {
   display:block; font:800 clamp(1.6rem,4vw,2.7rem)/1 var(--vx-display,Arial,sans-serif)!important;
   font-variant-numeric:tabular-nums; color:var(--gcc-text);
@@ -13085,10 +13092,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   border-top:1px solid var(--gcc-line); font-size:.9rem; font-weight:700;
 }
 #g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols {
-  background:transparent!important; border:0!important; padding:0!important; margin:8px 0;
+  background:transparent!important; border:0!important; padding:0 12px!important; margin:8px 0;
 }
 #g8app .gcc-broadcast .g8playbackcontrols>.g8actions { margin:0; }
-#g8app .gcc-broadcast .g8playbackcontrols button { min-height:44px; }
+#g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols button {
+  min-height:44px; transform:none!important; justify-content:center;
+}
+#g8app#g8app#g8app .gcc-broadcast :is(.gcc-delivery,.gcc-crease) { padding:12px; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-currentover { margin-top:12px; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-moment h2 { margin-top:0; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-crease>h2 { margin-block:0 8px!important; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-crease table { margin:0!important; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-crease table :is(th,td) { padding-block:7px!important; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-bowler { margin-top:12px; padding:10px 12px; }
 #g8app#g8app#g8app .gcc-broadcast .gcc-moment.gcc-normal {
   background:var(--gcc-inset)!important; border:0!important;
 }
@@ -13096,6 +13112,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #g8app .gccuiLiveSides { grid-template-columns:minmax(0,1fr); gap:4px; }
   #g8app .gccuiLiveSide { gap:8px; padding:6px 8px; }
   #g8app .gccuiLiveSide>header>.g8badge { display:none!important; }
+  #g8app .gccuiLiveSide>div { grid-template-rows:1.6rem auto; }
+  #g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols { padding-inline:8px!important; }
   #g8app .gccuiLiveSide>div { text-align:right; }
   #g8app .gccuiLiveScoreboard { padding:8px; }
   #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLivePhase { margin-bottom:4px!important; }
