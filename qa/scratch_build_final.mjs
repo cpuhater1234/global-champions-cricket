@@ -501,8 +501,8 @@ patchOnce('retired toss coin',
   '<div class="gccuiCoinStage" aria-hidden="true"><div class="gccuiCoin">GCC</div></div>',
   ''
 );
-const retiredTossStyles = content.match(/^[ \t]*(?:#g8app(?:#g8app){0,2} .(?:gccui\.gccuiPreMatch \.)?(?:gccuiPreMatchPanel|gccuiPreMatchActions|gccuiCoinStage|gccuiCoin)(?![\w-])|@keyframes gccCoinReveal|@media[^\n]*?\{#g8app (?:#g8stage:has\(>\.gccuiPreMatch\)|\.gccui(?:Coin|PreMatchPanel)))[^\n]*\n/gm) || [];
-if (retiredTossStyles.length !== 38) throw new Error('Unexpected toss CSS inventory: ' + retiredTossStyles.length);
+const retiredTossStyles = content.match(/^[ \t]*(?:#g8app(?:#g8app){0,2} .(?:gccui\.gccuiPreMatch \.)?(?:gccuiPreMatchPanel|gccuiPreMatchNote|gccuiPreMatchActions|gccuiCoinStage|gccuiCoin)(?![\w-])|@keyframes gccCoinReveal|@media[^\n]*?\{#g8app (?:#g8stage:has\(>\.gccuiPreMatch\)|\.gccui(?:Coin|PreMatchPanel)))[^\n]*\n/gm) || [];
+if (retiredTossStyles.length !== 39) throw new Error('Unexpected toss CSS inventory: ' + retiredTossStyles.length);
 for (const rule of retiredTossStyles) {
   if (rule.includes('.g8button.g8primary')) continue; // Keep the shared action colour rule.
   patchOnce('retired toss CSS rule', rule, '');
