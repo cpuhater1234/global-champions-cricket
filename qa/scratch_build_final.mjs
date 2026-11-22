@@ -198,10 +198,6 @@ patchOnce('strip old result button',
   "body=body.replace(book,'').replace(back,'');",
   "const legacyBack=btn(regular?(next?'Next match':'League wrap-up'):'Back to finals',regular?'matchday':'finalsReturn',[],'g8primary');body=body.replace(book,'').replace(legacyBack,'').replace(back,'');"
 );
-patchOnce('result question',
-  '<div class="gccuiResultActions">${book}${back}</div></div>${body}</div>',
-  '<div class="gccuiResultActions">${book}${back}</div>${openQ?`<p class="gccuiOpenQuestion" role="status">${esc(openQ)}</p>`:\'\'}</div>${body}</div>'
-);
 patchOnce('xi question',
   "X.views.team=()=>{\n  const roster=X.roster()",
   "X.views.team=()=>{\n  const openQ=ui.teamReturn==='finals'?'':(X.nextCommitment()||''),roster=X.roster()"
