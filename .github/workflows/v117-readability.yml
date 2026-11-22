@@ -1,5 +1,13 @@
 name: v117 contrast keyboard and empty states
 on:
+  push:
+    branches: [v117]
+    paths:
+      - 'qa/scratch_build_final.mjs'
+      - 'qa/v117_release_readability.py'
+      - '.github/workflows/v117-readability.yml'
+      - 'GCC_v116_release (1).html'
+      - 'PLAY_v117.html'
   pull_request:
     branches: [v117]
     paths:
