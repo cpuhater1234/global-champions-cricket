@@ -9,11 +9,11 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 | Branch | `v117`, continuation build |
 | File | [qa/candidates/v116-authenticity-candidate.html](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/qa/candidates/v116-authenticity-candidate.html) |
 | Raw | https://raw.githubusercontent.com/cpuhater1234/global-champions-cricket/v117/qa/candidates/v116-authenticity-candidate.html |
-| SHA-256 | `841EE5A77417861E331FCAC803CEB7F6CBBB7CE4B8319DA5E0BFD68004E57A5C` |
+| SHA-256 | `5367B4620E8D691FDD47B2960F2D544BE3C5B1F2193E85A4A9FD95F3296488D3` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-`PLAY_v117.html` and the candidate now contain the same verified build. The builder reproduces the pinned HTML and retains the live selection sentence. [Verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45019138852) covered a career through 2010, a pending toss reload and post-match career recovery in Chromium.
+`PLAY_v117.html` and the candidate now contain the same verified build. The builder reproduces the pinned HTML and retains the live selection sentence. [Verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45021960556) covered a career through 2010, a pending toss reload and post-match career recovery in Chromium.
 
 v116 stays the stable release. This candidate is not a promotion.
 
@@ -90,7 +90,7 @@ In a browser, on the raw candidate: start a career, win a toss and choose Bat or
 
 ## Still open
 
-1. The playable v117 file now matches the candidate. Stable release promotion remains a separate decision. The reviewed compact toss, Matchday and live alignment CSS still needs reconciliation with this branch.
+1. The playable v117 file now matches the candidate. Stable release promotion remains a separate decision. The compact toss, preview, Matchday and aligned live scoreboard are now in this build. Chromium verified the layouts at 320, 390 and 1,150 px. The saved selection sentence and result line passed against a completed-career checkpoint.
 2. Re-run the 5×300 match audit on this SHA before any engine edit. Do not chase the fours/sixes split by bringing pressure or the post-match chase rule back.
 3. A human still has to read one season of scorecards. If a chase or a collapse is silly, fix the ball model, not the type.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.

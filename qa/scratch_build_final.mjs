@@ -622,6 +622,255 @@ patchOnce('keep the live selection sentence when management owns the other views
 
 patchOnce("retire unused ability bar calculation", "  const bars=[['Batting',p.bat],['Bowling',p.bowl]].map(([label,n])=>abilityRead(label,n)).join('');\n", "");
 patchOnce("keep the short draft guide", "X.ruleNote('Build a balanced fifteen','Open a player for their detailed skills. Your squad needs a keeper and enough bowlers. You choose your XI manually after the draft. No trades in the first season.')", "X.ruleNote('The fifteen','A keeper, and enough bowlers. You name the XI after the draft. No trades in the first season.')");
+patchOnce('opening powerplay label', 'Powerplay · overs 1–6', 'Opening powerplay · overs 1–4');
+patchOnce('middle overs label', 'Middle · overs 7–15', 'Middle · overs 5–15');
+patchOnce('pre-match instruction', `    const pre=root.querySelector('.gccuiPreMatchPanel');
+    if(pre && !pre.querySelector('.gccuiPreMatchNote')){
+      const note=document.createElement('p'); note.className='gccuiPreMatchNote'; note.textContent='The toss is set. Start the match when you are ready to watch the innings unfold.';
+      const actions=pre.querySelector('.gccuiPreMatchActions'); if(actions) pre.insertBefore(note,actions); else pre.appendChild(note);
+    }
+`, '');
+
+patchOnce('live delivery notice badge', "tag=f?.kind==='notice'?'LIVE':", "tag=f?.kind==='notice'?'':");
+patchOnce('live delivery badge markup',
+  '<strong class="gcc-event ${tag.length>2?\'gcc-word\':\'\'}" aria-hidden="true">${tag}</strong>',
+  '${tag?`<strong class="gcc-event ${tag.length>2?\'gcc-word\':\'\'}" aria-hidden="true">${tag}</strong>`:\'\'}'
+);
+patchOnce('live delivery context',
+  "f?.kind==='notice'?'':last?`${last.over-1}.${last.ball}`:'At the crease'",
+  "f?.kind==='notice'||!last?'':`${last.over-1}.${last.ball}${last.freeHit?' · Free hit':''}`"
+);
+patchOnce('live no-ball result',
+  "last.extra?last.runs+' extras':",
+  "last.extra==='noBalls'?`no-ball${last.batRuns?' + '+last.batRuns+' off the bat':''}${last.nextStrikerId!=null?' · free hit next':''}`:last.extra?last.runs+' extras':"
+);
+patchOnce('live free-hit announcement',
+  '${esc(scoreContext)}</span></div><div class="gcc-moment',
+  '${esc(scoreContext)}${last?.freeHit&&f?.kind===\'ball\'?\' Free hit.\':\'\'}${last?.extra===\'noBalls\'&&last.nextStrikerId!=null&&f?.kind===\'ball\'?\' No-ball. Free hit next.\':\'\'}</span></div><div class="gcc-moment'
+);
+
+// The toss card has one layout owner. Strip the frozen layout rules and their
+// breakpoint variants together with the unused coin markup.
+patchOnce('retired toss coin',
+  '<div class="gccuiCoinStage" aria-hidden="true"><div class="gccuiCoin">GCC</div></div>',
+  ''
+);
+const retiredTossStyles = content.match(/^[ \t]*(?:#g8app(?:#g8app){0,2} .(?:gccui\.gccuiPreMatch \.)?(?:gccuiPreMatchPanel|gccuiPreMatchNote|gccuiPreMatchActions|gccuiCoinStage|gccuiCoin)(?![\w-])|@keyframes gccCoinReveal|@media[^\n]*?\{#g8app (?:#g8stage:has\(>\.gccuiPreMatch\)|\.gccui(?:Coin|PreMatchPanel)))[^\n]*\n/gm) || [];
+if (retiredTossStyles.length !== 41) throw new Error('Unexpected toss CSS inventory: ' + retiredTossStyles.length);
+for (const rule of retiredTossStyles) {
+  if (rule.includes('.g8button.g8primary')) continue; // Keep the shared action colour rule.
+  patchOnce('retired toss CSS rule', rule, '');
+}
+content = content.replace('</head>', `<style>
+#g8app#g8app#g8app .gccuiPreMatch {
+  width:min(100%,620px); max-width:none; margin-inline:auto; padding-bottom:0;
+}
+#g8app .gccuiPreMatch .gccuiPreMatchPanel {
+  padding:clamp(14px,3vw,22px); text-align:left;
+  background:linear-gradient(135deg,#102b3b,#0b1a2a);
+  border:1px solid #426877; border-top:4px solid var(--gcc-action);
+}
+#g8app#g8app#g8app .gccuiPreMatch .gccuiPreMatchPanel>h1 {
+  margin:4px 0!important; font-size:clamp(1.25rem,2.5vw,1.75rem)!important; line-height:1.2!important;
+  text-transform:none; letter-spacing:normal;
+}
+#g8app .gccuiTossRound,#g8app .gccuiTossVenue {
+  margin:0; color:var(--gcc-muted); font-size:.875rem; line-height:1.35;
+}
+#g8app .gccuiPreMatch .gccuiPreMatchActions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;
+  gap:8px; margin-top:12px;
+}
+#g8app .gccuiPreMatch .gccuiPreMatchActions button { min-width:0; min-height:44px; }
+#g8dialog:has([data-action="tossBat"]) .g8actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px;
+}
+#g8dialog:has([data-action="tossBat"]) .g8actions button { min-width:0; min-height:44px; }
+#g8app .gccuiPreMatch .gccuiPreMatchActions .g8button,
+#g8dialog:has([data-action="tossBat"]) .g8actions .g8button { transform:none!important; }
+#g8app#g8app#g8app .gcc-moment { min-height:0!important; padding:clamp(10px,2vw,16px)!important; gap:10px; }
+#g8app#g8app#g8app .gcc-moment .gcc-event { font-size:clamp(1.8rem,4vw,3rem)!important; flex-basis:clamp(34px,6vw,60px); }
+#g8app .gcc-moment .g8eyebrow:empty { display:none; }
+</style></head>`);
+
+patchOnce("Matchday and preview 1",
+  "grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:20px;align-items:stretch",
+  "grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;align-items:start"
+);
+patchOnce("Matchday and preview 2",
+  "<div class=\"gccuiMatchGrid\"><section class=\"gccuiPanel gccuiFixture\"",
+  "<div class=\"gccuiMatchGrid${decisions?'':' gccuiMatchGridSingle'}\"><section class=\"gccuiPanel gccuiFixture\""
+);
+patchOnce("Matchday and preview 3",
+  "<aside class=\"gccuiMatchDecisions\" aria-label=\"Your match preparation\">${decisions||`<section class=\"g8dressingroom gccuiQuietRoom\"><header><span class=\"g8eyebrow\">IN THE DRESSING ROOM</span><h2>Squad settled</h2></header><p>No current injuries, role concerns or commitments to review.</p></section>`}</aside>",
+  "${decisions?`<aside class=\"gccuiMatchDecisions\" aria-label=\"Your match preparation\">${decisions}</aside>`:''}"
+);
+patchOnce("Matchday and preview 4",
+  "#g8app .gccuiMatchDecisions{display:flex;flex-direction:column;min-width:0}",
+  "#g8app .gccui .gccuiMatchGridSingle{grid-template-columns:minmax(0,1fr)}\n#g8app .gccuiMatchDecisions{min-width:0}"
+);
+patchOnce("Matchday and preview 5",
+  "#g8app .gccuiMatchDecisions>.g8dressingroom{flex:1 1 auto}",
+  ""
+);
+patchOnce("Matchday and preview 6",
+  "${problem?'Selection needed':'Ready to play'}",
+  "${problem?'Selection needed':'XI named'}"
+);
+patchOnce("Matchday and preview 7",
+  "XI named · ${Math.round(X.profile().overall)} overall",
+  "${Math.round(X.profile().overall)} overall"
+);
+patchOnce("Matchday and preview 8",
+  "<span class=\"g8eyebrow\">${X.icon('building-stadium')} GROUND</span>",
+  ""
+);
+patchOnce("Matchday and preview 9",
+  "<span class=\"g8eyebrow\">CAPTAINCY</span><h3 id=\"gccCaptaincyHeading\">Set the three phases</h3>",
+  "<h3 id=\"gccCaptaincyHeading\">Captaincy</h3>"
+);
+patchOnce("Matchday and preview 10",
+  "gap:6px 12px!important;align-items:center;text-align:left!important;padding:16px!important;min-height:104px!important",
+  "gap:4px 10px!important;align-items:center;text-align:left!important;padding:10px 12px!important"
+);
+patchOnce("Matchday and preview 11",
+  "text-align:left!important;gap:8px 16px;padding:16px!important",
+  "text-align:left!important;gap:4px 12px;padding:10px 12px!important"
+);
+patchOnce("Matchday and preview 12",
+  "#g8dialog[data-prompt=prepare] .g8previewvenue>.g8eyebrow{grid-column:1/-1!important;display:flex;align-items:center;gap:8px;font-size:12px!important}",
+  ""
+);
+patchOnce("Matchday and preview 13",
+  "grid-column:2;grid-row:2/4;align-self:center;border:1px solid #7c888d!important;background:#3b454b;padding:10px 14px!important",
+  "grid-column:2;grid-row:1/3;align-self:center;border:1px solid #7c888d!important;background:#3b454b;padding:6px 10px!important"
+);
+patchOnce("Matchday and preview 14",
+  ".g8preflightactions{grid-template-columns:minmax(0,1fr)!important}",
+  ""
+);
+patchOnce("Matchday and preview 15",
+  ".g8preflightactions>.g8button{width:100%;min-height:48px;justify-content:center;margin:0}",
+  ".g8preflightactions>.g8button{width:100%;min-width:0;min-height:44px;justify-content:center;margin:0;transform:none!important}"
+);
+patchOnce("Matchday and preview 16",
+  "`<section class=\"gccuiPanel gccuiLatestMatch\" aria-label=\"Latest match\"><header class=\"gccuiPanelHead\"><h2>${icon('cricket-ball')}Opening match</h2></header><div><strong>A new campaign</strong><p>Your first result and recent form will appear here.</p></div></section>`",
+  "''"
+);
+patchOnce("Matchday and preview 17",
+  "grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;margin-top:20px;align-items:stretch",
+  "grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin-top:16px;align-items:start"
+);
+patchOnce("Matchday and preview 18",
+  "#g8app .gccuiMatchdayLower:has(.gccuiMatchdayInfo details[open])",
+  "#g8app .gccuiMatchdayLower:not(:has(.gccuiLatestMatch)),#g8app .gccuiMatchdayLower:has(.gccuiMatchdayInfo details[open])"
+);
+
+patchOnce('preview action grid owner',
+  '#g8dialog .g8preflightactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0 0;padding:0}',
+  '#g8dialog[data-prompt=prepare] .g8preflightactions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:8px;margin:12px 0 0;padding:0}'
+);
+patchOnce('preview action sizing owner',
+  '.g8preflightactions>.g8button{width:100%;min-width:0;min-height:44px;justify-content:center;margin:0;transform:none!important}',
+  '#g8dialog[data-prompt=prepare] .g8preflightactions>.g8button{width:100%;min-width:0;min-height:44px!important;justify-content:center;margin:0;transform:none!important}'
+);
+
+patchOnce("combine toss heading and outcome",
+  "${title(`${s.year} \u00b7 ${r.round?'Round '+r.round:'Finals'}`,r.toss?'The toss':'Batting order',r.home.ground,'cricket')}<section class=\"gccuiPanel gccuiPreMatchPanel\" aria-label=\"${r.toss?'Toss result':'Batting order'}\"><h2>${esc(X.battingOrderNote(r))}</h2>",
+  "<section class=\"gccuiPanel gccuiPreMatchPanel\" aria-label=\"${r.toss?'Toss result':'Batting order'}\"><p class=\"gccuiTossRound\">${s.year} \u00b7 ${r.round?'Round '+r.round:'Finals'}</p><h1>${esc(X.battingOrderNote(r))}</h1><p class=\"gccuiTossVenue\">${esc(r.home.ground)}</p>"
+);
+
+patchOnce('retired toss page heading typography', '#g8app#g8app#g8app .gccuiPreMatch .gccuiHeading h1{font-size:clamp(2.5rem,5vw,4.4rem)!important}', '');
+patchOnce('retired toss page heading spacing', '#g8app#g8app#g8app .gccuiPreMatch .gccuiHeading{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--gcc-rule)}', '');
+patchOnce('playback state duplication',
+  "<div class=\"g8playbackcontrols\"><span>${m?.running?'Playing':'Paused'}</span>",
+  '<div class="g8playbackcontrols" role="group" aria-label="Playback">'
+);
+patchOnce('quiet routine delivery marker',
+  "last.extra==='noBalls'?'NB':'EX':last?String(last.runs):'READY'",
+  "last.extra==='noBalls'?'NB':'EX':''"
+);
+patchOnce('quiet routine four', "last?.batRuns===6?'six':last?.batRuns===4?'four':'normal'", "last?.batRuns===6?'six':'normal'");
+
+const oldLiveScoreboard = content.match(/^#g8app \.gccuiLiveScoreboard\{[\s\S]*?(?=\/\* One pre-match beat)/m)?.[0];
+const oldLiveTheme = content.match(/^#g8app#g8app#g8app \.gccuiLiveScoreboard\{[\s\S]*?(?=#g8app#g8app#g8app \.gcc-livegrid)/m)?.[0];
+if (!oldLiveScoreboard || !oldLiveTheme) throw new Error('Live scoreboard styles moved');
+patchOnce('retire layered live scoreboard styles', oldLiveScoreboard, '');
+patchOnce('consolidate live scoreboard styles', oldLiveTheme, `
+#g8app .gccuiLiveScoreboard { padding:12px; background:var(--gcc-panel); border-radius:8px; }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLivePhase {
+  margin:0 0 8px!important; font:700 .75rem/1.25 var(--vx-body,Arial,sans-serif)!important;
+  color:var(--gcc-muted); letter-spacing:.07em!important;
+}
+#g8app .gccuiLiveSides {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+#g8app .gccuiLiveSide {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px;
+  min-width:0; padding:10px; background:var(--gcc-inset); border-left:3px solid transparent;
+}
+#g8app .gccuiLiveSide.is-batting { background:var(--gcc-raised); border-left-color:var(--side); }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>header {
+  display:flex; align-items:center; gap:8px; min-width:0; min-height:0; padding:0; margin:0;
+  background:none!important; color:var(--gcc-text)!important;
+}
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>header>.g8badge {
+  display:grid; place-items:center; flex:0 0 38px; width:38px!important; min-width:38px!important;
+  height:38px!important; min-height:0!important; padding:0!important; line-height:1!important;
+}
+#g8app .gccuiLiveSide>header>div { min-width:0; }
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide h2 {
+  margin:2px 0 0!important; padding:0!important; font-size:clamp(.9rem,1.65vw,1.2rem)!important;
+  line-height:1.2!important; color:inherit!important; text-transform:none;
+}
+#g8app .gccuiLiveSide span { display:block; font-size:.75rem; line-height:1.35; color:var(--gcc-muted); }
+#g8app .gccuiLiveSide>div {
+  display:grid; grid-template-rows:clamp(1.6rem,4vw,2.7rem) auto; align-items:end;
+  text-align:right; font-variant-numeric:tabular-nums;
+}
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong {
+  display:block; font:800 clamp(1.6rem,4vw,2.7rem)/1 var(--vx-display,Arial,sans-serif)!important;
+  font-variant-numeric:tabular-nums; color:var(--gcc-text);
+}
+#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong.gccuiWaitingScore {
+  font-size:.88rem!important; color:var(--gcc-muted);
+}
+#g8app .gccuiLiveEquation {
+  margin:8px 0 0!important; padding:8px 0 0!important;
+  border-top:1px solid var(--gcc-line); font-size:.9rem; font-weight:700;
+}
+#g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols {
+  background:transparent!important; border:0!important; padding:0 12px!important; margin:8px 0;
+}
+#g8app .gcc-broadcast .g8playbackcontrols>.g8actions { margin:0; }
+#g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols button {
+  min-height:44px; transform:none!important; justify-content:center;
+}
+#g8app#g8app#g8app .gcc-broadcast :is(.gcc-delivery,.gcc-crease) { padding:12px; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-currentover { margin-top:12px; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-moment h2 { margin-top:0; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-crease>h2 { margin-block:0 8px!important; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-crease table { margin:0!important; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-crease table :is(th,td) { padding-block:7px!important; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-bowler { margin-top:12px; padding:10px 12px; }
+#g8app#g8app#g8app .gcc-broadcast .gcc-moment.gcc-normal {
+  background:var(--gcc-inset)!important; border:0!important;
+}
+@media(max-width:700px) {
+  #g8app .gccuiLiveSides { grid-template-columns:minmax(0,1fr); gap:4px; }
+  #g8app .gccuiLiveSide { gap:8px; padding:6px 8px; }
+  #g8app .gccuiLiveSide>header>.g8badge { display:none!important; }
+  #g8app .gccuiLiveSide>div { grid-template-rows:1.6rem auto; }
+  #g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols { padding-inline:8px!important; }
+  #g8app .gccuiLiveSide>div { text-align:right; }
+  #g8app .gccuiLiveScoreboard { padding:8px; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLivePhase { margin-bottom:4px!important; }
+  #g8app .gccuiLiveEquation { margin-top:4px!important; padding-top:4px!important; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong { font-size:1.6rem!important; }
+  #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong.gccuiWaitingScore { font-size:.8rem!important; }
+}
+`);
+
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
