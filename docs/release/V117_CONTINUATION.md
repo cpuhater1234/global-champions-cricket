@@ -9,7 +9,7 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 | Branch | `v117`, continuation build |
 | File | [qa/candidates/v116-authenticity-candidate.html](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/qa/candidates/v116-authenticity-candidate.html) |
 | Raw | https://raw.githubusercontent.com/cpuhater1234/global-champions-cricket/v117/qa/candidates/v116-authenticity-candidate.html |
-| SHA-256 | `D03F2B2425AAEF0A250737420906F0ABDFF8315C1AEB9D245F25EA97049D7E9C` |
+| SHA-256 | `6246E90A339951117268E3DA322E5877C612DE88482ED407DEEF12ABB1011883` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
@@ -87,6 +87,10 @@ GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html GCC8_TEST_LAST_YE
 It must finish with `"errors": []`. This passed on the current SHA.
 
 In a browser, on the raw candidate: start a career, win a toss and choose Bat or Field before any ball, play a match, confirm the result names the contested player, press **Name the side**, reload, and continue. Continue Career must not say the save could not be restored.
+
+## Release triage
+
+See [BUGS.md](../../BUGS.md) for the v1.0 ship list. The saved-career button contrast fix passed normal and hover checks at 320, 390 and 1,440 px in [Chromium](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45027036117).
 
 ## Draft and XI review
 
