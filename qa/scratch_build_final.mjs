@@ -445,6 +445,16 @@ content = content.replace('</head>', `<style>
 }
 </style></head>`);
 
+patchOnce('XI swap role rating',
+  "  const options=roster().filter(p=>!s.xi.includes(p.id));ui.swapSelectedId=id;\n  modal(`Replace ${G.byId(id).name}`,",
+  "  const outgoing=G.byId(id),slot=s.battingOrder.indexOf(id)+1,ratings=window.GCC_RATINGS;\n  const keeping=ratings.isKeeper(outgoing),role=keeping?'WK-BAT':outgoing.role;\n  const label=keeping?'Wicketkeeping':role==='BOWL'?'Bowling':role==='AR'?'All-round ability':'Batting';\n  const score=p=>keeping?Math.round(p.keeping):role==='BOWL'&&!ratings.bowlingWorkload(p)?null:Math.round(ratings.roleFit({...p,role}));\n  const options=roster().filter(p=>!s.xi.includes(p.id));ui.swapSelectedId=id;\n  modal(`Replace ${G.byId(id).name}`,"
+);
+patchOnce('XI swap rating explanation', "Choose an available player from your bench. The replacement takes this batting position.", "Ratings compare ${label.toLowerCase()} for this swap. The replacement bats at No. ${slot}.");
+patchOnce('XI swap contextual badge',
+  "<strong style=\"--rating-color:${X.ratingTone(p.overall)}\">${p.overall}</strong></button>`).join('')}</div><div class=\"g8actions\">${btn('Keep my XI'",
+  "<strong aria-label=\"${label}: ${score(p)??'not a bowling option'}\" style=\"--rating-color:${score(p)==null?'inherit':X.ratingTone(score(p))}\">${score(p)??'—'}</strong></button>`).join('')}</div><div class=\"g8actions\">${btn('Keep my XI'"
+);
+
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
