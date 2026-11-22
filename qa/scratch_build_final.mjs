@@ -449,7 +449,7 @@ patchOnce('XI swap role rating',
   "  const options=roster().filter(p=>!s.xi.includes(p.id));ui.swapSelectedId=id;\n  modal(`Replace ${G.byId(id).name}`,",
   "  const outgoing=G.byId(id),slot=s.battingOrder.indexOf(id)+1,ratings=window.GCC_RATINGS;\n  const keeping=ratings.isKeeper(outgoing),role=keeping?'WK-BAT':outgoing.role;\n  const label=keeping?'Wicketkeeping':role==='BOWL'?'Bowling':role==='AR'?'All-round ability':'Batting';\n  const score=p=>keeping?Math.round(p.keeping):role==='BOWL'&&!ratings.bowlingWorkload(p)?null:Math.round(ratings.roleFit({...p,role}));\n  const options=roster().filter(p=>!s.xi.includes(p.id));ui.swapSelectedId=id;\n  modal(`Replace ${G.byId(id).name}`,"
 );
-patchOnce('XI swap rating explanation', "Choose an available player from your bench. The replacement takes this batting position.", "Ratings compare ${label.toLowerCase()} for this swap. The replacement bats at No. ${slot}.");
+patchOnce('XI swap rating explanation', "Choose an available player from your bench. The replacement takes this batting position.", "${label} · Comes in at No. ${slot}");
 patchOnce('XI swap contextual badge',
   "<strong style=\"--rating-color:${X.ratingTone(p.overall)}\">${p.overall}</strong></button>`).join('')}</div><div class=\"g8actions\">${btn('Keep my XI'",
   "<strong aria-label=\"${label}: ${score(p)??'not a bowling option'}\" style=\"--rating-color:${score(p)==null?'inherit':X.ratingTone(score(p))}\">${score(p)??'—'}</strong></button>`).join('')}</div><div class=\"g8actions\">${btn('Keep my XI'"
@@ -467,6 +467,68 @@ patchOnce('grand final result review order',
   'resultCard(f.gf)+X.matchAwards(f.gf)+X.matchWorm(f.gf)',
   'resultCard(f.gf)+X.matchWorm(f.gf)+X.matchAwards(f.gf)'
 );
+
+patchOnce('opening powerplay label', 'Powerplay · overs 1–6', 'Opening powerplay · overs 1–4');
+patchOnce('middle overs label', 'Middle · overs 7–15', 'Middle · overs 5–15');
+patchOnce('pre-match instruction', `    const pre=root.querySelector('.gccuiPreMatchPanel');
+    if(pre && !pre.querySelector('.gccuiPreMatchNote')){
+      const note=document.createElement('p'); note.className='gccuiPreMatchNote'; note.textContent='The toss is set. Start the match when you are ready to watch the innings unfold.';
+      const actions=pre.querySelector('.gccuiPreMatchActions'); if(actions) pre.insertBefore(note,actions); else pre.appendChild(note);
+    }
+`, '');
+
+patchOnce('live delivery notice badge', "tag=f?.kind==='notice'?'LIVE':", "tag=f?.kind==='notice'?'':");
+patchOnce('live delivery badge markup',
+  '<strong class="gcc-event ${tag.length>2?\'gcc-word\':\'\'}" aria-hidden="true">${tag}</strong>',
+  '${tag?`<strong class="gcc-event ${tag.length>2?\'gcc-word\':\'\'}" aria-hidden="true">${tag}</strong>`:\'\'}'
+);
+patchOnce('live delivery context',
+  "f?.kind==='notice'?'MATCH UPDATE':last?`${last.over-1}.${last.ball} · LATEST DELIVERY`:'AT THE CREASE'",
+  "f?.kind==='notice'||!last?'':`${last.over-1}.${last.ball}${last.freeHit?' · Free hit':''}`"
+);
+patchOnce('live no-ball result',
+  "last.extra?last.runs+' extras':",
+  "last.extra==='noBalls'?`no-ball${last.batRuns?' + '+last.batRuns+' off the bat':''}${last.nextStrikerId!=null?' · free hit next':''}`:last.extra?last.runs+' extras':"
+);
+patchOnce('live free-hit announcement',
+  '${esc(scoreContext)}</span></div><div class="gcc-moment',
+  '${esc(scoreContext)}${last?.freeHit&&f?.kind===\'ball\'?\' Free hit.\':\'\'}${last?.extra===\'noBalls\'&&last.nextStrikerId!=null&&f?.kind===\'ball\'?\' No-ball. Free hit next.\':\'\'}</span></div><div class="gcc-moment'
+);
+
+// The toss card has one layout owner. Strip the frozen layout rules and their
+// breakpoint variants together with the unused coin markup.
+patchOnce('retired toss coin',
+  '<div class="gccuiCoinStage" aria-hidden="true"><div class="gccuiCoin">GCC</div></div>',
+  ''
+);
+const retiredTossStyles = content.match(/^[ \t]*(?:#g8app(?:#g8app){0,2} .(?:gccui\.gccuiPreMatch \.)?(?:gccuiPreMatchPanel|gccuiPreMatchActions|gccuiCoinStage|gccuiCoin)(?![\w-])|@keyframes gccCoinReveal|@media[^\n]*?\{#g8app (?:#g8stage:has\(>\.gccuiPreMatch\)|\.gccui(?:Coin|PreMatchPanel)))[^\n]*\n/gm) || [];
+if (retiredTossStyles.length !== 38) throw new Error('Unexpected toss CSS inventory: ' + retiredTossStyles.length);
+for (const rule of retiredTossStyles) {
+  if (rule.includes('.g8button.g8primary')) continue; // Keep the shared action colour rule.
+  patchOnce('retired toss CSS rule', rule, '');
+}
+content = content.replace('</head>', `<style>
+#g8app .gccuiPreMatch .gccuiPreMatchPanel {
+  padding:clamp(14px,3vw,24px); text-align:left;
+  background:linear-gradient(135deg,#102b3b,#0b1a2a);
+  border:1px solid #426877; border-top:5px solid var(--gcc-action);
+}
+#g8app .gccuiPreMatch .gccuiPreMatchPanel>h2 {
+  margin:0; font-size:clamp(1.25rem,3vw,2rem); line-height:1.2;
+}
+#g8app .gccuiPreMatch .gccuiPreMatchActions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,360px);
+  gap:8px; margin-top:12px;
+}
+#g8app .gccuiPreMatch .gccuiPreMatchActions button { min-width:0; min-height:44px; }
+#g8dialog:has([data-action="tossBat"]) .g8actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px;
+}
+#g8dialog:has([data-action="tossBat"]) .g8actions button { min-width:0; min-height:44px; }
+#g8app#g8app#g8app .gcc-moment { min-height:0!important; padding:clamp(10px,2vw,16px)!important; gap:10px; }
+#g8app#g8app#g8app .gcc-moment .gcc-event { font-size:clamp(1.8rem,4vw,3rem)!important; flex-basis:clamp(34px,6vw,60px); }
+#g8app .gcc-moment .g8eyebrow:empty { display:none; }
+</style></head>`);
 
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
