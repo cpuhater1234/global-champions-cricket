@@ -122,6 +122,8 @@ The Season Book build checksum is `bbc5c7bf96edc70d62a1ddd33f48e1a5bf01cebbdf0b1
 
 The current checksum-pinned playable HTML at `1ea4a4c` completed 2008–2026 with seed 101 and Mumbai Indians. The offline runner passed 17,036 checks across 19 seasons and 266 regular-season matches, including the 2026 ending and cold Continue Career from the final save. Browser save and accessibility evidence is recorded separately. [GitHub Actions](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44918414963)
 
+A second full offline regression on the same checksum used Surrey (`SUR`), seed 777 and club index 3. It passed 16,297 checks across all 19 seasons and 266 regular-season matches with zero runner errors, including the final saved career reload.
+
 ## Published build browser save regression
 
 On the exact playable checksum at `1ea4a4c`, both Chromium post-match save and reload scenarios passed. In the two-tab test, the older tab's write was rejected, the newer IndexedDB save was preserved, and Continue Career restored Round 2. [Passing run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44971201190)
