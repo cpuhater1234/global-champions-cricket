@@ -487,8 +487,36 @@ if (!content.includes('id="gcc-surface"')) {
 #g8app#g8app#g8app .g8club.selected{outline:3px solid #1d7a46!important;outline-offset:1px}
 #g8app#g8app#g8app :is(button,summary,a):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 #g8app#g8app#g8app .g8button.g8small{min-height:40px!important}
+#g8app#g8app#g8app#g8app :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog#g8dialog :is(h1,h2,h3){font-style:normal!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:none!important;text-shadow:none!important}
+#g8app#g8app#g8app .g8sheet :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){color:#1d2a22!important;-webkit-text-fill-color:#1d2a22!important}
+#g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1,.gccuiHeading h1){color:#f2efe4!important;-webkit-text-fill-color:#f2efe4!important}
+#g8app#g8app#g8app#g8app :is(.gcc-event,.gccuiOverall,.gccuiRating,.gccuiPlayerOverall,.gccuiPlayerOverall strong){text-shadow:none!important;animation:none!important;filter:none!important}
+#g8app#g8app#g8app#g8app :is(.gcc-moment,.gcc-six,.gcc-wicket){box-shadow:none!important}
+#g8app#g8app#g8app .g8clubwatermark{display:none!important}
+#g8app#g8app#g8app :is(.g8disclosure,.g8moredata)>summary{font-style:normal!important}
 </style>
 </body></html>`);
+}
+
+const cricketCopy = [
+["['finishing','Death batting']","['finishing','Batting at the death']"],
+["['roleFit','Role fit']","['roleFit','Roles']"],
+["['chemistry','Cohesion']","['chemistry','As a side']"],
+["chemistry: 'Chemistry'","chemistry: 'As a side'"],
+["${data?'NEXT MATCH VENUE':'HOME GROUND'}","${data?'NEXT GROUND':'HOME GROUND'}"],
+["MATCH VENUE","GROUND"],
+["return 'Batting specialist'","return 'Batter'"],
+["||'Batting specialist'","||'Batter'"],
+["type==='Batting specialist'","type==='Batter'"],
+["==='Batting specialist'","==='Batter'"],
+];
+for (const [from, to] of cricketCopy) {
+  if (!content.includes(from)) { console.error('PATCH FAILED - cricket copy ' + from.slice(0, 60)); process.exit(1); }
+  content = content.split(from).join(to);
+}
+for (const [from, to] of [["The starts are already strong. The next gain is turning more good powerplays into dominant ones.", "The openers are putting the bowlers under pressure."], ["Too many innings begin without enough pressure on the bowling side. The middle order is being asked to repair the start.", "Too many innings start slowly. The middle order is walking in to rebuild."], ["The middle overs are stable. The next gain is finding a little more strike rotation without losing control.", "The middle overs are ticking over."], ["Overs 7\u201315 are stalling too often. The side needs a batter who can keep the innings moving against spin and change-ups.", "From over 7 the innings is stalling. You need a batter who can work the ball against spin."], ["The back end is productive. The next gain is one more reliable closer for nights when the first option misses.", "The side is finishing innings."], ["The final five overs are not producing enough clean acceleration. The side needs more power and composure at the finish.", "The last five overs are short of boundaries. You need a batter who can clear the rope."], ["The batting has depth. The next gain is making the seventh and eighth options more matchup-proof.", "The batting goes deep. Seven and eight can hold a bat."], ["The batting runs out of trusted options too quickly. One early collapse leaves too much for the lower order.", "One early wicket leaves too much for the tail."], ["The new-ball pair is working. The next gain is a third option who can protect the matchup.", "The new ball is in good hands."], ["The first six overs are not creating enough control or wickets. The attack needs a more reliable new-ball option.", "The new ball is not threatening. The attack needs a bowler who can use it."], ["The middle overs are sound. The next gain is another wicket-taking option when the main matchup is wrong.", "The middle overs are hard to get away."], ["Overs 7\u201315 are too easy to line up. The attack needs more control, variation or spin through the middle.", "From over 7 the bowling is too easy to score off. You need control, or a spinner."], ["The death plan is holding. The next gain is a second closer so one bad matchup does not decide the last five.", "The death bowling is holding its length."], ["The last five overs are costing too much. The side needs another bowler with control and variation under pressure.", "The last five overs are leaking. You need a bowler who can land it under pressure."], ["The attack has enough overs. The next gain is making the sixth option genuinely trustworthy.", "There are enough overs in the XI."], ["There are not enough dependable overs in the XI. Too much workload is falling on the same few bowlers.", "Too many overs are sitting with the same bowlers."], ["The fielding is already a strength. The next gain is turning more half-chances into wickets.", "The fielding is saving runs."], ["Too many small runs and chances are being given back in the field.", "Chances are going down and runs are coming back."], ["The XI is settled. The next gain is continuity through selection rather than another reshuffle.", "This XI knows its jobs. Leave it together."], ["The side is still learning its jobs. Role fit and continuity are costing small moments across matches.", "A few players are still batting or bowling out of place."], ["This is the clearest area where a small structural change can improve the side.", "This is the part of the side that most needs a change."]]) {
+  if (!content.includes(from)) { console.error('PATCH FAILED - cricket line ' + from.slice(0, 60)); process.exit(1); }
+  content = content.split(from).join(to);
 }
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
