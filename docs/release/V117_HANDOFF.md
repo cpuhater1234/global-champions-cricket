@@ -1,6 +1,10 @@
 # GCC v117 release handoff
 
-## Current builds
+## Release candidate
+
+The verified v117 playable is [PLAY_v117.html](https://github.com/cpuhater1234/global-champions-cricket/blob/1ea4a4cba2cdad9b366f540d4ed97ffb8a956271/PLAY_v117.html), pinned at commit `1ea4a4c` and SHA-256 `326f3dabac9d337544b3b40bfd8b250dacca9025e755a89716a862c5f353da6d`. The final published bytes passed the [full career regression](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44918414963) and [native browser recovery](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44971201190). v116 is the stable release.
+
+## Current and historical builds
 
 | Build | Location | Evidence |
 | --- | --- | --- |
@@ -130,9 +134,9 @@ The recovered summary of Grok's target is a polished, continuous career from the
 | --- | --- | --- |
 | 1 | Publish the narrow-screen candidate | Complete. Builder and both playable HTML files match the tested checksum. |
 | 2 | Update the career test for v117 matchday | Complete for the offline runner. It resolves the toss before auditing a match and exercises Continue Career. |
-| 3 | Play through 2008–2026 on the exact candidate | Seed 101 completed all 19 seasons with the archive and legacy views verified through UI dispatch. Targeted cover and traded-pick checks passed. The blocked-trade Confirm regression is fixed and verified. |
+| 3 | Play through 2008–2026 on the exact candidate | The final build passed all 19 seasons and 17,036 checks. Native Chromium post-match save, reload and stale-tab recovery passed on the same checksum. Earlier targeted archive, injury cover and trade tests are recorded above. |
 | 4 | Finish visual and accessibility review | Chromium keyboard and 200% zoom checks passed on covered screens. Live status persistence passed in Chromium. Draft, archive and trade review completed at sampled widths. Spoken screen-reader testing is outside release scope per Tom. |
-| 5 | Re-run the five-seed gameplay audit and pin the release | Calibration and acceptance passed for the per-setup average, with the checksum recorded above. Individual seed ceilings remain unproven. |
+| 5 | Re-run the five-seed gameplay audit and pin the release | All ten tested setup averages passed after calibration. Individual runs can still exceed 15%. The playable commit and checksum are pinned above. |
 
 ## 18 November calibration and acceptance record
 
