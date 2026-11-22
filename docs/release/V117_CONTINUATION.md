@@ -88,15 +88,21 @@ It must finish with `"errors": []`. This passed on the current SHA.
 
 In a browser, on the raw candidate: start a career, win a toss and choose Bat or Field before any ball, play a match, confirm the result names the contested player, press **Name the side**, reload, and continue. Continue Career must not say the save could not be restored.
 
+## Full career verification
+
+The integrated playable at `48c1a4c` (SHA-256 beginning `5367b462`) passed 17,036 checks with Mumbai Indians, seed 101, covering 2008–2026, 266 regular-season matches, 12 finals appearances and 58 saved checkpoints with zero runner errors. The final save reopened into the legacy view. A separate check opened all 19 Season Books and returned to the legacy view. These were offline engine and UI dispatch checks. The [independent GitHub Actions run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45022464284) also passed the full career and verified that the builder output matches the published playable byte for byte. The earlier [Chromium run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45021960556) covers native save recovery and match layout.
+
+Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–8314 with match RNG seed 221251. All-outs averaged 14.50% (435 in 3,000 innings), chase wins 50.60%, and first innings 162.36 runs. The setup-level all-out range was 13.67–15.67%. Setup 8301 was the only sample above 15%.
+
 ## Still open
 
 1. The playable v117 file now matches the candidate. Stable release promotion remains a separate decision. The compact toss, preview, Matchday and aligned live scoreboard are now in this build. Chromium verified the layouts at 320, 390 and 1,150 px. The saved selection sentence and result line passed against a completed-career checkpoint.
-2. Re-run the 5×300 match audit on this SHA before any engine edit. Do not chase the fours/sixes split by bringing pressure or the post-match chase rule back.
-3. A human still has to read one season of scorecards. If a chase or a collapse is silly, fix the ball model, not the type.
+2. Review whether the occasional above-band all-out sample warrants further investigation before changing wicket calibration.
+3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
 5. The hub and the XI are the visual standard. Other screens still use older sheets. Bring one screen toward them by deleting a line. Do not add `gcc-deslop-pass-6`.
 6. The 19 November list in `NEXT_SESSION.md` (gold draft glow, attribute grid, essentials gap, outlook spacing) was not rechecked on this SHA. Confirm on the candidate before fixing any of it. Several of those screens have already been cut down.
 
 ## First hour for the next person
 
-Open the raw candidate. Play one match through the toss, the balls and the result. Reload. If that works, run the career command. Only then pick up item 6, or the scorecard read in item 3.
+Use the pinned playable for hands-on review. Record the club, year, round and screen for each issue so it can be reproduced.
