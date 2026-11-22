@@ -472,18 +472,78 @@ patchOnce('grand final result review order',
 
 if (!content.includes('id="gcc-surface"')) {
   content = content.replace('</body></html>', `<style id="gcc-surface">
-#g8app,#g8dialog{--felt:#1d7a46;--felt-hi:#229254;--felt-dk:#0c4227;--clay:#c66a2e;--cream:#f2efe4;--paper:#f4f1e3;--ink:#1d2a22;--hairline:#3a463c}
+/* One surface on the verified career. No glow, no glass, no gradient type.
+   Paper keeps ink. Small controls stay small. The XI and the ball ledger are untouched. */
+#g8app,#g8dialog{
+  --felt:#1d7a46;--felt-hi:#229254;--felt-dk:#0c4227;
+  --clay:#c66a2e;--cream:#f2efe4;--paper:#f4f1e3;--ink:#1d2a22;--hairline:#3a463c;
+}
 #g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog{text-shadow:none}
 #g8hud,#g8dialog,#g8dialog::backdrop{backdrop-filter:none!important}
-#g8app#g8app#g8app{background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 112px,transparent 112px 224px),#0d130f!important}
+#g8app#g8app#g8app{
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 112px,transparent 112px 224px),
+    #0d130f!important;
+}
 #g8hud{background:#171f1b!important;border-bottom:1px solid #3a463c!important}
-#g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result),#g8dialog#g8dialog#g8dialog .g8sheet{background:var(--paper)!important;color:var(--ink)!important;border:1px solid #b9b4a0!important;border-top:4px solid var(--accent,var(--clay))!important;border-radius:4px!important;box-shadow:0 2px 0 rgba(9,20,16,.55)!important}
-#g8app#g8app#g8app .g8sheet :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;background:none!important}
-#g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1){background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:var(--cream)!important;color:var(--cream)!important;font-style:normal!important;font-weight:600!important;letter-spacing:.03em!important;font-size:clamp(2.2rem,4.2vw,3.9rem)!important;line-height:1.05!important;text-shadow:none!important}
-#g8app#g8app#g8app .g8welcomepanel{background:#151d17!important;border:1px solid var(--hairline)!important;border-top:4px solid var(--clay)!important;border-radius:4px!important;box-shadow:0 3px 0 rgba(0,0,0,.5)!important}
-#g8app#g8app#g8app .g8primary,#g8dialog#g8dialog#g8dialog .g8primary,#g8app#g8app#g8app .g8continueclub,#g8app#g8app#g8app .g8welcomepanel .g8primary,#g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary{background:#1d7a46!important;background-image:none!important;color:#f2efe4!important;border-color:#0c4227!important;border-radius:4px!important;box-shadow:0 3px 0 #0c4227!important;text-shadow:none!important}
-#g8app#g8app#g8app .g8primary:hover:enabled,#g8app#g8app#g8app .g8continueclub:hover,#g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary:hover:enabled{background:#229254!important;border-color:#0c4227!important;color:#f2efe4!important}
-#g8app#g8app#g8app .g8primary :is(.g8continuelabel,.g8resumemeta),#g8app#g8app#g8app .g8continueclub :is(.g8continuelabel,.g8resumemeta),#g8app#g8app#g8app .g8welcomepanel .g8primary *{color:#f2efe4!important}
+#g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result),
+#g8dialog#g8dialog#g8dialog .g8sheet{
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+  border:1px solid #b9b4a0!important;
+  border-top:4px solid var(--accent,var(--clay))!important;
+  border-radius:4px!important;
+  box-shadow:0 2px 0 rgba(9,20,16,.55)!important;
+}
+#g8app#g8app#g8app .g8sheet :is(h1,h2,h3),
+#g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){
+  color:var(--ink)!important;
+  -webkit-text-fill-color:var(--ink)!important;
+  background:none!important;
+}
+#g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1){
+  background:none!important;
+  -webkit-background-clip:initial!important;
+  background-clip:initial!important;
+  -webkit-text-fill-color:var(--cream)!important;
+  color:var(--cream)!important;
+  font-style:normal!important;
+  font-weight:600!important;
+  letter-spacing:.03em!important;
+  font-size:clamp(2.2rem,4.2vw,3.9rem)!important;
+  line-height:1.05!important;
+  text-shadow:none!important;
+}
+#g8app#g8app#g8app .g8welcomepanel{
+  background:#151d17!important;
+  border:1px solid var(--hairline)!important;
+  border-top:4px solid var(--clay)!important;
+  border-radius:4px!important;
+  box-shadow:0 3px 0 rgba(0,0,0,.5)!important;
+}
+#g8app#g8app#g8app .g8primary,
+#g8dialog#g8dialog#g8dialog .g8primary,
+#g8app#g8app#g8app .g8continueclub,
+#g8app#g8app#g8app .g8welcomepanel .g8primary,
+#g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary{
+  background:#1d7a46!important;
+  background-image:none!important;
+  color:#f2efe4!important;
+  border-color:#0c4227!important;
+  border-radius:4px!important;
+  box-shadow:0 3px 0 #0c4227!important;
+  text-shadow:none!important;
+}
+#g8app#g8app#g8app .g8primary:hover:enabled,
+#g8app#g8app#g8app .g8continueclub:hover,
+#g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary:hover:enabled{
+  background:#229254!important;
+  border-color:#0c4227!important;
+  color:#f2efe4!important;
+}
+#g8app#g8app#g8app .g8primary :is(.g8continuelabel,.g8resumemeta),
+#g8app#g8app#g8app .g8continueclub :is(.g8continuelabel,.g8resumemeta),
+#g8app#g8app#g8app .g8welcomepanel .g8primary *{color:#f2efe4!important}
 #g8app#g8app#g8app .g8continueclub .g8resumemeta{opacity:.75!important}
 #g8app#g8app#g8app .g8club.selected{outline:3px solid #1d7a46!important;outline-offset:1px}
 #g8app#g8app#g8app :is(button,summary,a):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
@@ -498,6 +558,7 @@ if (!content.includes('id="gcc-surface"')) {
 #g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
 #g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
 #g8app#g8app#g8app .g8player h3{min-height:0!important}
+
 </style>
 </body></html>`);
 }
@@ -550,10 +611,17 @@ for (const [from, to] of [["The starts are already strong. The next gain is turn
   if (!content.includes(from)) { console.error('PATCH FAILED - cricket line ' + from.slice(0, 60)); process.exit(1); }
   content = content.split(from).join(to);
 }
-for (const [from, to] of [["<b>Cohesion</b>", "<b>As a side</b>"], ["<b>Role fit \u00b7 ${p.roleFit}</b>", "<b>Roles \u00b7 ${p.roleFit}</b>"], ["CAREER OUTLOOK", "AHEAD"], ["Elite quality \u00b7 shorter runway", "Still worth his place. The years are against him"], ["Elite quality \u00b7 developing further", "A rare player, and still getting better"], ["Elite quality \u00b7 prime years", "A rare player, in his best years"], ["Established quality \u00b7 developing further", "Ready for a full season"], ["Still being assessed", "Not enough to judge yet"], ["Overall since last season", "Since last season"], ["'<strong>Not applicable</strong>'", "'<strong>\u2014</strong>'"], ["squad?'Projected XI ready':'XI selected'", "squad?'From the squad':'Your XI'"], ["squad?'Projection incomplete':'XI incomplete'", "squad?'Not enough fit players':'The XI is short'"], ["${squad?'PROJECTED XI \u00b7 FROM YOUR SQUAD':'YOUR XI'}", "${squad?'FROM THE SQUAD':'YOUR XI'}"], ["const row=(key,label)=>{const value=Math.round(profile[key]||0);return `<div class=\"g8analysisrow\" data-matchup=\"${key}\"><span>${esc(label)}</span><strong style=\"--rating-color:${X.ratingTone(value)}\">${value}</strong></div>`;};\n  const section=(label,keys)=>`<section class=\"g8analysissection\"><h3>${X.icon(label==='Batting'?'cricket':label==='Bowling'?'cricket-ball':'stumps')}${label}</h3><div class=\"g8analysistiles\">${X.phases.filter(([key])=>keys.includes(key)).map(([k,l])=>row(k,l)).join('')}</div></section>`;\n  return `<section class=\"g8teamread g8roleboard g8simpleanalysis\"><div class=\"g8roleboardhead\"><span class=\"g8eyebrow\">${squad?'PROJECTED XI \u00b7 FROM YOUR SQUAD':'YOUR XI'}</span><div class=\"g8teamrating\" style=\"--rating-color:${fit.length?X.ratingTone(profile.overall):'#c4d7e5'}\"><strong>${fit.length?Math.round(profile.overall):'\u2014'}</strong><span>Overall</span></div><b class=\"g8coverread\">${cover}</b></div><div class=\"g8analysisgrid\">${section('Batting',['powerplayBat','middleBat','finishing','battingResources'])}${section('Bowling',['newBall','middleBowl','death','bowlingResources'])}${section('Team balance',['keeping','fielding','roleFit','chemistry'])}</div></section>`;\n };\n ", "const row=(key,label)=>{const value=Math.round(profile[key]||0);return `<div class=\"g8analysisrow\" data-matchup=\"${key}\"><span>${esc(label)}</span><strong style=\"--rating-color:${X.ratingTone(value)}\">${value}</strong></div>`;};\n  const ranked=X.phases.map(([k,l])=>({k,l,v:Math.round(profile[k]||0)})).sort((a,b)=>a.v-b.v||a.l.localeCompare(b.l)),show=ranked.slice(0,3),rest=ranked.slice(3),lines=list=>list.map(x=>row(x.k,x.l)).join('');\n  return `<section class=\"g8teamread g8roleboard g8simpleanalysis\"><div class=\"g8roleboardhead\"><span class=\"g8eyebrow\">${squad?'FROM THE SQUAD':'YOUR XI'}</span><div class=\"g8teamrating\" style=\"--rating-color:${fit.length?X.ratingTone(profile.overall):'#c4d7e5'}\"><strong>${fit.length?Math.round(profile.overall):'\u2014'}</strong><span>Overall</span></div><b class=\"g8coverread\">${cover}</b></div><div class=\"g8analysisgrid\"><section class=\"g8analysissection\"><h3>Where the side is short</h3><div class=\"g8analysistiles\">${lines(show)}</div></section></div>${rest.length?X.disclosure('The rest of the reading',`<div class=\"g8analysistiles\">${lines(rest)}</div>`):''}</section>`;\n };\n "]]) {
+for (const [from, to] of [["<b>Cohesion</b>", "<b>As a side</b>"], ["<b>Role fit \u00b7 ${p.roleFit}</b>", "<b>Roles \u00b7 ${p.roleFit}</b>"], ["CAREER OUTLOOK", "AHEAD"], ["Elite quality \u00b7 shorter runway", "Still worth his place. The years are against him"], ["Elite quality \u00b7 developing further", "A rare player, and still getting better"], ["Elite quality \u00b7 prime years", "A rare player, in his best years"], ["Established quality \u00b7 developing further", "Ready for a full season"], ["Still being assessed", "Not enough to judge yet"], ["Overall since last season", "Since last season"], ["'<strong>Not applicable</strong>'", "'<strong>\u2014</strong>'"], ["squad?'Projected XI ready':'XI selected'", "squad?'From the squad':'Your XI'"], ["squad?'Projection incomplete':'XI incomplete'", "squad?'Not enough fit players':'The XI is short'"], ["${squad?'PROJECTED XI \u00b7 FROM YOUR SQUAD':'YOUR XI'}", "${squad?'FROM THE SQUAD':'YOUR XI'}"], ["const row=(key,label)=>{const value=Math.round(profile[key]||0);return `<div class=\"g8analysisrow\" data-matchup=\"${key}\"><span>${esc(label)}</span><strong style=\"--rating-color:${X.ratingTone(value)}\">${value}</strong></div>`;};\n  const section=(label,keys)=>`<section class=\"g8analysissection\"><h3>${X.icon(label==='Batting'?'cricket':label==='Bowling'?'cricket-ball':'stumps')}${label}</h3><div class=\"g8analysistiles\">${X.phases.filter(([key])=>keys.includes(key)).map(([k,l])=>row(k,l)).join('')}</div></section>`;\n  return `<section class=\"g8teamread g8roleboard g8simpleanalysis\"><div class=\"g8roleboardhead\"><span class=\"g8eyebrow\">${squad?'FROM THE SQUAD':'YOUR XI'}</span><div class=\"g8teamrating\" style=\"--rating-color:${fit.length?X.ratingTone(profile.overall):'#c4d7e5'}\"><strong>${fit.length?Math.round(profile.overall):'\u2014'}</strong><span>Overall</span></div><b class=\"g8coverread\">${cover}</b></div><div class=\"g8analysisgrid\">${section('Batting',['powerplayBat','middleBat','finishing','battingResources'])}${section('Bowling',['newBall','middleBowl','death','bowlingResources'])}${section('Team balance',['keeping','fielding','roleFit','chemistry'])}</div></section>`;\n };\n ", "const row=(key,label)=>{const value=Math.round(profile[key]||0);return `<div class=\"g8analysisrow\" data-matchup=\"${key}\"><span>${esc(label)}</span><strong style=\"--rating-color:${X.ratingTone(value)}\">${value}</strong></div>`;};\n  const ranked=X.phases.map(([k,l])=>({k,l,v:Math.round(profile[k]||0)})).sort((a,b)=>a.v-b.v||a.l.localeCompare(b.l)),show=ranked.slice(0,3),rest=ranked.slice(3),lines=list=>list.map(x=>row(x.k,x.l)).join('');\n  return `<section class=\"g8teamread g8roleboard g8simpleanalysis\"><div class=\"g8roleboardhead\"><span class=\"g8eyebrow\">${squad?'FROM THE SQUAD':'YOUR XI'}</span><div class=\"g8teamrating\" style=\"--rating-color:${fit.length?X.ratingTone(profile.overall):'#c4d7e5'}\"><strong>${fit.length?Math.round(profile.overall):'\u2014'}</strong><span>Overall</span></div><b class=\"g8coverread\">${cover}</b></div><div class=\"g8analysisgrid\"><section class=\"g8analysissection\"><h3>Where the side is short</h3><div class=\"g8analysistiles\">${lines(show)}</div></section></div>${rest.length?X.disclosure('The rest of the reading',`<div class=\"g8analysistiles\">${lines(rest)}</div>`):''}</section>`;\n };\n "]]) {
   if (!content.includes(from)) { console.error('PATCH FAILED - side reading ' + from.slice(0, 70)); process.exit(1); }
   content = content.replace(from, to);
 }
+patchOnce('keep the live selection sentence when management owns the other views',
+  "X.storyPanel=X.managementBrief;X.storyResult=X.managementResult;X.storyLive=()=>'';",
+  'X.storyPanel=X.managementBrief;X.storyResult=X.managementResult;'
+);
+
+patchOnce("retire unused ability bar calculation", "  const bars=[['Batting',p.bat],['Bowling',p.bowl]].map(([label,n])=>abilityRead(label,n)).join('');\n", "");
+patchOnce("keep the short draft guide", "X.ruleNote('Build a balanced fifteen','Open a player for their detailed skills. Your squad needs a keeper and enough bowlers. You choose your XI manually after the draft. No trades in the first season.')", "X.ruleNote('The fifteen','A keeper, and enough bowlers. You name the XI after the draft. No trades in the first season.')");
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);

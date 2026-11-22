@@ -6,14 +6,14 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 
 | | |
 | --- | --- |
-| Branch | `v117` at `a8d418e` |
+| Branch | `v117`, continuation build |
 | File | [qa/candidates/v116-authenticity-candidate.html](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/qa/candidates/v116-authenticity-candidate.html) |
 | Raw | https://raw.githubusercontent.com/cpuhater1234/global-champions-cricket/v117/qa/candidates/v116-authenticity-candidate.html |
-| SHA-256 | `8CDFFCF2C5484BA52C3753771D5F48F942C13642946E543839E8AC85ADCD1E53` |
+| SHA-256 | `841EE5A77417861E331FCAC803CEB7F6CBBB7CE4B8319DA5E0BFD68004E57A5C` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-`PLAY_v117.html` is still the rc1 pin, SHA-256 `2BCB3A9609F1A945FA2C1844A51DD51361836707B36D5DC9C24A05DCC64E1C00`. It does not have the result line, the shorter analysis, the live-match wording, or the list-row change. Do not play it, and do not copy the candidate over it, until the career runner below has passed on this SHA.
+`PLAY_v117.html` and the candidate now contain the same verified build. The builder reproduces the pinned HTML and retains the live selection sentence. [Verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45019138852) covered a career through 2010, a pending toss reload and post-match career recovery in Chromium.
 
 v116 stays the stable release. This candidate is not a promotion.
 
@@ -84,13 +84,13 @@ Career save and reload, from the interface branch's runner if it is still presen
 GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html GCC8_TEST_LAST_YEAR=2010 node qa/structural-risk/career-run.mjs
 ```
 
-It must finish with `"errors": []`. This has not been re-run on `8CDFFCF2…`.
+It must finish with `"errors": []`. This passed on the current SHA.
 
 In a browser, on the raw candidate: start a career, win a toss and choose Bat or Field before any ball, play a match, confirm the result names the contested player, press **Name the side**, reload, and continue. Continue Career must not say the save could not be restored.
 
 ## Still open
 
-1. Promote nothing. `PLAY_v117.html` stays rc1 until the career runner and one browser reload pass on this SHA. Then copy the candidate onto `PLAY_v117.html` and commit them with the same hash.
+1. The playable v117 file now matches the candidate. Stable release promotion remains a separate decision. The reviewed compact toss, Matchday and live alignment CSS still needs reconciliation with this branch.
 2. Re-run the 5×300 match audit on this SHA before any engine edit. Do not chase the fours/sixes split by bringing pressure or the post-match chase rule back.
 3. A human still has to read one season of scorecards. If a chase or a collapse is silly, fix the ball model, not the type.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
