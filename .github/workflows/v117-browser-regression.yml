@@ -107,6 +107,9 @@ jobs:
           source = source.replace("coverage.reloads.push({year:s.year,label,source:'validated backup snapshot'});", "coverage.reloads.push({year:s.year,label,source:'validated backup snapshot'}); if(label==='foundation-user-pick') fs.writeFileSync(reportDir+'/draft.json',raw);")
           source += """fs.writeFileSync(reportDir+'/rollover.json',context.GCC8_ENGINE_READ.backupRaw());\n"""
           source = source.replace('// Double submission must not consume another match.', """fs.writeFileSync(reportDir+'/xi.json',context.GCC8_ENGINE_READ.backupRaw());\n// Double submission must not consume another match.""")
+          final = "captureScorebook(s.finals.gf);doIt('review');"
+          assert source.count(final) == 1
+          source = source.replace(final, "captureScorebook(s.finals.gf);fs.writeFileSync(reportDir+'/grand-final.json',context.GCC8_ENGINE_READ.backupRaw());doIt('review');")
           Path('qa/structural-risk/v117-checkpoint-fixture.mjs').write_text(source)
           PY
           node qa/structural-risk/v117-checkpoint-fixture.mjs
@@ -139,7 +142,7 @@ jobs:
           }"""
           with native.temporary_release_server(job) as url, sync_playwright() as pw:
               browser = pw.chromium.launch()
-              for label, expected in [('draft','draft'),('xi','season'),('rollover','review')]:
+              for label, expected in [('draft','draft'),('xi','season'),('rollover','review'),('grand-final','finals')]:
                   ctx = browser.new_context()
                   page = ctx.new_page()
                   errors = []
@@ -153,6 +156,20 @@ jobs:
                   if label == 'rollover':
                       assert page.evaluate("GCC8.dispatch('offseason', [])")
                       page.wait_for_function("() => GCC.state.year === 2009")
+                  if label == 'grand-final':
+                      for width in (1150, 390, 320):
+                          page.set_viewport_size({'width': width, 'height': 844})
+                          page.locator('#g8stage .gcc-worm').wait_for(state='visible')
+                          assert page.evaluate("""() => {
+                              const stage = document.querySelector('#g8stage');
+                              const [score, worm, awards] = ['.gccuiScoreTeams', '.gcc-worm', '.gcc-awards']
+                                  .map(selector => stage.querySelector(selector)?.getBoundingClientRect());
+                              const viewport = document.documentElement.clientWidth;
+                              return score && worm && awards && score.bottom <= worm.top && worm.bottom <= awards.top
+                                  && [score, worm, awards].every(rect => rect.left >= 0 && rect.right <= viewport)
+                                  && document.documentElement.scrollWidth <= viewport;
+                          }"""), f'Grand Final layout at {width}px'
+                      print('PASS Grand Final layout at 1150, 390 and 320 px', flush=True)
                   before = page.evaluate(identity)
                   assert page.evaluate("async () => await GCC8_ENGINE_READ.flushSave()")
                   stored = page.evaluate("localStorage.getItem('gcc_dynasty_v8')")
