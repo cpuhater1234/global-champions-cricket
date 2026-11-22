@@ -455,6 +455,19 @@ patchOnce('XI swap contextual badge',
   "<strong aria-label=\"${label}: ${score(p)??'not a bowling option'}\" style=\"--rating-color:${score(p)==null?'inherit':X.ratingTone(score(p))}\">${score(p)??'—'}</strong></button>`).join('')}</div><div class=\"g8actions\">${btn('Keep my XI'"
 );
 
+patchOnce('next fixture advice',
+  "  const continuation=`<section class=\"g8nextstep\"",
+  "  const nextAdvice=next?X.nextCommitment():'';\n  const continuation=`<section class=\"g8nextstep\""
+);
+patchOnce('next fixture advice placement',
+  "</h2></div>${back}</section>`;\n  return heading(`${s.year}",
+  "</h2>${nextAdvice?`<p class=\"gccuiOpenQuestion\">${esc(nextAdvice)}</p>`:''}</div>${back}</section>`;\n  return heading(`${s.year}"
+);
+patchOnce('grand final result review order',
+  'resultCard(f.gf)+X.matchAwards(f.gf)+X.matchWorm(f.gf)',
+  'resultCard(f.gf)+X.matchWorm(f.gf)+X.matchAwards(f.gf)'
+);
+
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
