@@ -468,6 +468,28 @@ patchOnce('grand final result review order',
   'resultCard(f.gf)+X.matchWorm(f.gf)+X.matchAwards(f.gf)'
 );
 
+
+if (!content.includes('id="gcc-surface"')) {
+  content = content.replace('</body></html>', `<style id="gcc-surface">
+#g8app,#g8dialog{--felt:#1d7a46;--felt-hi:#229254;--felt-dk:#0c4227;--clay:#c66a2e;--cream:#f2efe4;--paper:#f4f1e3;--ink:#1d2a22;--hairline:#3a463c}
+#g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog{text-shadow:none}
+#g8hud,#g8dialog,#g8dialog::backdrop{backdrop-filter:none!important}
+#g8app#g8app#g8app{background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 112px,transparent 112px 224px),#0d130f!important}
+#g8hud{background:#171f1b!important;border-bottom:1px solid #3a463c!important}
+#g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result),#g8dialog#g8dialog#g8dialog .g8sheet{background:var(--paper)!important;color:var(--ink)!important;border:1px solid #b9b4a0!important;border-top:4px solid var(--accent,var(--clay))!important;border-radius:4px!important;box-shadow:0 2px 0 rgba(9,20,16,.55)!important}
+#g8app#g8app#g8app .g8sheet :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;background:none!important}
+#g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1){background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:var(--cream)!important;color:var(--cream)!important;font-style:normal!important;font-weight:600!important;letter-spacing:.03em!important;font-size:clamp(2.2rem,4.2vw,3.9rem)!important;line-height:1.05!important;text-shadow:none!important}
+#g8app#g8app#g8app .g8welcomepanel{background:#151d17!important;border:1px solid var(--hairline)!important;border-top:4px solid var(--clay)!important;border-radius:4px!important;box-shadow:0 3px 0 rgba(0,0,0,.5)!important}
+#g8app#g8app#g8app .g8primary,#g8dialog#g8dialog#g8dialog .g8primary,#g8app#g8app#g8app .g8continueclub,#g8app#g8app#g8app .g8welcomepanel .g8primary,#g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary{background:#1d7a46!important;background-image:none!important;color:#f2efe4!important;border-color:#0c4227!important;border-radius:4px!important;box-shadow:0 3px 0 #0c4227!important;text-shadow:none!important}
+#g8app#g8app#g8app .g8primary:hover:enabled,#g8app#g8app#g8app .g8continueclub:hover,#g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary:hover:enabled{background:#229254!important;border-color:#0c4227!important;color:#f2efe4!important}
+#g8app#g8app#g8app .g8primary :is(.g8continuelabel,.g8resumemeta),#g8app#g8app#g8app .g8continueclub :is(.g8continuelabel,.g8resumemeta),#g8app#g8app#g8app .g8welcomepanel .g8primary *{color:#f2efe4!important}
+#g8app#g8app#g8app .g8continueclub .g8resumemeta{opacity:.75!important}
+#g8app#g8app#g8app .g8club.selected{outline:3px solid #1d7a46!important;outline-offset:1px}
+#g8app#g8app#g8app :is(button,summary,a):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+#g8app#g8app#g8app .g8button.g8small{min-height:40px!important}
+</style>
+</body></html>`);
+}
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
