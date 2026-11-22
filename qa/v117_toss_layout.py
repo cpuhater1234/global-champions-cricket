@@ -1,0 +1,54 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from captaincy_layer_v116 import temporary_release_server
+
+build=Path('qa/candidates/v116-authenticity-candidate.html').read_bytes()
+assert b'gccuiCoinStage' not in build and b'gccuiPreMatchNote' not in build
+save=Path('qa/results/v117-checkpoints/xi.json').read_text()
+with temporary_release_server(build) as url, sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    for width in (320,390,1150):
+        context=browser.new_context(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page=context.new_page()
+        errors=[]
+        page.on('pageerror',lambda error:errors.append(str(error)))
+        def click(name):
+            page.get_by_role('button',name=name,exact=True).click(timeout=8000)
+        page.goto(url)
+        page.evaluate("(raw) => localStorage.setItem('gcc_dynasty_v8',raw)",save)
+        page.reload()
+        page.get_by_role('button',name='Continue career').click(timeout=12000)
+        page.get_by_role('button',name='Match preview',exact=True).wait_for()
+        click('Match preview')
+        assert page.get_by_role('combobox',name='Opening powerplay · overs 1–4').count()==1
+        page.evaluate("() => { GCC.drawToss = () => GCC.state.userClub.abbr; }")
+        click('Play the match')
+        page.get_by_role('dialog',name='You won the toss').wait_for()
+        for a,b in [('Bat','Field')]:
+            ra,rb=page.evaluate("""([a,b]) => [a,b].map(name => {
+                const button=[...document.querySelectorAll('button')].find(x=>x.offsetWidth && x.textContent.trim()===name);
+                return button.getBoundingClientRect().toJSON();
+            })""",[a,b])
+            assert abs(ra['y']-rb['y'])<1 and abs(ra['width']-rb['width'])<2, (width,ra,rb)
+        click('Field')
+        panel=page.locator('.gccuiPreMatchPanel')
+        panel.wait_for()
+        title,actions=panel.evaluate("node => ['h2','footer'].map(s => node.querySelector(s).getBoundingClientRect().toJSON())")
+        assert 0<=title['x']-panel.bounding_box()['x']<=30, (width,title)
+        assert 0<=actions['y']-title['y']-title['height']<35, (width,actions,title)
+        assert panel.bounding_box()['height']<230, (width,panel.bounding_box())
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        for a,b in [('Start match','Show result')]:
+            ra,rb=page.evaluate("""([a,b]) => [a,b].map(name => {
+                const button=[...document.querySelectorAll('button')].find(x=>x.offsetWidth && x.textContent.trim()===name);
+                return button.getBoundingClientRect().toJSON();
+            })""",[a,b])
+            assert abs(ra['y']-rb['y'])<1 and abs(ra['width']-rb['width'])<2, (width,ra,rb)
+        click('Start match')
+        assert page.get_by_text('LIVE',exact=True).count()==0
+        assert page.locator('.gcc-moment').bounding_box()['height']<145
+        click('Skip to result')
+        page.get_by_role('heading',name='Match result').wait_for()
+        assert not errors,errors
+        print(f'PASS toss selection, compact toss result, live card and result at {width}px',flush=True)
+        context.close()

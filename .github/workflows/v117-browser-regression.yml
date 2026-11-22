@@ -5,6 +5,7 @@ on:
     paths:
       - 'qa/scratch_build_final.mjs'
       - 'qa/native_two_tab_v116.py'
+      - 'qa/v117_toss_layout.py'
       - 'qa/structural-risk/**'
       - 'qa/offline_game_host.mjs'
       - 'captaincy_layer_v116.py'
@@ -182,3 +183,5 @@ jobs:
                   print('PASS', label, before['year'], before['round'], before['view'], flush=True)
                   ctx.close()
           PY
+      - name: Verify compact toss and match playback controls
+        run: PYTHONPATH=. python qa/v117_toss_layout.py
