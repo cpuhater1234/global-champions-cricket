@@ -436,6 +436,15 @@ patchOnce('result review order',
   "+resultCard(r)+X.matchWorm(r)+X.matchAwards(r)+continuation+`<div class=\"g8resulttools\">${btn('Scorebook','resultScorecard',[],'g8ghost')}${r?.ladderAfter?`<span>Ladder position ${r.ladderAfter}</span>`:''}</div>`+X.storyResult(r)"
 );
 
+content = content.replace('</head>', `<style>
+@media(max-width:360px){
+  #g8dialog .gcc-batting{table-layout:fixed;width:100%}
+  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:2px!important}
+  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):last-child{width:42px}
+  #g8dialog .gcc-batting tbody th{overflow-wrap:anywhere}
+}
+</style></head>`);
+
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
