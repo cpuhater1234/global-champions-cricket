@@ -9,7 +9,7 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 | Branch | `v117`, continuation build |
 | File | [qa/candidates/v116-authenticity-candidate.html](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/qa/candidates/v116-authenticity-candidate.html) |
 | Raw | https://raw.githubusercontent.com/cpuhater1234/global-champions-cricket/v117/qa/candidates/v116-authenticity-candidate.html |
-| SHA-256 | `5367B4620E8D691FDD47B2960F2D544BE3C5B1F2193E85A4A9FD95F3296488D3` |
+| SHA-256 | `D03F2B2425AAEF0A250737420906F0ABDFF8315C1AEB9D245F25EA97049D7E9C` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
@@ -88,6 +88,10 @@ It must finish with `"errors": []`. This passed on the current SHA.
 
 In a browser, on the raw candidate: start a career, win a toss and choose Bat or Field before any ball, play a match, confirm the result names the contested player, press **Name the side**, reload, and continue. Continue Career must not say the save could not be restored.
 
+## Draft and XI review
+
+The current playable removes the draft turn’s gradient, angled edge and pulsing dot. The builder output differs from `48c1a4c` only within CSS. [Chromium verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45023710944) checked the draft, player Overview and Attributes tabs, and XI at 320, 390 and 1,150 px.
+
 ## Full career verification
 
 The integrated playable at `48c1a4c` (SHA-256 beginning `5367b462`) passed 17,036 checks with Mumbai Indians, seed 101, covering 2008–2026, 266 regular-season matches, 12 finals appearances and 58 saved checkpoints with zero runner errors. The final save reopened into the legacy view. A separate check opened all 19 Season Books and returned to the legacy view. These were offline engine and UI dispatch checks. The [independent GitHub Actions run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45022464284) also passed the full career and verified that the builder output matches the published playable byte for byte. The earlier [Chromium run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45021960556) covers native save recovery and match layout.
@@ -101,7 +105,7 @@ Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
 5. The hub and the XI are the visual standard. Other screens still use older sheets. Bring one screen toward them by deleting a line. Do not add `gcc-deslop-pass-6`.
-6. The 19 November list in `NEXT_SESSION.md` (gold draft glow, attribute grid, essentials gap, outlook spacing) was not rechecked on this SHA. Confirm on the candidate before fixing any of it. Several of those screens have already been cut down.
+6. The draft turn and responsive player detail and XI checks have been rerun. Broader visual spacing review of Outlook and Selection essentials remains open.
 
 ## First hour for the next person
 

@@ -871,6 +871,11 @@ patchOnce('consolidate live scoreboard styles', oldLiveTheme, `
 }
 `);
 
+patchOnce("draft turn leaves the generic banner rule", "#g8stage#g8stage#g8stage .g8heading,#g8stage#g8stage#g8stage .gccuiTurn{", "#g8stage#g8stage#g8stage .g8heading{");
+patchOnce("flat draft turn surface", "#g8stage#g8stage#g8stage .gccuiTurn{border-left-color:var(--vx-glow)!important}", "#g8stage#g8stage#g8stage .gccuiTurn{background:var(--gcc-panel);border:1px solid var(--gcc-line);border-radius:6px;box-shadow:none}");
+patchOnce("remove redundant draft turn pulse", "#g8stage#g8stage#g8stage .gccuiTurn::after{content:\"\";width:10px;height:10px;border-radius:50%;background:var(--vx-glow);\n  position:absolute;right:10px;top:10px;animation:vx-pulse 1.6s ease-in-out infinite}", "");
+patchOnce("remove unused draft pulse keyframes", "@keyframes vx-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--vx-glow) 70%,transparent)}\n                    50%{box-shadow:0 0 0 10px transparent}}", "");
+
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);

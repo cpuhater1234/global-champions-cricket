@@ -12731,7 +12731,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   color:var(--vx-glow)!important;font-size:.85rem!important}
 
 /* 5 ─ Page-heading banners: gradient + angled corner instead of grey box */
-#g8stage#g8stage#g8stage .g8heading,#g8stage#g8stage#g8stage .gccuiTurn{
+#g8stage#g8stage#g8stage .g8heading{
   background:linear-gradient(105deg,var(--gcc-raised) 0%,var(--gcc-panel) 55%,rgba(12,26,40,.6) 100%)!important;
   border:1px solid var(--gcc-line)!important;border-left:6px solid var(--vx-glow)!important;
   border-radius:4px 4px 4px 4px;
@@ -12833,10 +12833,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   text-transform:uppercase;letter-spacing:.02em}
 #g8stage#g8stage#g8stage .gccuiPlayerSkills dt{letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--gcc-muted)}
 #g8stage#g8stage#g8stage .gccuiPlayerSkills .gccuiRating{font-size:1.5rem;font-weight:700}
-#g8stage#g8stage#g8stage .gccuiTurn{border-left-color:var(--vx-glow)!important}
+#g8stage#g8stage#g8stage .gccuiTurn{background:var(--gcc-panel);border:1px solid var(--gcc-line);border-radius:6px;box-shadow:none}
 #g8stage#g8stage#g8stage .gccuiTurn h2{font-size:1.9rem}
-#g8stage#g8stage#g8stage .gccuiTurn::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--vx-glow);
-  position:absolute;right:10px;top:10px;animation:vx-pulse 1.6s ease-in-out infinite}
+
 #g8stage#g8stage#g8stage .gccuiTurn{position:relative}
 #g8stage#g8stage#g8stage input,#g8stage#g8stage#g8stage select{background:#07131e!important;border:1px solid var(--gcc-line)!important;border-radius:8px!important}
 
@@ -12846,8 +12845,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* 11 ─ Motion */
 @keyframes vx-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes vx-ken{from{transform:scale(1)}to{transform:scale(1.07)}}
-@keyframes vx-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--vx-glow) 70%,transparent)}
-                    50%{box-shadow:0 0 0 10px transparent}}
+
 #g8stage#g8stage#g8stage .g8welcomepanel,#g8stage#g8stage#g8stage .g8heroart{animation:vx-rise .55s var(--vx-ease) both}
 #g8stage#g8stage#g8stage .g8clubgrid>*,#g8stage#g8stage#g8stage .gccuiPlayers>*{animation:vx-rise .5s var(--vx-ease) both}
 #g8stage#g8stage#g8stage .g8clubgrid>*:nth-child(2),#g8stage#g8stage#g8stage .gccuiPlayers>*:nth-child(2){animation-delay:.05s}
