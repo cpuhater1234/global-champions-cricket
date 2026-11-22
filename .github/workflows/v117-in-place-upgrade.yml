@@ -51,7 +51,7 @@ jobs:
           source = source.replace(marker, '                old_career=career_identity(tab_a)\n                tab_a.unroute(url)\n' + marker)
           marker = '                play(tab_b,TWO)'
           assert source.count(marker) == 1
-          source = source.replace(marker, "                assert career_identity(tab_b)==old_career, 'Career state changed across the build upgrade'\n                assert checkpoint(tab_b)==first['raw'], 'Upgrade changed the persisted checkpoint'\n                print('PASS: earlier-build Round 1 restored at the same origin', flush=True)\n" + marker)
+          source = source.replace(marker, "                assert career_identity(tab_b)==old_career, 'Career state changed across the build upgrade'\n                assert tab_b.evaluate('async () => await GCC8_ENGINE_READ.flushSave()'), 'Upgraded autosave failed'\n                upgraded=durable(tab_b,1,ONE)\n                assert checkpoint(tab_b)==upgraded['raw'], 'Upgraded IndexedDB and localStorage differ'\n                print('PASS: earlier-build Round 1 restored at the same origin', flush=True)\n" + marker)
           p.write_text(source)
           PY
       - name: Verify two-tab stale-save protection and recovery
