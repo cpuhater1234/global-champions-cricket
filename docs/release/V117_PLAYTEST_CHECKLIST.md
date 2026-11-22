@@ -1,8 +1,8 @@
 # GCC v117 release playtest
 
-Use the [pinned playable build](https://github.com/cpuhater1234/global-champions-cricket/blob/1ea4a4cba2cdad9b366f540d4ed97ffb8a956271/PLAY_v117.html) for this review. Download the HTML and open it in a browser. Start a fresh career in a separate browser profile if you have a career in progress.
+Use the [pinned playable build](https://github.com/cpuhater1234/global-champions-cricket/blob/c0daf733e64a21be94f9214d019dcee41dab8a8d/PLAY_v117.html) for this review. Download the HTML and open it in a browser. Start a fresh career in a separate browser profile if you have a career in progress.
 
-SHA-256 `326f3dabac9d337544b3b40bfd8b250dacca9025e755a89716a862c5f353da6d`
+SHA-256 `2bcb3a9609f1a945fa2c1844a51dd51361836707b36d5dc9c24a05dcc64e1c00`
 
 ## Player review
 
@@ -17,7 +17,13 @@ Allow about 20 minutes. Record the club, season and round for any issue.
 
 Use the short match sample to judge presentation and the feel of individual matches. Use the [gameplay audit in the release handoff](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/docs/release/V117_HANDOFF.md) for chase rates, all-outs and other distribution checks.
 
-## Completed verification
+## Browser playthrough on v117-rc1
+
+The [published build check](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44993243930) resumed a disposable Mumbai save, played one league match, checked the result and scorebook at 1,150, 390 and 320 px, and reopened the game to confirm the result, ladder and next fixture persisted. It also opened an archived Season Book using a completed-season save.
+
+## Earlier build verification
+
+The checks below record the preceding playable build. See the handoff for the exact v117-rc1 regression runs.
 
 | Check | Result |
 | --- | --- |

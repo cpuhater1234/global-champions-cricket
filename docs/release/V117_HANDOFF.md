@@ -2,13 +2,24 @@
 
 ## Release candidate
 
-The verified v117 playable is [PLAY_v117.html](https://github.com/cpuhater1234/global-champions-cricket/blob/1ea4a4cba2cdad9b366f540d4ed97ffb8a956271/PLAY_v117.html), pinned at commit `1ea4a4c` and SHA-256 `326f3dabac9d337544b3b40bfd8b250dacca9025e755a89716a862c5f353da6d`. The final published bytes passed the [full career regression](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44918414963) and [native browser recovery](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44971201190). v116 is the stable release.
+The current release candidate is [v117-rc1](https://github.com/cpuhater1234/global-champions-cricket/tree/v117-rc1) at commit `c0daf73`. The pinned [PLAY_v117.html](https://github.com/cpuhater1234/global-champions-cricket/blob/c0daf733e64a21be94f9214d019dcee41dab8a8d/PLAY_v117.html) has SHA-256 `2bcb3a9609f1a945fa2c1844a51dd51361836707b36d5dc9c24a05dcc64e1c00`. v116 remains the stable release.
+
+- [PR #15](https://github.com/cpuhater1234/global-champions-cricket/pull/15) integrated the match results, mobile scorebook and XI replacement changes. The published HTML reproduces the reviewed build byte for byte.
+- The exact candidate passed the [19-season career regression](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44991658269), [browser recovery and Grand Final checks](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44991658258), [same-origin upgrade](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44991658307) and [narrow layouts and keyboard focus](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44991658261).
+- The [published build browser playthrough](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44993243930) resumed a disposable Mumbai career, played a match, reconciled the scorebook at desktop and phone widths, restored the new result and ladder after reopening the tab, and opened an archived Season Book from a completed-season save.
+- A targeted exact-candidate calibration check simulated 3,600 matches across two league setups and three match seeds per setup. The combined all-out rate was 14.54% (1,047 of 7,200 innings) and the chase win rate was 51.33%. The setup averages were 14.22% and 14.86%. One individual sample reached 15.42% all-outs. The script differences from the previous published build are confined to match result presentation and XI replacement ratings.
+
+- Surrey (seed 777) passed a separate 2008–2026 run on the exact tagged HTML: 16,297 checks, 266 regular-season matches, and a cold reload into the final legacy view. The runner reported zero errors.
+- [Native Chromium 200% zoom](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44993713434) passed on Home, Matchday and the player dialog at 720 and 320 CSS px. Text fit, full vertical scrolling and visible keyboard focus passed on the sampled screens.
+
+The remaining decision is whether to promote this release candidate to stable. The [player review checklist](V117_PLAYTEST_CHECKLIST.md) records the longer hands-on review scope.
 
 ## Current and historical builds
 
 | Build | Location | Evidence |
 | --- | --- | --- |
-| Current playable build | `v117` at `1ea4a4c`, `PLAY_v117.html` | SHA-256 `326f3dabac9d337544b3b40bfd8b250dacca9025e755a89716a862c5f353da6d`. Full-career regression passed 17,036 checks across 19 seasons and 266 regular-season matches with zero runner errors. [Exact-build run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44918414963) |
+| Current release candidate | `v117-rc1` at `c0daf73`, `PLAY_v117.html` | SHA-256 `2bcb3a9609f1a945fa2c1844a51dd51361836707b36d5dc9c24a05dcc64e1c00`. See exact-build evidence above. |
+| Previous playable build | `v117` at `1ea4a4c`, `PLAY_v117.html` | SHA-256 `326f3dabac9d337544b3b40bfd8b250dacca9025e755a89716a862c5f353da6d`. Full-career regression passed 17,036 checks across 19 seasons and 266 regular-season matches with zero runner errors. [Exact-build run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/44918414963) |
 | Stable release | `v116` at `2648c00` | Frozen release |
 | Playable v117 baseline | `v117` at `774862b`, `PLAY_v117.html` | Club reveal and selection tested at 320, 390, 768 and 1440 px |
 | Narrow-screen candidate | `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` | SHA-256 `9890a9108aa260b5a263fa407ac3bb371d23de59f05064f78e55036847003cd9`. Builder output matches the CSS trial that passed 126 Chromium checks. Both playable files and the recorded checksum matched when this candidate was published. |
