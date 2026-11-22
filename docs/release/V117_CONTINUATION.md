@@ -1,0 +1,102 @@
+# GCC v117 continuation handoff
+
+Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.md](V117_HANDOFF.md). Those files still describe `v117-rc1` (`c0daf73`). The branch has moved.
+
+## Play this
+
+| | |
+| --- | --- |
+| Branch | `v117` at `a8d418e` |
+| File | [qa/candidates/v116-authenticity-candidate.html](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/qa/candidates/v116-authenticity-candidate.html) |
+| Raw | https://raw.githubusercontent.com/cpuhater1234/global-champions-cricket/v117/qa/candidates/v116-authenticity-candidate.html |
+| SHA-256 | `8CDFFCF2C5484BA52C3753771D5F48F942C13642946E543839E8AC85ADCD1E53` |
+| Builder | `qa/scratch_build_final.mjs` |
+| Frozen input | `GCC_v116_release (1).html` |
+
+`PLAY_v117.html` is still the rc1 pin, SHA-256 `2BCB3A9609F1A945FA2C1844A51DD51361836707B36D5DC9C24A05DCC64E1C00`. It does not have the result line, the shorter analysis, the live-match wording, or the list-row change. Do not play it, and do not copy the candidate over it, until the career runner below has passed on this SHA.
+
+v116 stays the stable release. This candidate is not a promotion.
+
+## What not to undo
+
+The ball ledger is the result. Do not put the thin-margin chase rewrite back. A score written after the balls makes the scorecard and the save disagree.
+
+Engine constants in the builder: baseline `6.10`, tenth-wicket gate `0.13`, variance `0.38`, chase dampen `0.55`, chase-hazard pressure multiplier `0.00`.
+
+Leave these alone:
+
+- Hub layout and the XI picker.
+- Club cards: short ground on the card, full name in the guide.
+- Toss choice before any ball. Winning the toss shows the pitch, then Bat or Field. The opponent chooses from the ground. `pendingToss` survives a reload.
+- One open question after a match, then **Name the side**.
+- The result line that names the contested player and what he scored (`X.matchDeed`).
+- Analysis showing the three soft spots, with the rest behind a disclosure.
+- `function draftNeeds(){}`. Do not put the WK / OPEN / PACE / SPIN strip back.
+- No coin. No foil headlines, no glowing sixes, no ghost club watermark.
+- List rows: name, role, one number. No batting/bowling bars on the row. `min-height: 0` on `.g8player`.
+- Empty development years render nothing. Empty player records render nothing.
+
+A new visual rule that needs three IDs and `!important` to beat an old one does not ship. Fix the screen, or add one rule at the end of `#gcc-surface`.
+
+## What changed after rc1
+
+Player-facing, on the candidate only:
+
+- Winning the toss is a choice. The sentence names the pitch.
+- The result says what the contested player made, then asks the next XI question.
+- Side report, captaincy, live phase and chase lines are cricket, not "the next gain", "latest delivery", or "matchup-proof".
+- Captaincy calls: **Match-ups**, **Hold the rate**, **Hunt wickets**. The values behind them are unchanged.
+- Analysis is the three weakest readings. **Projected XI ready**, **Cohesion**, **Role fit**, **Career outlook** and **Not applicable** are gone from the screens that had them.
+- Age lines: still learning, best years, late in his career.
+- A listed player no longer carries batting and bowling bars. The card is only as tall as the row.
+- One surface sheet: flat pitch, paper sheets with ink type, felt-green primary actions. It does not restyle the XI.
+
+A 160-match sample on this engine, after a club was confirmed and `setupBalancedLeague` ran: first innings 162, chase wins 52%, all out 15%, 5.7 wickets, run rate 8.3. Fours were a little frequent and sixes a little rare. That is not a reason to retune. The rc1 3,600-match table in [V117_HANDOFF.md](V117_HANDOFF.md) belongs to the older HTML.
+
+## Build
+
+```bash
+mkdir -p qa/results
+node qa/scratch_build_final.mjs
+```
+
+The script starts from the frozen release and fails if an anchor is missing. Copy and wording patches are applied at the end, then the candidate and `qa/candidates/CANDIDATE_SHA256.txt` are rewritten. Edit the script and the candidate together. An HTML-only edit is reverted by the next build.
+
+After a rebuild, the new SHA must be written into this file before anyone treats it as current.
+
+## Check before calling it done
+
+Syntax, every inline script:
+
+```bash
+node --check qa/scratch_build_final.mjs
+```
+
+Gameplay, on the candidate path, not on `PLAY_v117.html`:
+
+```bash
+node qa/v116_gameplay_authenticity.mjs qa/candidates/v116-authenticity-candidate.html --seed=8301 --matches=300
+```
+
+Career save and reload, from the interface branch's runner if it is still present:
+
+```bash
+GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html GCC8_TEST_LAST_YEAR=2010 node qa/structural-risk/career-run.mjs
+```
+
+It must finish with `"errors": []`. This has not been re-run on `8CDFFCF2…`.
+
+In a browser, on the raw candidate: start a career, win a toss and choose Bat or Field before any ball, play a match, confirm the result names the contested player, press **Name the side**, reload, and continue. Continue Career must not say the save could not be restored.
+
+## Still open
+
+1. Promote nothing. `PLAY_v117.html` stays rc1 until the career runner and one browser reload pass on this SHA. Then copy the candidate onto `PLAY_v117.html` and commit them with the same hash.
+2. Re-run the 5×300 match audit on this SHA before any engine edit. Do not chase the fours/sixes split by bringing pressure or the post-match chase rule back.
+3. A human still has to read one season of scorecards. If a chase or a collapse is silly, fix the ball model, not the type.
+4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
+5. The hub and the XI are the visual standard. Other screens still use older sheets. Bring one screen toward them by deleting a line. Do not add `gcc-deslop-pass-6`.
+6. The 19 November list in `NEXT_SESSION.md` (gold draft glow, attribute grid, essentials gap, outlook spacing) was not rechecked on this SHA. Confirm on the candidate before fixing any of it. Several of those screens have already been cut down.
+
+## First hour for the next person
+
+Open the raw candidate. Play one match through the toss, the balls and the result. Reload. If that works, run the career command. Only then pick up item 6, or the scorecard read in item 3.

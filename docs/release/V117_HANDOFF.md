@@ -1,5 +1,7 @@
 # GCC v117 release handoff
 
+The continuation point is [V117_CONTINUATION.md](V117_CONTINUATION.md). Branch `v117` at `a8d418e`. Play `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `8CDFFCF2C5484BA52C3753771D5F48F942C13642946E543839E8AC85ADCD1E53`. `PLAY_v117.html` is still the older rc1 pin below. Do not treat them as the same file.
+
 ## Release candidate
 
 The current release candidate is [v117-rc1](https://github.com/cpuhater1234/global-champions-cricket/tree/v117-rc1) at commit `c0daf73`. The pinned [PLAY_v117.html](https://github.com/cpuhater1234/global-champions-cricket/blob/c0daf733e64a21be94f9214d019dcee41dab8a8d/PLAY_v117.html) has SHA-256 `2bcb3a9609f1a945fa2c1844a51dd51361836707b36d5dc9c24a05dcc64e1c00`. v116 remains the stable release.
