@@ -8107,7 +8107,7 @@ function installModalInteraction() {
     const bowling = [['newBall', 'New ball'], ['middleBowl', 'Middle overs'], ['death', 'Death'], ['bowlingResources', 'Depth']];
     const fieldRead = ratingWord(p.fielding);
     const chemistryRead = ratingWord(p.chemistry,'chemistry');
-    const sideRead = `<div class="profile-side-read"><span><b>In the field</b>${fieldRead} · <em class="${keeperValid?'':'bad'}">${keeperValid?keeper.name:'No recognised keeper'}${keeperValid?' keeping':''}</em></span><span><b>Cohesion</b>${chemistryRead}</span></div>`;
+    const sideRead = `<div class="profile-side-read"><span><b>In the field</b>${fieldRead} · <em class="${keeperValid?'':'bad'}">${keeperValid?keeper.name:'No recognised keeper'}${keeperValid?' keeping':''}</em></span><span><b>As a side</b>${chemistryRead}</span></div>`;
     $('teamProfile').innerHTML = `${group('Batting phases', 'profile-group-batting', batting)}${group('Bowling phases', 'profile-group-bowling', bowling)}${sideRead}`;
 
     let note;
@@ -8145,7 +8145,7 @@ function installModalInteraction() {
     const scorer = metricScorer(key);
     const contributors = [...xi].sort((a, b) => scorer(b) - scorer(a)).slice(0, 3);
     const detail = key === 'chemistry'
-      ? `<div class="feed"><div class="feed-item"><b>Role fit · ${p.roleFit}</b><span>Most players are being used in parts of the innings that suit them.</span></div><div class="feed-item"><b>Shape of the XI · ${p.xiShape}</b><span>The batting order and attack cover the innings without crowding too many players into the same job.</span></div><div class="feed-item"><b>Continuity · ${p.continuity}</b><span>The more this group plays together, the more settled it becomes.</span></div><div class="feed-item"><b>Leadership · ${p.leadership}</b><span>Senior heads help a new or reshaped XI settle.</span></div></div>`
+      ? `<div class="feed"><div class="feed-item"><b>Roles · ${p.roleFit}</b><span>Most players are being used in parts of the innings that suit them.</span></div><div class="feed-item"><b>Shape of the XI · ${p.xiShape}</b><span>The batting order and attack cover the innings without crowding too many players into the same job.</span></div><div class="feed-item"><b>Continuity · ${p.continuity}</b><span>The more this group plays together, the more settled it becomes.</span></div><div class="feed-item"><b>Leadership · ${p.leadership}</b><span>Senior heads help a new or reshaped XI settle.</span></div></div>`
       : `<div class="feed">${contributors.map((x, i) => `<div class="feed-item"><b>${i + 1}. ${x.name}</b><span>${contributionLine(key, x)}</span></div>`).join('')}</div>`;
     openModal(`
       <span class="kicker">${labels[key].toUpperCase()}</span>
@@ -11304,7 +11304,7 @@ function validSave(save){
   const groups=[['Batting technique',[['Against pace',p.pacePlay],['Against spin',p.spinPlay],['Shot control',p.control]]],['Strokeplay & running',[['Power hitting',p.power],['Running between wickets',p.running],['Finishing',p.finishing]]],...(R.bowlingWorkload(p)>0?[['Bowling skills',[['Bowling accuracy',p.bowlControl],['Variations',p.variation]]]]:[]),['Mental attributes',[['Temperament',p.temperament],['Leadership',p.leadership]]]];
   if(p.role==='BOWL'){const i=groups.findIndex(([title])=>title==='Bowling skills');if(i>=0)groups.unshift(groups.splice(i,1)[0]);}
   const skills=groups.map(([title,rows])=>`<section class="g8skillcategory g8skill-${title.startsWith('Bowling')?'bowling':title.startsWith('Mental')?'mental':'batting'}"><h3>${esc(title)}</h3>${rows.map(([label,value])=>X.abilityRead(label,value)).join('')}</section>`).join('');
-  const outlook=`<section class="g8scoutoutlook"><span class="g8eyebrow">CAREER OUTLOOK</span><h3>${esc(p.overall>=90?(s.year-p.birthYear>=34?'Elite quality · shorter runway':s.year-p.birthYear<=25?'Elite quality · developing further':'Elite quality · prime years'):p.overall>=82&&s.year-p.birthYear<=28?'Established quality · developing further':scout?.outlook||'Still being assessed')}</h3>${d?`<div class="g8developmentbadge"><b>${d.fromOverall} → ${d.toOverall}</b><span>Overall since last season</span></div>${window.GCC8_DEVELOPMENT.changes(d).length?`<details class="g8moredata"><summary>Skill changes this year</summary><ul class="g8skillchanges">${window.GCC8_DEVELOPMENT.changes(d).map(c=>`<li class="${c.delta>0?'up':'down'}"><span>${esc(c.label)}</span><b>${c.delta>0?'+':''}${c.delta}</b><small>${c.from} → ${c.to}</small></li>`).join('')}</ul></details>`:d.skills?'':'<p class="g8fine">Skill changes were not recorded in this older season.</p>'}`:''}${R.bowlingWorkload(p)>0?`<span class="g8scoutjob">${esc(X.bowlingRole(p))}</span>`:''}${p.dynastyReplacement?`<span class="g8scoutjob">${esc(X.contractStatus(p))}</span>`:''}</section>`;
+  const outlook=`<section class="g8scoutoutlook"><span class="g8eyebrow">AHEAD</span><h3>${esc(p.overall>=90?(s.year-p.birthYear>=34?'Still worth his place. The years are against him':s.year-p.birthYear<=25?'A rare player, and still getting better':'A rare player, in his best years'):p.overall>=82&&s.year-p.birthYear<=28?'Ready for a full season':scout?.outlook||'Not enough to judge yet')}</h3>${d?`<div class="g8developmentbadge"><b>${d.fromOverall} → ${d.toOverall}</b><span>Since last season</span></div>${window.GCC8_DEVELOPMENT.changes(d).length?`<details class="g8moredata"><summary>Skill changes this year</summary><ul class="g8skillchanges">${window.GCC8_DEVELOPMENT.changes(d).map(c=>`<li class="${c.delta>0?'up':'down'}"><span>${esc(c.label)}</span><b>${c.delta>0?'+':''}${c.delta}</b><small>${c.from} → ${c.to}</small></li>`).join('')}</ul></details>`:d.skills?'':'<p class="g8fine">Skill changes were not recorded in this older season.</p>'}`:''}${R.bowlingWorkload(p)>0?`<span class="g8scoutjob">${esc(X.bowlingRole(p))}</span>`:''}${p.dynastyReplacement?`<span class="g8scoutjob">${esc(X.contractStatus(p))}</span>`:''}</section>`;
   const skillContent=`<div class="g8scoutcategories">${skills}</div><p>Scouting confidence · ${esc(conf)}</p>`;
   return `<div class="g8playerdetail">${section==='skills'?`<section class="gccuiFullSkills"><h3>Detailed skills</h3>${skillContent}</section>`:outlook+X.playerRecord(p)+(section==='overview'?'':`<details class="g8moredata"><summary>Detailed skills</summary>${skillContent}</details>`)}</div>`;
  };
@@ -11480,10 +11480,10 @@ function validSave(save){
  const chip=p=>btn(p.name,'inspect',[p.id],'g8rolechip'+(injury(p)?.status==='OUT'?' g8unavailable':''));
  X.teamRead=(squad=false)=>{
   const ps=squad?roster():G.state.xi.map(G.byId).filter(Boolean),fit=ps.filter(p=>injury(p)?.status!=='OUT'),profile=squad?X.squadProfile():X.profile();
-  const cover=fit.length<11?(squad?'Projection incomplete':'XI incomplete'):(squad?'Projected XI ready':'XI selected');
+  const cover=fit.length<11?(squad?'Not enough fit players':'The XI is short'):(squad?'From the squad':'Your XI');
   const row=(key,label)=>{const value=Math.round(profile[key]||0);return `<div class="g8analysisrow" data-matchup="${key}"><span>${esc(label)}</span><strong style="--rating-color:${X.ratingTone(value)}">${value}</strong></div>`;};
-  const section=(label,keys)=>`<section class="g8analysissection"><h3>${X.icon(label==='Batting'?'cricket':label==='Bowling'?'cricket-ball':'stumps')}${label}</h3><div class="g8analysistiles">${X.phases.filter(([key])=>keys.includes(key)).map(([k,l])=>row(k,l)).join('')}</div></section>`;
-  return `<section class="g8teamread g8roleboard g8simpleanalysis"><div class="g8roleboardhead"><span class="g8eyebrow">${squad?'PROJECTED XI · FROM YOUR SQUAD':'YOUR XI'}</span><div class="g8teamrating" style="--rating-color:${fit.length?X.ratingTone(profile.overall):'#c4d7e5'}"><strong>${fit.length?Math.round(profile.overall):'—'}</strong><span>Overall</span></div><b class="g8coverread">${cover}</b></div><div class="g8analysisgrid">${section('Batting',['powerplayBat','middleBat','finishing','battingResources'])}${section('Bowling',['newBall','middleBowl','death','bowlingResources'])}${section('Team balance',['keeping','fielding','roleFit','chemistry'])}</div></section>`;
+  const ranked=X.phases.map(([k,l])=>({k,l,v:Math.round(profile[k]||0)})).sort((a,b)=>a.v-b.v||a.l.localeCompare(b.l)),show=ranked.slice(0,3),rest=ranked.slice(3),lines=list=>list.map(x=>row(x.k,x.l)).join('');
+  return `<section class="g8teamread g8roleboard g8simpleanalysis"><div class="g8roleboardhead"><span class="g8eyebrow">${squad?'FROM THE SQUAD':'YOUR XI'}</span><div class="g8teamrating" style="--rating-color:${fit.length?X.ratingTone(profile.overall):'#c4d7e5'}"><strong>${fit.length?Math.round(profile.overall):'—'}</strong><span>Overall</span></div><b class="g8coverread">${cover}</b></div><div class="g8analysisgrid"><section class="g8analysissection"><h3>Where the side is short</h3><div class="g8analysistiles">${lines(show)}</div></section></div>${rest.length?X.disclosure('The rest of the reading',`<div class="g8analysistiles">${lines(rest)}</div>`):''}</section>`;
  };
  X.draftRead=()=>{
   const ps=roster(),fit=ps.filter(p=>injury(p)?.status!=='OUT'),n=ps.length,slots=Math.max(0,15-n),profile=X.squadProfile();
@@ -11739,6 +11739,7 @@ function validSave(save){
  };
  const X=window.GCC8;if(!X)return;const {G,R,esc,btn}=X,s=G.state,own=()=>s.userClub?.abbr,identify=()=>({seed:s.weatherSeed,club:own()}),journal=()=>E.clean(s.dynasty?.v8Stories,identify());
  X.selectionLine=()=>{try{const events=journal().events.filter(x=>x.year===s.year&&x.club===own()),e=events.at(-1);if(!e?.arc?.incumbent?.name||!e?.arc?.challenger?.name||events.filter(x=>x.arcId===e.arcId).length>=3)return '';return e.arc.incumbent.name+' or '+e.arc.challenger.name+'.';}catch(err){return ''}};
+ X.matchDeed=r=>{try{if(!r)return '';const e=journal().events.find(x=>x.year===s.year&&x.round===r.round&&x.club===own());if(!e?.arc)return '';const who=e.selection==='challenger'?e.arc.challenger:e.arc.incumbent;if(!who?.name)return '';const b=rows(r).find(x=>x.id===who.id);if(!b||b.dnb)return who.name+' did not bat.';const notOut=!b.dismissal||b.dismissal==='not out';return who.name+' made '+b.runs+(notOut?' not out':'')+' off '+b.balls+'.';}catch(err){return ''}};
  const players=()=>X.roster().map(p=>({id:p.id,name:p.name,bat:p.bat,band:R.battingRoleBand(p),keeper:R.isKeeper(p),form:p.form||0}));
  const book=r=>r?.scorecard?.innings?.find(i=>i.club.abbr===own()),rows=r=>(book(r)?.batting||[]).map(b=>({id:b.player.id,runs:b.runs,balls:b.balls,dismissal:b.dismissal,dnb:!!b.dnb}));
  X.storyPreview=()=>{
@@ -11891,8 +11892,8 @@ function validSave(save){
  };
  v.result=()=>{
   const r=ui.result,regular=s.results.includes(r),next=regular?G.nextUserFixture():null,opponent=next?(next.home.abbr===own()?next.away:next.home):null,back=btn(regular?(next?'Next match':'League wrap-up'):'Back to finals',regular?'matchday':'finalsReturn',[],'g8primary');
-  const nextAdvice=next?X.nextCommitment():'';
-  const continuation=`<section class="g8nextstep" aria-label="Continue your campaign"><div><span class="g8eyebrow">${regular?(next?'UP NEXT · ROUND '+(s.round+1):'LEAGUE COMPLETE'):'FINALS'}</span><h2>${next?`${esc(opponent.name)} · ${next.home.abbr===own()?'Home':'Away'}`:regular?'Fourteen matches played':'Return to the knockout bracket'}</h2>${nextAdvice?`<p class="gccuiOpenQuestion">${esc(nextAdvice)}</p>`:''}</div>${back}</section>`;
+  const nextAdvice=next?X.nextCommitment():'',deed=X.matchDeed?.(r)||'';
+  const continuation=`<section class="g8nextstep" aria-label="Continue your campaign"><div><span class="g8eyebrow">${regular?(next?'UP NEXT · ROUND '+(s.round+1):'LEAGUE COMPLETE'):'FINALS'}</span><h2>${next?`${esc(opponent.name)} · ${next.home.abbr===own()?'Home':'Away'}`:regular?'Fourteen matches played':'Return to the knockout bracket'}</h2>${deed?`<p class="gccuiDeed">${esc(deed)}</p>`:''}${nextAdvice?`<p class="gccuiOpenQuestion">${esc(nextAdvice)}</p>`:''}</div>${back}</section>`;
   return heading(`${s.year} · ${r.round?'ROUND '+r.round:'FINALS'}`,'Match result','')+resultCard(r)+X.matchWorm(r)+X.matchAwards(r)+continuation+`<div class="g8resulttools">${btn('Scorebook','resultScorecard',[],'g8ghost')}${r?.ladderAfter?`<span>Ladder position ${r.ladderAfter}</span>`:''}</div>`+X.storyResult(r);
  };
 
@@ -11993,7 +11994,7 @@ function validSave(save){
   const bat={powerplayBat:'powerplay',middleBat:'middle',finishing:'death'},bowl={newBall:'newBall',middleBowl:'middle',death:'death'};
   const label=ui.sort==='keeping'?'Keeping':X.phases.find(([k])=>k===ui.sort)?.[1]||'Ability';
   const value=ui.sort==='keeping'?(R.isKeeper(p)?p.keeping:null):bat[ui.sort]?R.batPhaseScore(p,bat[ui.sort]):bowl[ui.sort]?(R.bowlingWorkload(p)?R.bowlPhaseScore(p,bowl[ui.sort]):null):p.overall;
-  return `<div class="gccuiSortRead"><span>${esc(label)}</span>${value===null?'<strong>Not applicable</strong>':rate(Math.round(value))}</div>`;
+  return `<div class="gccuiSortRead"><span>${esc(label)}</span>${value===null?'<strong>—</strong>':rate(Math.round(value))}</div>`;
  };
  const card=(p,disabled,scoutOnly=false)=>{
   const attrs=R.isKeeper(p)?[['Batting',p.bat],['Keeping',p.keeping]]:p.role==='BOWL'?[['Bowling',p.bowl],['Accuracy',p.bowlControl],['Fielding',p.fielding]]:p.role==='AR'?[['Batting',p.bat],['Bowling',p.bowl],['Fielding',p.fielding]]:[['Batting',p.bat],['Power',p.power],['Fielding',p.fielding]];
@@ -14072,6 +14073,7 @@ function unusedDraftNeeds(root){
 #g8dialog#g8dialog#g8dialog .g8clubidentitytext{flex:1 0 100%!important;margin:0!important;font-size:14px!important;line-height:1.4!important}
 #g8app .gccuiResultTop{flex-wrap:wrap}
 #g8app .gccuiOpenQuestion{flex:1 0 100%;margin:8px 0 0;font-size:16px;line-height:24px;font-weight:600;color:var(--gcc-text,#eef5fa)}
+#g8app .gccuiDeed{margin:0 0 4px;font-size:16px;line-height:1.4;font-weight:600}
 #g8app .gccuiSelectionHeader>.gccuiOpenQuestion{display:block;grid-column:1/-1;margin:0}
 #g8app .g8managescoutcue{display:none!important}
 #g8app .g8roster li{align-items:center;padding:8px 0}
