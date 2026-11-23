@@ -56,6 +56,31 @@ jobs:
           fixtures.analysis=get('g8dialogContent').innerHTML;
           assert.equal([...fixtures.analysis.matchAll(/<meter /g)].length,12);
           for(const heading of ['Batting','Bowling','Balance']) assert.ok(fixtures.analysis.includes('<h3>'+heading+'</h3>'));
+          act('close');
+          while (h.G.state.pickIndex < 120) {
+            act('skipPick');
+            if (h.G.state.pickIndex < 120) act('draftPlayer', ui.pool()[0].id);
+          }
+          act('team');
+          fixtures.emptyXI=get('g8stage').innerHTML;
+          act('teamAnalysis');
+          fixtures.emptyXIAnalysis=get('g8dialogContent').innerHTML;
+          assert.match(fixtures.emptyXIAnalysis,/Select a player to start evaluating your XI/);
+          act('close');
+          const roster=ui.roster();
+          for (const player of roster.slice(0, 11)) act('select', player.id);
+          fixtures.xi=get('g8stage').innerHTML;
+          act('teamAnalysis');
+          fixtures.xiAnalysis=get('g8dialogContent').innerHTML;
+          assert.equal([...fixtures.xiAnalysis.matchAll(/<meter /g)].length,12);
+          act('close');
+          const first=h.G.state.battingOrder[0];
+          act('move',first,1);
+          assert.equal(h.G.state.battingOrder[1],first);
+          act('naturalOrder');
+          assert.equal(h.G.state.battingOrder.length,11);
+          act('clearXI');
+          assert.equal(h.G.state.xi.length,0);
           fs.writeFileSync('signing-fixtures.json',JSON.stringify(fixtures));
           assert.deepEqual(h.errors, []);
           console.log('Signing, neutral sealed draw, revealed club colours and draft actions passed');
@@ -72,7 +97,7 @@ jobs:
                   page = browser.new_page(viewport={'width': width, 'height': 750}, reduced_motion='reduce')
                   page.goto(Path('qa/candidates/v116-authenticity-candidate.html').resolve().as_uri())
                   for name, markup in fixtures.items():
-                      if name in ('analysis', 'emptyAnalysis'):
+                      if name in ('analysis', 'emptyAnalysis', 'xiAnalysis', 'emptyXIAnalysis'):
                           page.evaluate("""markup => {
                               const dialog = document.querySelector('#g8dialog');
                               dialog.querySelector('#g8dialogContent').innerHTML = markup;
@@ -81,10 +106,26 @@ jobs:
                           analysis = page.locator('.gccSquadAnalysis')
                           assert analysis.evaluate("el => getComputedStyle(el).color") == 'rgb(35, 52, 45)'
                           assert analysis.evaluate("el => el.scrollWidth <= el.clientWidth")
-                          assert analysis.locator('meter').count() == (12 if name == 'analysis' else 0)
+                          assert analysis.locator('meter').count() == (12 if name in ('analysis', 'xiAnalysis') else 0)
                           continue
                       page.evaluate("(markup) => document.querySelector('#g8stage').innerHTML = markup", markup)
-                      if name == 'empty':
+                      if name == 'xi':
+                      active = page.locator('.gccuiOrderTools')
+                      assert active.is_visible()
+                      assert active.locator('details').count() == 0
+                      natural = active.get_by_role('button', name='Natural order')
+                      clear = active.get_by_role('button', name='Clear XI')
+                      assert natural.is_enabled() and clear.is_enabled()
+                      assert active.bounding_box()['y'] >= page.locator('.gccuiOrderRow').last.bounding_box()['y']
+                      assert page.locator('.gccuiOrderRow').count() == 11
+                      first = page.locator('.gccuiOrderRow').first
+                      assert first.bounding_box()['height'] <= (108 if width == 320 else 72)
+                      assert first.locator('[data-action="move"]').last.bounding_box()['height'] >= 44
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                  if name == 'emptyXI':
+                      assert page.locator('.gccuiBenchRow').first.bounding_box()['height'] <= 72
+                      assert not page.locator('.gccuiOrderTools [data-action="clearXI"]').is_enabled()
+                  if name == 'empty':
                           quiet = page.locator('.gccQuietWire')
                           quiet.wait_for()
                           colors = quiet.evaluate("""el => [getComputedStyle(el).backgroundColor,
@@ -135,8 +176,8 @@ jobs:
           node qa/scratch_build_final.mjs
           node qa/signing-check.mjs qa/candidates/v116-authenticity-candidate.html
           python signing-check.py
-          cp qa/candidates/v116-authenticity-candidate.html PLAY_v117_signing_draft_review.html
+          cp qa/candidates/v116-authenticity-candidate.html PLAY_v117_selection_review.html
       - uses: actions/upload-artifact@v4
         with:
-          name: GCC-signing-draft-review
-          path: PLAY_v117_signing_draft_review.html
+          name: GCC-selection-review
+          path: PLAY_v117_selection_review.html
