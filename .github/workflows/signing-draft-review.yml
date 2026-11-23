@@ -73,17 +73,17 @@ jobs:
                   page.goto(Path('qa/candidates/v116-authenticity-candidate.html').resolve().as_uri())
                   for name, markup in fixtures.items():
                       if name in ('analysis', 'emptyAnalysis'):
-                      page.evaluate("""markup => {
-                          const dialog = document.querySelector('#g8dialog');
-                          dialog.querySelector('#g8dialogContent').innerHTML = markup;
-                          if (!dialog.open) dialog.showModal();
-                      }""", markup)
-                      analysis = page.locator('.gccSquadAnalysis')
-                      assert analysis.evaluate("el => getComputedStyle(el).color") == 'rgb(35, 52, 45)'
-                      assert analysis.evaluate("el => el.scrollWidth <= el.clientWidth")
-                      assert analysis.locator('meter').count() == (12 if name == 'analysis' else 0)
-                      continue
-                  page.evaluate("(markup) => document.querySelector('#g8stage').innerHTML = markup", markup)
+                          page.evaluate("""markup => {
+                              const dialog = document.querySelector('#g8dialog');
+                              dialog.querySelector('#g8dialogContent').innerHTML = markup;
+                              if (!dialog.open) dialog.showModal();
+                          }""", markup)
+                          analysis = page.locator('.gccSquadAnalysis')
+                          assert analysis.evaluate("el => getComputedStyle(el).color") == 'rgb(35, 52, 45)'
+                          assert analysis.evaluate("el => el.scrollWidth <= el.clientWidth")
+                          assert analysis.locator('meter').count() == (12 if name == 'analysis' else 0)
+                          continue
+                      page.evaluate("(markup) => document.querySelector('#g8stage').innerHTML = markup", markup)
                       if name == 'empty':
                           quiet = page.locator('.gccQuietWire')
                           quiet.wait_for()
