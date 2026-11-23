@@ -1,0 +1,175 @@
+name: GCC v117 native browser acceptance
+on:
+  push:
+    branches: [qa/v117-native-acceptance]
+permissions:
+  contents: read
+
+concurrency:
+  group: gcc-v117-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  captaincy-save-continue:
+    name: Captaincy, save, reload and Continue
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GCC8_TEST_BUILD: qa/candidates/v116-authenticity-candidate.html
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Rebuild and verify the generated candidate
+        run: |
+          mkdir -p qa/results
+          node qa/scratch_build_final.mjs
+          expected=$(tr -d '\r\n' < qa/candidates/CANDIDATE_SHA256.txt | tr '[:upper:]' '[:lower:]')
+          printf '%s  %s\n' "$expected" "$GCC8_TEST_BUILD" | sha256sum -c
+          printf 'Candidate SHA-256 `%s`\n' "$expected" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify two captaincy save and reload scenarios
+        run: python captaincy_layer_v116.py --html "$GCC8_TEST_BUILD" --no-hash-check --mode http --case-timeout 240 --out-dir qa/results/v117-native
+      - name: Adapt the two-tab harness to the generated v117 build
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('qa/native_two_tab_v116.py')
+          checksum = Path('qa/candidates/CANDIDATE_SHA256.txt').read_text().strip().lower()
+          source = p.read_text().replace('native.OFFICIAL_SHA256', repr(checksum))
+          marker = "    assert view(p)=='matchReveal', 'Match reveal absent'"
+          assert source.count(marker) == 1
+          source = source.replace(marker, "    if native.click_action(p, 'tossBat'):\n        p.wait_for_timeout(200)\n" + marker)
+          old = "        assert native.click_action(p,'matchday') or native.click_text(p,'Next match'), 'Next match absent'"
+          assert source.count(old) == 1
+          replacement = "        if native.click_action(p, 'nameSide'):\n            assert native.click_action(p, 'lodge'), 'Return to Matchday absent'\n        else:\n    " + old
+          source = source.replace(old, replacement)
+          p.write_text(source)
+          PY
+      - name: Verify two-tab stale-save protection and recovery
+        run: |
+          python qa/native_two_tab_v116.py \
+            --html "$GCC8_TEST_BUILD" \
+            --out qa/results/v117-native-two-tab.json
+      - name: Summarize two-tab acceptance
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r=json.loads(Path('qa/results/v117-native-two-tab.json').read_text())
+          assert r['status']=='PASS' and r['native_origin']
+          assert r['stale_save_rejected'] and r['indexeddb_preserved']
+          assert r['reloaded_latest'] and r['rounds']==[1,2]
+          line='PASS: native two-tab stale-save rejected, IndexedDB preserved, Continue restored latest Round 2'
+          print(line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              out.write('\n## GCC v117 two-tab acceptance\n\n'+line+'\n')
+          PY
+
+
+  checkpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GCC8_TEST_BUILD: qa/candidates/v116-authenticity-candidate.html
+      GCC8_TEST_REPORT_DIR: qa/results/v117-checkpoints
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Rebuild and generate disposable career checkpoints
+        run: |
+          mkdir -p qa/results
+          node qa/scratch_build_final.mjs
+          python - <<'PY'
+          from pathlib import Path
+          source = Path('qa/structural-risk/career-run.mjs').read_text()
+          marker = 'for(let year=2009;year<=lastYear;year++){'
+          assert source.count(marker) == 1
+          source = source.split(marker)[0]
+          source = source.replace("coverage.reloads.push({year:s.year,label,source:'validated backup snapshot'});", "coverage.reloads.push({year:s.year,label,source:'validated backup snapshot'}); if(label==='foundation-user-pick') fs.writeFileSync(reportDir+'/draft.json',raw);")
+          source += """fs.writeFileSync(reportDir+'/rollover.json',context.GCC8_ENGINE_READ.backupRaw());\n"""
+          source = source.replace('// Double submission must not consume another match.', """fs.writeFileSync(reportDir+'/xi.json',context.GCC8_ENGINE_READ.backupRaw());\n// Double submission must not consume another match.""")
+          final = "captureScorebook(s.finals.gf);doIt('review');"
+          assert source.count(final) == 1
+          source = source.replace(final, "captureScorebook(s.finals.gf);fs.writeFileSync(reportDir+'/grand-final.json',context.GCC8_ENGINE_READ.backupRaw());doIt('review');")
+          Path('qa/structural-risk/v117-checkpoint-fixture.mjs').write_text(source)
+          PY
+          node qa/structural-risk/v117-checkpoint-fixture.mjs
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Reload checkpoints through the native browser save path
+        run: |
+          python - <<'PY'
+          import importlib.util, os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+
+          def load(name, path):
+              spec = importlib.util.spec_from_file_location(name, path)
+              module = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(module)
+              return module
+
+          native = load('captaincy_layer_v116', 'captaincy_layer_v116.py')
+          two_tab = load('native_two_tab_v116', 'qa/native_two_tab_v116.py')
+          root = Path('qa/results/v117-checkpoints')
+          job = Path(os.environ['GCC8_TEST_BUILD']).read_bytes()
+          identity = """() => {
+              const s=GCC.state;
+              return {year:s.year,round:s.round,pick:s.pickIndex,club:s.userClub.abbr,
+                  roster:s.teams,xi:s.xi,order:s.battingOrder,
+                  years:Object.keys(s.dynasty.archivedYears),phase:s.dynasty.offseason?.phase,
+                  results:s.results,table:s.table,view:GCC8.ui.view};
+          }"""
+          with native.temporary_release_server(job) as url, sync_playwright() as pw:
+              browser = pw.chromium.launch()
+              for label, expected in [('draft','draft'),('xi','season'),('rollover','review'),('grand-final','finals')]:
+                  ctx = browser.new_context()
+                  page = ctx.new_page()
+                  errors = []
+                  page.on('pageerror', lambda error: errors.append(str(error)))
+                  # Seed only once; reload must recover the native checkpoint written in this test.
+                  page.goto(url)
+                  page.evaluate("(raw) => localStorage.setItem('gcc_dynasty_v8', raw)", (root / (label + '.json')).read_text())
+                  page.reload()
+                  page.get_by_role('button', name='Continue career').click()
+                  page.wait_for_function("(view) => GCC8.ui.view === view", arg=expected)
+                  if label == 'rollover':
+                      assert page.evaluate("GCC8.dispatch('offseason', [])")
+                      page.wait_for_function("() => GCC.state.year === 2009")
+                  if label == 'grand-final':
+                      for width in (1150, 390, 320):
+                          page.set_viewport_size({'width': width, 'height': 844})
+                          page.locator('#g8stage .gcc-worm').wait_for(state='visible')
+                          assert page.evaluate("""() => {
+                              const stage = document.querySelector('#g8stage');
+                              const [score, worm, awards] = ['.gccuiScoreTeams', '.gcc-worm', '.gcc-awards']
+                                  .map(selector => stage.querySelector(selector)?.getBoundingClientRect());
+                              const viewport = document.documentElement.clientWidth;
+                              return score && worm && awards && score.bottom <= worm.top && worm.bottom <= awards.top
+                                  && [score, worm, awards].every(rect => rect.left >= 0 && rect.right <= viewport)
+                                  && document.documentElement.scrollWidth <= viewport;
+                          }"""), f'Grand Final layout at {width}px'
+                      print('PASS Grand Final layout at 1150, 390 and 320 px', flush=True)
+                  before = page.evaluate(identity)
+                  assert page.evaluate("async () => await GCC8_ENGINE_READ.flushSave()")
+                  stored = page.evaluate("localStorage.getItem('gcc_dynasty_v8')")
+                  assert stored and two_tab.checkpoint(page) == stored
+                  page.reload()
+                  page.get_by_role('button', name='Continue career').click()
+                  page.wait_for_function("(view) => GCC8.ui.view === view", arg=before['view'])
+                  assert page.evaluate(identity) == before, label
+                  assert not errors, errors
+                  print('PASS', label, before['year'], before['round'], before['view'], flush=True)
+                  ctx.close()
+          PY
