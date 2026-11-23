@@ -14317,7 +14317,7 @@ function unusedDraftNeeds(root){
   #g8app#g8app#g8app .gccuiSelection.gccuiSwapping .gccuiOrderRow{grid-template-columns:20px minmax(0,1fr) 30px!important}
 }</style><style id="gcc-matchday-guide">
 /* Matchday guide and Match Preview share the same surface and disclosure. */
-:is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]){--guide-paper:#eee9ef;--guide-ink:#312739;--guide-rule:#b9aabd;--guide-turf:#45334d;--guide-weather:#f1e1d5;}
+:is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]){--guide-paper:var(--gcc-panel);--guide-ink:var(--gcc-text);--guide-rule:var(--gcc-line);--guide-turf:var(--gcc-raised);--guide-weather:var(--gcc-inset);}
 :is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) .g8disclosure{
   margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-top:var(--guide-divider-top,0)!important;border-bottom:var(--guide-divider-bottom,0)!important;border-radius:0!important;
 }
@@ -14333,19 +14333,18 @@ function unusedDraftNeeds(root){
   background:var(--guide-paper)!important;color:var(--guide-ink);border-color:var(--guide-rule)!important;
 }
 #g8app#g8app#g8app .gccuiMatchdayInfo>.gccuiPanelHead{
-  min-height:0;padding:8px 12px;gap:8px;background:var(--guide-turf)!important;border:0;color:var(--guide-paper);
+  min-height:0;padding:8px 12px;gap:8px;background:var(--guide-turf)!important;border:0;color:var(--guide-ink);
 }
-#g8app#g8app#g8app .gccuiMatchdayInfo>.gccuiPanelHead :is(h2,.g8button){color:var(--guide-paper)!important}
+#g8app#g8app#g8app .gccuiMatchdayInfo>.gccuiPanelHead :is(h2,.g8button){color:var(--guide-ink)!important}
 #g8app#g8app#g8app .gccuiMatchdayInfo>.gccuiPanelHead .g8button{background:transparent!important;min-height:44px;box-shadow:none!important}
 #g8app#g8app#g8app .gccuiMatchdayInfo>div{padding:0 12px}
 :is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) .g8conditioncards{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px}
 :is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) .g8conditionread{
-  margin:0!important;padding:8px;gap:5px;border-color:var(--guide-rule)!important;background:#e5dce8!important;color:var(--guide-ink);
+  margin:0!important;padding:8px;gap:5px;border-color:var(--guide-rule)!important;background:var(--guide-turf)!important;color:var(--guide-ink);
 }
 :is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) .g8conditionread>div:first-child{flex-direction:row;justify-content:space-between;flex-wrap:wrap;gap:4px;text-align:left}
 :is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) .g8conditionread :is(b,strong,.g8conditionends,.g8conditionends span){color:var(--guide-ink)!important}
 :is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) .g8conditionread strong{padding:0;border:0;background:transparent;font-size:.8rem}
-:is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) .g8conditiongauge>span{background:var(--guide-turf)!important}
 :is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) :is(.g8groundinterpretation,.g8weatherread,.g8rulenote){
   margin:6px 0 0!important;padding:8px!important;background:transparent!important;border:0!important;
 }
@@ -14355,8 +14354,8 @@ function unusedDraftNeeds(root){
 :is(#g8app#g8app#g8app .gccuiMatchdayInfo,#g8dialog#g8dialog#g8dialog[data-prompt="prepare"]) :is(.g8groundinterpretation,.g8weatherread,.g8rulenote) p{margin:3px 0 0!important}
 </style><style id="gcc-match-preview">
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"]{--gcc-dialog-body-bg:var(--guide-paper);--gcc-dialog-body-fg:var(--guide-ink);color:var(--guide-ink);background:var(--guide-paper)!important;border-color:var(--guide-rule)!important;padding:0!important}
-#g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8modalhead{padding:8px 12px!important;background:var(--guide-turf)!important;color:var(--guide-paper)!important}
-#g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8modalhead :is(h2,.g8eyebrow,.g8dialogclose){color:var(--guide-paper)!important}
+#g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8modalhead{padding:8px 12px!important;background:var(--guide-turf)!important;color:var(--guide-ink)!important}
+#g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8modalhead :is(h2,.g8eyebrow,.g8dialogclose){color:var(--guide-ink)!important}
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8modalbody{padding:10px 12px!important}
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8preflight{margin:0 0 6px!important}
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8previewround{color:var(--guide-ink)!important;margin:0 0 6px!important;padding:0!important;border:0!important}
@@ -14370,7 +14369,7 @@ function unusedDraftNeeds(root){
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8previewvenue :is(h3,p,span){color:var(--guide-ink)!important}
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8previewvenue h3{font-size:1rem!important}
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .g8previewvenue>span:last-child{background:transparent!important;border:0!important;padding:0!important}
-#g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .gccuiCaptaincyLayer{margin:8px 0 0!important;padding:8px!important;border:1px solid var(--guide-rule)!important;background:#e5dce8!important;color:var(--guide-ink)}
+#g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .gccuiCaptaincyLayer{margin:8px 0 0!important;padding:8px!important;border:1px solid var(--guide-rule)!important;background:var(--guide-turf)!important;color:var(--guide-ink)}
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .gccuiCaptaincyLayer header{margin:0 0 6px}
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .gccuiCaptaincyLayer h3{color:var(--guide-ink)!important;font-size:1rem!important;margin:0}
 #g8dialog#g8dialog#g8dialog[data-prompt="prepare"] .gccuiCaptaincyGrid{gap:6px}

@@ -108,7 +108,7 @@ Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–
 2. Review whether the occasional above-band all-out sample warrants further investigation before changing wicket calibration.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
-5. The hub and the XI are the visual standard. Other screens still use older sheets. Bring one screen toward them by deleting a line. Do not add `gcc-deslop-pass-6`.
+5. The hub and the XI are the visual standard. Matchday information and Match Preview now use that night panel: the lilac paper, turf header and weather fill are the shared night tokens, and the extra gauge-marker rule was deleted so the existing marker shows. Checked at 1,440 and 390 px, with no horizontal overflow. Other screens may still use older sheets. Do not add `gcc-deslop-pass-6`.
 6. The draft turn and responsive player detail and XI checks have been rerun. Broader visual spacing review of Outlook and Selection essentials remains open.
 
 ## First hour for the next person
