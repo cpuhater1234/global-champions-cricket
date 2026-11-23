@@ -2620,7 +2620,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app :is(.g8startingxi,.g8bench)>header h2,#g8dialog .g8modalhead h2{color:var(--gcc-text)!important}
 #g8app :is(.g8sheet,.g8draftaside,.g8relationship,.g8dressingroom) :is(small,dt,.g8fine,.g8eyebrow),#g8dialog :is(small,dt,.g8fine,.g8eyebrow){color:var(--gcc-muted)!important}
 #g8app :is(.g8draftaside,.g8relationship,.g8dressingroom) p,#g8app .g8sheet p:not(.g8sheet>p),#g8dialog p:not(.g8sheet>p){color:var(--gcc-muted)!important}
-#g8app .g8sheet>p,#g8dialog .g8sheet:not(.g8clubbrief>.g8sheet)>p{color:#1d2a22!important}
+#g8app .g8sheet>p,#g8dialog .g8sheet:not(.g8clubbrief>.g8sheet)>p{color:var(--gcc-text)!important}
 #g8app :is(.g8relationship,.g8dressingroom) :is(h2,h3,strong,b,dd),#g8dialog :is(h2,h3,dd){color:var(--gcc-text)!important}
 #g8app .g8button,#g8dialog .g8button,#g8app .g8utilitymenu summary{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important;border-radius:4px;box-shadow:none!important;font-weight:700}
 #g8app .g8button.g8primary,#g8dialog .g8button.g8primary{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--gcc-accent)!important}
@@ -14203,9 +14203,9 @@ function unusedDraftNeeds(root){
 #g8hud{background:#261f2a!important;border-bottom:1px solid #75647c!important}
 #g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result):not(.g8wirepanel):not(.g8seasonstars):not(.g8seasonread),
 #g8dialog#g8dialog#g8dialog .g8sheet{
-  background:var(--paper)!important;
-  color:var(--ink)!important;
-  border:1px solid #b9aabd!important;
+  background:var(--gcc-panel)!important;
+  color:var(--gcc-text)!important;
+  border:1px solid var(--gcc-line)!important;
   border-top:4px solid var(--accent,var(--clay))!important;
   border-radius:4px!important;
   box-shadow:0 2px 0 rgba(9,20,16,.55)!important;
@@ -14270,7 +14270,7 @@ function unusedDraftNeeds(root){
 #g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
 #g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
 #g8app#g8app#g8app .g8player h3{min-height:0!important}
-#g8app .g8sheet:not(.g8seasonstars):not(.g8seasonread) :is(.g8statrow,.g8statrow span,.g8statrow b){color:#312739}
+#g8app .g8sheet:not(.g8seasonstars):not(.g8seasonread) :is(.g8statrow,.g8statrow span,.g8statrow b){color:var(--gcc-text)}
 
 </style>
 <style id="gcc-squad-analysis">

@@ -488,9 +488,9 @@ if (!content.includes('id="gcc-surface"')) {
 #g8hud{background:#261f2a!important;border-bottom:1px solid #75647c!important}
 #g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result):not(.g8wirepanel):not(.g8seasonstars):not(.g8seasonread),
 #g8dialog#g8dialog#g8dialog .g8sheet{
-  background:var(--paper)!important;
-  color:var(--ink)!important;
-  border:1px solid #b9aabd!important;
+  background:var(--gcc-panel)!important;
+  color:var(--gcc-text)!important;
+  border:1px solid var(--gcc-line)!important;
   border-top:4px solid var(--accent,var(--clay))!important;
   border-radius:4px!important;
   box-shadow:0 2px 0 rgba(9,20,16,.55)!important;
@@ -555,7 +555,7 @@ if (!content.includes('id="gcc-surface"')) {
 #g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
 #g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
 #g8app#g8app#g8app .g8player h3{min-height:0!important}
-#g8app .g8sheet:not(.g8seasonstars):not(.g8seasonread) :is(.g8statrow,.g8statrow span,.g8statrow b){color:#312739}
+#g8app .g8sheet:not(.g8seasonstars):not(.g8seasonread) :is(.g8statrow,.g8statrow span,.g8statrow b){color:var(--gcc-text)}
 
 </style>
 </body></html>`);
@@ -879,7 +879,7 @@ patchOnce("remove unused draft pulse keyframes", "@keyframes vx-pulse{0%,100%{bo
 // Edit those rules. A later override cannot beat them without a new specificity war.
 patchOnce('paper sheet paragraphs',
   '#g8app :is(.g8sheet,.g8draftaside,.g8relationship,.g8dressingroom) :is(p,small,dt,.g8fine,.g8eyebrow),#g8dialog :is(p,small,dt,.g8fine,.g8eyebrow){color:var(--gcc-muted)!important}',
-  '#g8app :is(.g8sheet,.g8draftaside,.g8relationship,.g8dressingroom) :is(small,dt,.g8fine,.g8eyebrow),#g8dialog :is(small,dt,.g8fine,.g8eyebrow){color:var(--gcc-muted)!important}\n#g8app :is(.g8draftaside,.g8relationship,.g8dressingroom) p,#g8app .g8sheet p:not(.g8sheet>p),#g8dialog p:not(.g8sheet>p){color:var(--gcc-muted)!important}\n#g8app .g8sheet>p,#g8dialog .g8sheet:not(.g8clubbrief>.g8sheet)>p{color:#1d2a22!important}'
+  '#g8app :is(.g8sheet,.g8draftaside,.g8relationship,.g8dressingroom) :is(small,dt,.g8fine,.g8eyebrow),#g8dialog :is(small,dt,.g8fine,.g8eyebrow){color:var(--gcc-muted)!important}\n#g8app :is(.g8draftaside,.g8relationship,.g8dressingroom) p,#g8app .g8sheet p:not(.g8sheet>p),#g8dialog p:not(.g8sheet>p){color:var(--gcc-muted)!important}\n#g8app .g8sheet>p,#g8dialog .g8sheet:not(.g8clubbrief>.g8sheet)>p{color:var(--gcc-text)!important}'
 );
 patchOnce('paper sheet secondary buttons',
   `#g8app#g8app#g8app .g8button:not(.g8primary){
