@@ -105,7 +105,7 @@ Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–
 ## Still open
 
 1. The playable v117 file now matches the candidate. Stable release promotion remains a separate decision. The compact toss, preview, Matchday and aligned live scoreboard are now in this build. Chromium verified the layouts at 320, 390 and 1,150 px. The saved selection sentence and result line passed against a completed-career checkpoint.
-2. Review whether the occasional above-band all-out sample warrants further investigation before changing wicket calibration.
+2. Do not change wicket calibration. Five 300-match samples averaged 14.50% all-outs. The same fixed XIs ranged from 12.83% to 15.75% across match seeds, so one sample above 15% is ordinary variation. A late-innings 0.90 trial lowered the aggregate and still left individual seeds above 15%. The engine stays as it is.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
 5. The hub and the XI picker stay the visual standard. The shared paper-sheet rule now uses the night panel, so the club cards, draft-order cards, finals, archive, review, squad analysis, Matchday, Match Preview and the signing wire are no longer lilac. Every captured career screen and dialog was scanned for an opaque light panel; none remained, and sheet text stayed readable. Checked at 1,440 and 390 px. Do not add `gcc-deslop-pass-6`.
