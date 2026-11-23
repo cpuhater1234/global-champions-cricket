@@ -1,0 +1,32 @@
+name: GCC rendered acceptance
+on:
+  push:
+    branches: [qa/v117-rendered-acceptance]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          mkdir -p qa/results qa/acceptance
+          node qa/scratch_build_final.mjs
+          python - <<'PY'
+          from pathlib import Path
+          import base64, gzip, hashlib, re
+          html = Path('qa/candidates/v116-authenticity-candidate.html').read_text()
+          fixture = gzip.decompress(base64.b64decode(Path('qa/acceptance-fixture.b64').read_text())).decode()
+          data_urls = re.findall(r'data:[^"\\\s,]+;base64,[a-zA-Z0-9+/=]+', html)
+          assets = {hashlib.sha256(asset.encode()).hexdigest(): asset for asset in data_urls}
+          fixture=re.sub(r'GCC_ASSET_([a-f0-9]{64})', lambda m: assets[m[1]], fixture)
+          Path('qa/acceptance/v8_markup_snapshot.json').write_text(fixture)
+          PY
+          GCC_LAYOUT_FIXTURES=qa/acceptance/v8_markup_snapshot.json GCC_LAYOUT_BUILD=qa/candidates/v116-authenticity-candidate.html python qa/v117_candidate_acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-rendered-screens
+          path: qa/acceptance
