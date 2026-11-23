@@ -40,6 +40,17 @@ with sync_playwright() as p:
     assert page.locator('.gccuiLiveSide > div > strong').all_text_contents() == ['0/0', '287/2']
    if key == 'result-scorecard':
     assert page.locator('.gcc-scoreinnings header strong').all_text_contents() == ['0/0 (0.0 overs)', '287/2 (20.0 overs)']
+   for table in page.locator('.gcc-scoreinnings .g8table, .gcc-crease table').all():
+    if table.is_visible():
+     assert table.evaluate("""el => {
+        const header = [...(el.tHead?.rows[0]?.cells || [])];
+        const row = [...(el.tBodies[0]?.rows[0]?.cells || [])];
+        if (header.length !== row.length) return false;
+        return header.every((cell,i) => {
+         const a = cell.getBoundingClientRect(), b = row[i].getBoundingClientRect();
+         return Math.abs(a.left-b.left) <= 1 && Math.abs(a.right-b.right) <= 1;
+        });
+     }"""), (width,key,'score table columns')
    if fixture['dialog']:
     focus_in_dialog = "document.querySelector('#g8dialog').contains(document.activeElement)"
     assert page.evaluate(focus_in_dialog), (width, key, 'initial modal focus')
