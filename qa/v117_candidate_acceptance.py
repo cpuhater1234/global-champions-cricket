@@ -47,6 +47,14 @@ with sync_playwright() as p:
     if page.evaluate("document.activeElement === document.body"):
      page.keyboard.press('Tab')
     assert page.evaluate(focus_in_dialog), (width, key, 'modal focus')
+   if key == 'season-prepare':
+    body = page.locator('#g8dialog .g8modalbody')
+    assert body.evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(238, 233, 239)'
+    for summary in body.locator('.g8disclosure > summary').all():
+     assert summary.evaluate("el => getComputedStyle(el).color") == 'rgb(49, 39, 57)'
+   if key == 'review':
+    assert page.locator('.gccuiReview .g8contributors .g8eyebrow').first.evaluate(
+     "el => getComputedStyle(el).color") == 'rgb(116, 53, 30)'
    issues=page.evaluate('''()=>{const problems=[];const w=document.documentElement.clientWidth;if(document.documentElement.scrollWidth>w+1)problems.push('page scroll '+document.documentElement.scrollWidth);
       for(const el of document.querySelectorAll('#g8stage button,#g8dialog button,#g8hud button')) {
         const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;
