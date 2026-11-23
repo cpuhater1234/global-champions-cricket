@@ -8,11 +8,11 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 | --- | --- |
 | Branch | `qa/v117-rendered-acceptance` |
 | File | [PLAY_v117.html](PLAY_v117.html), identical to the candidate |
-| SHA-256 | `59EB467974DEE8B9706116AD733FABB448FAB54C40948A93F652BA3E81727D08` |
+| SHA-256 | `243C05DA2DC34EF41C35C7D9A0A8CA213177D348DE6FAD4155051F6ECFBE5E53` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-`PLAY_v117.html` and the candidate are the same file. SHA-256 `59EB467974DEE8B9706116AD733FABB448FAB54C40948A93F652BA3E81727D08`. A 19-season run on this SHA finished with 17,036 checks, 266 regular-season matches and `"errors": []`. v116 stays the stable release.
+`PLAY_v117.html` and the candidate are the same file. SHA-256 `243C05DA2DC34EF41C35C7D9A0A8CA213177D348DE6FAD4155051F6ECFBE5E53`. The menu is one list, the plus marker is a chevron, skill groups are rows on the dialog, and the innings-phase tiles use the night inset. v116 stays the stable release.
 
 ## What not to undo
 
@@ -101,7 +101,7 @@ Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–
 
 ## Still open
 
-1. `PLAY_v117.html` matches the candidate, SHA-256 `59EB467974DEE8B9706116AD733FABB448FAB54C40948A93F652BA3E81727D08`. v116 stays the stable release.
+1. `PLAY_v117.html` matches the candidate, SHA-256 `243C05DA2DC34EF41C35C7D9A0A8CA213177D348DE6FAD4155051F6ECFBE5E53`. v116 stays the stable release.
 2. Do not change wicket calibration. Five 300-match samples averaged 14.50% all-outs. The same fixed XIs ranged from 12.83% to 15.75% across match seeds, so one sample above 15% is ordinary variation. A late-innings 0.90 trial lowered the aggregate and still left individual seeds above 15%. The engine stays as it is.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
