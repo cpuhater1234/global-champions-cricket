@@ -186,6 +186,44 @@ jobs:
                           if name == 'liveOver':
                               assert live.locator('.g8overfeed').is_visible()
                               assert live.locator('.gcc-moment h2').inner_text().startswith('End of over')
+                              normal = live.locator('.gcc-currentover span:not(.gcc-four):not(.gcc-six):not(.gcc-wicket), .g8overdeliveries span:not(.g8ballwicket):not(.g8ballboundary)')
+                              assert normal.count() > 0
+                              chip = normal.first.evaluate("""el => {
+                                  const css = getComputedStyle(el);
+                                  return {height: css.height, background: css.backgroundColor, radius: css.borderRadius};
+                              }""")
+                              assert chip == {'height': '24px', 'background': 'rgb(52, 45, 57)', 'radius': '4px'}, chip
+                              bowler = live.locator('.gcc-bowler').evaluate("""el => {
+                                  const css = getComputedStyle(el);
+                                  return {background: css.backgroundColor, image: css.backgroundImage,
+                                      top: css.borderTopWidth, right: css.borderRightWidth,
+                                      bottom: css.borderBottomWidth, left: css.borderLeftWidth};
+                              }""")
+                              assert bowler == {'background': 'rgba(0, 0, 0, 0)', 'image': 'none',
+                                  'top': '1px', 'right': '0px', 'bottom': '0px', 'left': '0px'}, bowler
+                              history = live.locator('.gcc-history').evaluate("""el => {
+                                  const css = getComputedStyle(el);
+                                  return {background: css.backgroundColor, radius: css.borderRadius,
+                                      top: css.borderTopWidth, right: css.borderRightWidth,
+                                      bottom: css.borderBottomWidth, left: css.borderLeftWidth};
+                              }""")
+                              assert history['background'] == 'rgba(0, 0, 0, 0)', history
+                              assert history['radius'] == '0px', history
+                              assert history['top'] == '1px' and history['right'] == '0px' and history['bottom'] == '0px' and history['left'] == '0px', history
+                              row = live.locator('.g8overrow').first.evaluate("""el => {
+                                  const css = getComputedStyle(el);
+                                  return {background: css.backgroundColor, radius: css.borderRadius,
+                                      top: css.borderTopWidth, right: css.borderRightWidth,
+                                      bottom: css.borderBottomWidth, left: css.borderLeftWidth};
+                              }""")
+                              assert row['background'] == 'rgba(0, 0, 0, 0)', row
+                              assert row['radius'] == '0px', row
+                              assert row['top'] == '1px' and row['right'] == '0px' and row['bottom'] == '0px' and row['left'] == '0px', row
+                              if live.locator('.gcc-four, .g8ballboundary').count():
+                                  assert live.locator('.gcc-four, .g8ballboundary').first.evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(18, 104, 62)'
+                              if live.locator('.gcc-wicket, .g8ballwicket').count():
+                                  assert live.locator('.gcc-wicket, .g8ballwicket').first.evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(165, 37, 61)'
+                              page.screenshot(path=f'qa/results/completed-over-{width}.png', animations='disabled')
                           if name == 'liveChase':
                               assert live.locator('.gccuiLiveEquation').is_visible()
                       if name == 'matchday':
@@ -235,6 +273,10 @@ jobs:
                           })""")
                           assert len(borders) == 8 and all(value == borders[0] for value in borders), borders
                       if name == 'draft':
+                          card = page.locator('.gccuiPlayer').first
+                          assert card.evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(37, 33, 41)'
+                          assert card.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
+                          assert card.evaluate("el => getComputedStyle(el).borderLeftWidth") == '3px'
                           assert page.locator('.gccuiPlayer > footer [data-action="draftPlayer"]').first.evaluate(
                               "el => getComputedStyle(el).backgroundColor") == 'rgba(0, 0, 0, 0)'
                           grid = page.locator('.gccuiPlayers')
