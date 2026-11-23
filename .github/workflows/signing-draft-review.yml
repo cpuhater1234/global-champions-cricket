@@ -47,6 +47,15 @@ jobs:
           act('skipPick');
           assert.match(get('g8stage').innerHTML, /data-action="draftPlayer"/);
           fixtures.draft=get('g8stage').innerHTML;
+          act('draftDetail','analysis');
+          fixtures.emptyAnalysis=get('g8dialogContent').innerHTML;
+          assert.match(fixtures.emptyAnalysis,/Pick a player to start evaluating your squad/);
+          act('close');
+          act('draftPlayer', ui.pool()[0].id);
+          act('draftDetail','analysis');
+          fixtures.analysis=get('g8dialogContent').innerHTML;
+          assert.equal([...fixtures.analysis.matchAll(/<meter /g)].length,12);
+          for(const heading of ['Batting','Bowling','Balance']) assert.ok(fixtures.analysis.includes('<h3>'+heading+'</h3>'));
           fs.writeFileSync('signing-fixtures.json',JSON.stringify(fixtures));
           assert.deepEqual(h.errors, []);
           console.log('Signing, neutral sealed draw, revealed club colours and draft actions passed');
@@ -63,7 +72,18 @@ jobs:
                   page = browser.new_page(viewport={'width': width, 'height': 750}, reduced_motion='reduce')
                   page.goto(Path('qa/candidates/v116-authenticity-candidate.html').resolve().as_uri())
                   for name, markup in fixtures.items():
-                      page.evaluate("(markup) => document.querySelector('#g8stage').innerHTML = markup", markup)
+                      if name in ('analysis', 'emptyAnalysis'):
+                      page.evaluate("""markup => {
+                          const dialog = document.querySelector('#g8dialog');
+                          dialog.querySelector('#g8dialogContent').innerHTML = markup;
+                          if (!dialog.open) dialog.showModal();
+                      }""", markup)
+                      analysis = page.locator('.gccSquadAnalysis')
+                      assert analysis.evaluate("el => getComputedStyle(el).color") == 'rgb(35, 52, 45)'
+                      assert analysis.evaluate("el => el.scrollWidth <= el.clientWidth")
+                      assert analysis.locator('meter').count() == (12 if name == 'analysis' else 0)
+                      continue
+                  page.evaluate("(markup) => document.querySelector('#g8stage').innerHTML = markup", markup)
                       if name == 'empty':
                           quiet = page.locator('.gccQuietWire')
                           quiet.wait_for()
