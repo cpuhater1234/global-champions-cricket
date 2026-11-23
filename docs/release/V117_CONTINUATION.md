@@ -109,7 +109,7 @@ Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
 5. The hub and the XI picker stay the visual standard. The shared paper-sheet rule now uses the night panel, so the club cards, draft-order cards, finals, archive, review, squad analysis, Matchday, Match Preview and the signing wire are no longer lilac. Every captured career screen and dialog was scanned for an opaque light panel; none remained, and sheet text stayed readable. Checked at 1,440 and 390 px. Do not add `gcc-deslop-pass-6`.
-6. The draft turn and responsive player detail and XI checks have been rerun. Broader visual spacing review of Outlook and Selection essentials remains open.
+6. Outlook on the player card and Selection essentials on the XI were reviewed after the paper-sheet retirement. Both already use the night surface. The outlook line sits beside the ability bars with no overlap, and the selection notes are a normal disclosure. No spacing rule was added. The XI rows were not changed.
 
 ## First hour for the next person
 
