@@ -1,0 +1,103 @@
+name: GCC signing and draft review
+on:
+  push:
+    branches: [qa/signing-wire-and-draw]
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          cat > qa/signing-check.mjs <<'GCC_EOF'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import { loadGame } from './offline_game_host.mjs';
+          const h = loadGame(process.argv[2], 101);
+          const {context: {GCC8: ui}, get} = h;
+          const act = (name, ...args) => assert.ok(ui.dispatch(name,args), name);
+          act('play');
+          act('world');
+          for (let i=0;i<8;i++) act('revealClub');
+          if (ui.ui.view==='leagueDraw') act('clubs');
+          act('club',0);
+          act('confirmClub');
+          const fixtures={empty:get('g8stage').innerHTML};
+          act('signingRun');
+          for(let i=0;i<12;i++) h.advance(250);
+          assert.ok(get('g8stage').innerHTML.includes('g8wire'));
+          act('signingRun');
+          fixtures.live=get('g8stage').innerHTML;
+          act('signingSkip');
+          act('draftDraw');
+          const cards = () => Array.from(get('g8stage').innerHTML.matchAll(/<article[^>]*class="g8club g8ordercard[^>]*>[\s\S]*?<\/article>/g), m=>m[0]);
+          fixtures.sealed=get('g8stage').innerHTML;
+          const sealed = cards();
+          assert.equal(sealed.length,8);
+          for(const card of sealed) {
+            assert.match(card, /g8orderhidden/);
+            assert.doesNotMatch(card, /--accent|--order-ink|g8badge|g8ordermine|<h3>/);
+          }
+          act('revealAll');
+          assert.equal(cards().filter(card=>/--accent.*g8badge/.test(card)).length,8);
+          act('beginDraft');
+          act('skipPick');
+          assert.match(get('g8stage').innerHTML, /data-action="draftPlayer"/);
+          fixtures.draft=get('g8stage').innerHTML;
+          fs.writeFileSync('signing-fixtures.json',JSON.stringify(fixtures));
+          assert.deepEqual(h.errors, []);
+          console.log('Signing, neutral sealed draw, revealed club colours and draft actions passed');
+          GCC_EOF
+          cat > signing-check.py <<'GCC_EOF'
+          import json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          
+          fixtures = json.loads(Path('signing-fixtures.json').read_text())
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(args=['--disable-features=OverlayScrollbar'])
+              for width in (320, 390, 1440):
+                  page = browser.new_page(viewport={'width': width, 'height': 750}, reduced_motion='reduce')
+                  page.goto(Path('qa/candidates/v116-authenticity-candidate.html').resolve().as_uri())
+                  for name, markup in fixtures.items():
+                      page.evaluate("(markup) => document.querySelector('#g8stage').innerHTML = markup", markup)
+                      if name == 'empty':
+                          quiet = page.locator('.gccQuietWire')
+                          quiet.wait_for()
+                          colors = quiet.evaluate("""el => [getComputedStyle(el).backgroundColor,
+                            ...[...el.querySelectorAll('strong,span,em')].map(e => getComputedStyle(e).color)]""")
+                          assert colors == ['rgb(245, 241, 231)', 'rgb(35, 52, 45)', 'rgb(53, 73, 62)', 'rgb(35, 52, 45)'], colors
+                      if name == 'live':
+                          gap = page.locator('.g8wire').evaluate("""el => el.getBoundingClientRect().left +
+                            el.clientLeft + el.clientWidth - el.querySelector('.g8wireline').getBoundingClientRect().right""")
+                          assert gap >= 14, (width, gap)
+                      if name == 'sealed':
+                          borders = page.locator('.g8orderhidden').evaluate_all("""els => els.map(el => {
+                            const css = getComputedStyle(el);
+                            return [css.borderTopColor, getComputedStyle(el, '::before').backgroundColor];
+                          })""")
+                          assert len(borders) == 8 and all(value == borders[0] for value in borders), borders
+                      if name == 'draft':
+                          assert page.locator('.gccuiPlayer > footer [data-action="draftPlayer"]').first.evaluate(
+                              "el => getComputedStyle(el).backgroundColor") == 'rgba(0, 0, 0, 0)'
+                          grid = page.locator('.gccuiPlayers')
+                          columns = grid.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length")
+                          assert columns == (2 if width == 1440 else 1), (width, columns)
+                          head = page.locator('.gccuiClubHead')
+                          assert head.evaluate("el => el.offsetWidth === el.parentElement.clientWidth")
+                          assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                  print(f'Signing wire, draft draw and squad layout passed at {width}px')
+                  page.close()
+          GCC_EOF
+          mkdir -p qa/results
+          node qa/scratch_build_final.mjs
+          node qa/signing-check.mjs qa/candidates/v116-authenticity-candidate.html
+          python signing-check.py
+          cp qa/candidates/v116-authenticity-candidate.html PLAY_v117_signing_draft_review.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-signing-draft-review
+          path: PLAY_v117_signing_draft_review.html
