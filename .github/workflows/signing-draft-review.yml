@@ -78,6 +78,8 @@ jobs:
           const lineup=h.G.bestXI(roster);
           for (const player of lineup) act('select', player.id);
           fixtures.xi=get('g8stage').innerHTML;
+          fs.mkdirSync('qa/results/v117-checkpoints', {recursive:true});
+          fs.writeFileSync('qa/results/v117-checkpoints/xi.json',h.context.GCC8_ENGINE_READ.backupRaw());
           act('teamAnalysis');
           fixtures.xiAnalysis=get('g8dialogContent').innerHTML;
           assert.equal([...fixtures.xiAnalysis.matchAll(/<meter /g)].length,12);
@@ -224,6 +226,7 @@ jobs:
           node qa/scratch_build_final.mjs
           node qa/signing-check.mjs qa/candidates/v116-authenticity-candidate.html
           python signing-check.py
+          python qa/v117_home_contrast.py
           cp qa/candidates/v116-authenticity-candidate.html PLAY_v117_selection_review.html
       - uses: actions/upload-artifact@v4
         with:
