@@ -91,6 +91,13 @@ jobs:
                             ...[...el.querySelectorAll('strong,span,em')].map(e => getComputedStyle(e).color)]""")
                           assert colors == ['rgb(245, 241, 231)', 'rgb(35, 52, 45)', 'rgb(53, 73, 62)', 'rgb(35, 52, 45)'], colors
                       if name == 'live':
+                          page.locator('.g8wire').evaluate("""el => {
+                              const template = el.querySelector('.g8wireline');
+                              for (let i = 0; i < 24; i++) el.append(template.cloneNode(true));
+                          }""")
+                          assert page.locator('.g8wire').evaluate("el => el.scrollHeight > el.clientHeight")
+                          page.locator('.g8wire').evaluate("el => { el.scrollTop = el.scrollHeight; }")
+                          assert page.locator('.g8wire').evaluate("el => el.scrollTop > 0")
                           gap = page.locator('.g8wire').evaluate("""el => el.getBoundingClientRect().left +
                             el.clientLeft + el.clientWidth - el.querySelector('.g8wireline').getBoundingClientRect().right""")
                           assert gap >= 14, (width, gap)
@@ -108,6 +115,18 @@ jobs:
                           assert columns == (2 if width == 1440 else 1), (width, columns)
                           head = page.locator('.gccuiClubHead')
                           assert head.evaluate("el => el.offsetWidth === el.parentElement.clientWidth")
+                          if width == 1440:
+                              assert head.is_visible()
+                              squad = page.locator('.gccuiCompanionBody')
+                              squad.evaluate("""el => {
+                                  const template = el.firstElementChild;
+                                  for (let i = 0; i < 16; i++) el.append(template.cloneNode(true));
+                              }""")
+                              assert squad.evaluate("el => el.scrollHeight > el.clientHeight")
+                              before = head.bounding_box()
+                              squad.evaluate("el => { el.scrollTop = el.scrollHeight; }")
+                              assert squad.evaluate("el => el.scrollTop > 0")
+                              assert head.bounding_box() == before
                           assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                   print(f'Signing wire, draft draw and squad layout passed at {width}px')
                   page.close()
