@@ -1,0 +1,27 @@
+name: GCC candidate acceptance
+on:
+  push:
+    branches: [qa/signing-wire-and-draw]
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          mkdir -p qa/results
+          node qa/scratch_build_final.mjs
+          GCC8_TEST_LAYOUT=1 GCC8_TEST_REPORT_DIR=qa/acceptance GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html node qa/structural-risk/career-run.mjs
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          GCC_LAYOUT_FIXTURES=qa/acceptance/v8_markup_snapshot.json GCC_LAYOUT_BUILD=qa/candidates/v116-authenticity-candidate.html python qa/v117_candidate_acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-acceptance-evidence
+          path: |
+            qa/acceptance/v8_game_results.json
+            qa/acceptance/layout-findings.json
+            qa/acceptance/screens
