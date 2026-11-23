@@ -6,16 +6,13 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 
 | | |
 | --- | --- |
-| Branch | `v117`, continuation build |
-| File | [qa/candidates/v116-authenticity-candidate.html](https://github.com/cpuhater1234/global-champions-cricket/blob/v117/qa/candidates/v116-authenticity-candidate.html) |
-| Raw | https://raw.githubusercontent.com/cpuhater1234/global-champions-cricket/v117/qa/candidates/v116-authenticity-candidate.html |
-| SHA-256 | `4E20B8B61262BCEB4420AA73C7D90A248651AF47C48D2F1ABD8353C74E8B3F95` |
+| Branch | `qa/v117-rendered-acceptance` |
+| File | [PLAY_v117.html](PLAY_v117.html), identical to the candidate |
+| SHA-256 | `59EB467974DEE8B9706116AD733FABB448FAB54C40948A93F652BA3E81727D08` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-`PLAY_v117.html` and the candidate now contain the same verified build. Paper sheets no longer inherit the dark-ui muted paragraph or the glass secondary button: those two rules were edited, not overridden. A 19-season run on this SHA finished with 17,036 checks, 266 regular-season matches and `"errors": []`. Chromium checked contrast, live keyboard through the primary actions, and empty player-record and development states at 320, 390 and 1,440 px. [Readability evidence](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45032361081). The builder reproduces the pinned HTML and retains the live selection sentence. [Verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45021960556) covered a career through 2010, a pending toss reload and post-match career recovery in Chromium.
-
-v116 stays the stable release. This candidate is not a promotion.
+`PLAY_v117.html` and the candidate are the same file. SHA-256 `59EB467974DEE8B9706116AD733FABB448FAB54C40948A93F652BA3E81727D08`. A 19-season run on this SHA finished with 17,036 checks, 266 regular-season matches and `"errors": []`. v116 stays the stable release.
 
 ## What not to undo
 
@@ -104,7 +101,7 @@ Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–
 
 ## Still open
 
-1. The playable v117 file now matches the candidate. Stable release promotion remains a separate decision. The compact toss, preview, Matchday and aligned live scoreboard are now in this build. Chromium verified the layouts at 320, 390 and 1,150 px. The saved selection sentence and result line passed against a completed-career checkpoint.
+1. `PLAY_v117.html` matches the candidate, SHA-256 `59EB467974DEE8B9706116AD733FABB448FAB54C40948A93F652BA3E81727D08`. v116 stays the stable release.
 2. Do not change wicket calibration. Five 300-match samples averaged 14.50% all-outs. The same fixed XIs ranged from 12.83% to 15.75% across match seeds, so one sample above 15% is ordinary variation. A late-innings 0.90 trial lowered the aggregate and still left individual seeds above 15%. The engine stays as it is.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
