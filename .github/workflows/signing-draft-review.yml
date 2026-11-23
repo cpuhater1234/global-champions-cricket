@@ -1,7 +1,7 @@
 name: GCC signing and draft review
 on:
   push:
-    branches: [qa/signing-wire-and-draw]
+    branches: [qa/v117-rendered-acceptance]
 jobs:
   review:
     runs-on: ubuntu-latest
@@ -286,8 +286,9 @@ jobs:
                       worker.join()
           GCC_EOF
           python qa/v117_home_contrast.py
-          cp qa/candidates/v116-authenticity-candidate.html PLAY_v117_live_review.html
+          PYTHONPATH=. python qa/v117_dialog_contrast.py
+          cp qa/candidates/v116-authenticity-candidate.html PLAY_GCC.html
       - uses: actions/upload-artifact@v4
         with:
-          name: GCC-live-review
-          path: PLAY_v117_live_review.html
+          name: GCC-dialog-review
+          path: PLAY_GCC.html
