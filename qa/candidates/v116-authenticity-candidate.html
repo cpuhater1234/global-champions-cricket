@@ -14201,7 +14201,7 @@ function unusedDraftNeeds(root){
     #17141a!important;
 }
 #g8hud{background:#261f2a!important;border-bottom:1px solid #75647c!important}
-#g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result):not(.g8wirepanel),
+#g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result):not(.g8wirepanel):not(.g8seasonstars):not(.g8seasonread),
 #g8dialog#g8dialog#g8dialog .g8sheet{
   background:var(--paper)!important;
   color:var(--ink)!important;
@@ -14270,7 +14270,7 @@ function unusedDraftNeeds(root){
 #g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
 #g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
 #g8app#g8app#g8app .g8player h3{min-height:0!important}
-#g8app .g8sheet :is(.g8statrow,.g8statrow span,.g8statrow b){color:#312739}
+#g8app .g8sheet:not(.g8seasonstars):not(.g8seasonread) :is(.g8statrow,.g8statrow span,.g8statrow b){color:#312739}
 
 </style>
 <style id="gcc-squad-analysis">
@@ -14416,4 +14416,4 @@ function unusedDraftNeeds(root){
 #g8app .gcc-broadcast .g8overrow{padding:6px 0!important;margin:0!important;border:0!important;border-top:1px solid var(--gcc-line)!important;border-radius:0;background:transparent!important}
 #g8app .gcc-broadcast .g8overrow header{padding:0;gap:4px 8px}
 #g8app .gcc-broadcast .g8overdeliveries{margin:4px 0 0;gap:4px}
-</style><style id="gcc-review-contrast">#g8app#g8app#g8app .gccuiReview .g8sheet>.g8eyebrow,#g8app#g8app#g8app .gccuiReview .g8contributors .g8eyebrow{color:#74351e!important}</style></body></html>
+</style><style id="gcc-review-contrast">#g8app#g8app#g8app .gccuiReview .g8sheet:not(.g8seasonstars):not(.g8seasonread)>.g8eyebrow,#g8app#g8app#g8app .gccuiReview .g8sheet:not(.g8seasonstars) .g8contributors .g8eyebrow{color:#74351e!important}#g8app#g8app#g8app .g8seasonstars .g8eyebrow,#g8app#g8app#g8app .g8seasonread .g8eyebrow{color:var(--gcc-muted)!important}</style></body></html>
