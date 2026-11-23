@@ -13931,11 +13931,11 @@ p,li{text-wrap:pretty}
 <style id="gcc-v116-perfection-pass">
 /* v116 perfection pass — preserve-mode, visual/interaction only. */
 /* Recruitment: make the empty wire feel intentional and keep its geometry stable. */
-#g8app#g8app#g8app .gccQuietWire{display:grid;place-items:center;min-height:210px!important;padding:1.4rem!important;text-align:center;border:1px solid var(--gcc-line)!important;border-radius:8px;background:#eee9ef!important}
+#g8app#g8app#g8app .gccQuietWire{display:grid;place-items:center;min-height:210px!important;padding:1.4rem!important;text-align:center;border:1px solid var(--gcc-line)!important;border-radius:8px;background:var(--gcc-inset)!important}
 #g8app#g8app#g8app .gccQuietWire>div{max-width:34ch}
-#g8app#g8app#g8app .gccQuietWire strong{display:block;font-family:var(--vx-display)!important;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;color:#312739}
-#g8app#g8app#g8app .gccQuietWire span{display:block;margin-top:.45rem;color:#4d3d54;font-size:.9rem;line-height:1.5}
-#g8app#g8app#g8app .gccQuietWire em{display:inline-block;margin-top:.9rem;padding:.35rem .6rem;border:1px solid #667a6d;border-radius:999px;color:#312739;font-size:.72rem;font-style:normal;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+#g8app#g8app#g8app .gccQuietWire strong{display:block;font-family:var(--vx-display)!important;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gcc-text)}
+#g8app#g8app#g8app .gccQuietWire span{display:block;margin-top:.45rem;color:var(--gcc-muted);font-size:.9rem;line-height:1.5}
+#g8app#g8app#g8app .gccQuietWire em{display:inline-block;margin-top:.9rem;padding:.35rem .6rem;border:1px solid var(--gcc-line);border-radius:999px;color:var(--gcc-text);font-size:.72rem;font-style:normal;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 /* Draft: make the two-step Scout -> Pick model visually unmistakable. */
 #g8app#g8app#g8app .gccuiPlayer{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 #g8app#g8app#g8app .gccuiPlayer:hover{transform:translateY(-2px);border-color:#7fe0ee!important;box-shadow:0 10px 24px -18px #7fe0ee,0 0 0 1px rgba(127,224,238,.25)}
@@ -14201,7 +14201,7 @@ function unusedDraftNeeds(root){
     #17141a!important;
 }
 #g8hud{background:#261f2a!important;border-bottom:1px solid #75647c!important}
-#g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result),
+#g8app#g8app#g8app :is(.g8sheet,.g8club,.g8result):not(.g8wirepanel),
 #g8dialog#g8dialog#g8dialog .g8sheet{
   background:var(--paper)!important;
   color:var(--ink)!important;
