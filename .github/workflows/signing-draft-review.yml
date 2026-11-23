@@ -226,6 +226,29 @@ jobs:
           node qa/scratch_build_final.mjs
           node qa/signing-check.mjs qa/candidates/v116-authenticity-candidate.html
           python signing-check.py
+          cat > qa/captaincy_layer_v116.py <<'GCC_EOF'
+          from contextlib import contextmanager
+          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+          from threading import Thread
+          
+          @contextmanager
+          def temporary_release_server(build):
+              class Handler(BaseHTTPRequestHandler):
+                  def do_GET(self):
+                      self.send_response(200)
+                      self.send_header('Content-Type', 'text/html; charset=utf-8')
+                      self.send_header('Content-Length', str(len(build)))
+                      self.end_headers()
+                      self.wfile.write(build)
+              with ThreadingHTTPServer(('127.0.0.1',0), Handler) as http:
+                  worker = Thread(target=http.serve_forever, daemon=True)
+                  worker.start()
+                  try:
+                      yield f'http://127.0.0.1:{http.server_port}/'
+                  finally:
+                      http.shutdown()
+                      worker.join()
+          GCC_EOF
           python qa/v117_home_contrast.py
           cp qa/candidates/v116-authenticity-candidate.html PLAY_v117_selection_review.html
       - uses: actions/upload-artifact@v4
