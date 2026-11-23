@@ -99,6 +99,22 @@ jobs:
           act('playMatch',1);
           if (h.G.state.pendingToss?.winner === h.G.state.userClub?.abbr) act('tossBat');
           assert.equal(h.G.state.round,1);
+          act('startPlayback');
+          const frames=ui.deliveryFrames(ui.ui.result);
+          const scenarios = [
+            ['liveFirst', 0],
+            ['liveOver', frames.findIndex(f => f.type === 'overEnd' && f.logIndex >= 11) + 1],
+            ['liveChase', frames.findIndex(f => f.innings === 1 && f.event) + 1],
+          ];
+          for(const [key,count] of scenarios) {
+            if(key !== 'liveFirst') assert.ok(count > 0, key);
+            ui.ui.match.count=count;
+            fixtures[key]=ui.ballReveal();
+            assert.match(fixtures[key], /gcc-broadcast/);
+          }
+          act('matchRun');
+          act('matchSpeed');
+          act('matchSkip');
           fs.writeFileSync('signing-fixtures.json',JSON.stringify(fixtures));
           assert.deepEqual(h.errors, []);
           console.log('Signing, neutral sealed draw, revealed club colours and draft actions passed');
@@ -152,6 +168,26 @@ jobs:
                           page.locator('#g8dialog').evaluate('dialog => dialog.close()')
                           continue
                       page.evaluate("(markup) => document.querySelector('#g8stage').innerHTML = markup", markup)
+                      if name in ('liveFirst', 'liveOver', 'liveChase'):
+                          live = page.locator('.gcc-broadcast')
+                          assert live.is_visible()
+                          assert live.locator('.gcc-sr').evaluate("el => el.getBoundingClientRect().width <= 1")
+                          for selector in ('.gccuiLiveSide','.gccuiLiveScoreboard','.gcc-moment','.gcc-crease','.gcc-currentover'):
+                              for element in live.locator(selector).all():
+                                  assert element.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), (width,name,selector)
+                          controls = live.locator('.g8playbackcontrols button')
+                          assert controls.count() == 3
+                          assert all(button.bounding_box()['height'] >= 44 for button in controls.all())
+                          assert live.locator('.gcc-moment').bounding_box()['height'] < 100
+                          assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                          if name == 'liveFirst':
+                              assert live.locator('.gccuiWaitingScore').count() == 1
+                              assert live.locator('.gccuiLiveEquation').count() == 0
+                          if name == 'liveOver':
+                              assert live.locator('.g8overfeed').is_visible()
+                              assert live.locator('.gcc-moment h2').inner_text().startswith('End of over')
+                          if name == 'liveChase':
+                              assert live.locator('.gccuiLiveEquation').is_visible()
                       if name == 'matchday':
                           guide = page.locator('.gccuiMatchdayInfo')
                           assert guide.evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(238, 233, 239)'
@@ -250,8 +286,8 @@ jobs:
                       worker.join()
           GCC_EOF
           python qa/v117_home_contrast.py
-          cp qa/candidates/v116-authenticity-candidate.html PLAY_v117_selection_review.html
+          cp qa/candidates/v116-authenticity-candidate.html PLAY_v117_live_review.html
       - uses: actions/upload-artifact@v4
         with:
-          name: GCC-selection-review
-          path: PLAY_v117_selection_review.html
+          name: GCC-live-review
+          path: PLAY_v117_live_review.html
