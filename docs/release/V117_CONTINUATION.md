@@ -108,7 +108,7 @@ Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–
 2. Review whether the occasional above-band all-out sample warrants further investigation before changing wicket calibration.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
-5. The hub and the XI are the visual standard. Matchday information and Match Preview use the night panel. League signings no longer paints the signing wire as paper: the panel is outside the paper-sheet rule, and the quiet wire uses the night inset. Checked at 1,440 and 390 px, with no horizontal overflow. Other screens may still use older sheets. Do not add `gcc-deslop-pass-6`.
+5. The hub and the XI picker stay the visual standard. Squad analysis, Matchday information, Match Preview and the signing wire now use the night panel instead of the lilac sheet. The XI rows were not changed. Checked at 1,440 and 390 px. Other paper sheets may remain. Do not add `gcc-deslop-pass-6`.
 6. The draft turn and responsive player detail and XI checks have been rerun. Broader visual spacing review of Outlook and Selection essentials remains open.
 
 ## First hour for the next person
