@@ -1013,6 +1013,48 @@ patchOnce("heading wrap", ".g8heading h1{overflow-wrap:anywhere}", ".g8heading h
 patchOnce("menu not a glass button", "#g8app#g8app#g8app .g8button{\n  font-family:var(--vx-display)!important;", "#g8app#g8app#g8app .g8button:not(#g8hud .g8utilitymenu .g8button){\n  font-family:var(--vx-display)!important;");
 patchOnce("menu not a glass fill", "#g8app#g8app#g8app .g8button:not(.g8primary){\n  background:rgba(255,255,255,.045)!important;color:var(--gcc-text)!important}", "#g8app#g8app#g8app .g8button:not(.g8primary):not(#g8hud .g8utilitymenu .g8button){\n  background:rgba(255,255,255,.045)!important;color:var(--gcc-text)!important}");
 patchOnce("menu not a glass hover", "#g8app#g8app#g8app .g8button:not(.g8primary):hover:enabled{\n  background:rgba(255,255,255,.09)!important;border-color:var(--vx-glow)!important;transform:translateY(-2px)}", "#g8app#g8app#g8app .g8button:not(.g8primary):not(#g8hud .g8utilitymenu .g8button):hover:enabled{\n  background:rgba(255,255,255,.09)!important;border-color:var(--vx-glow)!important;transform:translateY(-2px)}");
+
+// Reproduce the reviewed download before applying any new layout work.
+const finalReviewBase = '243c05da2dc34ef41c35c7d9a0a8ca213177d348de6fad4155051f6ecfbe5e53';
+const finalReviewHash = 'c10b201eebc7765a4852ff62f98f6d70c061c63b2d4ea2734a1cd4242f79441c';
+const contentHash = value => crypto.createHash('sha256').update(value).digest('hex');
+if (contentHash(content) !== finalReviewBase) {
+  throw new Error('Final Review reconciliation base changed. Reconcile the reviewed download again.');
+}
+const finalReviewEdits = JSON.parse(fs.readFileSync(path.join(__dirname, 'final-review-edits.json'), 'utf8'));
+const reviewedParts = [];
+let sourceOffset = 0;
+for (const [offset, length, replacement] of finalReviewEdits) {
+  if (offset < sourceOffset || offset + length > content.length) {
+    throw new Error('Invalid Final Review reconciliation offsets.');
+  }
+  reviewedParts.push(content.slice(sourceOffset, offset), replacement);
+  sourceOffset = offset + length;
+}
+reviewedParts.push(content.slice(sourceOffset));
+content = reviewedParts.join('');
+if (contentHash(content) !== finalReviewHash) {
+  throw new Error('Rebuilt Final Review does not match the reviewed download.');
+}
+console.log('Reproduced Final Review SHA-256 ' + finalReviewHash);
+
+// Scoped layout ideas from the v115 review, adapted to the v117 surfaces.
+patchOnce('signing day width', '#g8app#g8app#g8app .g8days{gap:.4rem;margin:0 0 1rem}',
+  '#g8app#g8app#g8app .g8days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin:0 0 1rem}\n' +
+  '#g8app#g8app#g8app .g8days>span{min-width:0;padding-inline:.2rem}');
+const layout = `
+@media(max-width:520px){
+  #g8app .gccuiCareer .gccuiOffseasonActions .g8actions{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(min-width:561px) and (max-width:1099px){
+  #g8app#g8app#g8app .g8hero .gccBrandTitle{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+  #g8app#g8app#g8app .g8hero .gccBrandTitle>.gccBrandStart{width:84px!important}
+  #g8app#g8app#g8app .g8hero .gccBrandWordmark{white-space:normal!important;text-align:center!important}
+  #g8app#g8app#g8app .g8hero .gccBrandWordmark *{text-align:center!important}
+}`;
+patchOnce('home and offseason breakpoints', '</body></html>',
+  '<style id="gcc-reviewed-breakpoints">' + layout + '</style></body></html>');
+
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
