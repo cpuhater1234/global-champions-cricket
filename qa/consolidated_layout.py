@@ -4,6 +4,19 @@ from playwright.sync_api import sync_playwright
 
 fixtures = json.loads(Path('qa/consolidated-checks/v8_markup_snapshot.json').read_text())
 build = Path('qa/candidates/v116-authenticity-candidate.html').resolve().as_uri()
+contrast = r"""el => {
+    const rgb = css => css.match(/[\d.]+/g).map(Number);
+    const chain = [];
+    for (let node = el; node; node = node.parentElement) chain.unshift(node);
+    const blend = (fg, bg) => bg.map((v, i) => fg[i]*(fg[3]??1)+v*(1-(fg[3]??1)));
+    const bg = chain.reduce((c, node) => blend(rgb(getComputedStyle(node).backgroundColor), c), [255,255,255]);
+    const fg = blend(rgb(getComputedStyle(el).color), bg);
+    const luminance = color => color.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+        .reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+    const sorted = [luminance(bg),luminance(fg)].sort((a,b)=>b-a);
+    return (sorted[0]+.05)/(sorted[1]+.05);
+}"""
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for width in (320, 390, 768, 1024, 1440):
@@ -28,6 +41,10 @@ with sync_playwright() as pw:
                 assert page.locator('.gccBrandTitle').evaluate(
                     "el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 1
             if state == 'recruit':
+                wire = page.locator('.gccQuietWire')
+                wire.wait_for()
+                for label in wire.locator('strong, span, em').all():
+                    assert label.evaluate(contrast) >= 4.5, (width, label.inner_text())
                 days = page.locator('.g8days')
                 assert days.locator('span').count() == 5
                 assert days.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
@@ -40,6 +57,8 @@ with sync_playwright() as pw:
                         "el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 1
             if state == 'season-prepare':
                 assert page.locator('.g8modalbody').is_visible()
+                for label in page.locator('#g8dialog .g8previewvenue h3, #g8dialog .gccPreviewSection > summary, #g8dialog .gccuiCaptaincyGrid label').all():
+                    assert label.evaluate(contrast) >= 4.5, (width, label.inner_text())
                 assert page.locator('.g8modalbody').evaluate("el => el.scrollWidth <= el.clientWidth + 1")
         print(f'PASS {width}px: Home, signings, XI, Match Preview and offseason')
         page.close()
