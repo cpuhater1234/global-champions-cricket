@@ -1042,19 +1042,31 @@ console.log('Reproduced Final Review SHA-256 ' + finalReviewHash);
 patchOnce('signing day width', '#g8app#g8app#g8app .g8days{gap:.4rem;margin:0 0 1rem}',
   '#g8app#g8app#g8app .g8days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin:0 0 1rem}\n' +
   '#g8app#g8app#g8app .g8days>span{min-width:0;padding-inline:.2rem}');
-const layout = `
+patchOnce('offseason grid columns',
+  '.gccuiOffseasonActions .g8actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}',
+  '.gccuiOffseasonActions .g8actions{display:grid!important;grid-template-columns:var(--offseason-action-columns,1fr 1fr)!important;gap:8px!important}');
+patchOnce('tablet title columns', 'width:min(100%,27rem); grid-template-columns:96px minmax(0,1fr)!important;',
+  'width:min(100%,27rem); grid-template-columns:var(--home-title-columns,96px minmax(0,1fr))!important;justify-items:var(--home-title-justify,normal);');
+patchOnce('tablet title badge', '.g8hero .gccBrandTitle>.gccBrandStart { width:96px!important; }',
+  '.g8hero .gccBrandTitle>.gccBrandStart { width:var(--home-title-badge,96px)!important; }');
+patchOnce('tablet title wrap', 'font-size:clamp(2rem,3.5vw,2.6rem)!important; white-space:nowrap!important;\n  text-align:left!important;',
+  'font-size:clamp(2rem,3.5vw,2.6rem)!important; white-space:var(--home-title-wrap,nowrap)!important;\n  text-align:var(--home-title-align,left)!important;');
+const reviewedBreakpoints = `
 @media(max-width:520px){
-  #g8app .gccuiCareer .gccuiOffseasonActions .g8actions{grid-template-columns:minmax(0,1fr)!important}
+  .gccuiOffseasonActions{--offseason-action-columns:minmax(0,1fr)}
 }
 @media(min-width:561px) and (max-width:1099px){
-  #g8app#g8app#g8app .g8hero .gccBrandTitle{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
-  #g8app#g8app#g8app .g8hero .gccBrandTitle>.gccBrandStart{width:84px!important}
-  #g8app#g8app#g8app .g8hero .gccBrandWordmark{white-space:normal!important;text-align:center!important}
-  #g8app#g8app#g8app .g8hero .gccBrandWordmark *{text-align:center!important}
-}`;
-patchOnce('home and offseason breakpoints', '</body></html>',
-  '<style id="gcc-reviewed-breakpoints">' + layout + '</style></body></html>');
-
+  .g8hero .gccBrandTitle{
+    --home-title-columns:minmax(0,1fr);
+    --home-title-justify:center;
+    --home-title-badge:84px;
+    --home-title-wrap:normal;
+    --home-title-align:center;
+  }
+}
+`;
+patchOnce('extend the existing surface breakpoints', '</style>\n</body></html>\n',
+  reviewedBreakpoints + '</style>\n</body></html>\n');
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);

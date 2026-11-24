@@ -1,3 +1,11 @@
+# GCC v117 consolidation review
+
+The current review branch is `qa/v117-consolidated-review`. Rebuild with `mkdir -p qa/results && node qa/scratch_build_final.mjs`. The builder reproduces the downloaded `GCC_v117_Final_Review(1).html` at SHA-256 `C10B201EEBC7765A4852FF62F98F6D70C061C63B2D4EA2734A1CD4242F79441C` before it applies the responsive changes. Both fingerprint checks fail closed if the reconciliation source drifts.
+
+The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `EABA78A82B7C8D7C69F1AF1F070B3EBB0887E40DEB2AE805662A72F0F0E84A1C`. Its additions are CSS only. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download. The historical playable and v1.0 release keep their existing pin.
+
+The following notes describe the previous QA baseline.
+
 # GCC v117 continuation handoff
 
 Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.md](V117_HANDOFF.md). Those files still describe `v117-rc1` (`c0daf73`). The branch has moved.
