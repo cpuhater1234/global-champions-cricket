@@ -15,12 +15,12 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 | | |
 | --- | --- |
 | Branch | `qa/v117-consolidated-review` |
-| File | `qa/candidates/v116-authenticity-candidate.html` |
+| File | `PLAY_v117.html` (identical to `qa/candidates/v116-authenticity-candidate.html`) |
 | SHA-256 | `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-The candidate carries the player-inspect ability-text contrast fix (the stale `#f4f1e3` paper-sheet rule from the Final Review download was stripping the dark surface from Core Abilities). The fix is a `patchOnce` in the builder; HTML-only edits are reverted on the next build. v116 stays the stable release.
+`PLAY_v117.html` and the candidate are the same file. SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. The candidate carries the player-inspect ability-text contrast fix (the stale `#f4f1e3` paper-sheet rule from the Final Review download was stripping the dark surface from Core Abilities). The fix is a `patchOnce` in the builder; HTML-only edits are reverted on the next build. v116 stays the stable release.
 
 ## What not to undo
 
@@ -118,7 +118,7 @@ The candidate at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC
 
 ## Still open
 
-1. Promotion of candidate (`97FB323E...`) to `PLAY_v117.html`: Career gate has now passed with `"errors": []`. Ready for promotion copy when instructed. v116 stays the stable release.
+1. Promotion of candidate to `PLAY_v117.html`: Completed. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte-for-byte at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. v116 stays the stable release.
 2. Do not change wicket calibration. Five 300-match samples averaged 14.50% all-outs. The same fixed XIs ranged from 12.83% to 15.75% across match seeds, so one sample above 15% is ordinary variation. A late-innings 0.90 trial lowered the aggregate and still left individual seeds above 15%. The engine stays as it is.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
