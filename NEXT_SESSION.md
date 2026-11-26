@@ -2,7 +2,7 @@
 
 Start at [docs/release/V117_CONTINUATION.md](docs/release/V117_CONTINUATION.md).
 
-Use branch `qa/v117-consolidated-review`. Play `PLAY_v117.html`; it matches `qa/candidates/v116-authenticity-candidate.html` at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`.
+Use branch `qa/v117-consolidated-review`. Play `PLAY_v117.html`; it matches `qa/candidates/v116-authenticity-candidate.html` at SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94`.
 
 The external work through `e08140b` includes the inspect-ability contrast fix, candidate promotion, browser playthrough and secondary-screen runners. Rebuild with `mkdir -p qa/results && node qa/scratch_build_final.mjs`. Edit the builder for any game change, then verify the candidate fingerprint and playable parity.
 

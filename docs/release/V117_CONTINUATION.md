@@ -2,7 +2,7 @@
 
 The current review branch is `qa/v117-consolidated-review`. Rebuild with `mkdir -p qa/results && node qa/scratch_build_final.mjs`. The builder reproduces the downloaded `GCC_v117_Final_Review(1).html` at SHA-256 `C10B201EEBC7765A4852FF62F98F6D70C061C63B2D4EA2734A1CD4242F79441C` before it applies the responsive changes. Both fingerprint checks fail closed if the reconciliation source drifts.
 
-The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. Its additions are CSS only, including the inspect-ability contrast correction. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download. The historical playable and v1.0 release keep their existing pin.
+The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94`. Its additions are CSS only, including the inspect-ability contrast correction and the aligned club guide headers. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download. The historical playable and v1.0 release keep their existing pin.
 
 The current branch's playable has been promoted to this candidate. The `v117` release branch and published v1.0 remain unchanged. The table below is current; sections explicitly describing older SHAs are historical evidence.
 
@@ -16,11 +16,11 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 | --- | --- |
 | Branch | `qa/v117-consolidated-review` |
 | File | `PLAY_v117.html` (identical to `qa/candidates/v116-authenticity-candidate.html`) |
-| SHA-256 | `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC` |
+| SHA-256 | `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-`PLAY_v117.html` and the candidate are the same file. SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. The candidate carries the player-inspect ability-text contrast fix (the stale `#f4f1e3` paper-sheet rule from the Final Review download was stripping the dark surface from Core Abilities). The fix is a `patchOnce` in the builder; HTML-only edits are reverted on the next build. v116 stays the stable release.
+`PLAY_v117.html` and the candidate are the same file. SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94`. The candidate carries the player-inspect ability-text contrast fix (the stale `#f4f1e3` paper-sheet rule from the Final Review download was stripping the dark surface from Core Abilities). The fix is a `patchOnce` in the builder; HTML-only edits are reverted on the next build. v116 stays the stable release.
 
 ## What not to undo
 
@@ -128,7 +128,7 @@ The v117 regression workflows (v117-upgrade-regression, v117-narrow-layout, v117
 
 ## Promotion and remaining boundaries
 
-1. Promotion of candidate to this review branch's `PLAY_v117.html`: Completed. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte-for-byte at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. v116 stays the stable release.
+1. Promotion of candidate to this review branch's `PLAY_v117.html`: Completed. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte-for-byte at SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94`. v116 stays the stable release.
 2. Do not change wicket calibration. Five 300-match samples averaged 14.50% all-outs. The same fixed XIs ranged from 12.83% to 15.75% across match seeds, so one sample above 15% is ordinary variation. A late-innings 0.90 trial lowered the aggregate and still left individual seeds above 15%. The engine stays as it is.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.

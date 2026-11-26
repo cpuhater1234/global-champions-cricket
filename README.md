@@ -4,7 +4,7 @@ Cricket management game built around drafting, trades, team selection and season
 
 ## Current v117 review
 
-Continue on [qa/v117-consolidated-review](https://github.com/cpuhater1234/global-champions-cricket/tree/qa/v117-consolidated-review), using [V117_CONTINUATION.md](docs/release/V117_CONTINUATION.md). On this branch, `PLAY_v117.html` and the builder-generated candidate match at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. The inspect-ability contrast fix and the external QA runners are included. This review does not move main, v116, the v117 release branch or published v1.0.
+Continue on [qa/v117-consolidated-review](https://github.com/cpuhater1234/global-champions-cricket/tree/qa/v117-consolidated-review), using [V117_CONTINUATION.md](docs/release/V117_CONTINUATION.md). On this branch, `PLAY_v117.html` and the builder-generated candidate match at SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94`. The inspect-ability contrast fix and the external QA runners are included. This review does not move main, v116, the v117 release branch or published v1.0.
 
 ## Stable playable release: GCC v116
 

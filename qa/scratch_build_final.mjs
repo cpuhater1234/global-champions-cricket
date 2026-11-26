@@ -1038,6 +1038,10 @@ if (contentHash(content) !== finalReviewHash) {
 }
 console.log('Reproduced Final Review SHA-256 ' + finalReviewHash);
 
+patchOnce('align club guide headers',
+  '#g8dialog#g8dialog#g8dialog .g8clubplan{margin-top:-8px!important}\n',
+  '');
+
 patchOnce('player inspect ability text contrast',
   '#g8dialog .g8scoutability{background:#f4f1e3!important;color:#1d2a22!important;border:1px solid #b9b4a0!important;border-radius:4px!important}\n',
   '');
