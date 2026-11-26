@@ -109,6 +109,14 @@ Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–
 
 The candidate at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC` was verified on the `qa/v117-consolidated-review` branch:
 
+## CI on pushed branch
+
+- **consolidated-review.yml** (run 45732987708): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45732987708 — SUCCESS, artifact `GCC-v117-consolidated-review` produced (PLAY_GCC.html + CANDIDATE_SHA256.txt). Latest push (commit d5d41fc0) green.
+- **Previous consolidated-review.yml** (run 45727872374): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45727872374 — SUCCESS, promotion commit fda05320 green.
+- **Tag**: `v117-rc2-review` pushed to origin.
+
+The v117 regression workflows (v117-upgrade-regression, v117-narrow-layout, v117-readability, v117-career-regression, v117-browser-regression) have no runs on this branch; they may not trigger on push to qa/v117-consolidated-review or have not yet been added to the repo.
+
 - **Gameplay authenticity**: 300 matches, seed 8301 — 11/11 metrics pass. First innings mean 169.9 (target 148–172), all-outs 11.67% (8–15%), chase wins 46% (46–55%), run rate 8.54 RPO (7.6–8.6).
 - **Browser playthrough @ 390px**: ALL CHECKS PASSED. pendingToss held, Bat/Field offered before first ball, ledger reconciliation valid, reload+Continue restores career, zero console errors, zero overflow.
 - **Browser playthrough @ 1440px**: ALL CHECKS PASSED. Same as above; a Super Over match was played and its ledger reconciled correctly.
