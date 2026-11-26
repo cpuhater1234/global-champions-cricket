@@ -2,7 +2,7 @@
 
 Perfect the career a player already has. Do not invent a second game.
 
-Read [docs/release/V117_CONTINUATION.md](docs/release/V117_CONTINUATION.md) before editing. The current file is `qa/candidates/v116-authenticity-candidate.html` on branch `v117`. Its SHA is `qa/candidates/CANDIDATE_SHA256.txt`. `PLAY_v117.html` is not that file until the handoff says the hashes match. v116 stays frozen.
+Read [docs/release/V117_CONTINUATION.md](docs/release/V117_CONTINUATION.md) before editing. The current review branch is `qa/v117-consolidated-review`. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte for byte; verify against `qa/candidates/CANDIDATE_SHA256.txt` after every rebuild. The `v117` release branch and published v1.0 remain rollback points. v116 stays frozen.
 
 ## The game
 
