@@ -2,7 +2,7 @@
 
 The current review branch is `qa/v117-consolidated-review`. Rebuild with `mkdir -p qa/results && node qa/scratch_build_final.mjs`. The builder reproduces the downloaded `GCC_v117_Final_Review(1).html` at SHA-256 `C10B201EEBC7765A4852FF62F98F6D70C061C63B2D4EA2734A1CD4242F79441C` before it applies the responsive changes. Both fingerprint checks fail closed if the reconciliation source drifts.
 
-The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `EABA78A82B7C8D7C69F1AF1F070B3EBB0887E40DEB2AE805662A72F0F0E84A1C`. Its additions are CSS only. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download. The historical playable and v1.0 release keep their existing pin.
+The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. Its additions are CSS only. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download. The historical playable and v1.0 release keep their existing pin.
 
 The following notes describe the previous QA baseline.
 
@@ -14,13 +14,13 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 
 | | |
 | --- | --- |
-| Branch | `qa/v117-rendered-acceptance` |
-| File | [PLAY_v117.html](PLAY_v117.html), identical to the candidate |
-| SHA-256 | `243C05DA2DC34EF41C35C7D9A0A8CA213177D348DE6FAD4155051F6ECFBE5E53` |
+| Branch | `qa/v117-consolidated-review` |
+| File | `qa/candidates/v116-authenticity-candidate.html` |
+| SHA-256 | `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-`PLAY_v117.html` and the candidate are the same file. SHA-256 `243C05DA2DC34EF41C35C7D9A0A8CA213177D348DE6FAD4155051F6ECFBE5E53`. The menu is one list, the plus marker is a chevron, skill groups are rows on the dialog, and the innings-phase tiles use the night inset. v116 stays the stable release.
+The candidate carries the player-inspect ability-text contrast fix (the stale `#f4f1e3` paper-sheet rule from the Final Review download was stripping the dark surface from Core Abilities). The fix is a `patchOnce` in the builder; HTML-only edits are reverted on the next build. v116 stays the stable release.
 
 ## What not to undo
 
@@ -107,9 +107,18 @@ The integrated playable at `48c1a4c` (SHA-256 beginning `5367b462`) passed 17,03
 
 Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–8314 with match RNG seed 221251. All-outs averaged 14.50% (435 in 3,000 innings), chase wins 50.60%, and first innings 162.36 runs. The setup-level all-out range was 13.67–15.67%. Setup 8301 was the only sample above 15%.
 
+The candidate at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC` was verified on the `qa/v117-consolidated-review` branch:
+
+- **Gameplay authenticity**: 300 matches, seed 8301 — 11/11 metrics pass. First innings mean 169.9 (target 148–172), all-outs 11.67% (8–15%), chase wins 46% (46–55%), run rate 8.54 RPO (7.6–8.6).
+- **Browser playthrough @ 390px**: ALL CHECKS PASSED. pendingToss held, Bat/Field offered before first ball, ledger reconciliation valid, reload+Continue restores career, zero console errors, zero overflow.
+- **Browser playthrough @ 1440px**: ALL CHECKS PASSED. Same as above; a Super Over match was played and its ledger reconciled correctly.
+- **Secondary screens @ 390px and 1440px**: Player Inspect, Team Analysis, Ladder, Fixtures, Stats, Scorebook — all overflow=0, errors=[].
+- **Player-inspect ability contrast fix**: The stale `#g8dialog .g8scoutability{background:#f4f1e3!important;color:#1d2a22!important}` paper-sheet rule (from the Final Review download) was stripping the dark surface from Core Abilities. Deleted by a `patchOnce` in the builder.
+- **Full 19-season career gate** (`career-run.mjs`): PASSED on this SHA (`97FB323E...`). 19 seasons (2008–2026), 266 regular-season matches, 12 finals, 17,036 checks, zero runner errors (`"errors": []`), 58 saved checkpoints tested.
+
 ## Still open
 
-1. `PLAY_v117.html` matches the candidate, SHA-256 `243C05DA2DC34EF41C35C7D9A0A8CA213177D348DE6FAD4155051F6ECFBE5E53`. v116 stays the stable release.
+1. Promotion of candidate (`97FB323E...`) to `PLAY_v117.html`: Career gate has now passed with `"errors": []`. Ready for promotion copy when instructed. v116 stays the stable release.
 2. Do not change wicket calibration. Five 300-match samples averaged 14.50% all-outs. The same fixed XIs ranged from 12.83% to 15.75% across match seeds, so one sample above 15% is ordinary variation. A late-innings 0.90 trial lowered the aggregate and still left individual seeds above 15%. The engine stays as it is.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.

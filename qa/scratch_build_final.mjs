@@ -1038,6 +1038,10 @@ if (contentHash(content) !== finalReviewHash) {
 }
 console.log('Reproduced Final Review SHA-256 ' + finalReviewHash);
 
+patchOnce('player inspect ability text contrast',
+  '#g8dialog .g8scoutability{background:#f4f1e3!important;color:#1d2a22!important;border:1px solid #b9b4a0!important;border-radius:4px!important}\n',
+  '');
+
 // Scoped layout ideas from the v115 review, adapted to the v117 surfaces.
 patchOnce('signing day width', '#g8app#g8app#g8app .g8days{gap:.4rem;margin:0 0 1rem}',
   '#g8app#g8app#g8app .g8days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin:0 0 1rem}\n' +
