@@ -2,9 +2,9 @@
 
 The current review branch is `qa/v117-consolidated-review`. Rebuild with `mkdir -p qa/results && node qa/scratch_build_final.mjs`. The builder reproduces the downloaded `GCC_v117_Final_Review(1).html` at SHA-256 `C10B201EEBC7765A4852FF62F98F6D70C061C63B2D4EA2734A1CD4242F79441C` before it applies the responsive changes. Both fingerprint checks fail closed if the reconciliation source drifts.
 
-The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. Its additions are CSS only. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download. The historical playable and v1.0 release keep their existing pin.
+The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. Its additions are CSS only, including the inspect-ability contrast correction. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download. The historical playable and v1.0 release keep their existing pin.
 
-The following notes describe the previous QA baseline.
+The current branch's playable has been promoted to this candidate. The `v117` release branch and published v1.0 remain unchanged. The table below is current; sections explicitly describing older SHAs are historical evidence.
 
 # GCC v117 continuation handoff
 
@@ -45,7 +45,7 @@ A new visual rule that needs three IDs and `!important` to beat an old one does 
 
 ## What changed after rc1
 
-Player-facing, on the candidate only:
+Player-facing, now included in both the candidate and this review branch's playable:
 
 - Winning the toss is a choice. The sentence names the pitch.
 - The result says what the contested player made, then asks the next XI question.
@@ -111,6 +111,8 @@ The candidate at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC
 
 ## CI on pushed branch
 
+- Latest independently inspected run: [45733686762](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45733686762) on `e08140b` passed. The build reproduced `97FB323E...`; the two-season VM run passed 1,918 checks with zero errors; Chromium passed Home, signings, XI, Match Preview and offseason at 320, 390, 768, 1024 and 1440 px. This run is not the separate full 19-season or native-persistence certification.
+
 - **consolidated-review.yml** (run 45732987708): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45732987708 — SUCCESS, artifact `GCC-v117-consolidated-review` produced (PLAY_GCC.html + CANDIDATE_SHA256.txt). Latest push (commit d5d41fc0) green.
 - **Previous consolidated-review.yml** (run 45727872374): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45727872374 — SUCCESS, promotion commit fda05320 green.
 - **Tag**: `v117-rc2-review` pushed to origin.
@@ -124,9 +126,9 @@ The v117 regression workflows (v117-upgrade-regression, v117-narrow-layout, v117
 - **Player-inspect ability contrast fix**: The stale `#g8dialog .g8scoutability{background:#f4f1e3!important;color:#1d2a22!important}` paper-sheet rule (from the Final Review download) was stripping the dark surface from Core Abilities. Deleted by a `patchOnce` in the builder.
 - **Full 19-season career gate** (`career-run.mjs`): PASSED on this SHA (`97FB323E...`). 19 seasons (2008–2026), 266 regular-season matches, 12 finals, 17,036 checks, zero runner errors (`"errors": []`), 58 saved checkpoints tested.
 
-## Still open
+## Promotion and remaining boundaries
 
-1. Promotion of candidate to `PLAY_v117.html`: Completed. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte-for-byte at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. v116 stays the stable release.
+1. Promotion of candidate to this review branch's `PLAY_v117.html`: Completed. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte-for-byte at SHA-256 `97FB323EE382EEAA2D4B179FC3BEE12ED199BFDE5D764FD9A2FAAC7CF83827DC`. v116 stays the stable release.
 2. Do not change wicket calibration. Five 300-match samples averaged 14.50% all-outs. The same fixed XIs ranged from 12.83% to 15.75% across match seeds, so one sample above 15% is ordinary variation. A late-innings 0.90 trial lowered the aggregate and still left individual seeds above 15%. The engine stays as it is.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
