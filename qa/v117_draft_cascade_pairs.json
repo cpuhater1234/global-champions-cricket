@@ -1,0 +1,44 @@
+[
+  [
+    ".g8draftcontrols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem;align-self:center;flex:0 1 370px;min-width:0;width:100%;max-width:370px}",
+    ".g8draftcontrols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-self:center;flex:0 1 370px;min-width:0;width:100%;max-width:370px}",
+    ".g8draftcontrols{gap:.5rem}",
+    1
+  ],
+  [
+    ".g8draftdetails{gap:.85rem;padding-top:1rem;border-top:2px solid #b6cfc3}",
+    ".g8draftdetails{padding-top:1rem;border-top:2px solid #b6cfc3}",
+    ".g8draftdetails{display:grid;grid-template-columns:1fr;gap:.55rem;margin:1rem 0}",
+    1
+  ],
+  [
+    ".g8draftdetails{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}",
+    ".g8draftdetails{flex-wrap:wrap;margin-top:1rem}",
+    ".g8draftdetails{display:grid;grid-template-columns:1fr;gap:.55rem;margin:1rem 0}",
+    2
+  ],
+  [
+    ".g8draftroster .g8squadscout{display:grid;width:100%;min-width:0;gap:.55rem;justify-items:stretch;text-align:left;padding:.75rem!important;background:#30322f;border:1px solid #525651;white-space:normal}",
+    ".g8draftroster .g8squadscout{display:grid;width:100%;min-width:0;justify-items:stretch;text-align:left;padding:.75rem!important;background:#30322f;border:1px solid #525651;white-space:normal}",
+    ".g8draftroster .g8squadscout{grid-template-columns:minmax(0,1fr) max-content;justify-content:stretch;justify-items:stretch;align-items:start;gap:.6rem .75rem;text-align:left;margin:0}",
+    1
+  ],
+  [
+    ".g8draftboard>.g8boardheading{justify-content:center;text-align:center;padding:.85rem 0 .75rem;margin:.65rem 0 .75rem;border-top:1px solid #60645e;border-bottom:2px solid #b4b8b1}",
+    ".g8draftboard>.g8boardheading{padding:.85rem 0 .75rem;margin:.65rem 0 .75rem;border-top:1px solid #60645e;border-bottom:2px solid #b4b8b1}",
+    ".g8draftboard>.g8boardheading{justify-content:flex-start;text-align:left;padding:.75rem .85rem;margin:0 0 .75rem}",
+    2
+  ],
+  [
+    ".g8draftboard>.g8boardheading h2{width:100%;text-align:center}",
+    ".g8draftboard>.g8boardheading h2{width:100%}",
+    ".g8draftboard>.g8boardheading h2{text-align:left}",
+    1
+  ],
+  [
+    ".g8draftpickedlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}",
+    ".g8draftpickedlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}",
+    ".g8draftpickedlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;gap:.5rem}",
+    1
+  ]
+]
