@@ -1,3 +1,21 @@
+# GCC v117 current continuation — 27 November 2026
+
+## Authoritative working checkpoint
+
+- Working branch: `qa/v117-consolidated-review`.
+- Game checkpoint: [3919c73](https://github.com/cpuhater1234/global-champions-cricket/commit/3919c73d83f34248272d60f0d97c36649446fca8), synchronized at 06:48 UTC.
+- Playable: `PLAY_v117.html`; candidate: `qa/candidates/v116-authenticity-candidate.html`. Both share Git blob `86649fac6e6390a10083db294c46427abfed74e7`.
+- Recorded SHA-256: `FB7A838D48CC6EB67FE21B33EF1660AFB045A172458C95ECA8764C1333EF66EC`; 6,657,502 UTF-8 bytes from blob inspection.
+- Latest changes: sealed draft order markup; full-width club header, separate scrolling roster body, consistent roster padding; earlier rolling home format, signing-wire and club-guide alignment fixes retained in the maintained builder.
+- Rebuild: `mkdir -p qa/results && node qa/scratch_build_final.mjs`. Verify rebuilt output against the pin and playable. Do not patch the generated HTML alone.
+- The synchronization commit records promotion by the existing QA workflow; independent full-career and browser evidence on this exact fingerprint has not been retrieved. Historical test results below are not certification of this fingerprint.
+- Separate [size audit branch](https://github.com/cpuhater1234/global-champions-cricket/tree/refactor/v117-size-audit-3919c73) is based on this checkpoint. Its WOFF2 candidate is experimental; no optimized playable has been promoted. Retain offline single-file play, assets, historical players, saves and seeded cricket behavior.
+- Keep main, v116, v117 release and published v1.0 unchanged.
+
+## Historical handoff and evidence
+
+Everything below is preserved for provenance. References to "current", "latest", or earlier fingerprints describe their original checkpoint, not the authoritative working checkpoint above.
+
 # GCC v117 consolidation review
 
 The current review branch is `qa/v117-consolidated-review`. Rebuild with `mkdir -p qa/results && node qa/scratch_build_final.mjs`. The builder reproduces the downloaded `GCC_v117_Final_Review(1).html` at SHA-256 `C10B201EEBC7765A4852FF62F98F6D70C061C63B2D4EA2734A1CD4242F79441C` before it applies the responsive changes. Both fingerprint checks fail closed if the reconciliation source drifts.
