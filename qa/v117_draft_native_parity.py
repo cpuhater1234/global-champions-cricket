@@ -12,7 +12,10 @@ def prepare(p):
     if p.evaluate("GCC8.ui.view")=="leagueDraw": call(p,"clubs")
     call(p,"club",0);call(p,"confirmClub")
     for a in ("signingSkip","draftDraw","revealAll","beginDraft","skipPick"): call(p,a)
-    assert p.locator(".g8draftsplit").count()>0
+    assert p.evaluate("GCC8.ui.view")=="draft",p.evaluate("GCC8.ui.view")
+    for selector in (".gccuiDraftGrid", ".gccuiCompanion", "#g8pool", '[aria-label="Current draft turn"]'):
+        assert p.locator(selector).count()==1,(selector,p.evaluate("GCC8.ui.view"))
+    assert p.evaluate("GCC8.draftCurrent(false)?.club.abbr===GCC8.G.state.userClub.abbr"),"Expected genuine user draft turn"
 snap="""async()=>{await document.fonts.ready;for(const a of document.getAnimations()){a.pause();a.currentTime=0;}const els=[...document.querySelectorAll('#g8app,#g8app *,#g8dialog,#g8dialog *')];const values=els.map(e=>{const r=e.getBoundingClientRect();const s=[null,'::before','::after'].map(p=>{const c=getComputedStyle(e,p);return Array.from(c).map(k=>[k,c.getPropertyValue(k)]);});return [e.tagName,e.id,r.x,r.y,r.width,r.height,e.scrollWidth,e.scrollHeight,s]});const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(values)));return {n:els.length,sha:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join(''),picks:GCC8.G.state.pickIndex,roster:GCC8.roster().map(p=>p.id),view:GCC8.ui.view};}"""
 report=[];errors=[]
 with sync_playwright() as pw:
@@ -29,7 +32,9 @@ with sync_playwright() as pw:
             for p in pages:
                 call(p,"draftPlayer",p.evaluate("GCC8.pool()[0].id"));call(p,"skipPick")
         if stage=="inspect":
-            for p in pages: call(p,"inspect",p.evaluate("GCC8.pool()[0].id"))
+            for p in pages:
+                call(p,"inspect",p.evaluate("GCC8.pool()[0].id"))
+                assert p.locator("#g8dialog[open]").count()==1,"Player inspection must actually open"
         for width in (320,390,768,1024,1440):
             for p in pages:
                 p.set_viewport_size({"width":width,"height":900})
