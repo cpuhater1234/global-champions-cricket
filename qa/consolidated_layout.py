@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     for width in (320, 390, 768, 1024, 1440):
         page = browser.new_page(viewport={'width': width, 'height': 900}, reduced_motion='reduce')
         page.goto(build)
-        for state in ('home', 'recruit', 'team', 'season-prepare', 'dynasty-market'):
+        for state in ('home', 'recruit', 'draft', 'team', 'season-prepare', 'dynasty-market'):
             fixture = fixtures[state]
             page.evaluate("""fixture => {
               const stage = document.querySelector('#g8stage');
@@ -50,6 +50,16 @@ with sync_playwright() as pw:
                 assert days.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert days.locator('span').last.evaluate(
                     'el => el.getBoundingClientRect().right <= innerWidth')
+            if state == 'draft':
+                companion = page.locator('.gccuiDraftGrid > .gccuiCompanion')
+                header = companion.locator(':scope > .gccuiClubHead')
+                body = companion.locator(':scope > .gccuiCompanionBody')
+                assert header.count() == body.count() == 1, (width, 'draft panel structure')
+                assert header.evaluate("el => Math.abs(el.getBoundingClientRect().width - el.parentElement.clientWidth) <= 1"), (width, 'club header gap')
+                assert body.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), (width, 'draft roster overflow')
+                assert header.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), (width, 'club header overflow')
+                if width >= 1100:
+                    assert body.evaluate("el => getComputedStyle(el).overflowY === 'auto'"), (width, 'roster scroll')
             if state == 'dynasty-market' and width <= 520:
                 actions = page.locator('.gccuiOffseasonActions .g8actions')
                 if actions.count():
@@ -60,5 +70,5 @@ with sync_playwright() as pw:
                 for label in page.locator('#g8dialog .g8previewvenue h3, #g8dialog .gccPreviewSection > summary, #g8dialog .gccuiCaptaincyGrid label').all():
                     assert label.evaluate(contrast) >= 4.5, (width, label.inner_text())
                 assert page.locator('.g8modalbody').evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-        print(f'PASS {width}px: Home, signings, XI, Match Preview and offseason')
+        print(f'PASS {width}px: Home, signings, draft, XI, Match Preview and offseason')
         page.close()
