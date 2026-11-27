@@ -63,6 +63,30 @@ jobs:
           if python tools/build_v117_modules.py --mode candidate --replace 000-shell.html.part=qa/results/modular/edited.css --output qa/results/modular/forbidden.html; then exit 1; fi
           if python tools/build_v117_modules.py --output qa/results/modular/PLAY_baseline.html; then exit 1; fi
           git diff --exit-code
+      - name: Prove standalone source-only builds and reject corrupted input
+        run: |
+          root="$RUNNER_TEMP/gcc-source-only"
+          mkdir -p "$root/tools" "$root/qa"
+          cp -a v117-source "$root/"
+          cp tools/build_v117_modules.py "$root/tools/"
+          cp qa/v117_optimize_fonts.py "$root/qa/"
+          python "$root/tools/build_v117_modules.py" --source-only --output "$root/baseline.html"
+          cmp PLAY_v117.html "$root/baseline.html"
+          python "$root/tools/build_v117_modules.py" --source-only --mode certified --output "$root/optimised.html"
+          cmp qa/results/modular/GCC_v117_Optimised.html "$root/optimised.html"
+          if python "$root/tools/build_v117_modules.py" --output "$root/no-references.html"; then exit 1; fi
+          if python tools/build_v117_modules.py --source-only --output "$root/bypass.html"; then exit 1; fi
+          python - "$root/v117-source/087-standard-style.css" <<'PY'
+          import sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          b=p.read_bytes()
+          assert b
+          p.write_bytes(bytes([b[0]^1])+b[1:])
+          PY
+          if python "$root/tools/build_v117_modules.py" --source-only --output "$root/corrupt.html"; then exit 1; fi
+          test ! -e "$root/corrupt.html"
+          git diff --exit-code
       - uses: actions/upload-artifact@v4
         with:
           name: GCC-v117-modular-certified-playable

@@ -8,6 +8,10 @@ Continue on [qa/v117-consolidated-review](https://github.com/cpuhater1234/global
 
 The [size optimisation branch](https://github.com/cpuhater1234/global-champions-cricket/tree/refactor/v117-size-audit-3919c73) is experimental; no smaller game has been promoted. This review does not move main, v116, the v117 release branch or published v1.0.
 
+## Optimisation integration workspace
+
+On this isolated integration branch, the version-controlled `v117-source/` workspace and `tools/build_v117_modules.py` are the preferred route for pinned baseline and font-only candidate builds. Independent [modular certification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46018566975) passed at `e123f7b`. See [modular source migration](qa/V117_MODULAR_SOURCE.md) for commands, evidence and promotion boundaries. The consolidated-review branch and historical builder remain unchanged; CSS candidates are not yet approved.
+
 ## Stable playable release: GCC v116
 
 **GCC v116 is the current, frozen stable playable build.** Its single-file release and acceptance test live on the [`v116` branch](https://github.com/cpuhater1234/global-champions-cricket/tree/v116).

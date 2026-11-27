@@ -16,7 +16,7 @@ FONT="FF9546933A5D2151DA2CB999D7D0F17C537A3EB2C1DF69FE13396E4457E2A82E"
 def require(condition,message):
     if not condition: raise RuntimeError(message)
 def sha(b):return hashlib.sha256(b).hexdigest().upper()
-def load():
+def load(source_only=False):
     m=json.loads((SOURCE/"manifest.json").read_text())
     require(m["schema"]==1 and m["baselineSha256"]==BASE and m["certifiedFontSha256"]==FONT,"Unexpected manifest pin")
     segments=m["segments"]
@@ -34,17 +34,24 @@ def load():
         rows.append((s,data))
     joined=b"".join(b for _,b in rows)
     require(sha(joined)==BASE,"Modular source does not match pinned review")
-    require(joined==(ROOT/"PLAY_v117.html").read_bytes(),"Tracked playable differs from source")
-    require(joined==(ROOT/"qa/candidates/v116-authenticity-candidate.html").read_bytes(),"Tracked candidate differs from source")
+    references=(ROOT/"PLAY_v117.html",ROOT/"qa/candidates/v116-authenticity-candidate.html")
+    if source_only:
+        require(all(not p.exists() and not p.is_symlink() for p in references),"Source-only mode requires an isolated workspace without generated HTML")
+    else:
+        require(all(p.is_file() and not p.is_symlink() for p in references),"Tracked reference files missing or unsafe; use --source-only only in an isolated workspace")
+        require(joined==references[0].read_bytes(),"Tracked playable differs from source")
+        require(joined==references[1].read_bytes(),"Tracked candidate differs from source")
     return rows,joined
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--mode",choices=["baseline","certified","candidate"],default="baseline")
     p.add_argument("--replace",action="append",default=[],metavar="MODULE=PATH")
+    p.add_argument("--source-only",action="store_true",help="Build pinned baseline or certified output in an isolated workspace without generated reference HTML")
     args=p.parse_args()
+    require(not args.source_only or args.mode!="candidate","Staged edits require tracked reference verification")
     require(not args.output.exists(),"Refusing to overwrite existing output")
-    rows,baseline=load()
+    rows,baseline=load(source_only=args.source_only)
     output=baseline
     changes=[]
     if args.mode=="certified":
@@ -81,5 +88,5 @@ def main():
     else: require(not args.replace,"Use candidate mode for replacements")
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open("xb") as f:f.write(output)
-    print(json.dumps({"mode":args.mode,"status":"STAGED - NOT CERTIFIED" if args.mode=="candidate" else "PIN VERIFIED","sha256":sha(output),"bytes":len(output),"sourceSegments":len(rows),"changes":changes},indent=2))
+    print(json.dumps({"mode":args.mode,"status":"STAGED - NOT CERTIFIED" if args.mode=="candidate" else "PIN VERIFIED","sha256":sha(output),"bytes":len(output),"sourceSegments":len(rows),"sourceOnly":args.source_only,"changes":changes},indent=2))
 if __name__=="__main__":main()
