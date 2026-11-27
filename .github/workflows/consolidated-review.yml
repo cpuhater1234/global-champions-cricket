@@ -13,6 +13,9 @@ jobs:
       - run: |
           mkdir -p qa/results
           node qa/scratch_build_final.mjs
+          git diff --exit-code -- PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
+          cmp PLAY_v117.html qa/candidates/v116-authenticity-candidate.html
+          test "$(sha256sum PLAY_v117.html | cut -d ' ' -f 1 | tr '[:lower:]' '[:upper:]')" = "$(cat qa/candidates/CANDIDATE_SHA256.txt)"
           GCC8_TEST_LAYOUT=1 GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_REPORT_DIR=qa/consolidated-checks GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html node qa/structural-risk/career-run.mjs
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python qa/consolidated_layout.py
