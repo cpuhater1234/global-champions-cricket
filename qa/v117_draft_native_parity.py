@@ -34,9 +34,9 @@ def explain(p,q,a,c):
         diffs.append({"index":i,"element":x[:3],"differences":differences[:30]})
     return {"differentElements":len(indices),"elementCounts":[a["n"],c["n"]],"state":[{k:v for k,v in x.items() if k!="hashes"} for x in (a,c)],"samples":diffs}
 
-report=[];errors=[]
+report=[];errors=[];failures=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch()
+    b=pw.chromium.launch(args=["--disable-gpu","--force-color-profile=srgb","--disable-lcd-text"])
     pages=[]
     for f in (Path("PLAY_v117.html"),Path("PLAY_v117.html"),root/"PLAY_css_candidate.html"):
         p=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce",device_scale_factor=1)
@@ -78,6 +78,7 @@ with sync_playwright() as pw:
             (root/"draft-native.json").write_text(json.dumps({"checks":report,"errors":errors},indent=2)+"\n")
             if not (a==control and a==c and pixels[0]==pixels[1]==pixels[2]):
                 for label,p in zip(("baseline","control","candidate"),pages):p.screenshot(path=str(root/f"draft-{stage}-{width}-{label}.png"),animations="disabled",caret="hide")
-                raise AssertionError("Native parity or baseline control failed; inspect property-level evidence")
-    assert not errors,errors
+                failures.append({"stage":stage,"width":width,"baselineControl":row["baselineControl"],"baselinePixelControl":row["baselinePixelControl"],"styleGeometryAndRoster":row["styleGeometryAndRoster"],"pixelExact":row["pixelExact"]})
     b.close()
+    assert not errors,errors
+    assert not failures,failures
