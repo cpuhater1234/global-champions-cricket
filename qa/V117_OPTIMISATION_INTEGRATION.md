@@ -7,3 +7,7 @@ Font run 45962159109 passed career simulation, scorebook and observations, but f
 Draft run 45964332294 reaches the current draft but reports a style/geometry hash mismatch with identical pixels at 320px. It remains unapproved; a baseline control and property-level diagnostic are required before further pruning. Do not infer identical appearance across other widths or states. General CSS candidate likewise remains experimental. Do not combine unverified candidates.
 
 The current authoritative build remains the existing builder until actual source migration and release certification. Retain all original branch evidence.
+
+## Certified font-only candidate
+
+Run 45964913410 passed the baseline control, both 19-season career runs (17,037 checks each, 266 regular-season matches each, errors []), exact markup, scorebooks, observations, two-way saves, font metrics and five responsive widths. Artifact 15183420894: results/PLAY_GCC_optimized.html, 6,591,396 bytes, SHA-256 FF9546933A5D2151DA2CB999D7D0F17C537A3EB2C1DF69FE13396E4457E2A82E. This is certified for the implemented gate but has not replaced the review playable. General CSS candidate will be tested on the same integration branch using opt-in deterministic UI, exact markup, stable sorted computed property maps and independent browser baseline controls. All CSS remains provisional. Draft run 45964964269 failed baseline versus baseline; the captured screenshot differences are confined to the small header logo. No CSS changes are approved on that basis. No pixels or properties are discarded.

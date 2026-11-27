@@ -1,10 +1,12 @@
-name: GCC v117 cascade and source ownership
+name: GCC v117 deterministic CSS integration
 on:
   push:
-    branches: [refactor/v117-cascade-source-ownership]
+    branches: [refactor/v117-optimisation-integration]
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  GCC8_TEST_DETERMINISTIC_UI: '1'
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -65,3 +67,5 @@ jobs:
             qa/results/cascade/*.png
             qa/results/cascade/baseline/v8_game_results.json
             qa/results/cascade/candidate/v8_game_results.json
+            qa/results/cascade/baseline/v8_markup_snapshot.json
+            qa/results/cascade/candidate/v8_markup_snapshot.json
