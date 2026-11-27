@@ -42,9 +42,14 @@ with sync_playwright() as pw:
         p=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce",device_scale_factor=1)
         p.on("pageerror",lambda e:errors.append(str(e)))
         # Same origin and URL for each isolated browser context; no relative-URL differences.
-        html=f.read_bytes()
-        p.route("https://gcc.test/play.html",lambda route,html=html:route.fulfill(body=html,content_type="text/html; charset=utf-8"))
-        p.route("https://gcc.test/**",lambda route:route.fallback() if route.request.url=="https://gcc.test/play.html" else route.abort())
+        def serve_game(body):
+            def handle(route):
+                if route.request.url=="https://gcc.test/play.html":
+                    route.fulfill(body=body,content_type="text/html; charset=utf-8")
+                else:
+                    route.abort()
+            return handle
+        p.route("**/*",serve_game(f.read_bytes()))
         p.add_init_script("Date.now=()=>1794484800000;let seed=101;Math.random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};")
         p.goto("https://gcc.test/play.html");p.wait_for_function("!!window.GCC8?.dispatch");prepare(p);pages.append(p)
     for stage in ("initial","selected","inspect"):
