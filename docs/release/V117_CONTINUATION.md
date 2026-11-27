@@ -2,7 +2,7 @@
 
 The current review branch is `qa/v117-consolidated-review`. Rebuild with `mkdir -p qa/results && node qa/scratch_build_final.mjs`. The builder reproduces the downloaded `GCC_v117_Final_Review(1).html` at SHA-256 `C10B201EEBC7765A4852FF62F98F6D70C061C63B2D4EA2734A1CD4242F79441C` before it applies the responsive changes. Both fingerprint checks fail closed if the reconciliation source drifts.
 
-The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `6BEA8750E9549067C939FFC1213AB9F80FC299D7D078880724D6FD19937472D6`. Its additions are CSS only, including the inspect-ability contrast correction and the aligned club guide headers. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download. The historical playable and v1.0 release keep their existing pin.
+The consolidated candidate is `qa/candidates/v116-authenticity-candidate.html`, SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94`. Its additions are CSS only, including the inspect-ability contrast correction and the aligned club guide headers. The five signing tabs share the available width, the Home wordmark stacks on tablets and the offseason action buttons stack on phones. The GitHub Actions consolidation workflow produces the review download and rejects drift between the rebuilt candidate, committed playable and fingerprint. The corrected fingerprint comes from run 45753366323; the former 6BEA8750 value was erroneous. The historical playable and v1.0 release keep their existing pin.
 
 The current branch's playable has been promoted to this candidate. The `v117` release branch and published v1.0 remain unchanged. The table below is current; sections explicitly describing older SHAs are historical evidence.
 
@@ -16,11 +16,11 @@ Read this before `NEXT_SESSION.md` or the historical evidence in [V117_HANDOFF.m
 | --- | --- |
 | Branch | `qa/v117-consolidated-review` |
 | File | `PLAY_v117.html` (identical to `qa/candidates/v116-authenticity-candidate.html`) |
-| SHA-256 | `6BEA8750E9549067C939FFC1213AB9F80FC299D7D078880724D6FD19937472D6` |
+| SHA-256 | `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94` |
 | Builder | `qa/scratch_build_final.mjs` |
 | Frozen input | `GCC_v116_release (1).html` |
 
-`PLAY_v117.html` and the candidate are the same file. SHA-256 `6BEA8750E9549067C939FFC1213AB9F80FC299D7D078880724D6FD19937472D6`. The candidate carries the player-inspect ability-text contrast fix (the stale `#f4f1e3` paper-sheet rule from the Final Review download was stripping the dark surface from Core Abilities) and the aligned club guide headers fix (the `-8px` margin-top on `.g8clubplan` was removed). Both fixes are `patchOnce` in the builder; HTML-only edits are reverted on the next build. v116 stays the stable release.
+`PLAY_v117.html` and the candidate are the same file. SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94`. The candidate carries the player-inspect ability-text contrast fix (the stale `#f4f1e3` paper-sheet rule from the Final Review download was stripping the dark surface from Core Abilities) and the aligned club guide headers fix (the `-8px` margin-top on `.g8clubplan` was removed). Both fixes are `patchOnce` in the builder; HTML-only edits are reverted on the next build. v116 stays the stable release.
 
 ## What not to undo
 
@@ -107,17 +107,17 @@ The integrated playable at `48c1a4c` (SHA-256 beginning `5367b462`) passed 17,03
 
 Five 300-match samples on the same HTML used league setup seeds 8301 and 8311–8314 with match RNG seed 221251. All-outs averaged 14.50% (435 in 3,000 innings), chase wins 50.60%, and first innings 162.36 runs. The setup-level all-out range was 13.67–15.67%. Setup 8301 was the only sample above 15%.
 
-The candidate at SHA-256 `6BEA8750E9549067C939FFC1213AB9F80FC299D7D078880724D6FD19937472D6` was verified on the `qa/v117-consolidated-review` branch:
+The candidate at SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94` was verified on the `qa/v117-consolidated-review` branch:
 
 ## CI on pushed branch
 
-- **consolidated-review.yml** (run 45753366323): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45753366323 — SUCCESS on commit c923d707 ("Align Home ground and Build your side headers"). Artifact `GCC-v117-consolidated-review` produced with candidate SHA `6BEA8750...`.
+- **consolidated-review.yml** (run 45753366323): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45753366323 — SUCCESS on commit c923d707 ("Align Home ground and Build your side headers"). Artifact `GCC-v117-consolidated-review` produced with candidate SHA `323D2019...`.
 - **consolidated-review.yml** (run 45750117465): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45750117465 — SUCCESS on commit 6a0ccc0c ("docs: reconcile promotion status and current CI evidence").
 - **consolidated-review.yml** (run 45750085664): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45750085664 — SUCCESS on commit ac30c777 ("docs: align README.md with consolidated v117 review").
 - **consolidated-review.yml** (run 45750076036): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45750076036 — SUCCESS on commit a54568f4 ("docs: align NEXT_SESSION.md with consolidated v117 review").
 - **consolidated-review.yml** (run 45732987708): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45732987708 — SUCCESS on commit d5d41fc0 ("chore: ignore qa/p0-layout test run snapshots"), artifact produced with candidate SHA `97FB323E...` (previous certification).
 - **Previous consolidated-review.yml** (run 45727872374): https://github.com/cpuhater1234/global-champions-cricket/actions/runs/45727872374 — SUCCESS, promotion commit fda05320 green.
-- **Tag**: `v117-rc2-review` pushed to origin (points to commit d5d41fc0, certified SHA `97FB323E...`). New tag needed for rebuilt candidate SHA `6BEA8750...`.
+- **Tag**: `v117-rc2-review` pushed to origin (points to commit d5d41fc0, certified SHA `97FB323E...`). The existing tag remains historical; do not move it.
 
 The v117 regression workflows (v117-upgrade-regression, v117-narrow-layout, v117-readability, v117-career-regression, v117-browser-regression) have no runs on this branch; they may not trigger on push to qa/v117-consolidated-review or have not yet been added to the repo.
 
@@ -126,11 +126,11 @@ The v117 regression workflows (v117-upgrade-regression, v117-narrow-layout, v117
 - **Browser playthrough @ 1440px**: ALL CHECKS PASSED. Same as above; a Super Over match was played and its ledger reconciled correctly.
 - **Secondary screens @ 390px and 1440px**: Player Inspect, Team Analysis, Ladder, Fixtures, Stats, Scorebook — all overflow=0, errors=[].
 - **Player-inspect ability contrast fix**: The stale `#g8dialog .g8scoutability{background:#f4f1e3!important;color:#1d2a22!important}` paper-sheet rule (from the Final Review download) was stripping the dark surface from Core Abilities. Deleted by a `patchOnce` in the builder.
-- **Full 19-season career gate** (`career-run.mjs`): PASSED on SHA `97FB323E...` (previous certification). **Re-verification required on new SHA `6BEA8750...`**. 19 seasons (2008–2026), 266 regular-season matches, 12 finals, 17,036 checks, zero runner errors (`"errors": []`), 58 saved checkpoints tested.
+- **Full 19-season career gate** (`career-run.mjs`): PASSED on SHA `97FB323E...` (previous certification). **Re-verification required on new SHA `323D2019...`**. 19 seasons (2008–2026), 266 regular-season matches, 12 finals, 17,036 checks, zero runner errors (`"errors": []`), 58 saved checkpoints tested.
 
 ## Promotion and remaining boundaries
 
-1. Promotion of candidate to this review branch's `PLAY_v117.html`: Completed. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte-for-byte at SHA-256 `6BEA8750E9549067C939FFC1213AB9F80FC299D7D078880724D6FD19937472D6`. v116 stays the stable release. **Note**: This SHA (`6BEA8750...`) differs from the previously certified SHA (`97FB323E...`) due to a builder patch for aligned club guide headers. The career gate and gameplay authenticity must be re-verified on this new SHA.
+1. Promotion of candidate to this review branch's `PLAY_v117.html`: Completed. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte-for-byte at SHA-256 `323D2019E2D15731097FBE0BB41DF9B3D6859313FEE62C7DCFE810F351F32A94`. v116 stays the stable release. **Note**: This SHA (`323D2019...`) differs from the previously certified SHA (`97FB323E...`) due to a builder patch for aligned club guide headers. The career gate and gameplay authenticity must be re-verified on this new SHA.
 2. Do not change wicket calibration. Five 300-match samples averaged 14.50% all-outs. The same fixed XIs ranged from 12.83% to 15.75% across match seeds, so one sample above 15% is ordinary variation. A late-innings 0.90 trial lowered the aggregate and still left individual seeds above 15%. The engine stays as it is.
 3. The restored 2010 season scorecards were checked for low totals, short chases and the Super Over. Broader hands-on gameplay review remains open.
 4. The live match is a score, an over and a ball. There is already a worm on the result, drawn from the balls. Do not add a second win-probability series unless it is computed from that same ledger.
