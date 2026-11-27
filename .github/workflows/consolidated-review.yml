@@ -20,7 +20,36 @@ jobs:
           node --check qa/scratch_build_final.mjs
           node qa/scratch_build_final.mjs
           test "$(sha256sum qa/candidates/v116-authenticity-candidate.html | cut -d ' ' -f 1 | tr '[:lower:]' '[:upper:]')" = "$(cat qa/candidates/CANDIDATE_SHA256.txt)"
-          GCC8_TEST_LAYOUT=1 GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_REPORT_DIR=qa/consolidated-checks GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html node qa/structural-risk/career-run.mjs
+          # Escalate to a full career when executable script content changes.
+          LAST_YEAR=$(python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=False)
+                  self.parts = []
+                  self.active = False
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.active = True
+                      self.parts.append(("script", attrs))
+                  for key, value in attrs:
+                      if key.startswith("on"):
+                          self.parts.append(("handler", tag, key, value))
+              def handle_data(self, data):
+                  if self.active:
+                      self.parts.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.active = False
+          def scripts(path):
+              parser = Scripts()
+              parser.feed(Path(path).read_text(encoding="utf-8"))
+              return parser.parts
+          print(2009 if scripts("PLAY_v117.html") == scripts("qa/candidates/v116-authenticity-candidate.html") else 2026)
+          PY
+          )
+          GCC8_TEST_LAYOUT=1 GCC8_TEST_LAST_YEAR="$LAST_YEAR" GCC8_TEST_REPORT_DIR=qa/consolidated-checks GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html node qa/structural-risk/career-run.mjs
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python qa/consolidated_layout.py
       - name: Synchronize tested review playable
@@ -29,8 +58,10 @@ jobs:
           cmp PLAY_v117.html qa/candidates/v116-authenticity-candidate.html
           test "$(sha256sum PLAY_v117.html | cut -d ' ' -f 1 | tr '[:lower:]' '[:upper:]')" = "$(cat qa/candidates/CANDIDATE_SHA256.txt)"
           if ! git diff --quiet -- PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt; then
-            # Review-only promotion for the exact locally tested UI build. Other drift fails closed.
-            test "$(cat qa/candidates/CANDIDATE_SHA256.txt)" = "8F7839B2E08CE93AF6EB058BE11F48505AB945E116191FAF1FD771E25B58D3EB"
+            # Only promote the candidate built and tested by this job, on this review branch.
+            # A normal push rejects a concurrent branch update rather than overwriting it.
+            test "$GITHUB_REF" = "refs/heads/qa/v117-consolidated-review"
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
