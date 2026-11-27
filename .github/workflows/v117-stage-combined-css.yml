@@ -1,0 +1,35 @@
+name: GCC v117 staged combined CSS and fonts
+on:
+  push:
+    branches: [refactor/v117-optimisation-integration]
+    paths:
+      - 'qa/v117_combined_css_recipe.json'
+      - 'tools/stage_v117_css_font.py'
+      - '.github/workflows/v117-stage-combined-css.yml'
+      - 'v117-source/**'
+      - 'tools/build_v117_modules.py'
+      - 'qa/v117_optimize_fonts.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install fonttools==4.63.0 brotli==1.2.0
+      - name: Build and independently reconcile provisional changes
+        run: |
+          python tools/stage_v117_css_font.py qa/results/staged-combined
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-v117-PROVISIONAL-combined-CSS-font
+          path: |
+            qa/results/staged-combined/combined-css-font.html
+            qa/results/staged-combined/combined-css.html
+            qa/results/staged-combined/foundation-candidate.css
+            qa/results/staged-combined/report.json
