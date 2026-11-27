@@ -21,7 +21,7 @@ Use fresh output paths. Normal mode requires both tracked reference HTML files a
 
 ## Source-only isolation
 
-The explicit `--source-only` mode is restricted to baseline and certified builds in an isolated workspace containing the source directory, builder, and (for font optimisation) the font helper. Both tracked reference HTML files must be absent; the complete pinned baseline and certified output hashes remain mandatory. A new CI step builds both outputs in isolation, compares them to normal builds, rejects bypass in a full checkout and checks same-length corruption rejection. This additional test is pending until its own run succeeds.
+The explicit `--source-only` mode is restricted to baseline and certified builds in an isolated workspace containing the source directory, builder, and (for font optimisation) the font helper. Both tracked reference HTML files must be absent; the complete pinned baseline and certified output hashes remain mandatory. A new CI step builds both outputs in isolation, compares them to normal builds, rejects bypass in a full checkout and checks same-length corruption rejection. The additional test passed in [run 46019057322](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46019057322) at commit 85c2663. The routine reproducible-build workflow has been migrated to build twice from the pinned modules; the optional historical comparison remains available through manual dispatch. The changed workflow must pass independently before being considered certified.
 
 ## Source edits and promotion boundaries
 
