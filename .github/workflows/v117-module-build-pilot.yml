@@ -1,0 +1,37 @@
+name: GCC v117 independent module build
+on:
+  push:
+    branches: [refactor/v117-module-build-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --prefix qa/results/cascade-deps --no-package-lock --no-save parse5@7.3.0 postcss@8.5.6
+      - run: node qa/v117_cascade_source.mjs
+      - name: Test independent module builder against actual v117
+        run: |
+          python tools/v117_module_build.py qa/results/cascade/source PLAY_v117.html --self-test
+          python tools/v117_module_build.py qa/results/cascade/source PLAY_v117.html --output qa/results/cascade/PLAY_module_roundtrip.html > qa/results/cascade/module-build.json
+          cmp PLAY_v117.html qa/results/cascade/PLAY_module_roundtrip.html
+          cmp PLAY_v117.html qa/candidates/v116-authenticity-candidate.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v117-module-build-pilot
+          path: |
+            qa/results/cascade/module-build.json
+            qa/results/cascade/summary.json
+            qa/results/cascade/ownership.json
+            qa/results/cascade/source/
+            qa/results/cascade/PLAY_module_roundtrip.html
