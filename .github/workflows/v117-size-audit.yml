@@ -1,0 +1,26 @@
+name: GCC v117 size audit
+on:
+  push:
+    branches:
+      - refactor/v117-size-audit-3919c73
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and inventory
+        run: |
+          node --check qa/v117_size_audit.mjs
+          mkdir -p qa/results
+          node qa/v117_size_audit.mjs --split qa/results/size-audit-source > qa/results/size-audit.json
+          cat qa/results/size-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-v117-size-audit
+          path: qa/results/size-audit.json
