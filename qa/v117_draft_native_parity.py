@@ -16,12 +16,29 @@ def prepare(p):
     for selector in (".gccuiDraftGrid", ".gccuiCompanion", "#g8pool", '[aria-label="Current draft turn"]'):
         assert p.locator(selector).count()==1,(selector,p.evaluate("GCC8.ui.view"))
     assert p.evaluate("GCC8.draftCurrent(false)?.club.abbr===GCC8.G.state.userClub.abbr"),"Expected genuine user draft turn"
-snap="""async()=>{await document.fonts.ready;for(const a of document.getAnimations()){a.pause();a.currentTime=0;}const els=[...document.querySelectorAll('#g8app,#g8app *,#g8dialog,#g8dialog *')];const values=els.map(e=>{const r=e.getBoundingClientRect();const s=[null,'::before','::after'].map(p=>{const c=getComputedStyle(e,p);return Array.from(c).map(k=>[k,c.getPropertyValue(k)]);});return [e.tagName,e.id,r.x,r.y,r.width,r.height,e.scrollWidth,e.scrollHeight,s]});const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(values)));return {n:els.length,sha:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join(''),picks:GCC8.G.state.pickIndex,roster:GCC8.roster().map(p=>p.id),view:GCC8.ui.view};}"""
+# Hash each element independently; retain exact property values on demand.
+snap="""async()=>{await document.fonts.ready;for(const a of document.getAnimations()){a.pause();a.currentTime=0;}const els=[...document.querySelectorAll('#g8app,#g8app *,#g8dialog,#g8dialog *')];const row=e=>{const r=e.getBoundingClientRect();const s=[null,'::before','::after'].map(p=>{const c=getComputedStyle(e,p);return Array.from(c).map(k=>[k,c.getPropertyValue(k)]);});return [e.tagName,e.id,e.getAttribute('class'),r.x,r.y,r.width,r.height,e.scrollWidth,e.scrollHeight,s]};window.__qaDraftRows=els.map(row);const hash=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),b=>b.toString(16).padStart(2,'0')).join('');const hashes=await Promise.all(window.__qaDraftRows.map(hash));return {n:els.length,hashes,picks:GCC8.G.state.pickIndex,roster:GCC8.roster().map(p=>p.id),view:GCC8.ui.view};}"""
+def explain(p,q,a,c):
+    diffs=[]
+    indices=[i for i,(x,y) in enumerate(zip(a["hashes"],c["hashes"])) if x!=y]
+    for i in indices[:12]:
+        x,y=[page.evaluate("(i)=>window.__qaDraftRows[i]",i) for page in (p,q)]
+        differences=[]
+        for n,(v,w) in enumerate(zip(x[:-1],y[:-1])):
+            if v!=w: differences.append({"field":("tag","id","class","x","y","width","height","scrollWidth","scrollHeight")[n],"before":v,"after":w})
+        for pseudo,ls,rs in zip(("element","before","after"),x[-1],y[-1]):
+            ld,rd=dict(ls),dict(rs)
+            for key in sorted(ld.keys()|rd.keys()):
+                if ld.get(key)!=rd.get(key):
+                    differences.append({"pseudo":pseudo,"property":key,"before":ld.get(key),"after":rd.get(key)})
+        diffs.append({"index":i,"element":x[:3],"differences":differences[:30]})
+    return {"differentElements":len(indices),"elementCounts":[a["n"],c["n"]],"state":[{k:v for k,v in x.items() if k!="hashes"} for x in (a,c)],"samples":diffs}
+
 report=[];errors=[]
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     pages=[]
-    for f in (Path("PLAY_v117.html"),root/"PLAY_css_candidate.html"):
+    for f in (Path("PLAY_v117.html"),Path("PLAY_v117.html"),root/"PLAY_css_candidate.html"):
         p=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce",device_scale_factor=1)
         p.on("pageerror",lambda e:errors.append(str(e)))
         p.route("http**",lambda r:r.abort())
@@ -39,13 +56,15 @@ with sync_playwright() as pw:
             for p in pages:
                 p.set_viewport_size({"width":width,"height":900})
                 p.evaluate("()=>{scrollTo(0,0);for(const e of document.querySelectorAll('#g8app *,#g8dialog,#g8dialog *')){e.scrollTop=0;e.scrollLeft=0;}}")
-            a,c=[p.evaluate(snap) for p in pages]
+            a,control,c=[p.evaluate(snap) for p in pages]
             pixels=[hashlib.sha256(p.screenshot(animations="disabled",caret="hide")).hexdigest() for p in pages]
-            row={"stage":stage,"width":width,"styleGeometryAndRoster":a==c,"pixelExact":pixels[0]==pixels[1],"elements":a["n"]}
-            report.append(row);print(row,flush=True)
+            row={"stage":stage,"width":width,"baselineControl":a==control,"baselinePixelControl":pixels[0]==pixels[1],"styleGeometryAndRoster":a==c,"pixelExact":pixels[0]==pixels[2],"elements":a["n"]}
+            if a!=control: row["controlDiff"]=explain(pages[0],pages[1],a,control)
+            if a!=c: row["candidateDiff"]=explain(pages[0],pages[2],a,c)
+            report.append(row);print(json.dumps(row),flush=True)
             (root/"draft-native.json").write_text(json.dumps({"checks":report,"errors":errors},indent=2)+"\n")
-            if not (a==c and pixels[0]==pixels[1]):
-                for label,p in zip(("baseline","candidate"),pages):p.screenshot(path=str(root/f"draft-{stage}-{width}-{label}.png"),animations="disabled",caret="hide")
-                raise AssertionError((row,a,c))
+            if not (a==control and a==c and pixels[0]==pixels[1]==pixels[2]):
+                for label,p in zip(("baseline","control","candidate"),pages):p.screenshot(path=str(root/f"draft-{stage}-{width}-{label}.png"),animations="disabled",caret="hide")
+                raise AssertionError("Native parity or baseline control failed; inspect property-level evidence")
     assert not errors,errors
     b.close()
