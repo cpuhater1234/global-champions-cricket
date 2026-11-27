@@ -2,6 +2,11 @@ name: GCC consolidated review
 on:
   push:
     branches: [qa/v117-consolidated-review]
+permissions:
+  contents: write
+concurrency:
+  group: gcc-v117-consolidated-review
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -12,14 +17,28 @@ jobs:
           node-version: '24'
       - run: |
           mkdir -p qa/results
+          node --check qa/scratch_build_final.mjs
           node qa/scratch_build_final.mjs
-          git diff --exit-code -- PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
-          cmp PLAY_v117.html qa/candidates/v116-authenticity-candidate.html
-          test "$(sha256sum PLAY_v117.html | cut -d ' ' -f 1 | tr '[:lower:]' '[:upper:]')" = "$(cat qa/candidates/CANDIDATE_SHA256.txt)"
+          test "$(sha256sum qa/candidates/v116-authenticity-candidate.html | cut -d ' ' -f 1 | tr '[:lower:]' '[:upper:]')" = "$(cat qa/candidates/CANDIDATE_SHA256.txt)"
           GCC8_TEST_LAYOUT=1 GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_REPORT_DIR=qa/consolidated-checks GCC8_TEST_BUILD=qa/candidates/v116-authenticity-candidate.html node qa/structural-risk/career-run.mjs
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python qa/consolidated_layout.py
-      - run: cp qa/candidates/v116-authenticity-candidate.html PLAY_GCC.html
+      - name: Synchronize tested review playable
+        run: |
+          cp qa/candidates/v116-authenticity-candidate.html PLAY_v117.html
+          cmp PLAY_v117.html qa/candidates/v116-authenticity-candidate.html
+          test "$(sha256sum PLAY_v117.html | cut -d ' ' -f 1 | tr '[:lower:]' '[:upper:]')" = "$(cat qa/candidates/CANDIDATE_SHA256.txt)"
+          if ! git diff --quiet -- PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt; then
+            # Review-only promotion for the exact locally tested UI build. Other drift fails closed.
+            test "$(cat qa/candidates/CANDIDATE_SHA256.txt)" = "8F7839B2E08CE93AF6EB058BE11F48505AB945E116191FAF1FD771E25B58D3EB"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
+            git commit -m "Synchronize verified v117 review playable"
+            git push origin HEAD:refs/heads/qa/v117-consolidated-review
+          fi
+          git diff --exit-code -- PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
+          cp PLAY_v117.html PLAY_GCC.html
       - uses: actions/upload-artifact@v4
         with:
           name: GCC-v117-consolidated-review

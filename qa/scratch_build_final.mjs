@@ -1075,6 +1075,16 @@ const reviewedBreakpoints = `
 `;
 patchOnce('extend the existing surface breakpoints', '</style>\n</body></html>\n',
   reviewedBreakpoints + '</style>\n</body></html>\n');
+// Surgical home and signing-wire fixes; edit the existing declarations after reconciliation.
+patchOnce("home rolling format markup", "<p class=\"g8leagueformat\" aria-label=\"League format\">8 clubs · 15-player draft · 19 seasons</p>", "<p class=\"g8leagueformat\" role=\"img\" aria-label=\"8 clubs, 15-player draft, 19 seasons\"><span class=\"g8formatviewport\" aria-hidden=\"true\"><span class=\"g8formattrack\"><span>8 CLUBS</span><span>15-PLAYER DRAFT</span><span>19 SEASONS</span><span>8 clubs · 15-player draft · 19 seasons</span></span></span></p>");
+patchOnce("home rolling format CSS", "  border-radius:0!important; background:none!important; box-shadow:none!important;\n}", "  border-radius:0!important; background:none!important; box-shadow:none!important;\n}\n.g8formatviewport{display:block;height:1.5em;overflow:hidden}\n.g8formattrack{display:block;animation:gccFormatRoll 4.8s ease-in-out both}\n#g8app .g8formattrack>span{display:block;height:1.5em;line-height:1.5em;font:inherit;color:var(--gcc-text);line-height:1.5em;font-weight:700}\n@keyframes gccFormatRoll{0%,20%{transform:translateY(0)}27%,45%{transform:translateY(-25%)}52%,70%{transform:translateY(-50%)}77%,100%{transform:translateY(-75%)}}\n@media(prefers-reduced-motion:reduce){.g8formattrack{animation:none;transform:translateY(-75%)}}");
+patchOnce("detach signing wire from paper sheet", "<section class=\"g8sheet g8wirepanel\">", "<section class=\"g8wirepanel\">");
+patchOnce("signing wire panel tokens", "#g8app .g8wirepanel{background:var(--gcc-panel)!important;border-color:var(--gcc-line)!important}", "#g8app .g8wirepanel{background:var(--gcc-panel);border:1px solid var(--gcc-line);border-top:4px solid var(--gcc-accent);color:var(--gcc-text)}");
+patchOnce("signing wire scrollbar clearance", ".g8wirepanel .g8wire{box-sizing:border-box;width:100%;margin:0;padding:0;flex:1;min-height:12rem}", ".g8wirepanel .g8wire{box-sizing:border-box;width:100%;margin:0;padding:0 .5rem 0 0;flex:1;min-height:12rem;scrollbar-gutter:stable}");
+patchOnce("quiet wire surface", "text-align:center;border:1px solid #b9b4a0!important;border-radius:4px;background:#f4f1e3!important;color:#1d2a22}", "text-align:center;border:1px solid var(--gcc-line);border-radius:4px;background:var(--gcc-inset);color:var(--gcc-text)}");
+patchOnce("quiet wire heading", "letter-spacing:.04em;text-transform:uppercase;color:#1d2a22}", "letter-spacing:.04em;text-transform:uppercase;color:var(--gcc-text)}");
+patchOnce("quiet wire text", "margin-top:.45rem;color:#3a463c;font-size:.9rem;line-height:1.5}", "margin-top:.45rem;color:var(--gcc-text);font-size:.9rem;line-height:1.5}");
+patchOnce("quiet wire instruction", "border:1px solid #b9b4a0;border-radius:4px;color:#1d2a22;font-size:.72rem;font-style:normal;font-weight:800;letter-spacing:.12em;text-transform:uppercase}", "border:1px solid var(--gcc-line);border-radius:4px;color:var(--gcc-text);font-size:.72rem;font-style:normal;font-weight:800;letter-spacing:.12em;text-transform:uppercase}");
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);
