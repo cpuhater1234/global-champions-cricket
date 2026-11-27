@@ -1,0 +1,42 @@
+name: GCC v117 reproducible certified build
+on:
+  push:
+    branches: [refactor/v117-optimisation-integration]
+    paths:
+      - '.github/workflows/v117-reproducible-build.yml'
+      - 'tools/build_v117_optimized.py'
+      - 'qa/v117_optimize_fonts.py'
+      - 'qa/scratch_build_final.mjs'
+      - 'qa/final-review-edits.json'
+      - 'PLAY_v117.html'
+      - 'qa/candidates/**'
+      - 'GCC_v116_release (1).html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install fonttools==4.63.0 brotli==1.2.0
+      - name: Build twice from maintained source and protect tracked files
+        run: |
+          python tools/build_v117_optimized.py --output qa/results/repro-a/GCC_v117_Optimised.html
+          python tools/build_v117_optimized.py --output qa/results/repro-b/GCC_v117_Optimised.html
+          cmp qa/results/repro-a/GCC_v117_Optimised.html qa/results/repro-b/GCC_v117_Optimised.html
+          echo 'ff9546933a5d2151da2cb999d7d0f17c537a3eb2c1df69fe13396e4457e2a82e  qa/results/repro-a/GCC_v117_Optimised.html' | sha256sum -c -
+          if python tools/build_v117_optimized.py --output qa/results/repro-a/GCC_v117_Optimised.html; then
+            echo 'Unexpected overwrite'; exit 1
+          fi
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-v117-certified-reproducible
+          path: qa/results/repro-a/GCC_v117_Optimised.html

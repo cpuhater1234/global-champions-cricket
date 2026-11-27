@@ -2,6 +2,17 @@ name: GCC v117 consolidated optimisation gate
 on:
   push:
     branches: [refactor/v117-optimisation-integration]
+    paths:
+      - 'qa/scratch_build_final.mjs'
+      - 'qa/final-review-edits.json'
+      - 'qa/v117_optimize_fonts.py'
+      - 'qa/v117_size_audit.mjs'
+      - 'qa/offline_game_host.mjs'
+      - 'qa/structural-risk/**'
+      - 'qa/consolidated_layout.py'
+      - 'PLAY_v117.html'
+      - 'qa/candidates/**'
+      - 'GCC_v116_release (1).html'
   workflow_dispatch:
 permissions:
   contents: read

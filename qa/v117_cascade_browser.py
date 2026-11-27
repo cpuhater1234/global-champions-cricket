@@ -49,8 +49,14 @@ with sync_playwright() as pw:
         for file in paths:
             page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce',device_scale_factor=1)
             page.add_init_script("""Math.random=(()=>{let s=101;return()=>((s=Math.imul(1664525,s)+1013904223|0)>>>0)/4294967296;})();""")
-            html=file.read_bytes()
-            page.route("**/*",lambda route,html=html:route.fulfill(body=html,content_type="text/html; charset=utf-8") if route.request.url=="https://gcc.test/play.html" else route.abort())
+            def serve_game(body):
+                def handle(route):
+                    if route.request.url=="https://gcc.test/play.html":
+                        route.fulfill(body=body,content_type="text/html; charset=utf-8")
+                    else:
+                        route.abort()
+                return handle
+            page.route("**/*",serve_game(file.read_bytes()))
             page.goto("https://gcc.test/play.html")
             pages.append(page)
         for state,fixture in fixtures.items():

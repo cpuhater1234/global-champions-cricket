@@ -2,6 +2,14 @@ name: GCC v117 deterministic CSS integration
 on:
   push:
     branches: [refactor/v117-optimisation-integration]
+    paths:
+      - '.github/workflows/v117-cascade-source.yml'
+      - 'qa/v117_cascade_browser.py'
+      - 'qa/v117_cascade_source.mjs'
+      - 'qa/offline_game_host.mjs'
+      - 'qa/structural-risk/**'
+      - 'PLAY_v117.html'
+      - 'qa/candidates/**'
   workflow_dispatch:
 permissions:
   contents: read
