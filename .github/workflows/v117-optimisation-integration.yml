@@ -1,0 +1,104 @@
+name: GCC v117 consolidated optimisation gate
+on:
+  push:
+    branches: [refactor/v117-optimisation-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GCC8_TEST_DETERMINISTIC_UI: '1'
+concurrency:
+  group: gcc-v117-optimisation-integration
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install fonttools==4.63.0 brotli==1.2.0 playwright
+      - run: |
+          mkdir -p qa/results
+          node qa/scratch_build_final.mjs
+          cmp PLAY_v117.html qa/candidates/v116-authenticity-candidate.html
+          node qa/v117_size_audit.mjs --split qa/results/source-parts > qa/results/size-audit.json
+          python qa/v117_optimize_fonts.py
+          echo 'ff9546933a5d2151da2cb999d7d0f17c537a3eb2c1df69fe13396e4457e2a82e  qa/results/PLAY_GCC_optimized.html' | sha256sum -c -
+      - name: Establish deterministic baseline control
+        run: |
+          for n in a b; do
+            GCC8_TEST_LAST_YEAR=2008 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_BUILD=PLAY_v117.html GCC8_TEST_REPORT_DIR="qa/results/control-$n" node qa/structural-risk/career-run.mjs
+          done
+          for f in v8_scorebooks.json observations.json v8_markup_snapshot.json; do
+            cmp "qa/results/control-a/$f" "qa/results/control-b/$f"
+          done
+      - name: Compare complete seeded careers
+        run: |
+          GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_BUILD=PLAY_v117.html GCC8_TEST_REPORT_DIR=qa/results/baseline node qa/structural-risk/career-run.mjs
+          GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_BUILD=qa/results/PLAY_GCC_optimized.html GCC8_TEST_REPORT_DIR=qa/consolidated-checks node qa/structural-risk/career-run.mjs
+          cmp qa/results/baseline/v8_scorebooks.json qa/consolidated-checks/v8_scorebooks.json
+          cmp qa/results/baseline/observations.json qa/consolidated-checks/observations.json
+          cmp qa/results/baseline/v8_markup_snapshot.json qa/consolidated-checks/v8_markup_snapshot.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {loadGame} from './qa/offline_game_host.mjs';
+          for (const [origin,target] of [['qa/results/baseline','qa/results/PLAY_GCC_optimized.html'],['qa/consolidated-checks','PLAY_v117.html']]) {
+            for (const [file,view] of [['checkpoint-2009.json','review'],['v8_final_save.json','legacy']]) {
+              const save=fs.readFileSync(origin+'/'+file,'utf8');
+              const host=loadGame(target,202,new Map([['gcc_dynasty_v8',save]]),{strictIds:true});
+              assert.ok(host.context.GCC8.dispatch('continue'));
+              assert.equal(host.context.GCC8.ui.view,view);
+              assert.equal(host.errors.length,0);
+            }
+          }
+          JS
+      - run: python -m playwright install --with-deps chromium
+      - name: Check font loading and responsive layouts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch()
+              results = []
+              for file in ('PLAY_v117.html', 'qa/results/PLAY_GCC_optimized.html'):
+                  page = browser.new_page()
+                  page.goto(Path(file).resolve().as_uri())
+                  result = page.evaluate("""async () => {
+                    const ctx = document.createElement('canvas').getContext('2d');
+                    const fonts = ['600 24px "Barlow Condensed"', '700 24px "Barlow Condensed"', '800 24px "Barlow Condensed"', 'italic 800 24px "Barlow Condensed"', '400 24px Inter', '700 24px Inter'];
+                    const out = [];
+                    for (const font of fonts) {
+                      const loaded = await document.fonts.load(font);
+                      if (!loaded.length || loaded.some(f => f.status !== 'loaded')) throw Error('Font failed: ' + font);
+                      ctx.font = font;
+                      out.push(['Global Champions Cricket', '0123456789', 'Wickets and runs'].map(t => ctx.measureText(t).width));
+                    }
+                    return out;
+                  }""")
+                  results.append(result)
+                  page.close()
+              assert results[0] == results[1], 'Font metrics differ'
+          PY
+          cp qa/results/PLAY_GCC_optimized.html qa/candidates/v116-authenticity-candidate.html
+          python qa/consolidated_layout.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v117-optimisation-integration-evidence
+          path: |
+            qa/results/control-a/v8_markup_snapshot.json
+            qa/results/control-b/v8_markup_snapshot.json
+            qa/results/PLAY_GCC_optimized.html
+            qa/results/font-optimization.json
+            qa/results/size-audit.json
+            qa/results/baseline/v8_game_results.json
+            qa/consolidated-checks/v8_game_results.json
+            qa/results/baseline/v8_markup_snapshot.json
+            qa/consolidated-checks/v8_markup_snapshot.json

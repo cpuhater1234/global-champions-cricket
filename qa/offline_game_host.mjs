@@ -31,6 +31,12 @@ export function loadGame(file, seed=101, storage=new Map(), options={}) {
  const queue=(fn,delay=0)=>{const id=++timerId;timers.set(id,{fn,delay});return id;};
  const ctx={document,localStorage,Date:FixedDate,console:{log(){},warn(){},error:(...a)=>errors.push(a.map(x=>x?.stack||String(x)).join(' '))},setTimeout:queue,setInterval:queue,clearTimeout:id=>timers.delete(id),clearInterval:id=>timers.delete(id),requestAnimationFrame:fn=>queue(fn,16),cancelAnimationFrame:id=>timers.delete(id),MutationObserver:class {observe(){}disconnect(){}},matchMedia:()=>({matches:true,addEventListener(){},removeEventListener(){}}),scrollTo(){},getComputedStyle:()=>({fontSize:'16px',getPropertyValue:()=>''}),performance:{now:()=>virtualTime},location:{reload(){}},URL,Blob,confirm:()=>true,alert(){},navigator:{},innerWidth:1440,innerHeight:900,addEventListener:(type,fn)=>listen(windowListeners,type,fn)};
  ctx.window=ctx;ctx.self=ctx;ctx.globalThis=ctx;const context=vm.createContext(ctx);let blocks=0;
+ // Opt-in deterministic native Math.random for paired QA runs only; the game
+ // scripts and their own seeded cricket RNG are not modified.
+ if(options.deterministicUI || process.env.GCC8_TEST_DETERMINISTIC_UI==='1'){
+   const rngSeed=Number(seed)>>>0;
+   vm.runInContext(`{let uiSeed=${rngSeed};Math.random=()=>{uiSeed=(Math.imul(1664525,uiSeed)+1013904223)>>>0;return uiSeed/4294967296;};}`,context,{filename:'qa-deterministic-ui.js'});
+ }
  for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(/\bsrc=|application\/json/i.test(m[1]))continue;vm.runInContext(m[2],context,{filename:`inline-${++blocks}.js`,timeout:30000});}
  return {G:ctx.GCC,context,document,get,storage,storageStats,errors,blocks,timers,elements,emitWindow:(type,event={})=>emit(windowListeners,type,event),emitDocument:(type,event={})=>emit(documentListeners,type,event),advance(ms=1000){virtualTime+=ms;return this.flush(1);},flush(max=100){let n=0;while(timers.size&&n<max){const [id,t]=timers.entries().next().value;timers.delete(id);t.fn();n++;}return n;}};
 }
