@@ -3,8 +3,9 @@ on:
   push:
     branches: [refactor/v117-optimisation-integration]
     paths:
-      - 'qa/scratch_build_final.mjs'
-      - 'qa/final-review-edits.json'
+      - '.github/workflows/v117-optimisation-integration.yml'
+      - 'tools/build_v117_modules.py'
+      - 'v117-source/**'
       - 'qa/v117_optimize_fonts.py'
       - 'qa/v117_size_audit.mjs'
       - 'qa/offline_game_host.mjs'
@@ -12,7 +13,6 @@ on:
       - 'qa/consolidated_layout.py'
       - 'PLAY_v117.html'
       - 'qa/candidates/**'
-      - 'GCC_v116_release (1).html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,24 +33,30 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install fonttools==4.63.0 brotli==1.2.0 playwright
-      - run: |
+      - name: Generate both regression inputs from pinned modules
+        run: |
           mkdir -p qa/results
-          node qa/scratch_build_final.mjs
-          cmp PLAY_v117.html qa/candidates/v116-authenticity-candidate.html
+          python tools/build_v117_modules.py --output qa/results/PLAY_modular_baseline.html > qa/results/modular-baseline-build.json
+          cmp PLAY_v117.html qa/results/PLAY_modular_baseline.html
+          cmp qa/candidates/v116-authenticity-candidate.html qa/results/PLAY_modular_baseline.html
           node qa/v117_size_audit.mjs --split qa/results/source-parts > qa/results/size-audit.json
           python qa/v117_optimize_fonts.py
+          mv qa/results/PLAY_GCC_optimized.html qa/results/PLAY_font_reference.html
+          python tools/build_v117_modules.py --mode certified --output qa/results/PLAY_GCC_optimized.html > qa/results/modular-font-build.json
+          cmp qa/results/PLAY_font_reference.html qa/results/PLAY_GCC_optimized.html
           echo 'ff9546933a5d2151da2cb999d7d0f17c537a3eb2c1df69fe13396e4457e2a82e  qa/results/PLAY_GCC_optimized.html' | sha256sum -c -
+          git diff --exit-code HEAD
       - name: Establish deterministic baseline control
         run: |
           for n in a b; do
-            GCC8_TEST_LAST_YEAR=2008 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_BUILD=PLAY_v117.html GCC8_TEST_REPORT_DIR="qa/results/control-$n" node qa/structural-risk/career-run.mjs
+            GCC8_TEST_LAST_YEAR=2008 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_BUILD=qa/results/PLAY_modular_baseline.html GCC8_TEST_REPORT_DIR="qa/results/control-$n" node qa/structural-risk/career-run.mjs
           done
           for f in v8_scorebooks.json observations.json v8_markup_snapshot.json; do
             cmp "qa/results/control-a/$f" "qa/results/control-b/$f"
           done
       - name: Compare complete seeded careers
         run: |
-          GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_BUILD=PLAY_v117.html GCC8_TEST_REPORT_DIR=qa/results/baseline node qa/structural-risk/career-run.mjs
+          GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_BUILD=qa/results/PLAY_modular_baseline.html GCC8_TEST_REPORT_DIR=qa/results/baseline node qa/structural-risk/career-run.mjs
           GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_BUILD=qa/results/PLAY_GCC_optimized.html GCC8_TEST_REPORT_DIR=qa/consolidated-checks node qa/structural-risk/career-run.mjs
           cmp qa/results/baseline/v8_scorebooks.json qa/consolidated-checks/v8_scorebooks.json
           cmp qa/results/baseline/observations.json qa/consolidated-checks/observations.json
@@ -59,7 +65,7 @@ jobs:
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           import {loadGame} from './qa/offline_game_host.mjs';
-          for (const [origin,target] of [['qa/results/baseline','qa/results/PLAY_GCC_optimized.html'],['qa/consolidated-checks','PLAY_v117.html']]) {
+          for (const [origin,target] of [['qa/results/baseline','qa/results/PLAY_GCC_optimized.html'],['qa/consolidated-checks','qa/results/PLAY_modular_baseline.html']]) {
             for (const [file,view] of [['checkpoint-2009.json','review'],['v8_final_save.json','legacy']]) {
               const save=fs.readFileSync(origin+'/'+file,'utf8');
               const host=loadGame(target,202,new Map([['gcc_dynasty_v8',save]]),{strictIds:true});
@@ -78,7 +84,7 @@ jobs:
           with sync_playwright() as pw:
               browser = pw.chromium.launch()
               results = []
-              for file in ('PLAY_v117.html', 'qa/results/PLAY_GCC_optimized.html'):
+              for file in ('qa/results/PLAY_modular_baseline.html', 'qa/results/PLAY_GCC_optimized.html'):
                   page = browser.new_page()
                   page.goto(Path(file).resolve().as_uri())
                   result = page.evaluate("""async () => {
@@ -97,8 +103,10 @@ jobs:
                   page.close()
               assert results[0] == results[1], 'Font metrics differ'
           PY
-          cp qa/results/PLAY_GCC_optimized.html qa/candidates/v116-authenticity-candidate.html
-          python qa/consolidated_layout.py
+          python qa/consolidated_layout.py --build qa/results/PLAY_GCC_optimized.html
+      - name: Confirm no tracked changes during regression
+        if: always()
+        run: git diff --exit-code HEAD
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -108,6 +116,8 @@ jobs:
             qa/results/control-b/v8_markup_snapshot.json
             qa/results/PLAY_GCC_optimized.html
             qa/results/font-optimization.json
+            qa/results/modular-baseline-build.json
+            qa/results/modular-font-build.json
             qa/results/size-audit.json
             qa/results/baseline/v8_game_results.json
             qa/consolidated-checks/v8_game_results.json

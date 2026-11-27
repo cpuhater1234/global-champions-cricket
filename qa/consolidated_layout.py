@@ -1,9 +1,16 @@
 from pathlib import Path
+import argparse
 import json
 from playwright.sync_api import sync_playwright
 
-fixtures = json.loads(Path('qa/consolidated-checks/v8_markup_snapshot.json').read_text())
-build = Path('qa/candidates/v116-authenticity-candidate.html').resolve().as_uri()
+parser = argparse.ArgumentParser(description="Check responsive layouts against career fixtures without changing the playable")
+parser.add_argument("--build", type=Path, default=Path("qa/candidates/v116-authenticity-candidate.html"))
+parser.add_argument("--fixtures", type=Path, default=Path("qa/consolidated-checks/v8_markup_snapshot.json"))
+args = parser.parse_args()
+if not args.build.is_file() or not args.fixtures.is_file():
+    parser.error("Build and fixture files must exist")
+fixtures = json.loads(args.fixtures.read_text())
+build = args.build.resolve().as_uri()
 contrast = r"""el => {
     const rgb = css => css.match(/[\d.]+/g).map(Number);
     const chain = [];
