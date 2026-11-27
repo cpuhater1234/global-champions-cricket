@@ -1,0 +1,71 @@
+name: GCC v117 targeted analysis cascade
+on:
+  push:
+    branches: [refactor/v117-analysis-cascade]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix qa/results/cascade-deps --no-package-lock --no-save parse5@7.3.0 postcss@8.5.6
+      - run: node qa/v117_cascade_source.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python qa/v117_analysis_cascade.py
+      - name: Compare complete careers if CSS changed
+        run: |
+          ROOT=qa/results/cascade
+          if cmp -s PLAY_v117.html "$ROOT/PLAY_css_candidate.html"; then
+            echo 'No safe duplicate declarations; source extraction and ownership report only'
+            exit 0
+          fi
+          GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_BUILD=PLAY_v117.html GCC8_TEST_REPORT_DIR="$ROOT/baseline" node qa/structural-risk/career-run.mjs
+          GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_BUILD="$ROOT/PLAY_css_candidate.html" GCC8_TEST_REPORT_DIR="$ROOT/candidate" node qa/structural-risk/career-run.mjs
+          for f in v8_scorebooks.json observations.json v8_markup_snapshot.json; do
+            cmp "$ROOT/baseline/$f" "$ROOT/candidate/$f"
+          done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {loadGame} from './qa/offline_game_host.mjs';
+          const root='qa/results/cascade';
+          for(const [origin,target] of [['baseline',root+'/PLAY_css_candidate.html'],['candidate','PLAY_v117.html']]){
+            for(const [file,view] of [['checkpoint-2009.json','review'],['v8_final_save.json','legacy']]){
+              const h=loadGame(target,202,new Map([['gcc_dynasty_v8',fs.readFileSync(root+'/'+origin+'/'+file,'utf8')]]),{strictIds:true});
+              assert.ok(h.context.GCC8.dispatch('continue'));
+              assert.equal(h.context.GCC8.ui.view,view);
+              assert.equal(h.errors.length,0);
+            }
+          }
+          JS
+      - name: Compare real browser renders
+        run: |
+          if cmp -s PLAY_v117.html qa/results/cascade/PLAY_css_candidate.html; then exit 0; fi
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python qa/v117_analysis_native_parity.py
+          python qa/v117_cascade_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v117-analysis-cascade-evidence
+          path: |
+            qa/results/cascade/analysis-build.json
+            qa/results/cascade/analysis-native.json
+            qa/results/cascade/summary.json
+            qa/results/cascade/ownership.json
+            qa/results/cascade/source/
+            qa/results/cascade/PLAY_reconstructed.html
+            qa/results/cascade/PLAY_css_candidate.html
+            qa/results/cascade/browser-parity.json
+            qa/results/cascade/*.png
+            qa/results/cascade/baseline/v8_game_results.json
+            qa/results/cascade/candidate/v8_game_results.json
