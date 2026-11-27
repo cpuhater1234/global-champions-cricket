@@ -1,0 +1,30 @@
+
+#g8app#g8app#g8app .gccuiPreMatch {
+  width:min(100%,620px); max-width:none; margin-inline:auto; padding-bottom:0;
+}
+#g8app .gccuiPreMatch .gccuiPreMatchPanel {
+  padding:clamp(14px,3vw,22px); text-align:left;
+  background:#f4f1e3; color:#1d2a22;
+  border:1px solid #b9b4a0; border-top:4px solid #c66a2e; border-radius:4px;
+}
+#g8app#g8app#g8app .gccuiPreMatch .gccuiPreMatchPanel>h1 {
+  margin:4px 0!important; font-size:clamp(1.25rem,2.5vw,1.75rem)!important; line-height:1.2!important;
+  text-transform:none; letter-spacing:normal;
+}
+#g8app .gccuiTossRound,#g8app .gccuiTossVenue {
+  margin:0; color:var(--gcc-muted); font-size:.875rem; line-height:1.35;
+}
+#g8app .gccuiPreMatch .gccuiPreMatchActions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;
+  gap:8px; margin-top:12px;
+}
+#g8app .gccuiPreMatch .gccuiPreMatchActions button { min-width:0; min-height:44px; }
+#g8dialog:has([data-action="tossBat"]) .g8actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px;
+}
+#g8dialog:has([data-action="tossBat"]) .g8actions button { min-width:0; min-height:44px; }
+#g8app .gccuiPreMatch .gccuiPreMatchActions .g8button,
+#g8dialog:has([data-action="tossBat"]) .g8actions .g8button { transform:none!important; }
+#g8app#g8app#g8app .gcc-moment { min-height:0!important; padding:clamp(10px,2vw,16px)!important; gap:10px; }
+#g8app#g8app#g8app .gcc-moment .gcc-event { font-size:clamp(1.8rem,4vw,3rem)!important; flex-basis:clamp(34px,6vw,60px); }
+#g8app .gcc-moment .g8eyebrow:empty { display:none; }

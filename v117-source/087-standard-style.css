@@ -1,0 +1,107 @@
+
+#g8app .g8board .g8player,#g8app .g8contract .g8player,#g8app .g8recruitcard,#g8app .g8draftplayer{min-height:0!important;height:auto!important}
+#g8app .g8playerhead{min-height:0!important}
+#g8app :is(.gccuiRating,.g8rowrating,.g8table td,.g8table th,.g8analysisrow>strong,.g8teamrating strong),
+#g8dialog :is(.gccuiRating,.g8rowrating,.g8table td,.g8table th,.g8analysisrow>strong,.g8teamrating strong){font-variant-numeric:tabular-nums}
+#g8app .g8conditionbrief,#g8app .g8selectionground p{margin:2px 0 0!important;max-width:68ch;font-size:14px!important;line-height:1.45!important;color:var(--gcc-muted,#a9b7c0)!important}
+#g8app .gccuiCompanionBody>*{margin:0!important;min-width:0;max-width:100%!important;flex:none}
+#g8app .gccui .gccuiClubHead{padding:12px 14px!important;gap:10px!important}
+#g8app .gccui .gccuiClubHead h2{font-size:18px!important}
+#g8app .gccui .gccuiClubHead p{margin-top:2px!important}
+#g8app .gccuiRoleCoverage>header{margin:0 0 8px!important;padding:0!important;border:0!important}
+#g8app .gccuiRoleCoverage h3{font-size:12px!important;letter-spacing:.08em!important;text-transform:uppercase!important;font-weight:800!important;color:var(--gcc-muted)!important}
+#g8app .gccuiPlayers .gccuiPlayer:hover,#g8app .gccuiPickedPlayer:hover,#g8app .g8squadmember:hover{transform:none!important;box-shadow:none!important}
+#g8app .g8managerow,#g8app .gccuiPickedPlayer,#g8app .gccuiBenchRow{min-height:0!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height:0!important;height:auto!important;margin:2px 0 0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:left!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground>div{justify-content:flex-start!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground .g8icon{display:block!important;width:16px!important;height:16px!important;flex:0 0 16px!important;margin:0!important;color:var(--gcc-muted)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground strong{text-align:left!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important}
+#g8stage#g8stage#g8stage .g8invitationgrid .gccuiClubMeta{display:none!important}
+#g8stage#g8stage#g8stage .g8invitationgrid .g8clubbody h3{min-height:0!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important;min-height:0!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills,#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerBio{display:none!important}
+#g8dialog#g8dialog#g8dialog .g8clubidentitypanel{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px!important;margin:0 0 8px!important;padding:0!important;min-height:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#g8dialog#g8dialog#g8dialog .g8clubidentitytext{flex:1 0 100%!important;margin:0!important;font-size:14px!important;line-height:1.4!important}
+#g8app .gccuiResultTop{flex-wrap:wrap}
+#g8app .gccuiOpenQuestion{flex:1 0 100%;margin:8px 0 0;font-size:16px;line-height:24px;font-weight:600;color:var(--gcc-text,#eef5fa)}
+#g8app .gccuiDeed{margin:0 0 4px;font-size:16px;line-height:1.4;font-weight:600}
+#g8app .gccuiSelectionHeader>.gccuiOpenQuestion{display:block;grid-column:1/-1;margin:0}
+#g8app .g8managescoutcue{display:none!important}
+#g8app .g8roster li{align-items:center;padding:8px 0}
+#g8stage[data-view="matchReveal"]>.gccuiOpenQuestion{margin:16px 16px 0}
+
+#g8app :is(.g8invitationgrid,.g8clubchooser) .g8clubbody{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;min-height:0!important}
+#g8app :is(.g8invitationgrid,.g8clubchooser) .g8clubbody h3{min-height:0!important;font-size:15px!important;line-height:1.3!important;margin:0!important}
+#g8app :is(.g8invitationgrid,.g8clubchooser) .g8clublocation{min-height:0!important;font-size:12px!important;line-height:1.3!important;color:var(--gcc-muted)!important;margin:2px 0 0!important}
+#g8app :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction{margin-top:.65rem!important}
+
+#g8app .gccuiPlayers .gccuiPlayer::before{display:none!important}
+#g8app .gccuiPlayers .gccuiPlayer{border-top-color:var(--role-edge)!important}
+
+#g8dialog .g8analysissection{background:#f4f1e3!important;color:#1d2a22!important;border:1px solid #b9b4a0!important;border-radius:4px!important}
+#g8dialog .g8scoutability>*{border-radius:8px!important}
+
+#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{font-size:15px!important;line-height:1.5!important;padding:8px 0 0!important;max-width:60ch!important}
+#g8dialog[data-prompt="player"] .g8skillgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))!important;gap:12px!important}
+
+.g8analysistiles{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:12px!important}
+.g8analysissection{padding:12px!important}
+.g8analysisrow{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:6px 0!important;border-bottom:1px solid var(--gcc-line)!important}
+.g8analysisrow:last-child{border-bottom:0!important}
+.g8analysisrow>strong{font-size:13px!important}
+.g8roleboardhead{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:8px 0 12px!important;padding:0!important;border:0!important}
+.g8roleboardhead>div{display:flex!important;align-items:center!important;gap:8px!important}
+
+.xi-essentials{margin-top:0!important;padding-top:0!important}
+.xi-essentials>*:first-child{margin-top:0!important}
+
+.gccuiSelectionHeader{display:grid!important;grid-template-columns:1fr auto!important;align-items:end!important;gap:12px!important}
+.gccuiSelectionHeader>h2{margin:0!important}
+.team-command-bar{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+
+.gccuiLiveOrder{margin-top:12px!important}
+.gccuiLiveBalls{margin-top:8px!important}
+
+/* Size each row to its own cards. The sealed reserve uses the same card
+   geometry, so revealing a club does not resize the row. */
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser){grid-auto-rows:auto!important}
+#g8stage#g8stage#g8stage .g8invitationgrid .g8revealreserve{height:100%}
+#g8stage#g8stage#g8stage .g8invitationgrid .g8revealreserve>.g8franchise{height:100%!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) :is(.g8club,.g8sealed){min-height:0!important;height:auto!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8franchise{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important;padding:0!important;gap:0!important;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--gcc-line))!important;border-radius:14px!important;overflow:hidden!important;background:linear-gradient(180deg,var(--gcc-raised),var(--gcc-panel))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 36px -22px rgba(0,0,0,.9)!important;transform:none!important;transition:border-color .2s var(--vx-ease),box-shadow .2s var(--vx-ease)!important}
+#g8stage#g8stage#g8stage .g8clubchooser .g8franchise:hover{border-color:color-mix(in srgb,var(--accent) 65%,var(--gcc-line))!important}
+#g8stage#g8stage#g8stage .g8clubchooser .g8franchise.selected{border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent),0 18px 36px -22px rgba(0,0,0,.9)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcover{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:96px!important;height:auto!important;padding:14px 16px!important;margin:0!important;border:0!important;border-bottom:2px solid color-mix(in srgb,var(--club-secondary) 70%,var(--accent))!important;overflow:hidden!important;position:relative!important;color:var(--club-ink)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8badge{width:60px!important;height:68px!important;min-width:0!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;font-size:1.05rem!important;border-radius:8px 8px 20px 20px!important;box-shadow:0 8px 16px -8px rgba(0,0,0,.7)!important;flex:0 0 auto!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubbody{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:6px!important;width:auto!important;min-height:0!important;padding:16px 16px 16px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent 62%)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clublocation{margin:0!important;min-height:0!important;font-family:var(--vx-body)!important;font-size:10.5px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:var(--gcc-muted)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubbody h3{margin:0!important;min-height:0!important;font-family:var(--vx-display)!important;font-size:22px!important;font-weight:800!important;line-height:1.08!important;letter-spacing:.03em!important;text-transform:uppercase!important;text-wrap:balance;color:var(--gcc-text)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .gccuiClubMeta{display:none!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground{display:inline-flex!important;align-self:center!important;align-items:center!important;justify-content:center!important;width:auto!important;max-width:100%!important;min-height:0!important;height:auto!important;margin:4px 0 0!important;padding:5px 12px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:999px!important;background:rgba(255,255,255,.04)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground>div{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:auto!important;min-width:0!important;margin:0!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground .g8icon{width:14px!important;height:14px!important;flex:0 0 14px!important;color:color-mix(in srgb,var(--accent) 55%,var(--gcc-text))!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground strong{font-size:13px!important;font-weight:600!important;line-height:1.25!important;text-align:center!important;color:var(--gcc-text)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction{display:flex!important;justify-content:center!important;width:100%!important;margin:auto 0 0!important;padding:12px 0 0!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) :is(.g8clubcardaction .g8button,.g8clubcommit){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:44px!important;margin:0!important;padding:0 12px!important;border-radius:10px!important;font-family:var(--vx-display)!important;font-size:15px!important;font-weight:700!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--gcc-text)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction .g8button{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--gcc-line))!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;transform:none!important;transition:background .18s var(--vx-ease),border-color .18s var(--vx-ease)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction .g8button:hover{border-color:color-mix(in srgb,var(--accent) 80%,transparent)!important;background:color-mix(in srgb,var(--accent) 24%,transparent)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction .g8button:focus-visible{outline:2px solid var(--vx-signal)!important;outline-offset:-4px!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcommit{border:1px solid rgba(255,255,255,.08)!important;background:rgba(255,255,255,.03)!important;font-size:14px!important;letter-spacing:.14em!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) :is(.g8clubcardaction .g8button,.g8clubcommit) .g8icon{width:16px!important;height:16px!important;flex:0 0 16px!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcommit .g8icon{color:var(--gcc-accent)!important}
+#g8stage#g8stage#g8stage .g8invitationgrid .g8sealedlabel{border:1px dashed var(--gcc-line)!important;border-radius:14px!important;background:linear-gradient(180deg,var(--gcc-raised),var(--gcc-panel))!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction{position:static!important;inset:auto!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction .g8button{min-width:0!important;height:auto!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction .g8button>span{display:inline!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction .g8button>.g8icon{display:block!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubticket{display:flex!important;min-width:0!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubentry{white-space:nowrap!important;font-size:clamp(.65rem,1.2vw,.8rem)!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clublocation{display:block!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubwatermark{display:none!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcardaction .g8button::after{content:none!important;display:none!important}
+@media (max-width:760px){
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubcover{min-height:84px!important;padding:12px 14px!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8badge{width:52px!important;height:60px!important;font-size:.95rem!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubbody{padding:14px 14px 14px!important}
+#g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubbody h3{font-size:20px!important}
+}

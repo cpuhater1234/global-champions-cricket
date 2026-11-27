@@ -1,0 +1,69 @@
+name: GCC v117 version-controlled modular source
+on:
+  push:
+    branches: [refactor/v117-optimisation-integration]
+    paths:
+      - 'v117-source/**'
+      - 'tools/build_v117_modules.py'
+      - '.github/workflows/v117-modular-source.yml'
+      - 'qa/v117_optimize_fonts.py'
+      - 'qa/v117_cascade_source.mjs'
+      - 'PLAY_v117.html'
+      - 'qa/candidates/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install fonttools==4.63.0 brotli==1.2.0
+      - run: npm install --prefix qa/results/cascade-deps --no-package-lock --no-save parse5@7.3.0 postcss@8.5.6
+      - name: Verify each persisted module against independent HTML parser
+        run: |
+          node qa/v117_cascade_source.mjs
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=Path("v117-source"); b=Path("qa/results/cascade/source")
+          x=json.loads((a/"manifest.json").read_text())["segments"]
+          y=json.loads((b/"manifest.json").read_text())["segments"]
+          assert len(x)==len(y)==91
+          for s,t in zip(x,y):
+              assert s["kind"]==t["kind"] and s["bytes"]==t["bytes"]
+              assert (a/s["file"]).read_bytes()==(b/t["file"]).read_bytes(),s["file"]
+          print("All 91 independently extracted segments match persisted source byte-for-byte")
+          PY
+      - name: Build directly from modules, including certified font output
+        run: |
+          python tools/build_v117_modules.py --output qa/results/modular/PLAY_baseline.html
+          cmp PLAY_v117.html qa/results/modular/PLAY_baseline.html
+          python tools/build_v117_modules.py --mode certified --output qa/results/modular/GCC_v117_Optimised.html
+          echo 'ff9546933a5d2151da2cb999d7d0f17c537a3eb2c1df69fe13396e4457e2a82e  qa/results/modular/GCC_v117_Optimised.html' | sha256sum -c -
+      - name: Verify isolated staged edit and fail-closed controls
+        run: |
+          cp v117-source/087-standard-style.css qa/results/modular/edited.css
+          printf '\n/* test-only staged edit */\n' >> qa/results/modular/edited.css
+          python tools/build_v117_modules.py --mode candidate --replace 087-standard-style.css=qa/results/modular/edited.css --output qa/results/modular/staged.html
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          root=Path("v117-source")
+          rows=json.loads((root/"manifest.json").read_text())["segments"]
+          expected=b"".join((Path("qa/results/modular/edited.css") if r["file"]=="087-standard-style.css" else root/r["file"]).read_bytes() for r in rows)
+          assert Path("qa/results/modular/staged.html").read_bytes()==expected
+          PY
+          if python tools/build_v117_modules.py --mode candidate --replace 000-shell.html.part=qa/results/modular/edited.css --output qa/results/modular/forbidden.html; then exit 1; fi
+          if python tools/build_v117_modules.py --output qa/results/modular/PLAY_baseline.html; then exit 1; fi
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-v117-modular-certified-playable
+          path: qa/results/modular/GCC_v117_Optimised.html

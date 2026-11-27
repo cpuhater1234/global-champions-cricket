@@ -1,0 +1,117 @@
+
+/* v116 perfection pass — preserve-mode, visual/interaction only. */
+/* Recruitment: make the empty wire feel intentional and keep its geometry stable. */
+#g8app#g8app#g8app .gccQuietWire{display:grid;place-items:center;min-height:210px!important;padding:1.4rem!important;text-align:center;border:1px solid var(--gcc-line);border-radius:4px;background:var(--gcc-inset);color:var(--gcc-text)}
+#g8app#g8app#g8app .gccQuietWire>div{max-width:34ch}
+#g8app#g8app#g8app .gccQuietWire strong{display:block;font-family:var(--vx-display)!important;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gcc-text)}
+#g8app#g8app#g8app .gccQuietWire span{display:block;margin-top:.45rem;color:var(--gcc-text);font-size:.9rem;line-height:1.5}
+#g8app#g8app#g8app .gccQuietWire em{display:inline-block;margin-top:.9rem;padding:.35rem .6rem;border:1px solid var(--gcc-line);border-radius:4px;color:var(--gcc-text);font-size:.72rem;font-style:normal;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+/* Draft: make the two-step Scout -> Pick model visually unmistakable. */
+#g8app#g8app#g8app .gccuiPlayer{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+#g8app#g8app#g8app .gccuiPlayer:hover{transform:none;border-color:#c66a2e!important;box-shadow:none}
+#g8app#g8app#g8app .gccuiPlayerScout:focus-visible,#g8app#g8app#g8app .gccuiScoutAction:focus-visible,#g8app#g8app#g8app .gccuiPlayer [data-action="draftPlayer"]:focus-visible{outline:3px solid #f7b27c!important;outline-offset:-3px!important}
+#g8app#g8app#g8app .gccuiScoutAction{font-weight:800!important;letter-spacing:.04em;color:#bcecf2!important;white-space:nowrap!important}
+#g8app#g8app#g8app .gccuiPlayer footer button{white-space:nowrap!important;min-width:0!important}
+#g8app#g8app#g8app .gccuiNeedsStrip{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .8rem;padding:.65rem .7rem;border:1px solid var(--gcc-line);border-left:3px solid #f7b27c;border-radius:7px;background:rgba(127,224,238,.055)}
+#g8app#g8app#g8app .gccuiNeedsStrip>span{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .48rem;border:1px solid rgba(255,255,255,.13);border-radius:999px;color:#a9cfd7;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+#g8app#g8app#g8app .gccuiNeedsStrip>span.is-ready{border-color:rgba(122,214,155,.55);color:#9df0b5;background:rgba(61,220,151,.08)}
+#g8app#g8app#g8app .gccuiNeedsStrip>span.is-open{border-color:rgba(247,178,124,.6);color:#ffd0ac;background:rgba(247,178,124,.08)}
+/* Result headlines should preserve meaning on narrow screens rather than form a wall of caps. */
+#g8app#g8app#g8app .gccuiScorecard>h2{max-width:32ch!important;overflow-wrap:anywhere!important;text-wrap:balance!important}
+@media(max-width:700px){
+ #g8app#g8app#g8app .gccuiPlayer footer{display:grid!important;grid-template-columns:1fr 1fr;gap:.45rem!important}
+ #g8app#g8app#g8app .gccuiPlayer footer button{min-width:0!important;width:100%!important}
+ #g8app#g8app#g8app .gccuiNeedsStrip{gap:.3rem;padding:.55rem}
+ #g8app#g8app#g8app .gccuiNeedsStrip>span{font-size:.66rem;padding:.28rem .4rem}
+}
+
+/* v116.1 dossier polish: keep the scouting report coherent across themes and viewport sizes. */
+#g8dialog[data-prompt="player"] .gccuiProfileViews .g8button[aria-pressed="true"]{
+  background:#1d7a46!important;
+  color:#f2efe4!important;
+  border-color:#0c4227!important;
+  box-shadow:none!important;
+}
+#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{
+  align-self:start;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  min-height:0!important;
+  box-sizing:border-box;
+}
+#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook>h3{
+  margin:2px 0 0!important;
+  color:var(--gcc-text,#eef5fa)!important;
+  font-size:16px!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  line-height:1.3!important;
+}
+#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook .g8developmentbadge{
+  margin:0 0 12px!important;
+  padding:0 0 12px!important;
+  border-bottom:1px solid var(--gcc-line)!important;
+}
+#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8gccrecord{
+  margin-top:14px!important;
+  padding-top:12px!important;
+  border-top:1px solid var(--gcc-line)!important;
+}
+#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8gccrecord>h3{
+  color:var(--gcc-accent,#c66a2e)!important;
+  font-size:12px!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+@media(max-width:760px){
+  #g8dialog[data-prompt="player"]{width:calc(100% - 24px)!important;max-width:none!important;max-height:calc(100dvh - 24px)!important;margin:auto!important;border-radius:10px!important}
+  #g8dialog[data-prompt="player"] .g8modalhead{padding:12px!important;gap:10px!important}
+  #g8dialog[data-prompt="player"] .g8modalbody{padding:12px!important}
+  #g8dialog[data-prompt="player"] .gccuiDossierIdentity h3{font-size:16px!important;line-height:1.15!important}
+  #g8dialog[data-prompt="player"] .gccuiDossierRating{font-size:23px!important}
+  #g8dialog[data-prompt="player"] .gccuiProfileViews .g8button{min-height:42px!important;font-size:13px!important}
+  #g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{min-height:0;padding:12px!important}
+}
+
+/* v116.2 captaincy board: a compact broadcast decision surface before each user match. */
+
+
+/* Player lists stay on one line. The XI picker is left as it is. */
+#g8app#g8app#g8app .gccui .gccuiPlayers{grid-template-columns:1fr!important;gap:6px!important;padding:8px!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{display:grid!important;grid-template-columns:minmax(210px,1.35fr) minmax(150px,.8fr) auto!important;align-items:center!important;border-width:1px!important;border-left:3px solid var(--role-edge,#e2b368)!important;border-radius:6px!important;min-height:0!important;transform:none!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayer::before,#g8app#g8app#g8app .gccuiPlayers .gccuiPlayer::after{display:none!important;content:none!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayer:hover{transform:none!important;box-shadow:none!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerScout{grid-template-columns:44px minmax(0,1fr)!important;gap:10px!important;align-items:center!important;padding:7px 10px!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerMonogram{display:none!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerOverall{width:44px!important;padding:0!important;border:0!important;background:transparent!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerOverall .gccuiRating,#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerOverall strong{font-size:22px!important;line-height:1!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerOverall small{display:none!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerIdentity{gap:2px!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerIdentity>b{font-size:15px!important;line-height:1.2!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;padding:0 8px!important;border:0!important;background:transparent!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills>div{display:flex!important;align-items:baseline!important;gap:5px!important;padding:0!important;border:0!important;text-align:left!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills dt{margin:0!important;font-size:11px!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills dd{margin:0}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills .gccuiRating{font-size:16px!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiSortRead{padding:0 8px!important;border:0!important;background:transparent!important;white-space:nowrap}
+#g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer{padding:4px 8px!important;border:0!important;background:transparent!important;gap:6px!important}
+#g8app#g8app#g8app .gccuiPlayers .gccuiScoutAction{display:none!important}
+#g8app#g8app#g8app .gccuiRoleCoverage>header>span{display:none!important}
+#g8app#g8app#g8app .gccuiRoleCoverage>div{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+#g8app#g8app#g8app .gccuiCoverageItem{display:inline-flex!important;align-items:baseline!important;gap:5px!important;width:auto!important;padding:4px 8px!important;border:1px solid var(--gcc-line)!important;border-radius:999px!important}
+#g8app#g8app#g8app .gccuiCoverageTrack{display:none!important}
+#g8app#g8app#g8app .gccuiPickedPlayer{padding:6px 8px!important;gap:8px!important}
+#g8app#g8app#g8app .gccuiPickedPlayer>span{gap:1px!important}
+#g8app#g8app#g8app .gccuiPickedPlayer small:first-of-type{display:none!important}
+#g8app#g8app#g8app .gccuiPickedPlayer>.gccuiRating{font-size:18px!important}
+#g8app#g8app#g8app .g8managerow{padding:8px 0!important;align-items:center!important}
+#g8app#g8app#g8app .g8manageidentity p{margin:2px 0!important}
+@media(max-width:760px){
+ #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
+ #g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills{grid-column:1/-1;justify-content:flex-start!important;padding:0 10px 8px!important}
+ #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer{display:flex!important}
+ #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer button{width:auto!important}
+}
+
