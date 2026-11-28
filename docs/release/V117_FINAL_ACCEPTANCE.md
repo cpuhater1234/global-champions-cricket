@@ -1,4 +1,34 @@
-# GCC v117 final acceptance — 28 November 2026
+# GCC v117 current final-review checkpoint
+
+**Review pin:** `9566DCE0BF3B76FF0FD6CE47F0FFBAAD49F218BDDC2F34241F2E84177E4BC28B` (6,592,916 bytes).
+
+**Authoritative working branch:** `qa/v117-final-acceptance`. Build input: the 91 pinned modules in `v117-source/` plus the explicitly scoped `qa/v117_final_contrast.css` recipe assembled by `tools/stage_v117_final_contrast.py`. The tracked original playable and font-only builder remain immutable rollback inputs, not the current review build.
+
+```bash
+python -m pip install fonttools==4.63.0 brotli==1.2.0
+python tools/stage_v117_final_contrast.py qa/results/review/PLAY_GCC.html
+echo '9566dce0bf3b76ff0fd6ce47f0ffbaad49f218bddc2f34241f2e84177e4bc28b  qa/results/review/PLAY_GCC.html' | sha256sum -c -
+```
+
+| Gate | Latest evidence |
+|---|---|
+| Build pin and byte size | PASS |
+| Native save upgrade and recovery | PASS |
+| Geometry, contrast, keyboard, empty states | PASS |
+| Requested visual contracts, five widths | PASS |
+| Gallery generation, 90 renders | PASS |
+| Full paired career regression | PENDING on current pin; previously passed on D488974B |
+| Subjective visual and interactive playtest | OPEN |
+| Release freeze | OPEN |
+
+[Acceptance run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46097633254) · [Visual contracts](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46097633206) · [Playable artifact](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46097633254/artifacts/15243673597) · [Gallery](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46097633168/artifacts/15243957489).
+
+No further speculative redesign, optimisation or engine tuning. Resolve only demonstrated release blockers. The final candidate is not a published release. Keep main, v116, v117 and published v1.0 unchanged pending explicit final acceptance.
+
+## Historical acceptance record
+
+The entries below are chronological evidence and may describe older candidate fingerprints or gates that have since closed. The checkpoint above governs current work.
+
 
 ## Exact candidate and scope
 

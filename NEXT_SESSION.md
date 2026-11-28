@@ -1,5 +1,5 @@
 # Next session: final acceptance
 
-Use [V117_FINAL_ACCEPTANCE.md](docs/release/V117_FINAL_ACCEPTANCE.md) for the current acceptance candidate, outstanding gates, and decision rules. This branch starts from the independently certified modular checkpoint. Generate the pinned font-only candidate from the maintained modules; do not run the historical patch chain to overwrite it. Experimental CSS remains outside this branch unless it passes all gates and a new integrated candidate is explicitly certified.
+The current review build is `9566DCE0BF3B76FF0FD6CE47F0FFBAAD49F218BDDC2F34241F2E84177E4BC28B` (6,592,916 bytes), on branch `qa/v117-final-acceptance`. Follow the current checkpoint at the top of [V117_FINAL_ACCEPTANCE.md](docs/release/V117_FINAL_ACCEPTANCE.md), including exact build and artifact links. Do not treat the historical font-only rollback as the current game.
 
-Historical continuation and release handoffs remain available for provenance. Keep main, v116, v117 and published v1.0 unchanged until a separate release decision.
+Read the bounded [final player review](docs/release/V117_FINAL_PLAYTEST.md). Only demonstrated release blockers merit changes. Do not restart optimisation or rework accepted screens for taste. Human sign-off is still required; inspect the actual game before freezing. Preserve all release refs and historical artifacts.
