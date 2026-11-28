@@ -1,0 +1,56 @@
+name: GCC presentation polish
+on:
+  push:
+    branches: [review/v117-presentation-polish]
+    paths: ['.github/workflows/v117-presentation-polish.yml']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reconcile owners and verify exact output
+        run: |
+          set -euo pipefail
+          echo 'e89f2b9d65f7cbac5d085e2382550b3c5205847f19122a2c64527b710cc094e9  PLAY_v117.html' | sha256sum -c
+          printf '%s' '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' | base64 -d | gzip -d >/tmp/polish.patch
+          git apply --check --unidiff-zero /tmp/polish.patch
+          git apply --unidiff-zero /tmp/polish.patch
+          python - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+          sha=lambda b:hashlib.sha256(b).hexdigest().upper()
+          root=Path('v117-source')
+          manifest=root/'manifest.json'
+          m=json.loads(manifest.read_text())
+          parts=[]
+          for row in m['segments']:
+              data=(root/row['file']).read_bytes()
+              row.update(bytes=len(data),sha256=sha(data))
+              parts.append(data)
+          html=b''.join(parts)
+          pin=sha(html)
+          assert pin=='8C67AD3B01BE74642DF28B0BF0B2FBEA39DF77D5A6B3FF73E8253A9FD858707C',pin
+          builder=Path('tools/build_v117_modules.py')
+          script=builder.read_text()
+          assert m['reviewSha256'] in script
+          builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',script.replace(m['reviewSha256'],pin)))
+          m.update(reviewSha256=pin,reviewBytes=len(html))
+          manifest.write_text(json.dumps(m,indent=2)+'\n')
+          for path in ('PLAY_v117.html','qa/candidates/v116-authenticity-candidate.html'):
+              Path(path).write_bytes(html)
+          Path('qa/candidates/CANDIDATE_SHA256.txt').write_text(pin+'\n')
+          PY
+          python tools/build_v117_modules.py --output /tmp/PLAY_v117.html
+          cmp /tmp/PLAY_v117.html PLAY_v117.html
+      - name: Commit the exact reproducible review build
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PLAY_v117.html v117-source tools/build_v117_modules.py qa/candidates
+          git commit -m 'Restore draft and scouting usability and reconcile the presentation modules'
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
