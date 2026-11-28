@@ -1,6 +1,6 @@
 # GCC v117 final player review
 
-Review only build `21BEA12A715B324FD788BA7BDA6C929792F5F9C0C228E467424DB71BA835F246`, 6,594,790 bytes. Use the current acceptance register for the exact build command and review-only download workflow. Do not use an earlier artifact as the latest build. Use a disposable browser profile for a fresh career; never overwrite a real save for testing. Earlier visual galleries are supporting evidence only, not screenshots of the current pin.
+Review only build `21BEA12A715B324FD788BA7BDA6C929792F5F9C0C228E467424DB71BA835F246`, 6,594,790 bytes. [Download the canonical playable](https://github.com/cpuhater1234/global-champions-cricket/raw/b2f29a8a78d81dec20e96583ec0b2dd8a0a306d8/PLAY_v117.html). It is byte-identical to the previously verified review; no older artifact is required. Use a disposable browser profile for a fresh career; never overwrite a real save for testing. Earlier visual galleries are supporting evidence only, not screenshots of the current pin.
 
 | Review route | Acceptance |
 |---|---|

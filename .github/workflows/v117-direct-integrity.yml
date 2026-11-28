@@ -1,0 +1,39 @@
+name: GCC direct source integrity
+on:
+  push:
+    branches: [build/v117-final-consolidated]
+    paths:
+      - 'v117-source/**'
+      - 'tools/build_v117_modules.py'
+      - 'PLAY_v117.html'
+      - 'qa/candidates/v116-authenticity-candidate.html'
+      - 'qa/candidates/CANDIDATE_SHA256.txt'
+      - '.github/workflows/v117-direct-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify canonical playable and isolated direct build without dependencies
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          python tools/build_v117_modules.py --output "$work/normal.html"
+          mkdir -p "$work/source-only/tools"
+          cp -R v117-source "$work/source-only/v117-source"
+          cp tools/build_v117_modules.py "$work/source-only/tools/"
+          python "$work/source-only/tools/build_v117_modules.py" --source-only --output "$work/isolated.html"
+          cmp "$work/normal.html" "$work/isolated.html"
+          cmp "$work/normal.html" PLAY_v117.html
+          cmp "$work/normal.html" qa/candidates/v116-authenticity-candidate.html
+          sha256sum "$work/normal.html" "$work/isolated.html" PLAY_v117.html
+          git diff --exit-code HEAD
+          echo "Direct source integrity PASS. No artifacts uploaded." >> "$GITHUB_STEP_SUMMARY"

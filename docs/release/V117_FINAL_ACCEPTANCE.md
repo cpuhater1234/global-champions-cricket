@@ -22,6 +22,12 @@ The 91 ordered segments include the already losslessly converted fonts and all a
 
 Evidence: [original acceptance run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46099846129), [legacy control audit](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46099846199), [independent review delivery](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46100864458), [consolidation evidence](V117_CONSOLIDATION_EVIDENCE.json). The original test jobs failed only on artifact upload quota, not on test assertions. No publication or protected release ref change is implied.
 
+## Consolidated continuation
+
+The verified source migration completed at commit [b2f29a8](https://github.com/cpuhater1234/global-champions-cricket/commit/b2f29a8a78d81dec20e96583ec0b2dd8a0a306d8) (workflow [46101635088](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46101635088)). It changed exactly nine owning source modules; normal and isolated standard-Python assembly match the independent review byte-for-byte. The protected v116 and v117 refs were confirmed unchanged.
+
+[Canonical playable download](https://github.com/cpuhater1234/global-champions-cricket/raw/b2f29a8a78d81dec20e96583ec0b2dd8a0a306d8/PLAY_v117.html). The permanent direct-source integrity workflow checks both build modes and tracked aliases with no artifact upload. It does not replace the prior behavioural regression or subjective player approval. No release promotion until explicit acceptance on this fingerprint.
+
 ## Historical acceptance record
 
 The entries below are chronological evidence and may describe older candidate fingerprints or gates that have since closed. The checkpoint above governs current work.
