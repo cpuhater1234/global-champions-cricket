@@ -22,7 +22,7 @@ jobs:
       - name: Build and pin the revised source
         run: |
           set -euo pipefail
-          echo '2e2d54e1dc745aff2731d6fca6066fa0096b9661174e02a4b5c096f1749ceefb  PLAY_v117.html' | sha256sum -c
+          echo '8ebf551b02e690dbef04a8d4cf6496faf7d1804bcc28db939def92ba81f9fe3b  PLAY_v117.html' | sha256sum -c
           python - <<'PY'
           import json,re
           from pathlib import Path
@@ -33,14 +33,9 @@ jobs:
               data=css.read_text()
               assert data.count(old)==1, name
               css.write_text(data.replace(old,new))
-          old='max-width:45ch; text-align:center; margin:0 auto!important; line-height:1.5!important;'
-          edit('075-home-signing-composition.css',old,old.replace('45ch;','54ch; text-wrap:pretty;'))
-          old='.g8phasecards,.g8overplan{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}'
-          edit('003-foundation-style.css',old,old+'\n.g8resultread{container-type:inline-size}\n.g8resultread>.g8phasecards{grid-template-columns:minmax(0,1fr)}\n@container (min-width:50rem){\n  .g8resultread>.g8phasecards{grid-template-columns:repeat(3,minmax(0,1fr))}\n}')
-          old='/* Draft-specific density keeps the first decision near the top of the viewport. */'
-          edit('021-decision-interface.css',old,old+'\n#g8app .gccuiDraft{max-width:72rem;margin-inline:auto}')
-          old='#g8stage#g8stage#g8stage .gccuiPlayer::before{'
-          edit('071-floodlit-visual.css',old,'#g8stage#g8stage#g8stage .gccuiDraft .gccuiPlayers .gccuiPlayer{background:var(--gcc-panel)!important}\n#g8stage#g8stage#g8stage .gccuiDraft .gccuiPlayers .gccuiPlayerScout:not(:hover){background:transparent}\n'+old)
+          old='.g8snakeintro{margin:0 0 1.25rem;padding:.25rem 0 .25rem .9rem;border-left:3px solid #79baff;color:#a9d4ff;font-size:.95rem;line-height:1.55}'
+          new='.g8snakeintro{margin:0 0 1.25rem;padding:.25rem 0 .25rem .9rem;border-inline-start:3px solid var(--gcc-accent,#f1c06b);color:var(--gcc-text,#f2efe4);font-size:.95rem;line-height:1.55}.g8snakeintro strong{color:var(--gcc-accent,#f1c06b)}'
+          edit('003-foundation-style.css',old,new)
           p=root/'manifest.json'
           m=json.loads(p.read_text())
           parts=[]
@@ -50,7 +45,7 @@ jobs:
               parts.append(data)
           html=b''.join(parts)
           pin=sha(html)
-          assert pin=='8EBF551B02E690DBEF04A8D4CF6496FAF7D1804BCC28DB939DEF92BA81F9FE3B'
+          assert pin=='6135D768EC71006194CFDADE928A7334570CA89D5C25870A9F7409C2FAD36C27'
           builder=Path('tools/build_v117_modules.py')
           builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',builder.read_text().replace(m['reviewSha256'],pin)))
           m.update(reviewSha256=pin,reviewBytes=len(html))
@@ -67,5 +62,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
-          git commit -m 'Refine responsive draft, home and innings layouts'
+          git commit -m 'Use the draft palette for the snake order note'
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
