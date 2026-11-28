@@ -1,0 +1,91 @@
+name: GCC guide wrapping review
+on:
+  push:
+    branches: [review/v117-header-typography]
+    paths: ['.github/workflows/v117-guide-wrap.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GCC8_TEST_BUILD: PLAY_v117.html
+      GCC8_TEST_LAYOUT: '1'
+      GCC8_TEST_DETERMINISTIC_UI: '1'
+      GCC8_TEST_REPORT_DIR: /tmp/gcc-header-fixtures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and pin the revised source
+        run: |
+          set -euo pipefail
+          echo '34d8be739f04bb3a66e2e8eab47e499d9351aa10d3ff8565f29c78b18bb2e64e  PLAY_v117.html' | sha256sum -c
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from tools.build_v117_modules import sha
+          root=Path('v117-source')
+          css=root/'021-decision-interface.css'
+          data=css.read_bytes()
+          old=b'#g8dialog .g8guideintro>p{margin:0;max-width:70ch;'
+          assert data.count(old)==1
+          css.write_bytes(data.replace(old,old.replace(b'max-width:70ch;',b'text-wrap:pretty;')))
+          p=root/'manifest.json'
+          m=json.loads(p.read_text())
+          parts=[]
+          for row in m['segments']:
+              data=(root/row['file']).read_bytes()
+              row.update(bytes=len(data),sha256=sha(data))
+              parts.append(data)
+          html=b''.join(parts)
+          pin=sha(html)
+          assert pin=='F355923C6F1DAED21A18A60A6E50717B487C32EACE3F355E59C710AD36AE349E'
+          builder=Path('tools/build_v117_modules.py')
+          builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',builder.read_text().replace(m['reviewSha256'],pin)))
+          m.update(reviewSha256=pin,reviewBytes=len(html))
+          p.write_text(json.dumps(m,indent=2)+'\n')
+          for path in ('PLAY_v117.html','qa/candidates/v116-authenticity-candidate.html'):
+              Path(path).write_bytes(html)
+          Path('qa/candidates/CANDIDATE_SHA256.txt').write_text(pin+'\n')
+          PY
+          python tools/build_v117_modules.py --output /tmp/gcc-headers-review.html
+          cmp /tmp/gcc-headers-review.html PLAY_v117.html
+      - name: Verify guide copy width in Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          labels=('How to play','How it works','The breakaway story','Stuff for nerds')
+          with sync_playwright() as playwright:
+              browser=playwright.chromium.launch()
+              for width in (320,390,768,1024,1107,1440):
+                  page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+                  page.goto(Path('PLAY_v117.html').resolve().as_uri())
+                  menu=page.locator('.gccUtilityMenu')
+                  for label in labels:
+                      if not menu.evaluate('(e) => e.open'):
+                          menu.locator('summary').click()
+                      menu.get_by_role('button',name=label,exact=True).click()
+                      assert page.locator('.g8guideintro').evaluate("""(intro) => {
+                        const style=getComputedStyle(intro);
+                        const available=intro.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+                        return [...intro.querySelectorAll(':scope > p')].every(p =>
+                          Math.abs(p.clientWidth-available)<=1 && p.scrollWidth<=p.clientWidth+1);
+                      }"""), (width,label)
+                      page.keyboard.press('Escape')
+                  page.close()
+              browser.close()
+          PY
+      - name: Publish the verified review source and playable
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
+          git commit -m 'Let menu guide copy use the available card width'
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
