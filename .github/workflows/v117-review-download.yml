@@ -1,0 +1,45 @@
+name: GCC pinned review-only playable delivery
+on:
+  push:
+    branches: [qa/v117-final-acceptance]
+    paths:
+      - '.github/workflows/v117-review-download.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      REVIEW_SHA: 21bea12a715b324fd788ba7bda6c929792f5f9c0c228e467424db71ba835f246
+      REVIEW_BRANCH: build/v117-final-review-download
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and verify exact review candidate
+        run: |
+          pip install fonttools==4.63.0 brotli==1.2.0
+          python tools/stage_v117_home_menu.py /tmp/gcc-review/PLAY_GCC_REVIEW.html
+          echo "$REVIEW_SHA  /tmp/gcc-review/PLAY_GCC_REVIEW.html" | sha256sum -c -
+          test "$(wc -c </tmp/gcc-review/PLAY_GCC_REVIEW.html)" -eq 6594790
+          git diff --exit-code HEAD
+      - name: Create one review-only download branch, never update a release
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/qa/v117-final-acceptance
+          test "$REVIEW_BRANCH" = build/v117-final-review-download
+          existing="$(git ls-remote --heads origin "refs/heads/$REVIEW_BRANCH")"
+          test -z "$existing" || { echo "Review branch already exists; refusing to overwrite."; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp /tmp/gcc-review/PLAY_GCC_REVIEW.html PLAY_GCC_REVIEW.html
+          printf 'REVIEW ONLY - NOT A RELEASE\nSource commit: %s\nSHA-256: %s\nBytes: 6594790\n' "$GITHUB_SHA" "$REVIEW_SHA" > REVIEW_BUILD.txt
+          git add -f PLAY_GCC_REVIEW.html REVIEW_BUILD.txt
+          git commit -m "Store exact GCC review playable (not release)"
+          git push origin "HEAD:refs/heads/$REVIEW_BRANCH"
+          git rev-parse HEAD

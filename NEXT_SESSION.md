@@ -1,5 +1,3 @@
 # Next session: final acceptance
 
-The current review build is `9566DCE0BF3B76FF0FD6CE47F0FFBAAD49F218BDDC2F34241F2E84177E4BC28B` (6,592,916 bytes), on branch `qa/v117-final-acceptance`. Follow the current checkpoint at the top of [V117_FINAL_ACCEPTANCE.md](docs/release/V117_FINAL_ACCEPTANCE.md), including exact build and artifact links. Do not treat the historical font-only rollback as the current game.
-
-Read the bounded [final player review](docs/release/V117_FINAL_PLAYTEST.md). Only demonstrated release blockers merit changes. Do not restart optimisation or rework accepted screens for taste. Human sign-off is still required; inspect the actual game before freezing. Preserve all release refs and historical artifacts.
+Use the current review pin `21BEA12A715B324FD788BA7BDA6C929792F5F9C0C228E467424DB71BA835F246` (6,594,790 bytes) from the source branch `qa/v117-final-acceptance`. The current [acceptance register](docs/release/V117_FINAL_ACCEPTANCE.md) defines exact build steps and evidence; [player review](docs/release/V117_FINAL_PLAYTEST.md) defines the bounded review route. Do not reopen old optimisation experiments. Artifact uploads are temporarily blocked by quota; check the independent review-download workflow and the exact SHA before sharing a playable. No automatic release promotion. Preserve main, v116, v117, published v1.0, and historical evidence.
