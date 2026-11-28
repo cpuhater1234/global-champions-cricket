@@ -27,7 +27,7 @@ jobs:
           pip install fonttools==4.63.0 brotli==1.2.0 playwright
           python -m playwright install --with-deps chromium
           python tools/stage_v117_final_contrast.py "$GCC8_TEST_BUILD"
-          echo 'd488974b564f5667e7b66916f283c00868f9f15a8635eb7d80f336f4cdf90161  qa/results/visual-contracts/PLAY_GCC.html' | sha256sum -c -
+          echo '9566dce0bf3b76ff0fd6ce47f0ffbaad49f218bddc2f34241f2e84177e4bc28b  qa/results/visual-contracts/PLAY_GCC.html' | sha256sum -c -
           GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_LAYOUT=1 GCC8_TEST_REPORT_DIR=qa/results/visual-contracts/fixtures node qa/structural-risk/career-run.mjs
       - name: Check requested responsive visual contracts
         run: |

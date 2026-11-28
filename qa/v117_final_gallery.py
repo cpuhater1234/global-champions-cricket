@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-PIN="d488974b564f5667e7b66916f283c00868f9f15a8635eb7d80f336f4cdf90161"
+PIN="9566dce0bf3b76ff0fd6ce47f0ffbaad49f218bddc2f34241f2e84177e4bc28b"
 build,fixtures,out=map(Path,sys.argv[1:])
 assert hashlib.sha256(build.read_bytes()).hexdigest()==PIN
 states=json.loads(fixtures.read_text())

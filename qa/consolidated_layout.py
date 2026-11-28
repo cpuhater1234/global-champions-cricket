@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     for width in (320, 390, 768, 1024, 1440):
         page = browser.new_page(viewport={'width': width, 'height': 900}, reduced_motion='reduce')
         page.goto(build)
-        for state in ('home', 'clubs-club', 'recruit', 'draft', 'team', 'season-prepare', 'dynasty-market'):
+        for state in ('home', 'clubs-club', 'recruit', 'draft', 'team', 'season-prepare', 'finals', 'dynasty-market'):
             fixture = fixtures[state]
             page.evaluate("""([state,fixture]) => {
               const stage = document.querySelector('#g8stage');
@@ -84,11 +84,18 @@ with sync_playwright() as pw:
                 if actions.count():
                     assert actions.first.evaluate(
                         "el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 1
+            if state == 'finals':
+                summary = page.locator('.g8dressingroom > .g8disclosure > summary')
+                assert summary.count() == 1 and summary.is_visible()
+                assert summary.evaluate("el => getComputedStyle(el).backgroundImage === 'none'")
+                assert summary.evaluate(contrast) >= 4.5, (width,'finals disclosure contrast')
+                assert summary.locator('span').evaluate(contrast) >= 4.5, (width,'finals disclosure icon contrast')
+                assert page.locator('.g8dressingroom > header > .g8eyebrow').evaluate(contrast) >= 4.5, (width,'finals section label contrast')
             if state == 'season-prepare':
                 assert page.locator('.g8modalbody').is_visible()
                 tactics = page.locator('#g8dialog .gccMatchTactics')
                 assert tactics.count() == 1 and tactics.is_visible(), (width, 'missing tactics')
-                assert tactics.locator('h3').inner_text() == 'Match tactics'
+                assert tactics.locator('h3').text_content().strip() == 'Match tactics'
                 selects = tactics.locator('select')
                 assert selects.count() == 3
                 for control in selects.all():
@@ -97,5 +104,5 @@ with sync_playwright() as pw:
                 for label in page.locator('#g8dialog .g8previewvenue h3, #g8dialog .gccPreviewSection > summary, #g8dialog .gccTacticsGrid label').all():
                     assert label.evaluate(contrast) >= 4.5, (width, label.inner_text())
                 assert page.locator('.g8modalbody').evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-        print(f'PASS {width}px: Home, club guide, signings, draft, XI, Match Preview and offseason')
+        print(f'PASS {width}px: Home, club guide, signings, draft, XI, Match Preview, finals and offseason')
         page.close()
