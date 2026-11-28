@@ -22,17 +22,19 @@ jobs:
       - name: Build and pin the revised source
         run: |
           set -euo pipefail
-          echo '34d8be739f04bb3a66e2e8eab47e499d9351aa10d3ff8565f29c78b18bb2e64e  PLAY_v117.html' | sha256sum -c
+          echo 'f355923c6f1daed21a18a60a6e50717b487c32eace3f355e59c710ad36ae349e  PLAY_v117.html' | sha256sum -c
           python - <<'PY'
           import json,re
           from pathlib import Path
           from tools.build_v117_modules import sha
           root=Path('v117-source')
           css=root/'021-decision-interface.css'
-          data=css.read_bytes()
-          old=b'#g8dialog .g8guideintro>p{margin:0;max-width:70ch;'
-          assert data.count(old)==1
-          css.write_bytes(data.replace(old,old.replace(b'max-width:70ch;',b'text-wrap:pretty;')))
+          data=css.read_text()
+          data=data.replace('.g8guidegrid,.g8rulegrid,.g8storychapters','.g8guidegrid,.g8storychapters')
+          data=data.replace('#g8dialog .g8storychapters{grid-template-columns:minmax(0,1fr)}','#g8dialog :is(.g8rulegrid,.g8storychapters){display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}')
+          anchor='#g8dialog .g8guiderules{display:grid;gap:8px;min-width:0}'
+          data=data.replace(anchor,anchor+'\n@media(min-width:700px){\n  #g8dialog .g8rulegrid>.g8guidecard{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:18px;align-items:start}\n}')
+          css.write_text(data.replace('.g8guidegrid,.g8rulegrid,.g8guidefooter>nav','.g8guidegrid,.g8guidefooter>nav'))
           p=root/'manifest.json'
           m=json.loads(p.read_text())
           parts=[]
@@ -42,7 +44,7 @@ jobs:
               parts.append(data)
           html=b''.join(parts)
           pin=sha(html)
-          assert pin=='F355923C6F1DAED21A18A60A6E50717B487C32EACE3F355E59C710AD36AE349E'
+          assert pin=='2E2D54E1DC745AFF2731D6FCA6066FA0096B9661174E02A4B5C096F1749CEEFB'
           builder=Path('tools/build_v117_modules.py')
           builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',builder.read_text().replace(m['reviewSha256'],pin)))
           m.update(reviewSha256=pin,reviewBytes=len(html))
@@ -63,7 +65,7 @@ jobs:
           labels=('How to play','How it works','The breakaway story','Stuff for nerds')
           with sync_playwright() as playwright:
               browser=playwright.chromium.launch()
-              for width in (320,390,768,1024,1107,1440):
+              for width in (320,390,699,700,768,1024,1107,1440):
                   page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
                   page.goto(Path('PLAY_v117.html').resolve().as_uri())
                   menu=page.locator('.gccUtilityMenu')
@@ -77,6 +79,17 @@ jobs:
                         return [...intro.querySelectorAll(':scope > p')].every(p =>
                           Math.abs(p.clientWidth-available)<=1 && p.scrollWidth<=p.clientWidth+1);
                       }"""), (width,label)
+                      if label=='How to play':
+                          page.locator('.g8guiderules details > summary').evaluate_all('(items) => items.forEach(item => item.click())')
+                          assert page.locator('.g8rulegrid').evaluate_all("""(grids) => grids.length===3 &&
+                            grids.every(grid => [...grid.children].every((row,i) => {
+                              const box=row.getBoundingClientRect();
+                              const heading=row.querySelector('h3').getBoundingClientRect();
+                              const copy=row.querySelector('p').getBoundingClientRect();
+                              return Math.abs(box.width-grid.clientWidth)<=1 &&
+                                (i===0 || box.top>=row.previousElementSibling.getBoundingClientRect().bottom) &&
+                                (innerWidth>=700 ? heading.right<=copy.left : heading.bottom<=copy.top);
+                            }))"""), width
                       page.keyboard.press('Escape')
                   page.close()
               browser.close()
@@ -87,5 +100,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
-          git commit -m 'Let menu guide copy use the available card width'
+          git commit -m 'Lay out guide rules in scannable rows'
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
