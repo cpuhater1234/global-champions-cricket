@@ -118,14 +118,21 @@
 #g8app#g8app#g8app .g8managerow{padding:8px 0!important;align-items:center!important}
 #g8app#g8app#g8app .g8manageidentity p{margin:2px 0!important}
 #g8app .gccuiDraft .gccuiPlayers{width:min(100%,46rem);margin-inline:auto;box-sizing:border-box}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerScout{grid-template-columns:minmax(0,1fr)!important;min-height:44px}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerOverall,.gccuiPlayerBio,.gccuiPlayerRole,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer>footer{grid-column:2;grid-row:1;justify-content:flex-end;padding-block:0!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;min-height:46px;background:var(--gcc-panel)!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerScout{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;min-height:44px;background:transparent!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:8px!important;grid-column:1;grid-row:1;min-width:0}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity>b{flex:1 1 auto;min-width:4.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{display:flex!important;flex:0 1 auto;align-items:center;gap:6px;min-width:0;overflow:hidden;font-size:12px!important;line-height:1.2!important;color:var(--gcc-muted,#a5b7c3)!important;white-space:nowrap}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole .g8icon{width:14px;height:14px;flex:none}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerOverall{grid-column:2;grid-row:1;display:flex!important;align-items:center;justify-content:flex-end;width:auto!important;min-width:2.5rem;padding:0!important;border:0!important;background:transparent!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerBio,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer>footer{grid-column:2;grid-row:1;justify-content:flex-end;padding-block:0!important;background:transparent!important}
 @media(max-width:760px){
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills{grid-column:1/-1;justify-content:flex-start!important;padding:0 10px 8px!important}
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer{display:flex!important}
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer button{width:auto!important}
+ #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity{flex-direction:column!important;align-items:flex-start!important;gap:1px!important}
+ #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity>b,#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{flex:none!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
 

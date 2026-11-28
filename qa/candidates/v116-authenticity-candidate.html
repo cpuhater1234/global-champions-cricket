@@ -261,7 +261,6 @@ small,.g8fine,p,td,option{font-weight:600}
 .g8scoutsummary{padding:1rem;background:#15374b;color:#eef8dd;border:2px solid #5e8996;border-left:6px solid var(--gold);border-radius:7px}
 #g8dialog .g8scoutsummary p{color:#d7e9e2}.g8scoutsummary .g8abilitybar{color:#e3f1e7}.g8scoutsummary .g8rowrating{background:var(--gold);color:var(--ink);font-size:1.7rem}
 .g8scoutsummary .g8abilitytrack{background:#325867}.g8scoutsummary .g8abilitytrack i{background:var(--gold)}
-.g8scoutoutlook{padding:1rem 0;border-block:1px solid #bdd1c9}
 .g8developmentbadge{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:.75rem;background:#e1eccf;border-left:4px solid #467d5a;border-radius:4px}.g8developmentbadge b{font-size:1.3rem}
 .g8compare{min-width:0}.g8compare h3{margin:0 0 .6rem;font-size:1.05rem}
 .g8comparebars{display:grid;gap:.6rem}.g8comparebars>div{display:grid;grid-template-columns:minmax(5rem,auto) minmax(3rem,1fr) auto;gap:.65rem;align-items:center;font-size:1rem;font-weight:800}
@@ -832,7 +831,7 @@ p,small,.g8fine{font-weight:400;line-height:1.5}small,.g8fine{font-size:1rem;col
 .g8directpick .g8candidatechoice{flex-direction:row;justify-content:flex-end;padding:.65rem 1rem;border-top:1px solid #50544f;background:#212321}
 .g8directpick .g8candidatechoice .g8button{position:relative;z-index:2}
 /* Repeated rating rows use the same label/value rhythm. */
-.g8scoutability,.g8scoutoutlook{padding:1rem;border:1px solid #5f635d;border-radius:8px;background:#282a27;margin:1rem 0}
+.g8scoutability{padding:1rem;border:1px solid #5f635d;border-radius:8px;background:#282a27;margin:1rem 0}
 .g8scoutability>h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin:0 0 .8rem}
 .g8scoutability>h3 small{color:#bfc3bb;font-size:.85rem;font-weight:400}
 .g8scoutability .g8skillgrid{display:grid;grid-template-columns:1fr;gap:0;margin:0}
@@ -917,7 +916,6 @@ p,small,.g8fine{font-weight:400;line-height:1.5}small,.g8fine{font-size:1rem;col
 .g8skill-bowling{--skillaccent:#ffb49e;background:#30272b}.g8skill-mental{--skillaccent:#bec2ba;background:#2a2c29}
 .g8skillcategory h3{color:var(--skillaccent);border-bottom-color:var(--skillaccent)}
 .g8skillcategory .g8abilitytrack i{background:var(--skillaccent)}
-.g8scoutoutlook{background:#1b243d;border-color:#4b62a6;border-top:3px solid #eaf1ff}
 .g8teamread .g8teamrating{background:#313330;border-color:#a7aba4}.g8teamread .g8teamrating span{color:#eaf1ff}
 .g8teamread .g8matchupboard>section:first-child{border-top:3px solid #cbcfc7;background:#2d2f2c}
 .g8teamread .g8matchupboard>section:nth-child(2){border-top:3px solid #ffb49e;background:#382c2e}
@@ -1586,10 +1584,6 @@ html,body{background:#191c1a}
 .g8scoutsummary .g8nameandrating h3,.g8scoutsummary .g8nameandrating p{color:#f1f5ff}
 .g8scoutability{background:#212b4a;border:1px solid #5068b0;border-radius:8px;padding:.9rem;margin-top:.8rem}
 .g8scoutability>h3{font-size:1.05rem;margin:0}
-.g8scoutoutlook{background:#65482f;border:1px solid #b69a75;border-radius:8px;padding:1rem;margin:.8rem 0}
-.g8scoutoutlook h3{color:#f1f5ff;font-size:1.25rem;margin:0 0 .45rem}
-.g8scoutoutlook p,.g8scoutoutlook .g8eyebrow{color:#f1f5ff}
-.g8scoutoutlook .g8eyebrow{font-size:.7rem;letter-spacing:.08em;margin-bottom:.3rem}
 .g8gccrecord{background:transparent;color:inherit;border:0;border-top:1px solid var(--gcc-line,#5f635d);border-radius:0;padding:.75rem 0 0;margin:.8rem 0 0}
 .g8gccrecord h3{color:#1e2742;font-size:1.05rem;margin:0}
 .g8gccrecord p.g8recordempty{color:#2c3961;margin:.6rem 0 0;line-height:1.5;font-size:.95rem}
@@ -1620,7 +1614,6 @@ html,body{background:#191c1a}
 .g8scoutmeta>span+span{border-left:1px solid #eaf1ff;padding-left:.65rem}
 #g8dialog[data-prompt="player"] .g8scoutsummary .g8rowrating{font-size:2rem;line-height:1.2;min-width:3rem;padding:.45rem;border:1px solid #eaf1ff;border-radius:6px;text-align:center}
 .g8playerdecision:empty{display:none}
-.g8scoutoutlook{text-align:center}.g8scoutoutlook .g8eyebrow{font-size:.85rem;font-weight:700}
 .g8scoutjob{display:inline-block;margin:.3rem .2rem 0;padding:.3rem .6rem;border:1px solid #b29c7e;border-radius:4px;font-size:.9rem;line-height:1.4;color:#f1f5ff}
 .g8gccrecord h3{justify-content:center}.g8gccrecord{text-align:center}
 .g8recordyear,.g8recordstats span{font-size:.9rem;font-weight:600}
@@ -2036,11 +2029,7 @@ html,body{background:#191c1a}
 #g8stage .g8heading h1{font-size:clamp(1.7rem,2.6vw,2.4rem)}
 #g8stage .g8signingtitle{font-size:clamp(1.5rem,2.2vw,2rem)}
 #g8dialog .g8modalhead h2{font-size:clamp(1.3rem,2vw,1.7rem)}
-#g8stage :is(.g8careersteps,.g8sectionhead,.g8wirehead,.g8clock,.g8annualhero,.g8matchsummary) h2,
-#g8stage .g8result>h2,
-#g8stage :is(.g8analysissection,.g8coveragehead,.g8draftsubhead,.g8draftverdict,.g8scoutability,.g8gccrecord,.g8playerphases,.g8departureguide,.g8draftscore,.g8development,.g8listdepartures,.g8nextchapter,.g8compare,.g8groundinterpretation,.g8weatherread) h3,
-#g8dialog :is(.g8briefhead,.g8guideintro,.g8guidecardhead,.g8analysissection,.g8coveragehead,.g8scoutability,.g8gccrecord,.g8playerphases,.g8groundinterpretation,.g8weatherread,.g8skillcategory,.g8scoutoutlook,.g8compare) h3,
-#g8stage .g8overfeed>h2{
+#g8stage :is(.g8careersteps,.g8sectionhead,.g8wirehead,.g8clock,.g8annualhero,.g8matchsummary) h2,#g8stage .g8result>h2,#g8stage :is(.g8analysissection,.g8coveragehead,.g8draftsubhead,.g8draftverdict,.g8scoutability,.g8gccrecord,.g8playerphases,.g8departureguide,.g8draftscore,.g8development,.g8listdepartures,.g8nextchapter,.g8compare,.g8groundinterpretation,.g8weatherread) h3,#g8dialog :is(.g8briefhead,.g8guideintro,.g8guidecardhead,.g8analysissection,.g8coveragehead,.g8scoutability,.g8gccrecord,.g8playerphases,.g8groundinterpretation,.g8weatherread,.g8skillcategory,.g8compare) h3,#g8stage .g8overfeed>h2{
  font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;
  letter-spacing:-.02em;line-height:1.4;overflow-wrap:anywhere;word-break:normal;
  min-width:0;padding-right:.18em;text-shadow:none;
@@ -2116,7 +2105,7 @@ html,body{background:#191c1a}
 /* Traits are labels, not full-width section bars. Long labels still wrap safely. */
 #g8dialog .g8briefbody>.g8groundtrait,#g8app .g8clubground>.g8groundtrait{display:inline-block;align-self:flex-start;width:fit-content;max-width:100%;background:#202a47;border-color:#4960a3;color:#eaf1ff}
 @media(forced-colors:active){#g8app,#g8app:has(.g8draftsplit){background-image:none}}
-#g8stage .g8draftaside .g8draftverdict,#g8dialog .g8scoutoutlook,#g8app .g8windowbanner,#g8app .g8ballmoment:has(>h2),#g8app .g8groundinterpretation,#g8app .g8weatherread{background:#303b3d;border-color:#74817f}
+#g8stage .g8draftaside .g8draftverdict,#g8app .g8windowbanner,#g8app .g8ballmoment:has(>h2),#g8app .g8groundinterpretation,#g8app .g8weatherread{background:#303b3d;border-color:#74817f}
 #g8dialog .g8tradepackage>.g8receive{background:#303b3d;border-color:#74817f}
 /* Guide cards use their component owner. */
 #g8stage .g8careersteps li{background:#1d2641;border-color:#6d7d70}
@@ -2619,7 +2608,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .g8seasoncomplete{background:var(--gcc-panel)!important;border:2px solid var(--gcc-line)!important;border-top:4px solid var(--gcc-accent)!important}
 #g8app :is(.g8sectionhead,.g8xicommand,.g8selectioncount,.g8xirating),#g8dialog :is(.g8analysisoverall,.g8developmentbadge){background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app .g8sectionhead{background:var(--gcc-raised)!important;border-bottom:2px solid var(--gcc-accent)!important}
-#g8app :is(.g8disclosure,.g8rulenote,.g8conditionread,.g8groundinterpretation,.g8weatherread,.g8scoutsummary,.g8scoutability,.g8scoutoutlook,.g8analysissection),#g8dialog :is(.g8disclosure,.g8rulenote,.g8conditionread,.g8groundinterpretation,.g8weatherread,.g8scoutsummary,.g8scoutability,.g8scoutoutlook,.g8analysissection){background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
+#g8app :is(.g8disclosure,.g8rulenote,.g8conditionread,.g8groundinterpretation,.g8weatherread,.g8scoutsummary,.g8scoutability,.g8analysissection),#g8dialog :is(.g8disclosure,.g8rulenote,.g8conditionread,.g8groundinterpretation,.g8weatherread,.g8scoutsummary,.g8scoutability,.g8analysissection){background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 /* Pick labels sit on shared dark panels, not on club-coloured badges. */
 #g8app .g8orderrank{color:var(--gcc-text)}
 /* Rule-note titles must not retain the frozen light-theme ink. */
@@ -3503,7 +3492,6 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8dialog[data-prompt=player] .gccuiProfileOverview{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 0;align-items:start}
 #g8dialog[data-prompt=player] .gccuiProfileOverview>.g8playerdetail{display:contents!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutability{margin:0!important;min-width:0;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook{margin:0!important;min-width:0;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8gccrecord{grid-column:1/-1;margin:0!important;padding:16px 0 0!important;background:transparent!important;border:0!important;border-top:1px solid var(--gcc-line)!important;border-radius:0!important;box-shadow:none!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8recordstats{margin-top:10px!important;gap:12px}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8recordstats>div{padding:10px!important}
@@ -3531,14 +3519,13 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8dialog[data-prompt=player] .gccuiIdentityText h3{margin:0 0 8px!important;font-size:14px!important;line-height:1.4!important;text-align:left!important;font-style:normal!important;font-weight:400!important}
 #g8dialog[data-prompt=player] .gccuiIdentityText .g8scoutmeta{display:flex!important;justify-content:flex-start!important;flex-wrap:wrap;gap:4px 10px!important;margin:0!important}
 #g8dialog[data-prompt=player] .gccuiIdentityText .g8scoutmeta>span{background:transparent!important;border:0!important;padding:0!important;font-size:12px!important;line-height:1.4!important;color:var(--gcc-muted)!important}
+#g8dialog[data-prompt=player] .gccuiIdentityText .g8scoutmeta>span+span::before{content:"·";margin-right:10px}
 #g8dialog[data-prompt=player] .gccuiDossierRating{padding:6px 0;background:transparent;border:0;border-radius:0}
 #g8dialog[data-prompt=player] .gccuiDossierRating>small{font-size:12px;white-space:nowrap;letter-spacing:0;line-height:1.3}
 #g8dialog[data-prompt=player] .gccuiProfileHead>.gccuiDossierRail{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
 #g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiProfileViews{padding:0!important;margin:0!important;border:0!important;flex:1;min-width:0}
 #g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiDossierActions{margin:0;flex-shrink:0}
 #g8dialog[data-prompt=player] .gccuiDossierActions{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook{text-align:left!important}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook h3{font-size:18px!important;line-height:1.35!important;text-align:left!important;text-transform:none!important;font-style:normal!important;margin:6px 0 10px!important}
 #g8dialog[data-prompt=player] .gccuiFullSkills .g8skillcategory{background:var(--gcc-panel)!important;border:1px solid var(--gcc-line)!important;border-top:3px solid var(--gcc-accent)!important;box-shadow:none!important}
 #g8dialog[data-prompt=player] .gccuiFullSkills .g8skillcategory h3{font-size:16px!important;line-height:1.4!important;text-transform:none!important;text-align:left!important;font-style:normal!important;margin:0 0 10px!important;padding:0 0 8px!important;border-color:var(--gcc-line)!important}
 #g8dialog[data-prompt=player] .gccuiProfilePanel>.g8relationship header>h3{font-size:20px!important;line-height:1.3!important;margin:0!important;text-transform:none!important}
@@ -3757,8 +3744,6 @@ html:has(#g8dialog[open]){overflow:hidden}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8developmentbadge{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:transparent!important;border:0!important;padding:4px 0!important;margin:0 0 8px!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8developmentbadge b{font-size:24px!important;line-height:1.2!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8developmentbadge span{font-size:13px!important}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook .g8moredata{margin:8px 0!important;padding:0!important;border:0!important;background:transparent!important}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook .g8moredata summary{min-height:44px;padding:10px 0!important;font-size:14px!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutjob{background:transparent!important;border:0!important;padding:0!important;margin-top:8px!important;color:var(--gcc-muted)!important;font-size:13px!important}
 @media(max-width:760px){#g8dialog[data-prompt=player] .gccuiDossierRail{flex-direction:column;align-items:stretch;gap:10px}#g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiProfileViews{width:100%}#g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiDossierActions>.g8button{width:100%}#g8dialog[data-prompt=player] .gccuiProfileOverview{grid-template-columns:minmax(0,1fr);gap:20px}}
 
@@ -11293,13 +11278,13 @@ function validSave(save){
   const batting=[['Powerplay',R.batPhaseScore(p,'powerplay')],['Middle',R.batPhaseScore(p,'middle')],['Death',R.batPhaseScore(p,'death')]],bowling=[['New ball',R.bowlPhaseScore(p,'newBall')],['Middle',R.bowlPhaseScore(p,'middle')],['Death',R.bowlPhaseScore(p,'death')]];
   return X.disclosure('Innings phases',`<div class="g8playerphases">${group('Batting','cricket',batting)}${R.bowlingWorkload(p)>0?group('Bowling','cricket-ball',bowling):''}</div>`);
  };
+ X.careerStage=p=>{const age=s.year-(p.birthYear||s.year-28),v=window.GCC8_SCOUTING.publicView(p,s.year),up=window.GCC8_SCOUTING.value(v)-v.currentOverall;return age>=34?'On the way out':age<=25&&up>=4?'High upside':age<=28?'Still learning':'Best years';};
  X.playerRead=(p,section='all')=>{
   const scout=read.scout(p.id),tags=F.roleTags(p).filter(t=>!t.includes('LOWER MIDDLE')),d=(p.dynastyCareer?.debutYear??2008)<s.year?s.dynasty?.developmentByYear?.[s.year]?.find(r=>r.playerId===p.id):null;
   const bowls=R.bowlingWorkload(p)>0,batting=[['Against pace',p.pacePlay],['Against spin',p.spinPlay],['Shot control',p.control],['Power hitting',p.power],['Running between wickets',p.running],['Finishing',p.finishing]],bowling=bowls?[['Bowling accuracy',p.bowlControl],['Variations',p.variation]]:[],rows=[...(p.role==='BOWL'?bowling:batting),...(p.role==='BOWL'?batting:bowling),['Temperament',p.temperament],['Leadership',p.leadership]];
   const skills=rows.map(([label,value])=>X.abilityRead(label,value)).join('');
-  const outlook=`<section class="g8scoutoutlook"><h3>${esc(p.overall>=90?(s.year-p.birthYear>=34?'Still worth his place. The years are against him':s.year-p.birthYear<=25?'A rare player, and still getting better':'A rare player, in his best years'):p.overall>=82&&s.year-p.birthYear<=28?'Ready for a full season':scout?.outlook||'Not enough to judge yet')}</h3>${d?`<div class="g8developmentbadge"><b>${d.fromOverall} → ${d.toOverall}</b><span>Since last season</span></div>${window.GCC8_DEVELOPMENT.changes(d).length?`<details class="g8moredata"><summary>Skill changes this year</summary><ul class="g8skillchanges">${window.GCC8_DEVELOPMENT.changes(d).map(c=>`<li class="${c.delta>0?'up':'down'}"><span>${esc(c.label)}</span><b>${c.delta>0?'+':''}${c.delta}</b><small>${c.from} → ${c.to}</small></li>`).join('')}</ul></details>`:d.skills?'':'<p class="g8fine">Skill changes were not recorded in this older season.</p>'}`:''}${R.bowlingWorkload(p)>0?`<span class="g8scoutjob">${esc(X.bowlingRole(p))}</span>`:''}${p.dynastyReplacement?`<span class="g8scoutjob">${esc(X.contractStatus(p))}</span>`:''}</section>`;
   const skillContent=`<div class="gccuiSkillList">${skills}</div>`;
-  return `<div class="g8playerdetail">${section==='skills'?skillContent:outlook}</div>`;
+  return `<div class="g8playerdetail">${skillContent}</div>`;
  };
  X.conditionRead=(label,key,value=0)=>{const band=F.groundBand(value,key),ends=key==='boundary'?['Large','Short']:key==='spin'?['Skids on','Grips']:['Less help','More help'];return `<div class="g8conditionread"><div><b>${esc(label)}</b><strong>${esc(band.label)}</strong></div><div class="g8conditiongauge" role="img" aria-label="${esc(label)}: ${esc(band.label)}"><span style="--position:${Math.max(5,Math.min(95,50+Number(value||0)*10))}%"></span></div><div class="g8conditionends"><span>${ends[0]}</span><span>${key==='boundary'?'Balanced':'Neutral'}</span><span>${ends[1]}</span></div></div>`;};
  X.groundDetail=c=>{
@@ -11687,7 +11672,7 @@ function validSave(save){
   const score=allOut?String(innings.total):innings.total+'/'+innings.wickets;
   const overs=Math.floor(legalBalls/6)+'.'+legalBalls%6;
   const oversLabel=limit<20?overs+' of '+limit+' overs':overs+' overs';
-  return {score:score+(closed?' cc':''),overs:oversLabel,allOut,reached,closed};
+  return {score:score,overs:oversLabel,allOut,reached,closed};
  };
  X.matchScorecard=r=>r.scorecard.innings.map(i=>{const rows=i.batting.filter(b=>!b.dnb),dnb=i.batting.filter(b=>b.dnb),fow=X.fowData(r,i),bowlingClub=r.scorecard.innings.find(j=>j.club.abbr!==i.club.abbr)?.club;return `<section class="gcc-scoreinnings" style="--innings-club:${esc(i.club.c)};--innings-ink:${esc(X.clubInk(i.club))}"><header><h2>${esc(i.club.name)}</h2><strong>${esc(X.inningsDisplay(r,i).score)} <small>(${esc(X.inningsDisplay(r,i).overs)})</small></strong></header><div class="g8tablewrap"><table class="g8table gcc-batting" aria-label="${esc(i.club.name)} batting"><caption>Batting</caption><thead><tr><th scope="col">Batter</th>${['R','B','4','6','SR'].map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>${rows.map(b=>`<tr><th scope="row">${esc(b.player.name)}<small>${esc(b.dismissal)}</small></th><td><b>${b.runs}</b></td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td><td>${b.balls?(b.runs*100/b.balls).toFixed(1):'–'}</td></tr>`).join('')}</tbody></table></div><p class="gcc-extras">Extras <b>${i.extras}</b>${dnb.length?' · Did not bat: '+dnb.map(b=>esc(b.player.name)).join(', '):''}</p><div class="gcc-fow"><h3>Fall of wickets</h3><p>${fow===null?'Delivery detail unavailable for this older match.':fow.length?fow.map(w=>`<span>${w.wicket}–${w.runs} <small>(${overs(w.balls)})</small></span>`).join(' '):'No wickets fell.'}</p></div><div class="g8tablewrap"><table class="g8table gcc-bowling" aria-label="${esc(bowlingClub?.name||'Opposition')} bowling against ${esc(i.club.name)}"><caption>Bowling</caption><thead><tr>${['Bowler','O','R','W','Econ'].map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>${i.bowling.map(b=>`<tr><th scope="row">${esc(b.player.name)}</th><td>${overs(b.balls)}</td><td>${b.runs}</td><td><b>${b.wickets}</b></td><td>${b.balls?(b.runs*6/b.balls).toFixed(2):'–'}</td></tr>`).join('')}</tbody></table></div></section>`;}).join('')+X.superOverRead(r);
 })();
@@ -12114,12 +12099,11 @@ function validSave(save){
   return `<section class="gccui gccuiScorecard ${involved?(won?'gccuiWon':'gccuiLost'):''}"><div class="gccuiScoreContext"><strong>${icon(involved&&won?'trophy':'cricket-ball')}${status}</strong><span>${r.round?'Round '+r.round:'Finals'} · ${esc(r.home.ground)}</span></div><h2 class="gccuiResultHeadline"><span>${esc(r.winner.name)} won</span> <span class="gccuiResultMargin">${esc(r.marginText||'the match')}</span></h2><div class="gccuiScoreTeams">${side(r.home,r.homeInnings)}<span class="gccuiVersus">v</span>${side(r.away,r.awayInnings)}</div>${X.superOverRead(r)}</section>`;
  };
  X.playerDossier=(p,{actions='',selected=false,position=-1}={})=>{
-  const management=X.managementPlayer(p),tab=['overview','skills',...(management?['management']:[])].includes(ui.playerTab)?ui.playerTab:'overview';
-  const views=[['overview','Overview'],['skills','Attributes'],...(management?[['management','Management']]:[])];
+  const management=X.managementPlayer(p),tab=['overview',...(management?['management']:[])].includes(ui.playerTab)?ui.playerTab:'overview';
+  const views=[['overview','Skills'],...(management?[['management','Management']]:[])];
   const nav=views.map(([key,label])=>btn(label,'playerTab',[key],`g8ghost ${tab===key?'selected':''}`).replace('type="button"',`type="button" id="gccuiProfileView-${key}" aria-pressed="${tab===key}"`)).join('');
-  const abilities=`<section class="g8scoutability"><div class="gccuiSkillList">${[['Batting',p.bat],['Bowling',p.bowl],['Fielding',p.fielding],...(R.isKeeper(p)?[['Wicketkeeping',p.keeping]]:[])].map(([label,n])=>X.abilityRead(label,n)).join('')}</div></section>`;
-  const content=tab==='management'?management:tab==='skills'?X.playerRead(p,'skills')+X.playerPhases(p):`<div class="gccuiProfileOverview">${X.playerRead(p,'overview')}${abilities}${X.playerRecord(p)}</div>`;
-  return `<section class="g8scoutsummary gccuiDossierIdentity g8role-${esc(p.role)}"><div class="g8nameandrating"><div class="gccuiIdentityText"><h3>${esc(X.roleLine(p))}</h3><p class="g8scoutmeta"><span>${esc(p.country)}</span><span>Age ${s.year-(p.birthYear||s.year-28)}</span><span>${esc(X.injury(p)?.status||X.form(p))}</span></p></div><span class="gccuiDossierRating"><small>Overall</small>${rate(p.overall)}</span></div></section>${actions?`<div class="gccuiDossierActions">${actions}</div>`:''}<div class="gccuiProfileViews" role="group" aria-label="Player report views">${nav}</div>${selected&&tab!=='management'?`<section class="g8ordereditor"><span>Batting position ${position+1}</span><div class="g8actions">${btn('↑','move',[p.id,-1],'g8small',position===0)}${btn('↓','move',[p.id,1],'g8small',position===s.battingOrder.length-1)}${btn('Move to bench','remove',[p.id],'g8small')}</div></section>`:''}<section class="gccuiProfilePanel" aria-label="${views.find(([key])=>key===tab)[1]} for ${esc(p.name)}">${content}</section>`;
+  const content=tab==='management'?management:`<div class="gccuiProfileOverview">${X.playerRead(p,'skills')}${X.playerPhases(p)}${X.playerRecord(p)}</div>`;
+  return `<section class="g8scoutsummary gccuiDossierIdentity g8role-${esc(p.role)}"><div class="g8nameandrating"><div class="gccuiIdentityText"><h3>${esc(X.roleLine(p))}</h3><p class="g8scoutmeta"><span>${esc(p.country)}</span><span>Age ${s.year-(p.birthYear||s.year-28)}</span><span>${esc(X.careerStage(p))}</span><span>${esc(X.injury(p)?.status||X.form(p))}</span></p></div><span class="gccuiDossierRating"><small>Overall</small>${rate(p.overall)}</span></div></section>${actions?`<div class="gccuiDossierActions">${actions}</div>`:''}<div class="gccuiProfileViews" role="group" aria-label="Player report views">${nav}</div>${selected&&tab!=='management'?`<section class="g8ordereditor"><span>Batting position ${position+1}</span><div class="g8actions">${btn('↑','move',[p.id,-1],'g8small',position===0)}${btn('↓','move',[p.id,1],'g8small',position===s.battingOrder.length-1)}${btn('Move to bench','remove',[p.id],'g8small')}</div></section>`:''}<section class="gccuiProfilePanel" aria-label="${views.find(([key])=>key===tab)[1]} for ${esc(p.name)}">${content}</section>`;
  };
  X.battingOrderNote=r=>{const winner=[r?.home,r?.away].find(c=>c?.abbr===r?.toss?.winner);if(winner&&['bat','bowl'].includes(r.toss.decision))return `${winner.name} won the toss and chose to ${r.toss.decision==='bat'?'bat':'field'}.`;const first=r?.battingFirst||r?.scorecard?.innings?.[0]?.club;return first?`${first.name} bat first.`:'';};
  X.preMatchReveal=()=>{const r=ui.result,call=X.thisSelection?.()||'';return `<div class="gccui gccuiPreMatch"><section class="gccuiPanel gccuiPreMatchPanel" aria-label="${r.toss?'Toss result':'Batting order'}"><p class="gccuiTossRound">${s.year} · ${r.round?'Round '+r.round:'Finals'}</p><h1>${esc(X.battingOrderNote(r))}</h1><p class="gccuiTossVenue">${esc(r.home.ground)}</p>${call?`<p class="gccuiOpenQuestion" role="status">${esc(call)}</p>`:''}<footer class="gccuiPreMatchActions">${btn('Start match','startPlayback',[],'g8primary')}${btn('Show result','matchSkip',[],'g8ghost')}</footer></section></div>`;};
@@ -12142,7 +12126,7 @@ function validSave(save){
  };
  X.storyFixture=(fx,c,problem)=>{
   const side=club=>`<div class="gccuiFixtureClub" style="--side:${esc(club.c)};--side-ink:${esc(X.clubInk(club))}">${badge(club)}<div><span>${club.abbr===fx.home.abbr?'Home':'Away'}${club.abbr===s.userClub.abbr?' · Your club':''}</span><b>${esc(club.name)}</b></div></div>`,conditions=X.managementConditions(),decisions=X.storyPanel(true),opponent=fx.home.abbr===s.userClub.abbr?fx.away:fx.home;
-  return `<div class="gccui gccuiMatchday"><div class="gccuiMatchGrid${decisions?'':' gccuiMatchGridSingle'}"><section class="gccuiPanel gccuiFixture" aria-label="Next cricket match"><div class="gccuiFixtureActions" role="group" aria-label="Match controls"><p class="${problem?'gccuiBlocked':''}">${icon(problem?'shield-check':'stumps')}<span><b class="gccuiNextOpponent">${problem?'Selection needed':'XI named'}</b><small class="gccuiXIReady">${problem?esc(problem):`XI named · ${Math.round(X.profile().overall)} overall`}</small></span></p><div>${!problem?btn('Review XI','editXI',[],'g8ghost'):''}${btn(problem?'Choose XI':'Watch match',problem?'editXI':'watchNext',[],'g8primary')}</div></div><div class="gccuiContest" aria-label="Matchup"><span class="gccuiKicker">${s.year} · Round ${s.round+1}</span><h1 class="gccuiContestHeading gccuiAccessibleTitle">${esc(fx.home.name)} <span>v</span> ${esc(fx.away.name)}</h1><div class="gccuiFixtureTeams">${side(fx.home)}<span class="gccuiVersus">v</span>${side(fx.away)}</div></div><div class="gccuiMatchConditions" aria-label="Conditions and selection">${icon('cricket-ball')}<div><strong>${esc(X.storyConditions(c)||fx.home.trait)}</strong>${conditions?`<p>${esc(conditions.text)}</p>`:''}</div></div><div class="gccuiVenue"><div class="gccuiVenuePhoto">${X.stadium(fx.home)}</div><div><span class="gccuiKicker">${fx.home.abbr===s.userClub.abbr?'Home ground':'Away ground'}</span><p class="gccuiVenueName">${esc(fx.home.ground)}</p></div></div></section>${decisions?`<aside class="gccuiMatchDecisions" aria-label="Your match preparation">${decisions}</aside>`:''}</div></div>`;
+  return `<div class="gccui gccuiMatchday"><div class="gccuiMatchGrid${decisions?'':' gccuiMatchGridSingle'}"><section class="gccuiPanel gccuiFixture" aria-label="Next cricket match"><div class="gccuiFixtureActions" role="group" aria-label="Match controls"><p class="${problem?'gccuiBlocked':''}">${icon(problem?'shield-check':'stumps')}<span><b class="gccuiNextOpponent">${problem?'Selection needed':`XI named · ${Math.round(X.profile().overall)} overall`}</b>${problem?`<small class="gccuiXIReady">${esc(problem)}</small>`:''}</span></p><div>${!problem?btn('Review XI','editXI',[],'g8ghost'):''}${btn(problem?'Choose XI':'Watch match',problem?'editXI':'watchNext',[],'g8primary')}</div></div><div class="gccuiContest" aria-label="Matchup"><span class="gccuiKicker">${s.year} · Round ${s.round+1}</span><h1 class="gccuiContestHeading gccuiAccessibleTitle">${esc(fx.home.name)} <span>v</span> ${esc(fx.away.name)}</h1><div class="gccuiFixtureTeams">${side(fx.home)}<span class="gccuiVersus">v</span>${side(fx.away)}</div></div><div class="gccuiMatchConditions" aria-label="Conditions and selection">${icon('cricket-ball')}<div><strong>${esc(X.storyConditions(c)||fx.home.trait)}</strong>${conditions?`<p>${esc(conditions.text)}</p>`:''}</div></div><div class="gccuiVenue"><div class="gccuiVenuePhoto">${X.stadium(fx.home)}</div><div><span class="gccuiKicker">${fx.home.abbr===s.userClub.abbr?'Home ground':'Away ground'}</span><p class="gccuiVenueName">${esc(fx.home.ground)}</p></div></div></section>${decisions?`<aside class="gccuiMatchDecisions" aria-label="Your match preparation">${decisions}</aside>`:''}</div></div>`;
  };
 
 })();
@@ -12163,7 +12147,7 @@ function validSave(save){
   const {totals:t,years,latest}=X.playerCareerRecord(p),tiles=rows=>`<div class="g8recordstats">${rows.map(([label,value])=>`<div><strong>${X.esc(value)}</strong><span>${X.esc(label)}</span></div>`).join('')}</div>`;
   if(!latest)return '';
   const st=latest.stats,span=years.length===1?String(years[0]):`${years[0]}–${years.at(-1)}`;
-  return `<section class="g8gccrecord"><h3>${X.icon('cricket-ball')}Record</h3><span class="g8recordyear">${latest.year} season${latest.year!==s.year?' · most recent':''}</span>${tiles([['Matches',st.matches||0],['Runs',st.runs||0],['Wickets',st.wickets||0]])}<span class="g8recordyear gccuiCareerLabel">GCC career · ${span}</span>${tiles([['Matches',t.matches],['Runs',t.runs],['Wickets',t.wickets]])}<details class="gccuiCareerRates"><summary>Career averages & scoring</summary>${tiles([['Batting average',t.outs?(t.runs/t.outs).toFixed(2):'–'],['Strike rate',t.balls?(100*t.runs/t.balls).toFixed(1):'–'],['Economy',t.bowlBalls?(6*t.runsConceded/t.bowlBalls).toFixed(2):'–']])}<p class="g8fine">GCC matches only. Batting average uses dismissals; economy uses legal bowling balls.</p></details></section>`;
+  return `<section class="g8gccrecord"><h3>${X.icon('cricket-ball')}Record</h3><span class="g8recordyear">${latest.year} season${latest.year!==s.year?' · most recent':''}</span>${tiles([['Matches',st.matches||0],['Runs',st.runs||0],['Wickets',st.wickets||0]])}${years.length<2?'':`<span class="g8recordyear gccuiCareerLabel">GCC career · ${span}</span>${tiles([['Matches',t.matches],['Runs',t.runs],['Wickets',t.wickets]])}`}<details class="gccuiCareerRates"><summary>Career averages & scoring</summary>${tiles([['Batting average',t.outs?(t.runs/t.outs).toFixed(2):'–'],['Strike rate',t.balls?(100*t.runs/t.balls).toFixed(1):'–'],['Economy',t.bowlBalls?(6*t.runsConceded/t.bowlBalls).toFixed(2):'–']])}<p class="g8fine">GCC matches only. Batting average uses dismissals; economy uses legal bowling balls.</p></details></section>`;
  };
 })();
 /* Archived club records use the saved season ledger, never current roster totals. */
@@ -13642,15 +13626,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   background:repeating-linear-gradient(0deg,#111610 0 2px,#0f140f 2px 3px);
 }
 .g8formattrack {
-  display:flex; width:max-content; min-width:200%; min-height:1.65em; align-items:center;
+  display:flex; width:max-content; min-height:1.65em; align-items:center;
   animation:gccFormatMarquee 20s linear infinite;
 }
 #g8app .g8formattrack>.gccFormatRun {
-  display:grid; flex:0 0 auto; grid-template-columns:repeat(3,minmax(0,1fr) 1.25em);
-  align-items:center; text-align:center; width:max(100cqw,60ch); box-sizing:border-box; white-space:nowrap;
-  color:#ffd078!important; font:inherit!important; letter-spacing:inherit; text-shadow:0 0 5px #ffb83c50;
+  display:flex; flex:0 0 auto; align-items:center; gap:.9em; width:max-content;
+  padding-right:.9em; box-sizing:content-box; white-space:nowrap;
+  color:#ffd078!important; font:inherit!important; letter-spacing:0; text-shadow:0 0 5px #ffb83c50;
 }
-.gccFormatDot { justify-self:center; width:.34em; height:.34em; background:#d6943e; transform:rotate(45deg); }
+#g8app .g8formattrack>.gccFormatRun>span:not(.gccFormatDot) {
+  flex:none; letter-spacing:.10em;
+}
+.gccFormatDot {
+  flex:none; width:.34em; height:.34em; background:#d6943e; transform:rotate(45deg);
+}
 @keyframes gccFormatMarquee { from { transform:translateX(-50%); } to { transform:translateX(0); } }
 @media(prefers-reduced-motion:reduce) {
   .g8formatviewport { display:none; }
@@ -14104,28 +14093,6 @@ p,li{text-wrap:pretty}
   border-color:#0c4227!important;
   box-shadow:none!important;
 }
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{
-  align-self:start;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  padding:0!important;
-  min-height:0!important;
-  box-sizing:border-box;
-}
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook>h3{
-  margin:2px 0 0!important;
-  color:var(--gcc-text,#eef5fa)!important;
-  font-size:16px!important;
-  letter-spacing:0!important;
-  text-transform:none!important;
-  line-height:1.3!important;
-}
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook .g8developmentbadge{
-  margin:0 0 12px!important;
-  padding:0 0 12px!important;
-  border-bottom:1px solid var(--gcc-line)!important;
-}
 #g8dialog[data-prompt="player"] .gccuiProfileOverview .g8gccrecord{
   margin-top:14px!important;
   padding-top:12px!important;
@@ -14144,7 +14111,6 @@ p,li{text-wrap:pretty}
   #g8dialog[data-prompt="player"] .gccuiDossierIdentity h3{font-size:16px!important;line-height:1.15!important}
   #g8dialog[data-prompt="player"] .gccuiDossierRating{font-size:23px!important}
   #g8dialog[data-prompt="player"] .gccuiProfileViews .g8button{min-height:42px!important;font-size:13px!important}
-  #g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{min-height:0;padding:12px!important}
 }
 
 /* v116.2 captaincy board: a compact broadcast decision surface before each user match. */
@@ -14181,15 +14147,22 @@ p,li{text-wrap:pretty}
 #g8app#g8app#g8app .g8managerow{padding:8px 0!important;align-items:center!important}
 #g8app#g8app#g8app .g8manageidentity p{margin:2px 0!important}
 #g8app .gccuiDraft .gccuiPlayers{width:min(100%,46rem);margin-inline:auto;box-sizing:border-box}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerScout{grid-template-columns:minmax(0,1fr)!important;min-height:44px}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerOverall,.gccuiPlayerBio,.gccuiPlayerRole,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer>footer{grid-column:2;grid-row:1;justify-content:flex-end;padding-block:0!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;min-height:46px;background:var(--gcc-panel)!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerScout{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;min-height:44px;background:transparent!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:8px!important;grid-column:1;grid-row:1;min-width:0}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity>b{flex:1 1 auto;min-width:4.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{display:flex!important;flex:0 1 auto;align-items:center;gap:6px;min-width:0;overflow:hidden;font-size:12px!important;line-height:1.2!important;color:var(--gcc-muted,#a5b7c3)!important;white-space:nowrap}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole .g8icon{width:14px;height:14px;flex:none}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerOverall{grid-column:2;grid-row:1;display:flex!important;align-items:center;justify-content:flex-end;width:auto!important;min-width:2.5rem;padding:0!important;border:0!important;background:transparent!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerBio,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer>footer{grid-column:2;grid-row:1;justify-content:flex-end;padding-block:0!important;background:transparent!important}
 @media(max-width:760px){
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills{grid-column:1/-1;justify-content:flex-start!important;padding:0 10px 8px!important}
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer{display:flex!important}
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer button{width:auto!important}
+ #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity{flex-direction:column!important;align-items:flex-start!important;gap:1px!important}
+ #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity>b,#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{flex:none!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
 
 </style>
@@ -14266,8 +14239,6 @@ function unusedDraftNeeds(root){
 
 #g8dialog .g8analysissection{background:#f4f1e3!important;color:#1d2a22!important;border:1px solid #b9b4a0!important;border-radius:4px!important}
 #g8dialog .g8scoutability>*{border-radius:8px!important}
-
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{font-size:15px!important;line-height:1.5!important;padding:8px 0 0!important}
 #g8dialog[data-prompt="player"] .g8skillgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))!important;gap:12px!important}
 
 .g8analysistiles{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:12px!important}
@@ -14506,7 +14477,7 @@ function unusedDraftNeeds(root){
   color:inherit; font:600 13px/1.35 var(--vx-body, Arial, sans-serif);
 }
 .gccAbilityMeter>span { overflow-wrap:anywhere; }
-.gccAbilityMeter>b { grid-area:1 / 2; text-align:right; font-size:15px; font-variant-numeric:tabular-nums; }
+.gccAbilityMeter>b { grid-area:1 / 2; text-align:right; font-size:15px; font-variant-numeric:tabular-nums; color:var(--rating-color,inherit); }
 .gccAbilityTrack { grid-column:1/-1; height:6px; border-radius:3px; background:#758579; overflow:hidden; }
 .gccAbilityTrack>i { display:block; width:var(--ability); height:100%; background:#2d8150; }
 .g8comparesecond .gccAbilityTrack>i { background:#cfac66; }
@@ -14619,5 +14590,8 @@ function unusedDraftNeeds(root){
   }
 }
 #g8dialog .gccuiSkillList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+#g8dialog .gccuiSkillList .gccAbilityMeter{padding:7px 0;border-top:1px solid var(--gcc-line)}
+#g8dialog .gccuiSkillList .gccAbilityMeter:first-child{border-top:0}
+#g8dialog .gccuiProfileViews:not(:has(.g8button + .g8button)){display:none}
 </style>
 </body></html>

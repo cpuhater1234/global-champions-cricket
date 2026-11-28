@@ -1,14 +1,13 @@
-# GCC v117 current continuation — 27 November 2026
+# GCC v117 current continuation — 29 November 2026
 
 ## Authoritative working checkpoint
 
 - Working branch: `qa/v117-consolidated-review`.
-- Game checkpoint: [3919c73](https://github.com/cpuhater1234/global-champions-cricket/commit/3919c73d83f34248272d60f0d97c36649446fca8), synchronized at 06:48 UTC.
-- Playable: `PLAY_v117.html`; candidate: `qa/candidates/v116-authenticity-candidate.html`.
-- Recorded SHA-256: `CE0222FBD0CBE22AB498810695E128A27579C7EC83C609FDDABFE1247B975BCD`.
-- Latest changes: the player report is one sentence, then the three abilities, then one attribute list. A bowler’s list starts with bowling. Scouting confidence is not on the report. Draft rows are unchanged.
-- Rebuild: `mkdir -p qa/results && node qa/scratch_build_final.mjs`. Verify rebuilt output against the pin and playable. Do not patch the generated HTML alone.
-- The synchronization commit records promotion by the existing QA workflow; independent full-career and browser evidence on this exact fingerprint has not been retrieved. Historical test results below are not certification of this fingerprint.
+- Playable: `PLAY_v117.html`; candidate: `qa/candidates/v116-authenticity-candidate.html`. They are the same file.
+- Recorded SHA-256: `E89F2B9D65F7CBAC5D085E2382550B3C5205847F19122A2C64527B710CC094E9`.
+- Latest changes: a draft row is a name, a role and the rating, then Pick. On a phone the name and role stack so neither is cut off. The player report stays facts only. Rules that only styled the removed scouting-outlook block are gone. Matchday says “XI named · overall” once. A finished allocation is the score and the overs, with no `cc`. Season and career totals sit side by side only after a second season.
+- Career gate on this SHA: `qa/structural-risk/career-run.mjs`, seed 101, club MI, 19 seasons, 17,036 checks, `"errors": []`. Report: `qa/structural-risk/world-v117-lines/v8_game_results.json`. The gate checks cricket and reloads. It does not certify every screen's geometry.
+- Rebuild: `mkdir -p qa/results && node qa/scratch_build_final.mjs`. The builder keeps the draft row and strips dead outlook rules before it writes. Verify the rebuilt file against the pin before promoting it. Do not patch the generated HTML alone.
 - Separate [size audit branch](https://github.com/cpuhater1234/global-champions-cricket/tree/refactor/v117-size-audit-3919c73) is based on this checkpoint. Its WOFF2 candidate is experimental; no optimized playable has been promoted. Retain offline single-file play, assets, historical players, saves and seeded cricket behavior.
 - Keep main, v116, v117 release and published v1.0 unchanged.
 

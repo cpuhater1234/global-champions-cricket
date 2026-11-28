@@ -51,15 +51,20 @@
   background:repeating-linear-gradient(0deg,#111610 0 2px,#0f140f 2px 3px);
 }
 .g8formattrack {
-  display:flex; width:max-content; min-width:200%; min-height:1.65em; align-items:center;
+  display:flex; width:max-content; min-height:1.65em; align-items:center;
   animation:gccFormatMarquee 20s linear infinite;
 }
 #g8app .g8formattrack>.gccFormatRun {
-  display:grid; flex:0 0 auto; grid-template-columns:repeat(3,minmax(0,1fr) 1.25em);
-  align-items:center; text-align:center; width:max(100cqw,60ch); box-sizing:border-box; white-space:nowrap;
-  color:#ffd078!important; font:inherit!important; letter-spacing:inherit; text-shadow:0 0 5px #ffb83c50;
+  display:flex; flex:0 0 auto; align-items:center; gap:.9em; width:max-content;
+  padding-right:.9em; box-sizing:content-box; white-space:nowrap;
+  color:#ffd078!important; font:inherit!important; letter-spacing:0; text-shadow:0 0 5px #ffb83c50;
 }
-.gccFormatDot { justify-self:center; width:.34em; height:.34em; background:#d6943e; transform:rotate(45deg); }
+#g8app .g8formattrack>.gccFormatRun>span:not(.gccFormatDot) {
+  flex:none; letter-spacing:.10em;
+}
+.gccFormatDot {
+  flex:none; width:.34em; height:.34em; background:#d6943e; transform:rotate(45deg);
+}
 @keyframes gccFormatMarquee { from { transform:translateX(-50%); } to { transform:translateX(0); } }
 @media(prefers-reduced-motion:reduce) {
   .g8formatviewport { display:none; }
