@@ -672,12 +672,12 @@
   box-shadow:none}
 #g8app#g8app#g8app .gccuiPlayer:has(:is(.gccuiOverall,.gccuiPlayerOverall>.gccuiRating)[data-tier="elite"])::after{
   content:none;animation:none}
-#g8app#g8app#g8app .gccuiPlayer:has(:is(.gccuiOverall,.gccuiPlayerOverall>.gccuiRating)[data-tier="elite"]) .gccuiPlayerOverall{
+#g8app#g8app#g8app .gccuiPlayer:has(:is(.gccuiOverall,.gccuiPlayerOverall>.gccuiRating)[data-tier="elite"]) .gccuiPlayerOverall:not(:where(.gccuiDraft .gccuiPlayers *)){
   background:#1c2620!important;border-color:var(--tier)!important}
 #g8app#g8app#g8app :is(.gccuiOverall,.gccuiPlayerOverall>.gccuiRating)[data-tier="elite"]{color:#f2efe4!important;text-shadow:none}
 #g8app#g8app#g8app .gccuiPlayer:has(:is(.gccuiOverall,.gccuiPlayerOverall>.gccuiRating)[data-tier="strong"]){--tier:#1d7a46;
   border-color:#1d7a46!important;box-shadow:none}
-#g8app#g8app#g8app .gccuiPlayer:has(:is(.gccuiOverall,.gccuiPlayerOverall>.gccuiRating)[data-tier="strong"]) .gccuiPlayerOverall{
+#g8app#g8app#g8app .gccuiPlayer:has(:is(.gccuiOverall,.gccuiPlayerOverall>.gccuiRating)[data-tier="strong"]) .gccuiPlayerOverall:not(:where(.gccuiDraft .gccuiPlayers *)){
   background:#1c2620!important;border-color:var(--tier)!important}
 #g8app#g8app#g8app .gccuiPlayer:has(:is(.gccuiOverall,.gccuiPlayerOverall>.gccuiRating)[data-tier="sound"]) .gccuiPlayerOverall{border-color:#4a6f55!important}
 /* rows (XI, bench, roster) just colour the numeral, no foil */
