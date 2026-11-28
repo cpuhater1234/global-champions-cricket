@@ -1,0 +1,57 @@
+[
+  {
+    "module": "003-foundation-style.css",
+    "before": "font-style:italic;max-width:23ch;margin:1.3rem 0 2rem",
+    "after": "font-style:italic;margin:1.3rem 0 2rem"
+  },
+  {
+    "module": "019-charcoal-tokens.css",
+    "before": "line-height:1.15!important;max-width:20ch;margin:14px 0 20px!important;color:var(--gcc-text)!important",
+    "after": "line-height:1.15!important;max-width:none;overflow-wrap:anywhere;margin:14px 0 20px!important;color:var(--gcc-text)!important"
+  },
+  {
+    "module": "029-match-preparation.css",
+    "before": "text-transform:none; letter-spacing:normal;",
+    "after": "text-transform:none; letter-spacing:normal; max-width:none; overflow-wrap:anywhere;"
+  },
+  {
+    "module": "083-perfection-style.css",
+    "before": "#g8app#g8app#g8app .gccuiScorecard>h2{max-width:32ch!important;overflow-wrap:anywhere!important;text-wrap:balance!important}",
+    "after": "#g8app#g8app#g8app .gccuiScorecard>h2{max-width:none;overflow-wrap:anywhere;text-wrap:wrap}"
+  },
+  {
+    "module": "021-decision-interface.css",
+    "before": "#g8app .gccuiCampaignTop .gccuiHeading{margin:0!important;padding:0!important;border:0!important}",
+    "after": "#g8app .gccuiCampaignTop .gccuiHeading{margin:0!important;padding:0!important;border:0!important;flex:1 1 auto;min-width:0}\n#g8app .gccuiCampaignTop .gccuiHeading>div:last-child{flex:1 1 auto;min-width:0}"
+  },
+  {
+    "module": "071-floodlit-visual.css",
+    "before": "#g8stage#g8stage#g8stage .g8heading h1,#g8stage#g8stage#g8stage .gccuiHeading h1{font-size:clamp(1.9rem,3vw,2.7rem)!important}",
+    "after": "#g8stage#g8stage#g8stage .g8heading h1,#g8stage#g8stage#g8stage .gccuiHeading h1{font-size:clamp(1.9rem,3vw,2.7rem)!important;max-width:none;overflow-wrap:anywhere;text-wrap:wrap}"
+  },
+  {
+    "module": "055-player-roles.js",
+    "before": "  const cover=fit.length<11?(squad?'Not enough fit players':'The XI is short'):(squad?'From the squad':'Your XI');",
+    "after": "  const building=squad&&ps.length<11&&(X.ui.view==='draft'||(X.ui.view==='dynasty'&&G.state.dynasty?.offseason?.phase==='draft'));\n  const cover=building?`Building your XI · ${ps.length}/15 selected`:fit.length<11?(squad?'Not enough fit players':'The XI is short'):(squad?'From the squad':'Your XI');"
+  },
+  {
+    "module": "055-player-roles.js",
+    "before": "<h3>Where the side is short</h3><div class=\"gccAnalysisRows\">",
+    "after": "<h3>${building?'Skills of players selected so far':'Where the side is short'}</h3><div class=\"gccAnalysisRows\">"
+  },
+  {
+    "module": "067-career-dispatch.js",
+    "before": "const menuAction=(label,action,args,disabled=false)=>btn(label,action,args,'',disabled).replace('class=\"g8button ','class=\"gccMenuItem ');",
+    "after": "const menuAction=(label,action,args,disabled=false)=>{const glyph={careerProfile:'users-group',how:'stumps',howItWorks:'cricket',breakawayStory:'trophy',nerdGuide:'shield-check'}[action];return `<button type=\"button\" class=\"gccMenuItem\" data-action=\"${esc(action)}\" data-args=\"${esc(JSON.stringify(args))}\" ${disabled?'disabled':''}>${X.designIcon(glyph)}<span>${esc(label)}</span></button>`;};"
+  },
+  {
+    "module": "063-career-views.js",
+    "before": "<p class=\"g8leagueformat\"><span class=\"gccFormatRead\">8 clubs, 15-player draft, 19 seasons</span><span class=\"g8formatviewport\" aria-hidden=\"true\"><span class=\"g8formattrack\"><span class=\"gccFormatRun\"><span>8 CLUBS</span><span class=\"gccFormatDot\">◆</span><span>15-PLAYER DRAFT</span><span class=\"gccFormatDot\">◆</span><span>19 SEASONS</span><span class=\"gccFormatDot\">◆</span></span><span class=\"gccFormatRun\"><span>8 CLUBS</span><span class=\"gccFormatDot\">◆</span><span>15-PLAYER DRAFT</span><span class=\"gccFormatDot\">◆</span><span>19 SEASONS</span><span class=\"gccFormatDot\">◆</span></span></span></span></p>",
+    "after": "<p class=\"g8leagueformat\"><span class=\"gccFormatRead\">8 clubs, 15-player draft, 19 seasons</span><input type=\"checkbox\" class=\"gccFormatPause\" id=\"gccFormatPause\" aria-label=\"Pause rolling subtitle\"><span class=\"g8formatviewport\" aria-hidden=\"true\"><span class=\"g8formattrack\"><span class=\"gccFormatRun\"><span>8 CLUBS</span><span class=\"gccFormatDot\">◆</span><span>15-PLAYER DRAFT</span><span class=\"gccFormatDot\">◆</span><span>19 SEASONS</span><span class=\"gccFormatDot\">◆</span></span><span class=\"gccFormatRun\"><span>8 CLUBS</span><span class=\"gccFormatDot\">◆</span><span>15-PLAYER DRAFT</span><span class=\"gccFormatDot\">◆</span><span>19 SEASONS</span><span class=\"gccFormatDot\">◆</span></span></span></span><label class=\"gccFormatSwitch\" for=\"gccFormatPause\" aria-hidden=\"true\"><span>Ⅱ</span><span>▶</span></label></p>"
+  },
+  {
+    "module": "075-home-signing-composition.css",
+    "before": "#g8app#g8app#g8app .g8hero .g8leagueformat {\n  display:grid!important; grid-template-columns:minmax(0,1fr); align-items:center;\n  width:100%; min-width:0; box-sizing:border-box; margin:0!important; padding:5px!important;\n  border:1px solid #775c2c!important; border-radius:5px!important;\n  background:#111610!important; box-shadow:inset 0 2px 0 #080c08!important;\n  color:#ffd078!important; font:800 16px/1.5 \"Courier New\",monospace!important;\n  font-variant-numeric:tabular-nums; letter-spacing:.10em; text-transform:uppercase;\n}\n.gccFormatRead,.g8formatviewport { grid-area:1 / 1; }\n.gccFormatRead {\n  padding:.15em .35em; text-align:center; color:inherit; font-size:.85em; letter-spacing:.025em;\n}\n.g8formatviewport {\n  display:block; min-width:0; overflow:hidden; container-type:inline-size;\n  height:100%; min-height:1.65em; border-inline:1px solid #3d3523;\n  background:repeating-linear-gradient(0deg,#111610 0 2px,#0f140f 2px 3px);\n  animation:gccFormatSettle 4.8s steps(1,end) forwards;\n}\n.g8formattrack {\n  display:flex; width:max-content; min-width:200%; height:100%; align-items:center;\n  animation:gccFormatMarquee 4.8s linear;\n}\n#g8app .g8formattrack>.gccFormatRun {\n  display:flex; flex:0 0 auto; align-items:center; justify-content:space-around;\n  min-width:100cqw; box-sizing:border-box; gap:1.05em; padding-inline:.65em; white-space:nowrap;\n  color:#ffd078!important; font:inherit!important; letter-spacing:inherit; text-shadow:0 0 5px #ffb83c50;\n}\n.gccFormatDot { font-size:.62em; color:#d6943e; }\n@keyframes gccFormatMarquee { from { transform:translateX(-50%); } to { transform:translateX(0); } }\n@keyframes gccFormatSettle { to { visibility:hidden; } }\n@media(prefers-reduced-motion:reduce) {\n  .g8formatviewport { display:none; }\n}\n",
+    "after": "#g8app#g8app#g8app .g8hero .g8leagueformat {\n  display:grid!important; grid-template-columns:minmax(0,1fr) 32px; align-items:center;\n  width:100%; min-width:0; box-sizing:border-box; margin:0!important; padding:5px!important;\n  border:1px solid #775c2c!important; border-radius:5px!important;\n  background:#111610!important; box-shadow:inset 0 2px 0 #080c08!important;\n  color:#ffd078!important; font:800 16px/1.5 \"Courier New\",monospace!important;\n  font-variant-numeric:tabular-nums; letter-spacing:.10em; text-transform:uppercase;\n}\n.gccFormatRead,.gccFormatPause {\n  position:absolute!important; width:1px!important; height:1px!important; padding:0!important;\n  margin:-1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap!important;\n}\n.g8formatviewport{display:block;min-width:0;overflow:hidden;container-type:inline-size;height:1.65em;\n  border-inline:1px solid #3d3523;background:repeating-linear-gradient(0deg,transparent 0 2px,#0002 2px 3px)}\n.g8formattrack{display:flex;width:max-content;min-width:200%;height:100%;align-items:center;\n  animation:gccFormatMarquee 11s linear infinite;will-change:transform}\n#g8app .g8formattrack>.gccFormatRun{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;\n  min-width:100cqw;box-sizing:border-box;gap:1.05em;padding-inline:.65em;white-space:nowrap;\n  color:#ffd078!important;font:inherit!important;letter-spacing:inherit;text-shadow:0 0 5px #ffb83c50}\n.gccFormatDot{font-size:.62em;color:#d6943e}\n@keyframes gccFormatMarquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}\n.gccFormatSwitch{display:grid;place-items:center;width:30px;height:32px;margin:0;cursor:pointer;\n  border:1px solid #775c2c;border-radius:3px;background:#29251b;color:#ffd078;font:700 14px/1 Arial,sans-serif}\n.gccFormatSwitch>span:last-child,.gccFormatPause:checked~.gccFormatSwitch>span:first-child{display:none}\n.gccFormatPause:checked~.gccFormatSwitch>span:last-child{display:block}\n.gccFormatPause:checked~.g8formatviewport .g8formattrack{animation-play-state:paused}\n.gccFormatPause:focus-visible~.gccFormatSwitch{outline:2px solid #ffd078;outline-offset:2px}\n@media(prefers-reduced-motion:reduce){\n  #g8app#g8app#g8app .g8hero .g8leagueformat{display:block!important}\n  .gccFormatRead{position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip-path:none;white-space:normal!important;display:block;text-align:center;font-size:.85em}\n  .gccFormatPause,.gccFormatSwitch,.g8formatviewport{display:none!important}\n}\n"
+  }
+]

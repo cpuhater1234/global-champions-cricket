@@ -1,0 +1,49 @@
+name: GCC focused wrapping and UX review
+on:
+  push:
+    branches: [review/v117-home-menu-draft]
+    paths:
+      - '.github/workflows/v117-wrap-ux.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GCC8_TEST_DETERMINISTIC_UI: '1'
+      GCC8_TEST_BUILD: PLAY_v117.html
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Integrate exact source changes and rebuild
+        run: |
+          python tools/stage_v117_wrap_ux.py
+          python tools/build_v117_modules.py --output /tmp/gcc-wrap-review.html
+          cmp /tmp/gcc-wrap-review.html PLAY_v117.html
+      - name: Render complete early-career screen fixtures
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_LAYOUT=1 GCC8_TEST_REPORT_DIR=qa/results/wrap-ux/fixtures node qa/structural-risk/career-run.mjs
+          python qa/v117_wrap_ux_browser.py PLAY_v117.html qa/results/wrap-ux/fixtures/v8_markup_snapshot.json
+          python qa/v117_home_menu_browser.py PLAY_v117.html qa/results/wrap-ux/ticker
+      - name: Publish review branch only after checks pass
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/v117-home-menu-draft
+          target=review/v117-wrap-ux
+          test -z "$(git ls-remote --heads origin "refs/heads/$target")"
+          pin=$(cat qa/candidates/CANDIDATE_SHA256.txt)
+          printf '# GCC wrapping and UX review\n\nCurrent pin: %s\n\nReview-only candidate. Source is directly rebuilt from the 91 modules. Five-width rendered heading audit and native menu/ticker tests passed. Full career regression and subjective review remain open. Use only the owning modules for further confirmed fixes. Prior baseline and protected releases unchanged.\n' "$pin" > NEXT_SESSION.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt NEXT_SESSION.md
+          git commit -m "Integrate confirmed wrapping fixes, menu alignment and continuous ticker"
+          git push origin "HEAD:refs/heads/$target"
