@@ -18,6 +18,15 @@
 #g8app#g8app#g8app .gccuiNeedsStrip>span.is-open{border-color:rgba(247,178,124,.6);color:#ffd0ac;background:rgba(247,178,124,.08)}
 /* Result headlines should preserve meaning on narrow screens rather than form a wall of caps. */
 #g8app#g8app#g8app .gccuiScorecard>h2{max-width:none;overflow-wrap:anywhere;text-wrap:wrap}
+.gccuiResultHeadline>span:first-child{text-wrap:balance}
+@media(max-width:760px){
+ .gccuiResultHeadline>span{display:block}
+ .gccuiResultHeadline .gccuiResultMargin{
+   margin-top:4px;color:var(--gcc-muted);
+   font:700 clamp(.875rem,3.5vw,1rem)/1.35 var(--vx-body,Arial,sans-serif);
+   text-transform:none;text-wrap:pretty;
+ }
+}
 @media(max-width:700px){
  #g8app#g8app#g8app .gccuiPlayer footer{display:grid!important;grid-template-columns:1fr 1fr;gap:.45rem!important}
  #g8app#g8app#g8app .gccuiPlayer footer button{min-width:0!important;width:100%!important}
