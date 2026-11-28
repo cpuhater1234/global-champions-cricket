@@ -1,0 +1,28 @@
+name: GCC v117 final feature contracts
+on:
+  push:
+    branches: [qa/v117-final-acceptance]
+    paths:
+      - '.github/workflows/v117-final-feature-contracts.yml'
+      - 'qa/v117_final_feature_contracts.mjs'
+      - 'v117-source/**'
+      - 'tools/build_v117_modules.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cricket-display:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install fonttools==4.63.0 brotli==1.2.0
+          python tools/build_v117_modules.py --mode certified --output qa/results/feature-contracts/PLAY_GCC.html
+          GCC8_TEST_BUILD=qa/results/feature-contracts/PLAY_GCC.html node qa/v117_final_feature_contracts.mjs
+          git diff --exit-code HEAD
