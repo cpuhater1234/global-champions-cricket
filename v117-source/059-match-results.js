@@ -61,7 +61,7 @@
  X.ballReveal=()=>{
   const r=X.ui.result,m=X.ui.match,frames=X.deliveryFrames(r),count=Math.min(frames.length,X.matchProgress(m)),f=frames[Math.max(0,count-1)],n=f?.innings||0,card=r.scorecard.innings[Math.min(1,n)],data=card.club.abbr===r.home.abbr?r.homeInnings:r.awayInnings;
   const log=f?.tie?frames.slice(0,count).filter(x=>x.tie&&x.innings===n&&x.event).map(x=>x.event):data.deliveries.slice(0,(f?.logIndex??-1)+1),last=log.at(-1),total=last?.total||0,wickets=last?.wickets||0,balls=last?.balls||0,batClub=f?.club||card.club;
-  const overText=`${Math.floor(balls/6)}.${balls%6}`,phase=f?.tie?'Super over':f?.type==='inningsEnd'?'Innings':f?.type==='surgeEnd'?'Power surge':f?.type==='surgeStart'?'Power surge':last?.surge?'Power surge':balls<24?'Powerplay':balls<90?'Middle overs':'The death';
+  const overText=`${Math.floor(balls/6)}.${balls%6}`,phase=f?.tie?'Super over':f?.type==='inningsEnd'?'Innings':f?.type==='surgeEnd'?'Power surge':f?.type==='surgeStart'?'Power surge':last?.surge?'Power surge':last?.phase==='pp'?'Powerplay':last?.phase==='mid'?'Middle overs':last?.phase==='death'?'The death':balls<=24?'Powerplay':balls<=90?'Middle overs':'The death';
   const stats=id=>{const a=log.filter(d=>d.batterId===id);return {runs:a.reduce((v,d)=>v+(d.batRuns??d.runs??0),0),balls:a.filter(d=>d.extra!=='wides').length};};
   const tieInn=f?.tie?r.superOver.rounds[Math.floor((n-2)/2)]?.innings[(n-2)%2]:null;
   const ids=[last?.nextStrikerId||last?.batterId||tieInn?.batters[0]?.id||card.batting[0]?.player.id,last?.nextNonStrikerId||last?.nonStrikerId||tieInn?.batters[1]?.id||card.batting[1]?.player.id].filter((id,i,a)=>id!=null&&a.indexOf(id)===i);

@@ -220,7 +220,7 @@
   text-align:center; font-variant-numeric:tabular-nums;
 }
 .gccuiPlayerOverall, .gccuiSelectionStatus { --gcc-rating-size:1.5rem; }
-.gccuiPlayerSkills, .gccuiSortRead { --gcc-rating-size:1rem; }
+.gccuiPlayerSkills { --gcc-rating-size:1rem; }
 .gccuiPickedPlayer>.gccRatingValue { flex-basis:3ch; }
 @media(max-width:600px) {
   .gccuiSelection .gccuiOrderRow>.gccRatingValue { align-self:start; }
@@ -288,3 +288,8 @@
 #g8dialog .gccuiSkillList .gccAbilityMeter{padding:7px 0;border-top:1px solid var(--gcc-line)}
 #g8dialog .gccuiSkillList .gccAbilityMeter:first-child{border-top:0}
 #g8dialog .gccuiProfileViews:not(:has(.g8button + .g8button)){display:none}
+
+/* Warm text on the light career cards. */
+#g8stage#g8stage#g8stage :is(.g8finals>.g8sheet,.g8seasonstars,.g8seasonstars .g8contributors>section,.g8annualdevelopment>.g8development,.g8seasonread)>.g8eyebrow{color:#99481f!important}
+#g8stage#g8stage#g8stage .g8seasonread>.g8seasoncomparison>.g8compare>h3{color:#1d2a22!important}
+#g8stage#g8stage#g8stage .g8seasonread>.g8moredata>p{color:var(--gcc-text)!important}

@@ -81,7 +81,6 @@
 #g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills dt{margin:0!important;font-size:11px!important}
 #g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills dd{margin:0}
 #g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills .gccuiRating{font-size:16px!important}
-#g8app#g8app#g8app .gccuiPlayers .gccuiSortRead{padding:0 8px!important;border:0!important;background:transparent!important;white-space:nowrap}
 #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer{padding:4px 8px!important;border:0!important;background:transparent!important;gap:6px!important}
 #g8app#g8app#g8app .gccuiPlayers .gccuiScoutAction{display:none!important}
 #g8app#g8app#g8app .gccuiRoleCoverage>header>span{display:none!important}
@@ -102,7 +101,7 @@
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{display:flex!important;flex:0 1 auto;align-items:center;gap:6px;min-width:0;font-size:12px!important;line-height:1.2!important;color:var(--gcc-muted,#a5b7c3)!important;overflow-wrap:anywhere}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole .g8icon{width:14px;height:14px;flex:none}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerOverall{grid-column:2;grid-row:1;display:flex!important;align-items:center;justify-content:flex-end;width:auto!important;min-width:2.5rem;padding:0!important;border:0!important;background:transparent!important}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerBio,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerBio,.gccuiPlayerSkills){display:none!important}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer>footer{grid-column:2;grid-row:1;justify-content:flex-end;padding-block:0!important;background:transparent!important}
 @media(max-width:760px){
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
