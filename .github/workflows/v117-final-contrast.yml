@@ -1,0 +1,142 @@
+name: GCC v117 final contrast acceptance
+on:
+  push:
+    branches: [qa/v117-final-acceptance]
+    paths:
+      - '.github/workflows/v117-final-contrast.yml'
+      - 'qa/v117_final_contrast.css'
+      - 'tools/stage_v117_final_contrast.py'
+      - 'tools/build_v117_modules.py'
+      - 'v117-source/**'
+      - 'qa/v117_release_layout.py'
+      - 'qa/v117_release_readability.py'
+      - 'qa/native_two_tab_v116.py'
+      - 'qa/structural-risk/**'
+      - 'qa/offline_game_host.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GCC8_TEST_DETERMINISTIC_UI: '1'
+  GCC8_TEST_BUILD: qa/results/final-acceptance/PLAY_GCC.html
+jobs:
+  screen-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install fonttools==4.63.0 brotli==1.2.0 playwright
+          python -m playwright install --with-deps chromium
+          python tools/stage_v117_final_contrast.py "$GCC8_TEST_BUILD"
+      - name: Generate exact-candidate screen fixtures
+        run: |
+          GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_LAYOUT=1 GCC8_TEST_REPORT_DIR=qa/results/final-acceptance/fixtures node qa/structural-risk/career-run.mjs
+      - name: Extreme-value geometry and keyboard focus
+        run: |
+          GCC_LAYOUT_BUILD="$GCC8_TEST_BUILD" GCC_LAYOUT_FIXTURES=qa/results/final-acceptance/fixtures/v8_markup_snapshot.json python qa/v117_release_layout.py
+      - name: Contrast, keyboard and empty states
+        if: success() || failure()
+        run: |
+          GCC_READABILITY_REPORT=qa/results/final-acceptance/readability.json GCC_LAYOUT_BUILD="$GCC8_TEST_BUILD" GCC_LAYOUT_FIXTURES=qa/results/final-acceptance/fixtures/v8_markup_snapshot.json python qa/v117_release_readability.py
+      - name: Confirm source integrity
+        if: always()
+        run: git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-final-contrast-screen-evidence
+          path: qa/results/final-acceptance/
+  native-upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install fonttools==4.63.0 brotli==1.2.0 playwright
+          python -m playwright install --with-deps chromium
+          python tools/stage_v117_final_contrast.py "$GCC8_TEST_BUILD"
+      - name: Prepare existing native upgrade harness without editing tracked files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('qa/native_two_tab_v116.py')
+          source=p.read_text()
+          def patch(old,new):
+              global source
+              assert source.count(old)==1,old
+              source=source.replace(old,new)
+          import json
+          pin=json.loads(Path('qa/results/final-acceptance/contrast-build.json').read_text())['sha256'].lower()
+          patch('native.OFFICIAL_SHA256',repr(pin))
+          patch('.gccuiCaptaincyLayer:visible','.gccMatchTactics:visible')
+          patch("    assert view(p)=='matchReveal', 'Match reveal absent'","    if native.click_action(p, 'tossBat'):\n        p.wait_for_timeout(200)\n    assert view(p)=='matchReveal', 'Match reveal absent'")
+          old="        assert native.click_action(p,'matchday') or native.click_text(p,'Next match'), 'Next match absent'"
+          patch(old,"        if native.click_action(p, 'nameSide'):\n            assert native.click_action(p, 'lodge'), 'Return to Matchday absent'\n        else:\n    "+old)
+          patch('                native.setup_to_season(tab_a)',"                tab_a.route(url, lambda route: route.fulfill(status=200, content_type='text/html; charset=utf-8', path='PLAY_v117.html'))\n                native.setup_to_season(tab_a)")
+          patch('                tab_b=ctx.new_page()', '                old_career=career_identity(tab_a)\n                tab_a.unroute(url)\n                tab_b=ctx.new_page()')
+          patch('                play(tab_b,TWO)',"                assert career_identity(tab_b)==old_career, 'Career state changed across the build upgrade'\n                assert tab_b.evaluate('async () => await GCC8_ENGINE_READ.flushSave()'), 'Upgraded autosave failed'\n                upgraded=durable(tab_b,1,ONE)\n                assert checkpoint(tab_b)==upgraded['raw'], 'Upgraded storage differs'\n                play(tab_b,TWO)")
+          Path('qa/v117_final_upgrade_generated.py').write_text(source)
+          PY
+      - name: Same-origin baseline to optimised upgrade and stale tab recovery
+        run: |
+          python qa/v117_final_upgrade_generated.py --html "$GCC8_TEST_BUILD" --out qa/results/final-acceptance/native-upgrade.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('qa/results/final-acceptance/native-upgrade.json').read_text())
+          assert r['status']=='PASS' and r['native_origin'] and r['rounds']==[1,2]
+          assert r['stale_save_rejected'] and r['indexeddb_preserved'] and r['reloaded_latest']
+          assert r['career_identity_preserved'] and r['post_continue_checkpoint_consistent']
+          PY
+      - name: Confirm source integrity
+        if: always()
+        run: git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-final-contrast-native-evidence
+          path: |
+            qa/results/final-acceptance/native-upgrade.json
+            qa/results/final-acceptance/contrast-build.json
+  career-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install fonttools==4.63.0 brotli==1.2.0
+          python tools/stage_v117_final_contrast.py "$GCC8_TEST_BUILD"
+          python tools/build_v117_modules.py --mode certified --output qa/results/final-acceptance/reference.html
+      - name: Compare complete 19-season careers
+        run: |
+          ROOT=qa/results/final-acceptance
+          GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_BUILD="$ROOT/reference.html" GCC8_TEST_REPORT_DIR="$ROOT/reference" node qa/structural-risk/career-run.mjs
+          GCC8_TEST_LAST_YEAR=2026 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_LAYOUT=1 GCC8_TEST_KEEP_FINAL_SAVE=1 GCC8_TEST_REPORT_DIR="$ROOT/contrast" node qa/structural-risk/career-run.mjs
+          for f in v8_scorebooks.json observations.json v8_markup_snapshot.json; do
+            cmp "$ROOT/reference/$f" "$ROOT/contrast/$f"
+          done
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-final-contrast-career-evidence
+          path: |
+            qa/results/final-acceptance/contrast-build.json
+            qa/results/final-acceptance/reference/v8_game_results.json
+            qa/results/final-acceptance/contrast/v8_game_results.json

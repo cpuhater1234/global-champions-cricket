@@ -58,3 +58,7 @@ Current pinned source, not a historical build:
 - Full career regression includes 120 foundation picks, fifteen players per club, manual XI and keeper integrity, scorebook reconciliation, finals and 19 archived seasons. These tests are not a substitute for a visual review or proof of every historical trade edge case.
 
 The corrected contrast run is still pending at this checkpoint. Human review and final synchronization remain open.
+
+## Phase 4: bounded contrast repair
+
+[Feature contracts 46095890977](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46095890977) passed all ten innings presentation cases on the font-only pin. Native upgrade passed. The corrected readability run 46095698431 reported 32 genuine-looking visible failures: finals management, non-title season review, archive summary and development heading/intro. A provisional, narrowly scoped colour patch in `qa/v117_final_contrast.css` is assembled at the existing surface owner in module 089 by `tools/stage_v117_final_contrast.py`; the original pinned source and playable are untouched. The builder requires exact original source and font fingerprint and checks that all bytes outside that one style module remain identical to the font-only build. Separate CI repeats screen acceptance, native upgrade and full paired careers on the provisional candidate. The existing font-only pin remains the rollback; no new candidate is certified until all checks pass. Preserve the title-won treatment and dark modal cards. Human visual acceptance remains open.
