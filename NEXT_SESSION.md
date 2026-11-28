@@ -15,3 +15,10 @@ The menu guide follow-up removes the intro width cap and lays out expanded rules
 The game-wide follow-up narrows the desktop draft, unifies the draft row background, fits the clock within the narrower layout, and brings both snake draw notes into the game palette. The innings comparison keeps three equal cards together on wide panels and stacks them on smaller panels. Home intro copy uses more of its available width. All changes are CSS-only.
 
 The draft list uses thin names-only rows with Pick retained. Selecting a name opens the report. Scout and Attributes were checked across four roles and six widths, with no clipping or overflow and scouting confidence removed from display.
+
+## Browser engine smoke
+
+- firefox: PASS, mobile draft, attributes, pick, reload and overflow
+- webkit: PASS, mobile draft, attributes, pick, reload and overflow
+
+[GitHub Actions run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46158469456)
