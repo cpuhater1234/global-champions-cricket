@@ -1,5 +1,9 @@
 # Global Champions Cricket
 
+## Final acceptance branch override
+
+On `qa/v117-final-acceptance`, read [the final acceptance register](docs/release/V117_FINAL_ACCEPTANCE.md) first. Its exact candidate, source/build commands and acceptance boundaries supersede the historical working-branch and builder instructions below. The gameplay and design guardrails remain applicable. Do not edit pinned source, tracked historical HTML, or release refs to make tests pass.
+
 Perfect the career a player already has. Do not invent a second game.
 
 Read [docs/release/V117_CONTINUATION.md](docs/release/V117_CONTINUATION.md) before editing. The current review branch is `qa/v117-consolidated-review`. `PLAY_v117.html` and `qa/candidates/v116-authenticity-candidate.html` match byte for byte; verify against `qa/candidates/CANDIDATE_SHA256.txt` after every rebuild. The `v117` release branch and published v1.0 remain rollback points. v116 stays frozen.
