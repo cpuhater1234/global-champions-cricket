@@ -1,30 +1,26 @@
-# GCC v117 current final-review checkpoint
+# GCC v117 consolidated final-review checkpoint
 
 **Current pin:** `21BEA12A715B324FD788BA7BDA6C929792F5F9C0C228E467424DB71BA835F246` (6,594,790 bytes).
+**Authoritative review source branch:** `build/v117-final-consolidated`.
 
-**Authoritative working branch:** `qa/v117-final-acceptance`. Generate with pinned source modules, the existing contrast recipe and the bounded Home/menu/guide/control recipe. Original tracked HTML and earlier pins are rollback inputs, not the current candidate.
+Build with Python 3 only, no third-party dependencies or staged replacements:
 
 ```bash
-python -m pip install fonttools==4.63.0 brotli==1.2.0
-python tools/stage_v117_home_menu.py qa/results/review/PLAY_GCC.html
-echo '21bea12a715b324fd788ba7bda6c929792f5f9c0c228e467424db71ba835f246  qa/results/review/PLAY_GCC.html' | sha256sum -c -
+python tools/build_v117_modules.py --output qa/results/review/PLAY_GCC.html
 ```
 
-| Gate | Current result |
+The 91 ordered segments include the already losslessly converted fonts and all accepted visual changes. Every segment and the complete join are SHA-256 pinned. `PLAY_v117.html` is the single canonical playable on this branch; the historical QA filename is a byte-identical compatibility alias (one Git blob). The prior acceptance branch and original release refs are unchanged rollback history. Do not use the staged builders or historical scratch rebuild on this branch.
+
+| Gate | Result |
 |---|---|
-| Build fingerprint | PASS (three independent jobs agreed) |
-| 330 legacy-control scans | PASS, zero flags, zero browser errors |
-| Five-width ticker, top menu and guide interactions | PASS |
-| 90 responsive fixture geometry checks, contrast, keyboard, empty states | PASS |
-| Native same-origin save upgrade and stale-tab recovery | PASS |
-| Full paired career regression | PENDING: full paired careers for current pin |
-| Evidence artifact upload | BLOCKED: GitHub storage quota, not failed game tests |
-| Full subjective visual and interactive review | OPEN |
-| Release freeze | OPEN |
+| Original acceptance regression (paired 19-season careers, 34,074 checks total) | PASS |
+| 330 legacy scans | PASS, zero flags |
+| Native save recovery and responsive UI | PASS |
+| Direct source + independent stored review + source-only build | PASS, byte-identical |
+| Subjective visual and gameplay approval | OPEN |
+| Release publication | OPEN |
 
-[Legacy audit logs](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46099846199) · [Acceptance logs](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46099846129). The previous complete green menu-guide build is [46099576996](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46099576996).
-
-A separate one-time review-download workflow is limited to creating `build/v117-final-review-download` and a generated HTML plus fingerprint manifest. It verifies this exact pin before pushing. The branch is for review only, not a release; never use it as source or modify existing release refs. No historical artifacts are deleted. If GitHub denies the branch write, use the local build command instead. No more speculative redesigns: review the current playable and fix only demonstrated defects.
+Evidence: [original acceptance run](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46099846129), [legacy control audit](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46099846199), [independent review delivery](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46100864458), [consolidation evidence](V117_CONSOLIDATION_EVIDENCE.json). The original test jobs failed only on artifact upload quota, not on test assertions. No publication or protected release ref change is implied.
 
 ## Historical acceptance record
 

@@ -43,9 +43,9 @@
 #g8hud#g8hud#g8hud .g8headerslogan{font-family:var(--vx-display)!important;font-weight:700;
   font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;color:#dbe9f3}
 #g8hud#g8hud#g8hud .g8headerslogan span{color:var(--vx-glow)}
-#g8hud#g8hud#g8hud summary{border:1px solid var(--gcc-line)!important;background:rgba(255,255,255,.04)!important;
+#g8hud#g8hud#g8hud summary:not(.gccUtilityMenu>summary){border:1px solid var(--gcc-line)!important;background:rgba(255,255,255,.04)!important;
   border-radius:8px!important;letter-spacing:.06em;text-transform:uppercase;font-weight:700;font-size:.85rem}
-#g8hud#g8hud#g8hud summary:hover{border-color:var(--vx-glow)!important}
+#g8hud#g8hud#g8hud summary:not(.gccUtilityMenu>summary):hover{border-color:var(--vx-glow)!important}
 
 /* 4 ─ Headings: big, condensed, uppercase, broadcast-title feel */
 #g8stage#g8stage#g8stage h1{font-weight:800!important;text-transform:uppercase;letter-spacing:.015em;line-height:.98;
@@ -621,10 +621,28 @@
 #g8dialog#g8dialog#g8dialog h3{font-family:var(--vx-display)!important;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 #g8dialog#g8dialog#g8dialog .g8eyebrow,#g8dialog#g8dialog#g8dialog .gccuiKicker{color:var(--vx-ink)!important}
 #g8dialog#g8dialog#g8dialog .gccuiRating,#g8dialog#g8dialog#g8dialog [class*="overall"] strong{font-family:var(--vx-display)!important;font-weight:800}
-#g8dialog#g8dialog#g8dialog details:where(:not(.gccPreviewSection))>summary{background:linear-gradient(180deg,#143048,#0e2236)!important;color:var(--gcc-text)!important;
-  border:1px solid var(--gcc-line)!important;border-radius:8px;font-weight:700;letter-spacing:.03em}
-#g8dialog#g8dialog#g8dialog details[open]:where(:not(.gccPreviewSection))>summary{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--vx-glow)!important}
-#g8dialog#g8dialog#g8dialog details:where(:not(.gccPreviewSection)){background:rgba(0,0,0,.18)!important;border:0!important}
+/* Solid disclosure controls. Dedicated guide and preview controls own their styling. */
+#g8dialog#g8dialog#g8dialog details:where(:not(.gccPreviewSection,.gccGuideDisclosure))>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;
+  padding:10px 12px;box-sizing:border-box;list-style:none;cursor:pointer;
+  background:#243229!important;color:#f2efe4!important;border:1px solid #647568!important;
+  border-radius:4px;font:700 14px/1.35 var(--vx-body,Arial,sans-serif);letter-spacing:normal;
+}
+#g8dialog#g8dialog#g8dialog details:where(:not(.gccPreviewSection,.gccGuideDisclosure))>summary::-webkit-details-marker{display:none}
+#g8dialog#g8dialog#g8dialog details:where(:not(.gccPreviewSection,.gccGuideDisclosure))>summary::after{
+  content:"";flex:0 0 8px;height:8px;margin-inline-end:4px;border:solid currentColor;border-width:0 2px 2px 0;
+  transform:rotate(45deg)
+}
+#g8dialog#g8dialog#g8dialog .g8disclosure>summary>span[aria-hidden=true]{display:none}
+#g8dialog#g8dialog#g8dialog details:where(:not(.gccPreviewSection,.gccGuideDisclosure))>summary:hover,
+#g8dialog#g8dialog#g8dialog details[open]:where(:not(.gccPreviewSection,.gccGuideDisclosure))>summary{
+  background:#34483a!important;border-color:#a5c6ad!important
+}
+#g8dialog#g8dialog#g8dialog details[open]:where(:not(.gccPreviewSection,.gccGuideDisclosure))>summary{
+  border-bottom-left-radius:0;border-bottom-right-radius:0
+}
+#g8dialog#g8dialog#g8dialog details[open]:where(:not(.gccPreviewSection,.gccGuideDisclosure))>summary::after{transform:rotate(225deg)}
+#g8dialog#g8dialog#g8dialog details:where(:not(.gccPreviewSection,.gccGuideDisclosure)){background:rgba(0,0,0,.18)!important;border:0!important}
 /* Skill labels remain plain text; avoid wildcard bar-name glow. */
 #g8app#g8app#g8app .g8utilitymenu>div{background:linear-gradient(180deg,#143048,#0b1b2b)!important;border:1px solid var(--gcc-line)!important;
   border-radius:12px!important;box-shadow:0 24px 50px -16px #000}
@@ -754,4 +772,4 @@
 #g8app#g8app#g8app .g8annualdevelopment .g8skillchanges>li>:is(b,small){text-align:right;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
 #g8app#g8app#g8app .g8annualdevelopment .g8skillchanges>li>small{color:var(--gcc-muted)}
 #g8app#g8app#g8app .g8annualdevelopment .g8skillrest{grid-column:1/-1;background:transparent!important;border:0!important;margin:0!important}
-#g8app#g8app#g8app .g8annualdevelopment .g8skillrest>summary{font-size:13px;min-height:36px;padding:8px 0}
+#g8app#g8app#g8app .g8annualdevelopment .g8skillrest>summary{font-size:13px;min-height:44px;padding:10px 0;box-sizing:border-box}

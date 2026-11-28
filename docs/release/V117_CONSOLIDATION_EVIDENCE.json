@@ -1,0 +1,52 @@
+{
+  "status": "PASS - byte-exact source migration; player sign-off open",
+  "reviewSha256": "21BEA12A715B324FD788BA7BDA6C929792F5F9C0C228E467424DB71BA835F246",
+  "bytes": 6594790,
+  "sourceSegments": 91,
+  "changedModules": [
+    "003-foundation-style.css",
+    "019-charcoal-tokens.css",
+    "021-decision-interface.css",
+    "063-career-views.js",
+    "067-career-dispatch.js",
+    "069-embedded-font-styles.css",
+    "071-floodlit-visual.css",
+    "075-home-signing-composition.css",
+    "089-surface-style.css"
+  ],
+  "fontRecords": [
+    {
+      "input": 37720,
+      "output": 32660,
+      "savedHtmlBytes": 6746,
+      "status": "converted exact tables"
+    },
+    {
+      "input": 37860,
+      "output": 32808,
+      "savedHtmlBytes": 6734,
+      "status": "converted exact tables"
+    },
+    {
+      "input": 37792,
+      "output": 32856,
+      "savedHtmlBytes": 6582,
+      "status": "converted exact tables"
+    },
+    {
+      "input": 40360,
+      "output": 35484,
+      "savedHtmlBytes": 6502,
+      "status": "converted exact tables"
+    },
+    {
+      "input": 180132,
+      "output": 150472,
+      "savedHtmlBytes": 39542,
+      "status": "converted exact tables"
+    }
+  ],
+  "independentReviewCommit": "6f3dd166e231c2d9912dc5073bfa6b3b2481d80d",
+  "normalAndSourceOnlyByteIdentical": true,
+  "stagedRecipeNotNeeded": true
+}

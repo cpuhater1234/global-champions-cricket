@@ -1,3 +1,7 @@
+# Consolidated review branch override
+
+On `build/v117-final-consolidated`, [the final acceptance register](docs/release/V117_FINAL_ACCEPTANCE.md) and direct module builder are authoritative. Do not use staged recipes, legacy scratch rebuilds, or the historical working-branch instructions below. Existing cricket, engine, save and design guardrails still apply. Any demonstrated release blocker must be addressed in its owning module, with a new explicit fingerprint and acceptance checks. Never change generated HTML independently or promote the protected release refs without approval.
+
 # Global Champions Cricket
 
 ## Final acceptance branch override

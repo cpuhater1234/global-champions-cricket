@@ -1,462 +1,554 @@
 {
-  "schema": 1,
-  "baselineSha256": "FB7A838D48CC6EB67FE21B33EF1660AFB045A172458C95ECA8764C1333EF66EC",
-  "certifiedFontSha256": "FF9546933A5D2151DA2CB999D7D0F17C537A3EB2C1DF69FE13396E4457E2A82E",
+  "schema": 2,
+  "reviewSha256": "21BEA12A715B324FD788BA7BDA6C929792F5F9C0C228E467424DB71BA835F246",
+  "reviewBytes": 6594790,
+  "historicalBaselineSha256": "FB7A838D48CC6EB67FE21B33EF1660AFB045A172458C95ECA8764C1333EF66EC",
   "segments": [
     {
       "kind": "shell",
       "file": "000-shell.html.part",
-      "bytes": 282
+      "bytes": 282,
+      "sha256": "413682AF9AA2BBFFB7A5F6BE88AA25D3BC31315BA2F0CA5105FADF58EE85C1F9"
     },
     {
       "kind": "script",
       "file": "001-home-photo-selection.js",
-      "bytes": 320
+      "bytes": 320,
+      "sha256": "109DF888CC50EDF2B77AAE8D05D3BC606543AEEBC091811C10D10080D67C4205"
     },
     {
       "kind": "shell",
       "file": "002-shell.html.part",
-      "bytes": 65
+      "bytes": 65,
+      "sha256": "9AF738347A746FBDAD4A832EA74F88F37D958D54D54DAF8680B04B3AF2BA6D8D"
     },
     {
       "kind": "style",
       "file": "003-foundation-style.css",
-      "bytes": 380890
+      "bytes": 375342,
+      "sha256": "4683D63905B62B2D81DE72304E13FE36DA6459F7949AE9EE195A1F2C4071DCB7"
     },
     {
       "kind": "shell",
       "file": "004-shell.html.part",
-      "bytes": 46
+      "bytes": 46,
+      "sha256": "F5E54F59F8472D29A4CB27929EB0DBC06C0485E18DB0CEB05182AF8D5656A2DE"
     },
     {
       "kind": "style",
       "file": "005-club-catalogue-style.css",
-      "bytes": 273
+      "bytes": 273,
+      "sha256": "F84A4160381C66F1AA105AAF8B7DDA00EC310CF1487742C594CC84CF7B7D7E4B"
     },
     {
       "kind": "shell",
       "file": "006-shell.html.part",
-      "bytes": 44
+      "bytes": 44,
+      "sha256": "53FF31466D4612AEA5809C3DE573B563E1054C247A627D1752926BB1F41064D1"
     },
     {
       "kind": "style",
       "file": "007-responsive-foundation.css",
-      "bytes": 2385
+      "bytes": 2385,
+      "sha256": "4E38ECA7F3D752F9FB90FDAC22DC738F9EA296539D250FC554615B0D3C93FFE2"
     },
     {
       "kind": "shell",
       "file": "008-shell.html.part",
-      "bytes": 44
+      "bytes": 44,
+      "sha256": "906B3D82A5D4C7A90B99F33DD16992AFE32FBE7D1EBC1260447A07AC22779DAD"
     },
     {
       "kind": "style",
       "file": "009-save-status-style.css",
-      "bytes": 155
+      "bytes": 155,
+      "sha256": "F0428850D1DC0CABC069796EC232BF27CF0E265F3E9E9F2F2D4C6F88C712D667"
     },
     {
       "kind": "shell",
       "file": "010-shell.html.part",
-      "bytes": 16
+      "bytes": 16,
+      "sha256": "50CAA5178FB28C272693ECB90C389825DF89313E25A58EE9B21FE9F972C8F76F"
     },
     {
       "kind": "style",
       "file": "011-broadcast-surfaces.css",
-      "bytes": 9966
+      "bytes": 9966,
+      "sha256": "863C6668DBF692D96873A8822BAB6DF1274E669692712BAAD2B7E17F6F3C624E"
     },
     {
       "kind": "shell",
       "file": "012-shell.html.part",
-      "bytes": 15
+      "bytes": 15,
+      "sha256": "B1EC71B51C79E8E7943AF247E886E374FE7FBDFDF9A401B6DCBEBBCE4578253D"
     },
     {
       "kind": "style",
       "file": "013-rule-notes-roster.css",
-      "bytes": 2711
+      "bytes": 2711,
+      "sha256": "3FC37431C6FD7568034263A42B6B02A69592A72B076B11F037DE6673D37B3A19"
     },
     {
       "kind": "shell",
       "file": "014-shell.html.part",
-      "bytes": 15
+      "bytes": 15,
+      "sha256": "B1EC71B51C79E8E7943AF247E886E374FE7FBDFDF9A401B6DCBEBBCE4578253D"
     },
     {
       "kind": "style",
       "file": "015-matchday-composition.css",
-      "bytes": 4533
+      "bytes": 4533,
+      "sha256": "002922C82142063B591EDBA525BEA3622AF8E5E26C313D5206FA8323E877EC81"
     },
     {
       "kind": "shell",
       "file": "016-shell.html.part",
-      "bytes": 15
+      "bytes": 15,
+      "sha256": "B1EC71B51C79E8E7943AF247E886E374FE7FBDFDF9A401B6DCBEBBCE4578253D"
     },
     {
       "kind": "style",
       "file": "017-dressing-room.css",
-      "bytes": 3149
+      "bytes": 3149,
+      "sha256": "3E7D2AF4C6053D1FEC66BEEA0B4818A5AFFDE60CC4B2A652C2EB1AB24F6680C9"
     },
     {
       "kind": "shell",
       "file": "018-shell.html.part",
-      "bytes": 42
+      "bytes": 42,
+      "sha256": "DC9A096A9A9A6DA553D0C87704B85D41CE674B43A8A84582865C31A80520A10E"
     },
     {
       "kind": "style",
       "file": "019-charcoal-tokens.css",
-      "bytes": 46174
+      "bytes": 46108,
+      "sha256": "7449D0960E0A41D77C42F180C1C5778CDB221D897EA4143BA284B2CDBC7F4817"
     },
     {
       "kind": "shell",
       "file": "020-shell.html.part",
-      "bytes": 45
+      "bytes": 45,
+      "sha256": "71363A118F94299EA19F6037DD8595E269BCEF98584B963A6C6C2E5C8E5D8702"
     },
     {
       "kind": "style",
       "file": "021-decision-interface.css",
-      "bytes": 134302
+      "bytes": 136900,
+      "sha256": "D028CFB4C04DD9548438E9DD387648B92E94AC70840A08897680DEBE48964816"
     },
     {
       "kind": "shell",
       "file": "022-shell.html.part",
-      "bytes": 15
+      "bytes": 15,
+      "sha256": "B1EC71B51C79E8E7943AF247E886E374FE7FBDFDF9A401B6DCBEBBCE4578253D"
     },
     {
       "kind": "style",
       "file": "023-campaign-ribbon-responsive.css",
-      "bytes": 441
+      "bytes": 441,
+      "sha256": "1F9F6A9AA713CC756817E6A7B8CECD54DE3321F7A11CD881A7870E195FD56213"
     },
     {
       "kind": "shell",
       "file": "024-shell.html.part",
-      "bytes": 15
+      "bytes": 15,
+      "sha256": "B1EC71B51C79E8E7943AF247E886E374FE7FBDFDF9A401B6DCBEBBCE4578253D"
     },
     {
       "kind": "style",
       "file": "025-draft-filters-responsive.css",
-      "bytes": 109
+      "bytes": 109,
+      "sha256": "368CC14D86F1757DBC54F117C5DACA02AEDD82BCB902E9E93F36F2202C665BFD"
     },
     {
       "kind": "shell",
       "file": "026-shell.html.part",
-      "bytes": 15
+      "bytes": 15,
+      "sha256": "B1EC71B51C79E8E7943AF247E886E374FE7FBDFDF9A401B6DCBEBBCE4578253D"
     },
     {
       "kind": "style",
       "file": "027-scorecard-responsive.css",
-      "bytes": 368
+      "bytes": 368,
+      "sha256": "51978EBDD5A2AD15BB921E092455B5AC4A7433D12E206A35A2A0D6E855067F05"
     },
     {
       "kind": "shell",
       "file": "028-shell.html.part",
-      "bytes": 15
+      "bytes": 15,
+      "sha256": "B1EC71B51C79E8E7943AF247E886E374FE7FBDFDF9A401B6DCBEBBCE4578253D"
     },
     {
       "kind": "style",
       "file": "029-match-preparation.css",
-      "bytes": 1561
+      "bytes": 1561,
+      "sha256": "A38DCC06FD84968E2C60EE684FF704908617AF6446CB5736CAF7F8C4703ACA5B"
     },
     {
       "kind": "shell",
       "file": "030-shell.html.part",
-      "bytes": 101612
+      "bytes": 101612,
+      "sha256": "9C55419BD6DC84B4B5680D1008210AC0ECDB4B664C8C6B0680D45CC50E711C7B"
     },
     {
       "kind": "script",
       "file": "031-embedded-media.js",
-      "bytes": 3319413
+      "bytes": 3319413,
+      "sha256": "8DEC2621AC75687A91883DDF88B359E9A9EEB31A4AF467CF27FBC8F5D5A3B934"
     },
     {
       "kind": "shell",
       "file": "032-shell.html.part",
-      "bytes": 27725
+      "bytes": 27725,
+      "sha256": "10FD80553D1C9882741F9E27E816EC78425DF9BBD8B36FDCF7E4671684F71522"
     },
     {
       "kind": "script",
       "file": "033-compression-and-player-data.js",
-      "bytes": 522000
+      "bytes": 522000,
+      "sha256": "079A3C40F77DAE32B234B7E33F438E1EDDA1C337FF1742C3F8BF7E90D4B62C4F"
     },
     {
       "kind": "shell",
       "file": "034-shell.html.part",
-      "bytes": 17
+      "bytes": 17,
+      "sha256": "D8A12E14FE8E6305D05BE89EFDBC261358606176AB9D34DDE9982E2827E9C1A9"
     },
     {
       "kind": "script",
       "file": "035-domain-clock.js",
-      "bytes": 1663
+      "bytes": 1663,
+      "sha256": "EDC4FD96ABF473AC6D39CFAB6A230C5EC3ABEEC17F449F43F62EE90EA9C28C12"
     },
     {
       "kind": "shell",
       "file": "036-shell.html.part",
-      "bytes": 17
+      "bytes": 17,
+      "sha256": "D8A12E14FE8E6305D05BE89EFDBC261358606176AB9D34DDE9982E2827E9C1A9"
     },
     {
       "kind": "script",
       "file": "037-player-database-2008.js",
-      "bytes": 291039
+      "bytes": 291039,
+      "sha256": "D5F83AA4AC3F0FC28353A0AD4E51987733771B85FC236562F2A432A76CA101F9"
     },
     {
       "kind": "shell",
       "file": "038-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "039-club-and-league-data.js",
-      "bytes": 18189
+      "bytes": 18189,
+      "sha256": "258DF13418F9291585DB4010260EA319C7C5FBB7A608C2B411528270F0AC43C0"
     },
     {
       "kind": "shell",
       "file": "040-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "041-model-specification.js",
-      "bytes": 18029
+      "bytes": 18029,
+      "sha256": "00655FD6587CA592598C22FAA8B5FA8D8D840A6C4AFF3EB1794774027043D710"
     },
     {
       "kind": "shell",
       "file": "042-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "043-player-projections.js",
-      "bytes": 14490
+      "bytes": 14490,
+      "sha256": "23AA05B7ECF46E40CEA327AE62680DCEA1B0881D031A83D0DB60C2F95EB3D7CB"
     },
     {
       "kind": "shell",
       "file": "044-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "045-cpu-ai.js",
-      "bytes": 10414
+      "bytes": 10414,
+      "sha256": "9AD25E67D41CAF9F4DC37922D0C99C3E6F594491DA63C761FCF43421575195E8"
     },
     {
       "kind": "shell",
       "file": "046-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "047-cricket-engine.js",
-      "bytes": 240448
+      "bytes": 240448,
+      "sha256": "D55D90A5931F6A985F957DE735C4653F3EDD5E1A400E8F9343A0AC8806B41FA9"
     },
     {
       "kind": "shell",
       "file": "048-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "049-dynasty-engine.js",
-      "bytes": 189094
+      "bytes": 189094,
+      "sha256": "90ACEE60D5C857D61D01E0C96F8C95672726BD0C3BD05B497E3D8D2FD85E7F27"
     },
     {
       "kind": "shell",
       "file": "050-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "051-career-ui-core.js",
-      "bytes": 16756
+      "bytes": 16756,
+      "sha256": "AB621FC3FAC91848F845A25AE11977F14C740194C3A3579DF9A9FEFA446DB489"
     },
     {
       "kind": "shell",
       "file": "052-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "053-cricket-reads.js",
-      "bytes": 37685
+      "bytes": 37685,
+      "sha256": "0BEBBD5A2620EAC46AE1F07E2017714FC098F6A86CC633929B3615B89DBC552A"
     },
     {
       "kind": "shell",
       "file": "054-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "055-player-roles.js",
-      "bytes": 12208
+      "bytes": 12208,
+      "sha256": "091A6546C1E7DC69E14154E2FF6F9AC7B9306129751E035CEC150D1F0B899282"
     },
     {
       "kind": "shell",
       "file": "056-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "057-stadium-presentation.js",
-      "bytes": 3069
+      "bytes": 3069,
+      "sha256": "0BFF4B38E7E5C2777698987835B95B92411A3707FFE798D0B4D7FFC058C36844"
     },
     {
       "kind": "shell",
       "file": "058-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "059-match-results.js",
-      "bytes": 21238
+      "bytes": 21238,
+      "sha256": "17BA585BFA30D49EB9F53EF58904361B09D71BA1E99A3D9A1C37CF54D7FF7ED2"
     },
     {
       "kind": "shell",
       "file": "060-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "061-list-management.js",
-      "bytes": 48065
+      "bytes": 48065,
+      "sha256": "8EC5FDBDA9BCB3322E82573DF47ACB1C10B1FA2043B88461E94FB932D1EC865B"
     },
     {
       "kind": "shell",
       "file": "062-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "063-career-views.js",
-      "bytes": 34689
+      "bytes": 35220,
+      "sha256": "3A191032DE589946B3AA40DC580945497DEAC094DA0DFB0D55BACEA448B575BB"
     },
     {
       "kind": "shell",
       "file": "064-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "065-mounted-controls.js",
-      "bytes": 43873
+      "bytes": 43873,
+      "sha256": "4F17F9AB3D8E3A528AE1A18756C5BB221FCC01A08BEEE72EFCAD0F3F45AA2F41"
     },
     {
       "kind": "shell",
       "file": "066-shell.html.part",
-      "bytes": 18
+      "bytes": 18,
+      "sha256": "567648A82A8C215EAFD42CCC0B99598CE4AE3B8D8686467A59C63E3256240238"
     },
     {
       "kind": "script",
       "file": "067-career-dispatch.js",
-      "bytes": 75496
+      "bytes": 75715,
+      "sha256": "CEFE54865DE44CDE52D0D5ACBCB6786FEFAA67876B1F41471C793207457FB89D"
     },
     {
       "kind": "shell",
       "file": "068-shell.html.part",
-      "bytes": 439869
+      "bytes": 439869,
+      "sha256": "F87CA09BF0009EACFEFA09932D9FBA411DE0E0AED3F18D76FF9E519AC32EBFF2"
     },
     {
       "kind": "style",
       "file": "069-embedded-font-styles.css",
-      "bytes": 445858
+      "bytes": 379752,
+      "sha256": "93EC886DF88E7B056E71B28482E6F93091136EB01DDD2579F51EB0BD5B5ABFF1"
     },
     {
       "kind": "shell",
       "file": "070-shell.html.part",
-      "bytes": 40
+      "bytes": 40,
+      "sha256": "5FC39693E6514D72E6C2671DFA2FD7BB7C6C26CEE244D1540411EEE2B1C9BD99"
     },
     {
       "kind": "style",
       "file": "071-floodlit-visual.css",
-      "bytes": 71334
+      "bytes": 72556,
+      "sha256": "7D3FF28F9FAF88221A6917F4EBC864AC54F7A255985D1B29B30DB1B0ADEA2D88"
     },
     {
       "kind": "shell",
       "file": "072-shell.html.part",
-      "bytes": 37
+      "bytes": 37,
+      "sha256": "F73104DE5444C51A1298388792687E6CAE6589B31E8B5889A5BC51BD56AD7525"
     },
     {
       "kind": "style",
       "file": "073-floodlit-v93.css",
-      "bytes": 4938
+      "bytes": 4938,
+      "sha256": "1BD6C69FFE35864A450711C16F5712F8275F6D71BAEE11546F55D519A977E5B4"
     },
     {
       "kind": "shell",
       "file": "074-shell.html.part",
-      "bytes": 46
+      "bytes": 46,
+      "sha256": "BA90D2F87F12402C130872EE5521C36108A38922591C4425A7EAD22389583CAD"
     },
     {
       "kind": "style",
       "file": "075-home-signing-composition.css",
-      "bytes": 13581
+      "bytes": 15172,
+      "sha256": "597C7F2FB8F7A5A9981878E3A7ACE621269C7C7B4CD990AA673A8D5951C6A71E"
     },
     {
       "kind": "shell",
       "file": "076-shell.html.part",
-      "bytes": 38
+      "bytes": 38,
+      "sha256": "8DEA1046FE3AB1C778C00061BF96B1597030CB9565DC4EA9DD428A127A2F43F5"
     },
     {
       "kind": "style",
       "file": "077-visual-pass.css",
-      "bytes": 1594
+      "bytes": 1594,
+      "sha256": "FF441448472757162C8D0911CFC398C1C0C1EB310494ACBA3613B3629F6FBF84"
     },
     {
       "kind": "shell",
       "file": "078-shell.html.part",
-      "bytes": 39
+      "bytes": 39,
+      "sha256": "D7D87958625EE997E37926BA141F6ACB7C0DD656D8FBC7338012BB13580777A0"
     },
     {
       "kind": "style",
       "file": "079-cleanup-style.css",
-      "bytes": 3915
+      "bytes": 3915,
+      "sha256": "F08CC6ABCB139CAE79915427B76410751A378CECE02D7553120E03F97B127F2C"
     },
     {
       "kind": "shell",
       "file": "080-shell.html.part",
-      "bytes": 44
+      "bytes": 44,
+      "sha256": "5F087FA25B146A5578C56D710C22B5D3A87C5C8515C2DB0F533827699CF836F7"
     },
     {
       "kind": "script",
       "file": "081-cleanup-behaviour.js",
-      "bytes": 2463
+      "bytes": 2463,
+      "sha256": "AAA533CAF6A22490EC1CA08AC5B53AF013D972600D25289102FEE6D363B1D419"
     },
     {
       "kind": "shell",
       "file": "082-shell.html.part",
-      "bytes": 48
+      "bytes": 48,
+      "sha256": "13EB7E8551D028CBAB31C86120FC89CF2EEB84D6D620EA2973E484280290B070"
     },
     {
       "kind": "style",
       "file": "083-perfection-style.css",
-      "bytes": 9489
+      "bytes": 9489,
+      "sha256": "EC1E6C4EC695B22B61A6D32A9C7349C7F775C51C7EA220E7945529EC938499D9"
     },
     {
       "kind": "shell",
       "file": "084-shell.html.part",
-      "bytes": 52
+      "bytes": 52,
+      "sha256": "19D15F0A81D2B6F5FE4BB95DC58FA19C997C2E451D2CF03813AE0E6FC306A691"
     },
     {
       "kind": "script",
       "file": "085-perfection-behaviour.js",
-      "bytes": 2289
+      "bytes": 2289,
+      "sha256": "DB2C36C2B987392C2FF88D143A5AE5F9117AED20D537993FFC34424CA80F5B9D"
     },
     {
       "kind": "shell",
       "file": "086-shell.html.part",
-      "bytes": 35
+      "bytes": 35,
+      "sha256": "11A3EC4C36225F121DA0457D5B0827F75F07E64A9AC68F001AC556A659C8FCFE"
     },
     {
       "kind": "style",
       "file": "087-standard-style.css",
-      "bytes": 14954
+      "bytes": 14954,
+      "sha256": "9E6E3EC8E8810349F43344E0867EEE86A8C246814CC295738BBD95D15A6A3A68"
     },
     {
       "kind": "shell",
       "file": "088-shell.html.part",
-      "bytes": 33
+      "bytes": 33,
+      "sha256": "4E8402C5D216D41484D1EFF8A7A816AF2F2F77AED770BBD7D779A6E64C2D3F49"
     },
     {
       "kind": "style",
       "file": "089-surface-style.css",
-      "bytes": 11257
+      "bytes": 14104,
+      "sha256": "B1CF67906D06C55249F7DEB932EEDA3C4EBC008CFF78D51A35D5132CDB994FB4"
     },
     {
       "kind": "shell",
       "file": "090-shell.html.part",
-      "bytes": 24
+      "bytes": 24,
+      "sha256": "789BE65CC1CB5581C90F8098B2D1A709FE5084571D9BE6E15FB155444368C620"
     }
   ]
 }
