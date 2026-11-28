@@ -1,0 +1,20 @@
+name: GCC controlled artifact housekeeping
+on:
+  push:
+    branches: [qa/v117-final-acceptance]
+    paths:
+      - '.github/workflows/v117-artifact-housekeeping.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inventory repository and delete exact superseded artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/gcc_artifact_housekeeping.py
