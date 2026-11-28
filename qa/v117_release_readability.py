@@ -53,6 +53,13 @@ INSTALL = r"""() => {
     if (!el || !el.checkVisibility({opacityProperty:true, visibilityProperty:true, contentVisibilityAuto:true})) return false;
     for (let n = el; n; n = n.parentElement) if (n.getAttribute && n.getAttribute('aria-hidden') === 'true') return false;
     const r = el.getBoundingClientRect();
+    // Exclude only the deliberately clipped accessible heading, not visible club names.
+    // Its accessibility semantics are retained and checked separately.
+    const a = el.closest('.gccuiAccessibleTitle');
+    if (a) {
+      const c = getComputedStyle(a), ar = a.getBoundingClientRect();
+      if (c.position === 'absolute' && c.overflow === 'hidden' && c.clipPath === 'inset(50%)' && ar.width <= 1 && ar.height <= 1) return false;
+    }
     return r.width >= 1 && r.height >= 1 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
   };
   window.__gccRead = root => {
@@ -81,7 +88,7 @@ INSTALL = r"""() => {
       const key = screen + '|' + text.slice(0, 42) + '|' + need;
       if (seen.has(key)) continue;
       seen.add(key);
-      problems.push({kind:'text', screen, text:text.slice(0, 42), ratio:+got.toFixed(2), need, size});
+      problems.push({kind:'text', screen, text:text.slice(0, 42), ratio:+got.toFixed(2), need, size, tag:el.tagName, classes:el.className, foreground:fg, background:bg, parent:el.parentElement?.className});
     }
     if (!root) {
       for (const el of document.querySelectorAll('#g8app button')) {
@@ -97,7 +104,7 @@ INSTALL = r"""() => {
         const key = 'btn|' + screen + '|' + label;
         if (seen.has(key)) continue;
         seen.add(key);
-        problems.push({kind:'control', screen, text:label, ratio:+got.toFixed(2), need:4.5});
+        problems.push({kind:'control', screen, text:label, ratio:+got.toFixed(2), need:4.5, tag:el.tagName, classes:el.className, foreground:fg, background:bg, parent:el.parentElement?.className});
       }
     }
     return problems;
@@ -298,19 +305,28 @@ def paint_fixtures(page):
     for width in (1440, 390, 320):
         page.set_viewport_size({'width': width, 'height': 900})
         for key, fixture in fixtures.items():
-            page.evaluate("""f => {
+            page.evaluate("""([key,f]) => {
               const el = id => document.getElementById(id);
               const d = el('g8dialog');
               if (d.open) d.close();
+              const view = key === 'tossChoice' ? 'season' : key === 'matchPlayback' ? 'matchReveal' : key.split('-')[0];
+              el('g8stage').dataset.view = view;
               for (const part of ['stage', 'hud', 'dialog']) {
                 el({stage:'g8stage', hud:'g8hud', dialog:'g8dialogContent'}[part]).innerHTML = f[part];
               }
-              if (f.dialog) d.showModal();
-            }""", fixture)
+              if (f.dialog) { d.dataset.prompt = f.prompt || (key === 'tossChoice' ? 'prepare' : ''); d.showModal(); }
+            }""", [key,fixture])
             scan(page, f'fixture:{key}:{width}')
             hover_primaries(page, f'fixture-hover:{key}:{width}')
         print(f'Contrast checked on {len(fixtures)} captured screens at {width}px', flush=True)
 
+
+def write_report():
+    path = os.getenv('GCC_READABILITY_REPORT')
+    if path:
+        report = Path(path)
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text(json.dumps({'failureCount':len(failures),'failures':failures},indent=2)+'\n')
 
 def main():
     with sync_playwright() as p:
@@ -320,6 +336,7 @@ def main():
             open_build(page)
             paint_fixtures(page)
             browser.close()
+            write_report()
             if failures:
                 for item in failures[:40]:
                     print(item, flush=True)
@@ -348,6 +365,7 @@ def main():
             again.close()
         paint_fixtures(page)
         browser.close()
+    write_report()
     if failures:
         for item in failures[:40]:
             print(item, flush=True)

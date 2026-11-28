@@ -15,11 +15,11 @@
 | Source integrity, independent source-only build | PASS | [46019057322](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46019057322) |
 | Reproducibility and font identity | PASS | [46019731661](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46019731661) |
 | Full career, scorebooks, markup, cross-save, responsive regression | PASS on pinned candidate | [46020121348](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46020121348) |
-| Full screen overflow, contrast, keyboard, empty states | OPEN | New acceptance workflow against exact candidate; record failures, do not suppress |
-| Native same-origin upgrade, stale-tab save, IndexedDB, Continue | OPEN | New acceptance workflow; use baseline as earlier game and font build as target |
+| Full screen overflow, contrast, keyboard, empty states | PARTIAL | Run 46092151136: 90 screen-width geometry checks and live keyboard/empty states passed; 62 contrast findings require re-evaluation with correct view metadata and clipped accessible title handling. |
+| Native same-origin upgrade, stale-tab save, IndexedDB, Continue | OPEN | Run 46092151136 stopped at obsolete `.gccuiCaptaincyLayer` selector. Current source uses `.gccMatchTactics` with unchanged select IDs. Re-test with original assertions. |
 | Approved feature reconciliation | OPEN | Review checklist below; distinguish direct evidence from historical intent |
 | Human visual/gameplay sign-off | OPEN | Fresh browser profile; record club, season, round, viewport, exact issue |
-| CSS experiments | EXCLUDED pending decision | See runs 46091828004, 46091831197, 46091834715; not release blockers if formally rejected |
+| CSS experiments | REJECTED for this release | Runs 46091828004, 46091831197, 46091834715 failed exact Home screenshot parity despite matching computed styles; no tolerances or masking. Retain history; negligible byte savings do not justify further pursuit. |
 | Final source/published artifact synchronization and freeze | OPEN | Only after acceptance; no automated push to release refs |
 
 ## Feature reconciliation scope
@@ -42,3 +42,7 @@ Do not revive previously rejected presentation elements merely because they appe
 ## Stop rule
 
 Do not pursue additional minification or compression for its own sake. Reject any candidate that cannot prove preservation or whose benefit does not justify its risk. Resolve reproducible P0 defects, record any accepted P1 limitations, and obtain a final player verdict on one pinned artifact. Archive experimental work without deleting history. Do not call this release accepted until open gates are explicitly closed or waived with rationale.
+
+### Phase 2 diagnostic correction
+
+The exact candidate remains unchanged. The first run's contrast scan included deliberately clipped screen-reader-only `.gccuiAccessibleTitle` text and replayed fixtures with the prior live screen's dataset. The updated audit reconstructs the fixture view, excludes only verified clipped accessible headings, and records all visible-text failures with selector/context and foreground/background values. Real contrast failures remain blockers. Native upgrade still requires a complete successful run. All CSS optimisation experiments are closed as excluded, not certified; no release refs changed.

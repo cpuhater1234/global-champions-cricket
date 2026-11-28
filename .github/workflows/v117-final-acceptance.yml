@@ -42,7 +42,7 @@ jobs:
       - name: Contrast, keyboard and empty states
         if: success() || failure()
         run: |
-          GCC_LAYOUT_BUILD="$GCC8_TEST_BUILD" GCC_LAYOUT_FIXTURES=qa/results/final-acceptance/fixtures/v8_markup_snapshot.json python qa/v117_release_readability.py
+          GCC_READABILITY_REPORT=qa/results/final-acceptance/readability.json GCC_LAYOUT_BUILD="$GCC8_TEST_BUILD" GCC_LAYOUT_FIXTURES=qa/results/final-acceptance/fixtures/v8_markup_snapshot.json python qa/v117_release_readability.py
       - name: Confirm source integrity
         if: always()
         run: git diff --exit-code HEAD
@@ -74,6 +74,7 @@ jobs:
               assert source.count(old)==1,old
               source=source.replace(old,new)
           patch('native.OFFICIAL_SHA256',repr('ff9546933a5d2151da2cb999d7d0f17c537a3eb2c1df69fe13396e4457e2a82e'))
+          patch('.gccuiCaptaincyLayer:visible','.gccMatchTactics:visible')
           patch("    assert view(p)=='matchReveal', 'Match reveal absent'","    if native.click_action(p, 'tossBat'):\n        p.wait_for_timeout(200)\n    assert view(p)=='matchReveal', 'Match reveal absent'")
           old="        assert native.click_action(p,'matchday') or native.click_text(p,'Next match'), 'Next match absent'"
           patch(old,"        if native.click_action(p, 'nameSide'):\n            assert native.click_action(p, 'lodge'), 'Return to Matchday absent'\n        else:\n    "+old)
