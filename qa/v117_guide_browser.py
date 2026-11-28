@@ -25,9 +25,10 @@ with sync_playwright() as pw:
             assert dialog.locator(".gccGuideNav[aria-current=page]").count()==1
             assert dialog.locator(".g8guiderules .g8disclosure").count()==0
             page.evaluate("async()=>{await document.fonts.ready}")
+            page.screenshot(path=str(out/f"{prompt}-{width}.png"))
             for el in dialog.locator(".g8guideintro h3,.g8guideintro p,.g8guidecardhead h3,.g8guidecard>p,.g8guidenumber,.gccGuideNav,.gccGuideDisclosure>summary,.g8guidenote,.g8guideclosing").all():
                 if el.is_visible():
-                    assert el.evaluate(contrast)>=4.5,(width,prompt,el.inner_text(),el.evaluate(contrast))
+                    assert el.evaluate(contrast)>=4.5,(width,prompt,el.inner_text(),el.evaluate(contrast),el.evaluate("el=>({color:getComputedStyle(el).color,parent:getComputedStyle(el.parentElement).backgroundColor,outer:el.outerHTML.slice(0,250)})"))
             assert dialog.evaluate("el=>el.scrollWidth<=el.clientWidth+1"),(width,prompt,"dialog overflow")
             for card in dialog.locator(".g8guidecard").all():
                 if card.is_visible():assert card.evaluate("el=>el.scrollWidth<=el.clientWidth+1"),(width,prompt,"card overflow")

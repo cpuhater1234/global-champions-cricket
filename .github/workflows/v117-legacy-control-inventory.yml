@@ -1,0 +1,39 @@
+name: GCC bounded legacy control inventory
+on:
+  push:
+    branches: [qa/v117-final-acceptance]
+    paths:
+      - '.github/workflows/v117-legacy-control-inventory.yml'
+      - 'qa/v117_legacy_control_inventory.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GCC8_TEST_DETERMINISTIC_UI: '1'
+      GCC8_TEST_BUILD: qa/results/legacy-inventory/PLAY_GCC.html
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install fonttools==4.63.0 brotli==1.2.0 playwright
+          python -m playwright install --with-deps chromium
+          python tools/stage_v117_home_menu.py "$GCC8_TEST_BUILD"
+          GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_LAYOUT=1 GCC8_TEST_REPORT_DIR=qa/results/legacy-inventory/fixtures node qa/structural-risk/career-run.mjs
+      - name: Inventory rendered controls in default and expanded states
+        run: |
+          python qa/v117_legacy_control_inventory.py "$GCC8_TEST_BUILD" qa/results/legacy-inventory/fixtures/v8_markup_snapshot.json qa/results/legacy-inventory/report
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-bounded-legacy-control-inventory
+          path: qa/results/legacy-inventory/report/
