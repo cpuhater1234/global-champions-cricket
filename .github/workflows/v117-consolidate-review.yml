@@ -1,0 +1,48 @@
+name: GCC consolidated review source certification
+on:
+  push:
+    branches: [qa/v117-final-acceptance]
+    paths:
+      - '.github/workflows/v117-consolidate-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  consolidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      REVIEW_BRANCH: build/v117-final-consolidated
+      REVIEW_DOWNLOAD_COMMIT: 6f3dd166e231c2d9912dc5073bfa6b3b2481d80d
+      REVIEW_SHA: 21bea12a715b324fd788ba7bda6c929792f5f9c0c228e467424db71ba835f246
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently retrieve exact review and integrate direct source
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/qa/v117-final-acceptance
+          test -z "$(git ls-remote --heads origin "refs/heads/$REVIEW_BRANCH")"
+          git fetch --depth=1 origin refs/heads/build/v117-final-review-download
+          test "$(git rev-parse FETCH_HEAD)" = "$REVIEW_DOWNLOAD_COMMIT"
+          git show FETCH_HEAD:PLAY_GCC_REVIEW.html > /tmp/gcc-independent-review.html
+          echo "$REVIEW_SHA  /tmp/gcc-independent-review.html" | sha256sum -c -
+          pip install fonttools==4.63.0 brotli==1.2.0
+          python tools/consolidate_v117_review.py /tmp/gcc-independent-review.html
+          cmp PLAY_v117.html qa/candidates/v116-authenticity-candidate.html
+          cmp PLAY_v117.html /tmp/gcc-independent-review.html
+      - name: Commit verified review source to new branch only
+        run: |
+          set -euo pipefail
+          test "$REVIEW_BRANCH" = build/v117-final-consolidated
+          test -z "$(git ls-remote --heads origin "refs/heads/$REVIEW_BRANCH")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt docs/release/V117_CONSOLIDATION_EVIDENCE.json docs/release/V117_FINAL_ACCEPTANCE.md NEXT_SESSION.md AGENTS.md
+          git diff --cached --stat
+          git commit -m "Consolidate exact GCC review into direct source and canonical playable"
+          git push origin "HEAD:refs/heads/$REVIEW_BRANCH"
+          git rev-parse HEAD
+          git ls-remote --heads origin "refs/heads/$REVIEW_BRANCH"

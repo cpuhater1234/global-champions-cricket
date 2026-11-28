@@ -1,0 +1,54 @@
+"""Build the pinned GCC v117 review directly from its consolidated modules.
+No font conversion, staged edits, external dependencies or legacy patch chain.
+"""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+SOURCE=ROOT/"v117-source"
+PIN="21BEA12A715B324FD788BA7BDA6C929792F5F9C0C228E467424DB71BA835F246"
+SIZE=6594790
+def require(ok,message):
+    if not ok:raise RuntimeError(message)
+def sha(data):return hashlib.sha256(data).hexdigest().upper()
+def load():
+    m=json.loads((SOURCE/"manifest.json").read_text())
+    require(m["schema"]==2 and m["reviewSha256"]==PIN and m["reviewBytes"]==SIZE,"Unexpected review manifest")
+    rows=m["segments"]
+    require(len(rows)==91 and sum(s["kind"]=="style" for s in rows)==23 and sum(s["kind"]=="script" for s in rows)==22,"Unexpected source inventory")
+    require(not SOURCE.is_symlink(),"Unsafe source directory")
+    parts=[]
+    for i,s in enumerate(rows):
+        name=s["file"]
+        kind=s["kind"]
+        require(re.fullmatch(r"[0-9]{3}-[a-z0-9-]+\.(?:js|css|html\.part)",name) and name.startswith(f"{i:03d}-"),"Invalid segment name/order")
+        require((i%2==0)==(kind=="shell"),"Invalid module boundary")
+        require(name.endswith({"style":".css","script":".js","shell":".html.part"}[kind]),"Segment kind mismatch")
+        p=SOURCE/name
+        require(p.is_file() and not p.is_symlink(),"Missing/unsafe segment: "+name)
+        data=p.read_bytes()
+        require(len(data)==s["bytes"] and sha(data)==s["sha256"],"Changed segment: "+name)
+        parts.append(data)
+    out=b"".join(parts)
+    require(len(out)==SIZE and sha(out)==PIN,"Combined source does not match accepted review")
+    return out
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--source-only",action="store_true",help="Require an isolated source workspace without generated HTML")
+    args=p.parse_args()
+    require(not args.output.exists() and not args.output.is_symlink(),"Refusing to overwrite existing output")
+    data=load()
+    refs=(ROOT/"PLAY_v117.html",ROOT/"qa/candidates/v116-authenticity-candidate.html")
+    if args.source_only:
+        require(all(not r.exists() and not r.is_symlink() for r in refs),"Source-only requires isolated source without generated HTML")
+    else:
+        require(all(r.is_file() and not r.is_symlink() and r.read_bytes()==data for r in refs),"Tracked playable/compatibility alias mismatch")
+        require((ROOT/"qa/candidates/CANDIDATE_SHA256.txt").read_text().strip()==PIN,"Tracked pin mismatch")
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    with args.output.open("xb") as f:f.write(data)
+    print(json.dumps({"status":"PIN VERIFIED","sha256":PIN,"bytes":SIZE,"sourceSegments":91,"sourceOnly":args.source_only},indent=2))
+if __name__=="__main__":main()
