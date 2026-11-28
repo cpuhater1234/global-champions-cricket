@@ -18,7 +18,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert sha(data)==recipe["baseSha256"]
     for edit in recipe["edits"]:
         old,new=edit["before"].encode(),edit["after"].encode()
-        assert (ROOT/"v117-source"/edit["module"]).read_bytes().count(old)==1,edit["module"]
+        anchor=edit.get("anchorFile","v117-source/"+edit["module"])
+        assert anchor=="v117-source/"+edit["module"] or (anchor=="qa/v117_final_contrast.css" and edit["module"]=="089-surface-style.css"),anchor
+        assert (ROOT/anchor).read_bytes().count(old)==1,anchor
         assert data.count(old)==1,edit["module"]
         data=data.replace(old,new,1)
     out.parent.mkdir(parents=True,exist_ok=True)

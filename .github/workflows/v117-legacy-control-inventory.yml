@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/v117-legacy-control-inventory.yml'
       - 'qa/v117_legacy_control_inventory.py'
+      - 'qa/v117_home_menu_recipe.json'
+      - 'tools/stage_v117_home_menu.py'
   workflow_dispatch:
 permissions:
   contents: read

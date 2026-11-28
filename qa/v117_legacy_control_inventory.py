@@ -94,3 +94,8 @@ result={"sha256":hashlib.sha256(build.read_bytes()).hexdigest(),"scope":"candida
 print(json.dumps({k:v for k,v in result.items() if k!="groups"},indent=2))
 for group in summary[:30]:print(json.dumps(group))
 assert not errors,errors
+# The user explicitly rejects the legacy gradient disclosure style. All other
+# flagged controls in the previous scan were confirmed as contrast or height defects.
+for flag in ("gradient-disclosure","short-disclosure","flat-contrast"):
+    assert result["flagCounts"].get(flag,0)==0,(flag,result["flagCounts"].get(flag,0))
+
