@@ -1,6 +1,6 @@
 # GCC typography review
 
-Playable SHA-256 `2E2D54E1DC745AFF2731D6FCA6066FA0096B9661174E02A4B5C096F1749CEEFB`.
+Playable SHA-256 `4603E81478C67E969D11F61C0BD9FDF7707B1B6BAF74BD98F5AE97CB17F995F1`.
 
 The draft clock gives longer club names room and keeps the action phrase together. On smaller screens the result margin sits below the winning club. The championship glow stays within the panel.
 
@@ -11,3 +11,5 @@ The playable is built from its 91 owner modules and remains on the review branch
 [Career and browser verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46135255885)
 
 The menu guide follow-up removes the intro width cap and lays out expanded rules in full-width rows. The five menu entries and all three rule disclosures passed at eight widths, including both sides of the 700 px breakpoint. Guide paragraph widths were verified separately in Chromium. Only the guide CSS changed in this follow-up.
+
+The game-wide follow-up narrows the desktop draft, unifies the draft row background, fits the clock within the narrower layout, and brings both snake draw notes into the game palette. The innings comparison keeps three equal cards together on wide panels and stacks them on smaller panels. Home intro copy uses more of its available width. All changes are CSS-only.
