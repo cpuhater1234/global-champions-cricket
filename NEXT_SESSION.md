@@ -1,17 +1,9 @@
-# GCC typography review
+# GCC v117 presentation polish
 
-Playable SHA-256 `1B0FC18F653DDFE4AF538BCACF39C0C5F1A53CB6214F6C00229D1F54E5494E1F`.
+Playable SHA-256 `8C67AD3B01BE74642DF28B0BF0B2FBEA39DF77D5A6B3FF73E8253A9FD858707C`. The 91-module build, PLAY_v117.html and QA candidate agree byte for byte. Build with `python tools/build_v117_modules.py --output /tmp/PLAY_v117.html`.
 
-The draft clock gives longer club names room and keeps the action phrase together. On smaller screens the result margin sits below the winning club. The championship glow stays within the panel.
+The review restores core scouting ratings in the existing Skills list, keeps the new scorebook and one-season record presentation, resolves the draft rating backplate, lets draft text wrap, and corrects menu focus, home subtitle, Profile and Legacy contrast.
 
-The header review passed 225 rendered Chromium checks across 45 screen and dialog states at 320, 390, 768, 1024 and 1440 px. The dropdown and all five destinations were also exercised at each width, with guide disclosures expanded. The typography candidate passed the 19-season regression with 266 regular-season matches, 17,037 local assertions and zero errors. The final CSS-only championship adjustment passed subsequent rendered checks on the exact published build.
+Independent Chromium review exercised onboarding, the active draft and keyboard menu traversal at 320, 390, 768 and 1440 px. No sampled names clipped. Home subtitle contrast was 4.65:1. A separate native check verified the four saved Profile headings. The exact two-season runner passed 1,891 assertions and all 33 scorecards matched the previous pin, with zero runtime errors. Dhoni shows wicketkeeping 96.
 
-The playable is built from its 91 owner modules and remains on the review branch. The protected releases were untouched.
-
-[Career and browser verification](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46135255885)
-
-The menu guide follow-up removes the intro width cap and lays out expanded rules in full-width rows. The five menu entries and all three rule disclosures passed at eight widths, including both sides of the 700 px breakpoint. Guide paragraph widths were verified separately in Chromium. Only the guide CSS changed in this follow-up.
-
-The game-wide follow-up narrows the desktop draft, unifies the draft row background, fits the clock within the narrower layout, and brings both snake draw notes into the game palette. The innings comparison keeps three equal cards together on wide panels and stacks them on smaller panels. Home intro copy uses more of its available width. All changes are CSS-only.
-
-The draft list uses thin names-only rows with Pick retained. Selecting a name opens the report. Scout and Attributes were checked across four roles and six widths, with no clipping or overflow and scouting confidence removed from display.
+Human first-use playtesting, specialist-sort readability and full accessibility sign-off remain open. This is a review branch.
