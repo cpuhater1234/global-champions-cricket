@@ -1,0 +1,40 @@
+name: GCC v117 pinned final visual gallery
+on:
+  push:
+    branches: [qa/v117-final-acceptance]
+    paths:
+      - '.github/workflows/v117-final-gallery.yml'
+      - 'qa/v117_final_gallery.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GCC8_TEST_DETERMINISTIC_UI: '1'
+      GCC8_TEST_BUILD: qa/results/final-gallery/PLAY_GCC.html
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install fonttools==4.63.0 brotli==1.2.0 playwright
+          python -m playwright install --with-deps chromium
+          python tools/stage_v117_final_contrast.py "$GCC8_TEST_BUILD"
+          echo 'd488974b564f5667e7b66916f283c00868f9f15a8635eb7d80f336f4cdf90161  qa/results/final-gallery/PLAY_GCC.html' | sha256sum -c -
+          GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_LAYOUT=1 GCC8_TEST_REPORT_DIR=qa/results/final-gallery/fixtures node qa/structural-risk/career-run.mjs
+      - name: Render pinned review gallery
+        run: |
+          python qa/v117_final_gallery.py "$GCC8_TEST_BUILD" qa/results/final-gallery/fixtures/v8_markup_snapshot.json qa/results/final-gallery/gallery
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v117-pinned-visual-gallery
+          path: qa/results/final-gallery/gallery/
