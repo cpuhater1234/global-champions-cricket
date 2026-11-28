@@ -28,8 +28,10 @@ def prepare(page):
     for player in ids: call(page,"select",player)
     call(page,"teamPane","xi")
     call(page,"teamAnalysis")
-    assert page.locator("#g8dialog[open] .g8analysisrow").count()>0
-snapshot = """async()=>{await document.fonts.ready;for(const a of document.getAnimations()){a.pause();a.currentTime=0;}const dialog=document.querySelector('#g8dialog[open]');const elements=[dialog,...dialog.querySelectorAll('*')];return {rows:dialog.querySelectorAll('.g8analysisrow').length,xi:GCC8.G.state.xi.slice(),markup:dialog.innerHTML,geometry:elements.map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return [r.x,r.y,r.width,r.height,e.scrollWidth,e.scrollHeight,Array.from(s).sort().map(p=>[p,s.getPropertyValue(p)])];})};}"""
+    assert page.locator("#g8dialog[open] .gccTeamAnalysis").count()==1
+    assert page.locator("#g8dialog[open] .gccAnalysisSection .gccAnalysisRow").count()==3
+    assert page.locator("#g8dialog[open] .gccAnalysisRow[data-matchup]").count()>=3
+snapshot = """async()=>{await document.fonts.ready;for(const a of document.getAnimations()){a.pause();a.currentTime=0;}const dialog=document.querySelector('#g8dialog[open]');const elements=[dialog,...dialog.querySelectorAll('*')];return {rows:dialog.querySelectorAll('.gccAnalysisRow').length,xi:GCC8.G.state.xi.slice(),markup:dialog.innerHTML,geometry:elements.map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return [r.x,r.y,r.width,r.height,e.scrollWidth,e.scrollHeight,Array.from(s).sort().map(p=>[p,s.getPropertyValue(p)])];})};}"""
 report=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(args=["--disable-gpu","--force-color-profile=srgb","--disable-lcd-text"])
