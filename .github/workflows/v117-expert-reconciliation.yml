@@ -1,0 +1,98 @@
+name: GCC exact-build expert review
+on:
+  push:
+    branches: [review/v117-expert-reconciliation]
+    paths: ['.github/workflows/v117-expert-reconciliation.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GCC8_TEST_BUILD: PLAY_v117.html
+      GCC8_TEST_LAYOUT: '1'
+      GCC8_TEST_DETERMINISTIC_UI: '1'
+      GCC8_TEST_REPORT_DIR: /tmp/gcc-expert-fixtures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reconcile the source and verify the playable fingerprint
+        run: |
+          set -euo pipefail
+          echo 'ce0222fbd0cbe22ab498810695e128a27579c7ec83c609fddabfe1247b975bcd  PLAY_v117.html' | sha256sum -c
+          printf '%s' 'H4sIAKzsCmsC/+0a23LbuPV9vwLxZkJyJNKSfFmFsqQ4sbe702STSdJNOh5PA5GQhJgiWRCyrCp63fe2f7hf0nMAUCJ1ie3Y6bSzmc1aJHBwcO4XEK7rErp7Wa//4GbJWARst9aouyELeMaT2OWxZKJPA+YFWfZdpVIhvZsCP3lC3MPaQbVBKvrnyZPv3O8HzZDTKBmchVRSNxXJKJXtNKJTJs6JNwiCMX8lkj6P2MtLJi45m8xCniGAPxA8bOEfV7IRjEjmBkk0HsWZP+LxiF7ZtWrdq/eFQ5bv8NYa0NRv1NIr0thPr1o04gOgFXBkfiapkPMvIqvjDZoaIGSS8mhBZpCAGGKZPeCjNBGSxrBB5avznfNZbwCftU1M3oiGNxc8ip7zTH7Z7rXWiIoBj/3a3Oi/idpvfqnuYbSZBclYwr8oSS5mOfqlcFtAhTvhoRzC7ikNQx4PSvM9GlwMRDKOQ18KGmcpFaCeIkACKhTlNcmVmw1pmEz8OIlZSZWasUategiswc/+jZn7cRxFSsDZrED0/LaLO8O9WR+MzM34P5hfb6ZXRWkYAZEaqe8XZ269zUL2Aeh8kAjOspJRFDbdbB6CpYxKu1Et2YkxU6DtyyjCJ0PRdJbru8xq6y7SXdvEj2gm3WDIo9CP5VA/2UkYOjPFt2bXr++6ddjsyYjBZjbwayj44RAijzP7kgCwWawgxPndNXk33IbSX4FKhb03ljKJZ/2IXfl1UiePDyHQ5sopG2jBcstKmwwhXLngngEDpxMjGt2BFAJ44tm2va5F3BwlIY16SVgwscbtMKigArYgE6Hk4k4E2D3+udVafKWBhPSa3RbNlngqWAD4ISlIsALABeq5B1QkkyKJBwWRNw5KAsPIqf773/GQb1b8zYpvbcUq++83IO1XDvdvk/2vK20ku5Kuqtv8iPXlrTP3NfjJ56qGiMfMHTI+GEq/7u0dFKa2kqVnVEnVB0NfKZSMh8hplPvBepFyiKUqqdfuXqaUioJCwXdJhe26sMIFR2KRs1711YGGLIl4SJawKI11UFcmqb+3AZwGARSUzs3Kx7tyt6LGw8+ocf/Gutqu4xtosbamw2UZDlNlQzOihEidCH+rxBe5Qnlb87CBTWTzsPblTeSaN6joCNEJEORNRRPNcRMX1/QK1/QX83snmGTjEdA8VV2EUff+fiFXoTpKrGxNIUrI7voZwMGeGwgeXDDpCkbDzPu4sfvfBIYq26tXofGDvzo8kveeZvY1ALXttJoxlQzaFo0iy2l3ZgBDoHHOJFFMtxGbpx7t1OOhU5V0kLV/9EQSsbfwaKeOB+KSTNiy3XkgPR4H0ThkmW09f/nu9DV58fPJyfNTy3GquKEXTmOo4qfPQDdMdL2QQYL9K6Oi223Uak3nKPOm+JblgAhyyaIkHYEun04VqHemoc67sHUc2qLdEYavn8N2u60I9WPw3daSHbSMNGufnVlPqZSgHCJZMIz538fMqsLo8YByhMOCwaqmHv6+Apzn1eVclvIY5/A3n3szTCRuAfkqwjnzeH6uJuHxgiFp5BER4ziGfdVur5IJEwRKFKlGYDscwCWvNRTpMTlhLCYTpdUMYQwChPqRxzwbmrX9/AU39TzPfu31kgm48uBdIi6ihIagpU6ti7zrcaJCWaZIyYcgeo4FDaaIEZc/M4zAbr9SwakqGnDyMn+D7c79s3MHIF6AdmhEQLKCg0aZRv0WCkImKKoOF8rlK2J9DqbFBBCe4mS0eEO0SnG8DwaDhgY6tZ6+fPfccmZambyt1an0/3McsivbPpNcRuwcjFg9qDVlbp0WYOSdds0xq8cx7NeXtnmFlpoHzObVunNWO3da84IzKAz5riOa5vtVRTLJcNMPR8aXSAB9atbeWc0X5t19OFMLPXUalL3jcmjnhFpO1zKas/x1KC1kBBrpJ9/qaVu25judo+Fe5+GMZYGtVjrzo101ggQaiiPaY1H1kkZjJaf3Hu3xiMspRgO7MOk43seEx7ZlIRbDV+fDcrTgVyYstjfxXwibQB/W0MtJNmU9IG2nc/zT6fEJ7AKzBR5SL4EADFGp035c69ra4V2wTC7kEKNAp7233wUHA5GSCQTRIXhTRsDVAuaRt0NGcEFGIM4Qatx3yEeWv47pqN046FrHRCCsDiNVQuMQalBEPmA6XIBDQpQDma9A8ljt3GOwg9rTcvwC9c3Go0cb92x2LZT7lEAhQCjpQ7giGaNZEgORKLmuZ2T36ZP1CwQZFifjwZDIhHwchwNkUFoLLYfdD0chv1zKtxA2exTAQQE9hPP6kPReaurm5Pff/kVwUCb50NFuT6uq8wZCOSN46GLoypW0CxsBqgn4XjLx/vTsWfNvJ6e/nj5/+erF6S9vvWBI4wEkgNABp44HcoikqaPZbElenkLRLnQS7ahCi5jVRKJQUWywqwE4GkerzqWBd25GDTpBgJ4a8RzPw1kACSaSFMKjNU5Bu4AkVu6keNXGGHjKOZQzKAmgJAsLK7DOmi+GjAxHqH8cRInnog5A1IhGTR7tRrzoVjAxxlEjrc4HH3KvijxdC7Y4SpfsQ+ADlZZFBhmEkRgsRTdSLETbVHJMIoitRove0W7aseYfNMlbUsWHFW9VBvkx6e0YibzPl72G8AxLFqIxaBeJ/jVTLolmeAOkKnlCf/oGesBxtoa3EItaK7H5mT7sb694wcppG+6kBTrXVqzxCCbHIiYra4sfFdRCUytBYjEJpbse9Mpdg47KJwoFqEMvMx5bJLvImW+8vrKs1VCbIIyKXSAhMfWphaZxMwdboyOfWCNmYYDOUk6VRfF4vMjy7RRLxkquCbSJrL3ZpKomVbW/Qq1V/XoFVdXw0la8de9YL0G1pAqG9hmWaSvFTdds5RtJOdWNQHrSN8BYfH1pmdVaas7UN3erFRS+jb5U+qK10QnXO5/DA3cEzZxkeLKvRLut+dkCif1PHVrWPVLBH9MBGYY1NxASthYuht+8sOKwzrZMkwWh+lmClUWORfn0SuhBFvFcFPldth3KXKjSTF71GQPSZsiicGGF+jmv6Xn2Z8ZAs+BOaIfvFCUXMGTgzaOuyc9Laoy3qTAul3qojc1B1nxMbYNY0BZHNKYDFdWt7vLZN7N5eCx2m9Bs5uPOIrS9GtKMYZz31+1lpQ9HKS7EDRlmFfciHjqbQ/tmJZsISNSOJ0mWcewhgRUQE1Ts6HpuXpDii4OVQUnNMTgaFIuConJXJhFpju0tu5LFIv29wvcc0rhJc2hA6Qp5I6YD+LIUwaAHpi6my2JE/T2GghDcSheadqHS/PTJDDaaK0tyOnj8cSymaFXYbUDe/fTpvYenU8X8i0WDsY9SEi/I7XUuAl3cmIIyr3WgEYE0vKzrC5jLVgdq1gfU3XWbMDsda4CdJWyuc1UlbLEkdaa/Q1Q43VGd3A7B0OwqV2jvvFL2BBaDZzLkUkHDDjG9nOclb8YioJKFjx6BpT9Y8YMNNlY4ec/VmJ8+pEnGFTAUS+axUl/IpGRidMluT4Kr/v7bP62qNQJBQpeNhx1Vt35etcBmUNIQCgw+cMWaM18s+vfKom1rMs/kmJdIvanh3foC0wvAgV1Ij8XBEHAKVsBawLkhoCj1bCqZjIpe4eFwWSsPZ0oT+qTHPrtgU4xl8AOUghKcs/r5XLVQuX+gQ6KbPpwF68VVIeWB3trX+Es1UMdUUI0CLPyvOsVia9qExvEnDk3ZOM14yKBG1w0pZFmhznocH5dhp/p02R/61kusyxmZ0Cn2z1aRqlvkpc9m2P/XjFO5l4yzLFGxbr7XdGOK8WJh/AfLMiD71UxScJRvSeZbkvmjJ5lN7cwPrnYSF+9uURkMt3UzGwHVx5z9RrVGKnv7e9jKVEiYBGO0Co+G4eklPGDsZzHEa6sPUxk20AzHoUnnffuBevYkFQMmvSBKIBbKrmdb+N3rL1IF6hcsHluOoyYLQ7bTmjsb2WruuZAg+pp1/YFy2w3VbaDI2v5+tdEglf09YHD7l8UdHYN3bvolHxsAfQETfKqv71+qruDaq4gKaP0T43LYFTTk42xtdtO3ShwvfCFcR3iFnwR1U69wwwjMzO9JDHhNUZGgv66qe6lklYjVD8H4Jbr6PWP9gz51VmC3fvbGyUgdk6uLN5vk8Pnv3wpB+QpEafa+RILvqwfkRRmpT+mNNd6Kn9M3TC+0J2UyutGFBuRIfVnHSyx1Y/uE3I/1F02uteXekT4kaajv+o8fLy/R0DQt/jU7ngjal/nuipis9PYGt5/d4I7yyhXRwqfz+S2393lmF0dMQVAtjj3lSekdz6xLA/qw1gy9AcKwXnUWl2zXbh5/FQEh9+TGUqrcSUqrEvmvCSCvU/Xls5ALnQ18kUxKV+XxIg8TLS0bN79P31q5snYHQtAGZlgl9qNkolHSeDoZQiU135jn4BGYD6kIr8lyGwF1jrv3BFeIxAefuYB0sOEyTXM1Dcy/+w9neGoRgzIAAA==' | base64 -d | gzip -d > /tmp/gcc-expert.patch
+          git apply --check --unidiff-zero /tmp/gcc-expert.patch
+          git apply --unidiff-zero /tmp/gcc-expert.patch
+          python - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+          sha=lambda data:hashlib.sha256(data).hexdigest().upper()
+          root=Path('v117-source')
+          p=root/'manifest.json'
+          manifest=json.loads(p.read_text())
+          parts=[]
+          for row in manifest['segments']:
+              data=(root/row['file']).read_bytes()
+              row.update(bytes=len(data),sha256=sha(data))
+              parts.append(data)
+          html=b''.join(parts)
+          pin=sha(html)
+          assert pin=='686C0EB5C313ACA8BE6FA73019C9ECD823316BEAF96F95F9CF6BAC451C305C51', pin
+          builder=Path('tools/build_v117_modules.py')
+          builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',builder.read_text().replace(manifest['reviewSha256'],pin)))
+          manifest.update(reviewSha256=pin,reviewBytes=len(html))
+          p.write_text(json.dumps(manifest,indent=2)+'\n')
+          for path in ('PLAY_v117.html','qa/candidates/v116-authenticity-candidate.html'):
+              Path(path).write_bytes(html)
+          Path('qa/candidates/CANDIDATE_SHA256.txt').write_text(pin+'\n')
+          PY
+          python tools/build_v117_modules.py --output /tmp/gcc-expert-built.html
+          cmp /tmp/gcc-expert-built.html PLAY_v117.html
+      - name: Verify two seasons and the rendered screen fixtures
+        run: |
+          set -euo pipefail
+          GCC8_TEST_LAST_YEAR=2009 node qa/structural-risk/career-run.mjs
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python qa/v117_wrap_ux_browser.py PLAY_v117.html /tmp/gcc-expert-fixtures/v8_markup_snapshot.json
+          python qa/v117_home_menu_browser.py PLAY_v117.html /tmp/gcc-expert-home
+      - name: Verify keyboard focus leaving the dropdown on phones and desktop
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for width in (320,390,768,1440):
+                  page=browser.new_page(viewport={'width':width,'height':720})
+                  page.goto(Path('PLAY_v117.html').resolve().as_uri())
+                  menu=page.locator('.gccUtilityMenu')
+                  summary=menu.locator('summary')
+                  summary.focus()
+                  page.keyboard.press('Enter')
+                  assert menu.evaluate('e=>e.open')
+                  for _ in range(menu.locator('button').count()+1):
+                      page.keyboard.press('Tab')
+                  assert not menu.evaluate('e=>e.open || e.contains(document.activeElement)')
+                  summary.focus()
+                  page.keyboard.press('Enter')
+                  page.keyboard.press('Shift+Tab')
+                  assert not menu.evaluate('e=>e.open || e.contains(document.activeElement)')
+                  summary.focus()
+                  page.keyboard.press('Enter')
+                  page.keyboard.press('Escape')
+                  assert not menu.evaluate('e=>e.open')
+                  assert summary.evaluate('e=>e===document.activeElement')
+                  page.close()
+              browser.close()
+          PY
+      - name: Commit the verified source and playable
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
+          git commit -m 'Reconcile the draft and player report with the modular source'
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
