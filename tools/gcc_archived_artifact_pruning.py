@@ -3,6 +3,7 @@ Keep representative QA, referenced evidence, tagged commits and all other famili
 import collections
 import datetime as dt
 import json
+from pathlib import Path
 import os
 import re
 import subprocess
@@ -77,6 +78,12 @@ for ref in ("HEAD",OLD_PIN):
 
 all_artifacts=pages("/actions/artifacts","artifacts")
 active=[a for a in all_artifacts if not a["expired"]]
+assert len({a["id"] for a in all_artifacts})==len(all_artifacts), "Unstable inventory during pagination"
+prior_ids=set(json.loads(os.environ.get("GCC_PRIOR_DELETION_IDS","[]")))
+assert prior_ids.isdisjoint(a["id"] for a in all_artifacts), "Previously deleted artifacts still listed"
+print(json.dumps({"prior_deletions_reconciled":len(prior_ids),"active_count":len(active),
+                  "active_bytes":sum(a["size_in_bytes"] for a in active)}),flush=True)
+retained_ids=set()
 groups=collections.defaultdict(list)
 for a in active:
     run=a.get("workflow_run") or {}
@@ -110,6 +117,7 @@ for name,items in groups.items():
     for success in (True,False):
         matching=[a for a in items if a["workflow_run"]["id"] in completed and (completed[a["workflow_run"]["id"]]["conclusion"]=="success")==success]
         if matching:keep.add(matching[-1]["id"])
+    retained_ids.update(keep)
     eligible=[]
     for a in items:
         run=a["workflow_run"]
@@ -126,6 +134,8 @@ limit=max(0,min(MAX,remaining-100))
 selected=sorted(candidates,key=lambda a:-a["size_in_bytes"])[:limit]
 print(json.dumps({"eligible":len(candidates),"eligible_bytes":sum(a["size_in_bytes"] for a in candidates),"batch":len(selected),"batch_bytes":sum(a["size_in_bytes"] for a in selected),"rate_remaining":remaining},indent=2),flush=True)
 deleted=[]
+if os.environ.get("GCC_PRUNE_DRY_RUN")=="1":
+    selected=[]
 try:
     for a in selected:
         if remaining<=100:break
@@ -147,3 +157,24 @@ finally:
         f.write("## Archived v7.2 routine QA cleanup\n\n")
         f.write(f"Deleted {result['deleted_count']} artifacts ({result['deleted_bytes']:,} bytes). Retained protected references, historical source and representative QA from every family.\n\n")
         f.write("Exact deletion IDs and per-family eligibility are in the job log. No workflow runs, releases or source removed.\n")
+
+remaining_artifacts=pages("/actions/artifacts","artifacts")
+remaining_ids={a["id"] for a in remaining_artifacts}
+assert len(remaining_ids)==len(remaining_artifacts), "Unstable post-cleanup inventory"
+assert remaining_ids.isdisjoint(a["id"] for a in deleted), "Deleted artifact still listed"
+assert retained_ids<=remaining_ids, "A retained historical sample disappeared"
+after=[a for a in remaining_artifacts if not a["expired"]]
+family_totals=collections.Counter()
+family_counts=collections.Counter()
+for artifact in after:
+    family_totals[artifact["name"]]+=artifact["size_in_bytes"]
+    family_counts[artifact["name"]]+=1
+result.update(active_count=len(after), active_bytes=sum(family_totals.values()),
+              eligible_before_batch=len(candidates), protected_samples_verified=len(retained_ids),
+              largest_remaining_families=[
+                  {"name":name,"count":family_counts[name],"bytes":size}
+                  for name,size in family_totals.most_common(30)
+              ])
+print("VERIFIED_INVENTORY "+json.dumps(result),flush=True)
+if output_path:=os.environ.get("GCC_PRUNE_RESULT"):
+    Path(output_path).write_text(json.dumps(result),encoding="utf-8")
