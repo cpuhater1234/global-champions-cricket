@@ -1,12 +1,5 @@
-# GCC home, menu and draft review
+# GCC wrapping and UX review
 
-This review branch starts from `build/v117-final-consolidated`. The direct module builder assembles the 91 source segments in `v117-source/`. Run `python tools/build_v117_modules.py --output /tmp/GCC-review.html` to verify the tracked playable and compatibility copy.
+Current pin: 9249C05CD71EF8A3C974B0459254E649D03C047A017AA20C05584A67808895F3
 
-Review playable: [PLAY_v117.html](https://github.com/cpuhater1234/global-champions-cricket/blob/review/v117-home-menu-draft/PLAY_v117.html)
-
-- SHA-256 `F5F45274F55317E95342B73DCC30145AAD658DAB5A4E3481BA284C75AD3C1DAE`
-- 6,600,477 bytes
-- [Career regression and byte-exact rebuild](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46111060396) passed all 19 seasons and 17,036 checks with no errors. The run uploaded no artifacts.
-- Local Chromium checks covered home and menu at 320, 390, 768, 1024 and 1440 pixels. A native browser run completed the foundation draft, played Round 1 and restored the same career after reload.
-
-Profile displays stats from the browser save. Email sign-in and shared leaderboards are future product work. This branch is a review candidate. The authoritative build branch and published release remain separate.
+Review-only candidate. Source is directly rebuilt from the 91 modules. Five-width rendered heading audit and native menu/ticker tests passed. Full career regression and subjective review remain open. Use only the owning modules for further confirmed fixes. Prior baseline and protected releases unchanged.

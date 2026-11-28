@@ -396,7 +396,8 @@
 @media(max-width:600px){#g8dialog[data-prompt=teamAnalysis] .g8roleboardhead{flex-wrap:wrap!important}#g8dialog[data-prompt=teamAnalysis] .g8coverread{text-align:left!important;flex-basis:100%!important}}
 /* Knockouts and career transitions share the match-screen hierarchy. */
 #g8app .gccuiCampaignTop{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px;border-bottom:2px solid var(--ui-rule);padding-bottom:16px}
-#g8app .gccuiCampaignTop .gccuiHeading{margin:0!important;padding:0!important;border:0!important}
+#g8app .gccuiCampaignTop .gccuiHeading{margin:0!important;padding:0!important;border:0!important;flex:1 1 auto;min-width:0}
+#g8app .gccuiCampaignTop .gccuiHeading>div:last-child{flex:1 1 auto;min-width:0}
 #g8app .gccuiCampaignTop>.g8button{flex:0 0 auto}
 #g8app .gccuiCampaign :is(.g8heading,.g8sheet,.g8annualhero,.g8reviewsummary,.g8fixturehero){background:var(--ui-panel)!important;border-color:var(--ui-line)!important}
 #g8app .gccuiCampaign .g8heading{padding:16px!important;margin-bottom:20px!important}

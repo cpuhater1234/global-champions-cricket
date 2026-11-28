@@ -22,10 +22,11 @@
  const chip=p=>btn(p.name,'inspect',[p.id],'g8rolechip'+(injury(p)?.status==='OUT'?' g8unavailable':''));
  X.teamRead=(squad=false)=>{
   const ps=squad?roster():G.state.xi.map(G.byId).filter(Boolean),fit=ps.filter(p=>injury(p)?.status!=='OUT'),profile=squad?X.squadProfile():X.profile();
-  const cover=fit.length<11?(squad?'Not enough fit players':'The XI is short'):(squad?'From the squad':'Your XI');
+  const building=squad&&ps.length<11&&(X.ui.view==='draft'||(X.ui.view==='dynasty'&&G.state.dynasty?.offseason?.phase==='draft'));
+  const cover=building?`Building your XI · ${ps.length}/15 selected`:fit.length<11?(squad?'Not enough fit players':'The XI is short'):(squad?'From the squad':'Your XI');
   const row=(key,label)=>{const value=Math.round(profile[key]||0);return `<div class="gccAnalysisRow" data-matchup="${key}"><span>${esc(label)}</span><strong style="--rating-color:${X.ratingTone(value)}">${value}</strong></div>`;};
   const ranked=X.phases.map(([k,l])=>({k,l,v:Math.round(profile[k]||0)})).sort((a,b)=>a.v-b.v||a.l.localeCompare(b.l)),show=ranked.slice(0,3),rest=ranked.slice(3),lines=list=>list.map(x=>row(x.k,x.l)).join('');
-  return `<section class="gccTeamAnalysis"><div class="gccAnalysisHeader"><span class="g8eyebrow">${squad?'FROM THE SQUAD':'YOUR XI'}</span><div class="gccAnalysisOverall" style="--rating-color:${fit.length?X.ratingTone(profile.overall):'#c4d7e5'}"><strong>${fit.length?Math.round(profile.overall):'—'}</strong><span>Overall</span></div><b class="gccAnalysisCover">${cover}</b></div><section class="gccAnalysisSection"><h3>Where the side is short</h3><div class="gccAnalysisRows">${lines(show)}</div></section>${rest.length?X.disclosure('The rest of the reading',`<div class="gccAnalysisRows">${lines(rest)}</div>`):''}</section>`;
+  return `<section class="gccTeamAnalysis"><div class="gccAnalysisHeader"><span class="g8eyebrow">${squad?'FROM THE SQUAD':'YOUR XI'}</span><div class="gccAnalysisOverall" style="--rating-color:${fit.length?X.ratingTone(profile.overall):'#c4d7e5'}"><strong>${fit.length?Math.round(profile.overall):'—'}</strong><span>Overall</span></div><b class="gccAnalysisCover">${cover}</b></div><section class="gccAnalysisSection"><h3>${building?'Skills of players selected so far':'Where the side is short'}</h3><div class="gccAnalysisRows">${lines(show)}</div></section>${rest.length?X.disclosure('The rest of the reading',`<div class="gccAnalysisRows">${lines(rest)}</div>`):''}</section>`;
  };
  X.draftRead=()=>{
   const ps=roster(),fit=ps.filter(p=>injury(p)?.status!=='OUT'),n=ps.length,slots=Math.max(0,15-n),profile=X.squadProfile();

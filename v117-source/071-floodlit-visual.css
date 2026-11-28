@@ -61,7 +61,7 @@
   clip-path:none;
   box-shadow:none}
 
-#g8stage#g8stage#g8stage .g8heading h1,#g8stage#g8stage#g8stage .gccuiHeading h1{font-size:clamp(1.9rem,3vw,2.7rem)!important}
+#g8stage#g8stage#g8stage .g8heading h1,#g8stage#g8stage#g8stage .gccuiHeading h1{font-size:clamp(1.9rem,3vw,2.7rem)!important;max-width:none;overflow-wrap:anywhere;text-wrap:wrap}
 #g8stage#g8stage#g8stage .gccuiHeadingIcon{border-color:var(--vx-glow)!important;color:var(--vx-glow)!important}
 
 /* 6 ─ Buttons: lit primary, glass secondary */
