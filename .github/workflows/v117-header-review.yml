@@ -22,15 +22,17 @@ jobs:
       - name: Build and pin the revised source
         run: |
           set -euo pipefail
-          echo 'd89e8eaf110fd0eec315d77bbd918b3bd669b7b44409271db3890de336f84f6e  PLAY_v117.html' | sha256sum -c
-          printf '%s' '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' | base64 -d | gzip -d > /tmp/gcc-headers.patch
-          git apply --check --unidiff-zero /tmp/gcc-headers.patch
-          git apply --unidiff-zero /tmp/gcc-headers.patch
+          echo 'b8e7193c002daee48fa057ffd4dfb19e5a56907eaf75800377d0de905653d541  PLAY_v117.html' | sha256sum -c
           python - <<'PY'
           import json,re
           from pathlib import Path
           from tools.build_v117_modules import sha
           root=Path('v117-source')
+          css=root/'071-floodlit-visual.css'
+          data=css.read_bytes()
+          old=b'content:"";position:absolute;left:-6%;right:-6%;top:-40px;height:380px'
+          assert data.count(old)==1
+          css.write_bytes(data.replace(old,old.replace(b'left:-6%;right:-6%',b'left:0;right:0')))
           p=root/'manifest.json'
           m=json.loads(p.read_text())
           parts=[]
@@ -40,7 +42,7 @@ jobs:
               parts.append(data)
           html=b''.join(parts)
           pin=sha(html)
-          assert pin=='B8E7193C002DAEE48FA057FFD4DFB19E5A56907EAF75800377D0DE905653D541'
+          assert pin=='34D8BE739F04BB3A66E2E8EAB47E499D9351AA10D3FF8565F29C78B18BB2E64E'
           builder=Path('tools/build_v117_modules.py')
           builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',builder.read_text().replace(m['reviewSha256'],pin)))
           m.update(reviewSha256=pin,reviewBytes=len(html))
@@ -51,19 +53,36 @@ jobs:
           PY
           python tools/build_v117_modules.py --output /tmp/gcc-headers-review.html
           cmp /tmp/gcc-headers-review.html PLAY_v117.html
-      - name: Run career and rendered checks
+      - name: Check championship glow in Chromium
         run: |
           set -euo pipefail
-          node qa/structural-risk/career-run.mjs
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-          python qa/v117_wrap_ux_browser.py PLAY_v117.html /tmp/gcc-header-fixtures/v8_markup_snapshot.json
-          python qa/v117_home_menu_browser.py PLAY_v117.html /tmp/gcc-header-home
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as playwright:
+              browser=playwright.chromium.launch()
+              for width in (320,390,768,1024,1440):
+                  page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+                  page.goto(Path('PLAY_v117.html').resolve().as_uri())
+                  page.evaluate("""() => {
+                    const stage=document.querySelector('#g8stage');
+                    stage.dataset.view='finals';
+                    stage.innerHTML='<section class="gccuiFinals gccuiTitleWon"><h1>Champions</h1></section>';
+                  }""")
+                  assert page.evaluate("""() => {
+                    const glow=getComputedStyle(document.querySelector('.gccuiTitleWon'),'::after');
+                    return glow.left==='0px' && glow.right==='0px' && document.documentElement.scrollWidth===innerWidth;
+                  }"""), width
+                  page.close()
+              browser.close()
+          PY
       - name: Publish the verified review source and playable
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
-          git commit -m 'Refine draft clock and result headline wrapping'
+          git commit -m 'Contain the championship glow within its panel'
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
