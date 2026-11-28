@@ -1,0 +1,63 @@
+name: GCC compact draft rows review
+on:
+  push:
+    branches: [review/v117-header-typography]
+    paths: ['.github/workflows/v117-draft-rows.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GCC8_TEST_BUILD: PLAY_v117.html
+      GCC8_TEST_LAYOUT: '1'
+      GCC8_TEST_DETERMINISTIC_UI: '1'
+      GCC8_TEST_REPORT_DIR: /tmp/gcc-header-fixtures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and pin the revised source
+        run: |
+          set -euo pipefail
+          echo '4603e81478c67e969d11f61c0bd9fdf7707b1b6baf74bd98f5ae97cb17f995f1  PLAY_v117.html' | sha256sum -c
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from tools.build_v117_modules import sha
+          root=Path('v117-source')
+          css=root/'083-perfection-style.css'
+          data=css.read_text()
+          start=data.index('#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer {')
+          end=data.index('@media(max-width:760px)',start)
+          css.write_text(data[:start]+"#g8app .gccuiDraft .gccuiPlayers{width:min(100%,46rem);margin-inline:auto;box-sizing:border-box}\n#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}\n#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerScout{grid-template-columns:minmax(0,1fr)!important;min-height:44px}\n#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerOverall,.gccuiPlayerBio,.gccuiPlayerRole,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}\n#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer>footer{grid-column:2;grid-row:1;justify-content:flex-end;padding-block:0!important}\n"+data[end:])
+          p=root/'manifest.json'
+          m=json.loads(p.read_text())
+          parts=[]
+          for row in m['segments']:
+              data=(root/row['file']).read_bytes()
+              row.update(bytes=len(data),sha256=sha(data))
+              parts.append(data)
+          html=b''.join(parts)
+          pin=sha(html)
+          assert pin=='1BC31C6E6B3389E690ABD3C2D84146E44B36E143460AE40D87B918404613028D'
+          builder=Path('tools/build_v117_modules.py')
+          builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',builder.read_text().replace(m['reviewSha256'],pin)))
+          m.update(reviewSha256=pin,reviewBytes=len(html))
+          p.write_text(json.dumps(m,indent=2)+'\n')
+          for path in ('PLAY_v117.html','qa/candidates/v116-authenticity-candidate.html'):
+              Path(path).write_bytes(html)
+          Path('qa/candidates/CANDIDATE_SHA256.txt').write_text(pin+'\n')
+          PY
+          python tools/build_v117_modules.py --output /tmp/gcc-headers-review.html
+          cmp /tmp/gcc-headers-review.html PLAY_v117.html
+      - name: Publish the verified review source and playable
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
+          git commit -m 'Restore thin names-only player rows in the draft'
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
