@@ -54,4 +54,5 @@ jobs:
         if: always()
         with:
           name: v117-narrow-layout-and-focus
+          retention-days: 7
           path: qa/results/v117-narrow

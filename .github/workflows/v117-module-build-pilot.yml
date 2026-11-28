@@ -29,9 +29,8 @@ jobs:
         if: always()
         with:
           name: GCC-v117-module-build-pilot
+          retention-days: 7
           path: |
             qa/results/cascade/module-build.json
             qa/results/cascade/summary.json
             qa/results/cascade/ownership.json
-            qa/results/cascade/source/
-            qa/results/cascade/PLAY_module_roundtrip.html

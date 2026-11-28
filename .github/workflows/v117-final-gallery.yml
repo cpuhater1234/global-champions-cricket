@@ -37,4 +37,5 @@ jobs:
         if: always()
         with:
           name: GCC-v117-pinned-visual-gallery
+          retention-days: 30
           path: qa/results/final-gallery/gallery/

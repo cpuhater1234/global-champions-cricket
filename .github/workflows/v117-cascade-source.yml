@@ -65,12 +65,10 @@ jobs:
         if: always()
         with:
           name: GCC-v117-cascade-source-evidence
+          retention-days: 7
           path: |
             qa/results/cascade/summary.json
             qa/results/cascade/ownership.json
-            qa/results/cascade/source/
-            qa/results/cascade/PLAY_reconstructed.html
-            qa/results/cascade/PLAY_css_candidate.html
             qa/results/cascade/browser-parity.json
             qa/results/cascade/*.png
             qa/results/cascade/baseline/v8_game_results.json

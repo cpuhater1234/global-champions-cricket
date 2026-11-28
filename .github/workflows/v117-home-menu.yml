@@ -53,7 +53,22 @@ jobs:
         if: always()
         with:
           name: GCC-home-menu-screen-evidence
-          path: qa/results/final-acceptance/
+          retention-days: 7
+          path: |
+            qa/results/final-acceptance/contrast-build.json
+            qa/results/final-acceptance/readability.json
+            qa/results/final-acceptance/fixtures/v8_game_results.json
+            qa/results/final-acceptance/fixtures/v8_smoke_results.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && (failure() || github.event_name == 'workflow_dispatch') }}
+        with:
+          name: v117-home-menu-visual-diagnostics
+          retention-days: 30
+          path: |
+            qa/results/final-acceptance/home-menu/*.png
+            qa/results/final-acceptance/guide-review/*.png
+            qa/results/final-acceptance/*.png
+          if-no-files-found: ignore
   native-upgrade:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -106,6 +121,7 @@ jobs:
         if: always()
         with:
           name: GCC-home-menu-native-evidence
+          retention-days: 7
           path: |
             qa/results/final-acceptance/native-upgrade.json
             qa/results/final-acceptance/contrast-build.json
@@ -148,6 +164,7 @@ jobs:
         if: always()
         with:
           name: GCC-home-menu-career-evidence
+          retention-days: 7
           path: |
             qa/results/final-acceptance/contrast-build.json
             qa/results/final-acceptance/reference/v8_game_results.json

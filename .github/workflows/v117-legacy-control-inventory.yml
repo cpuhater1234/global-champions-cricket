@@ -38,4 +38,5 @@ jobs:
         if: always()
         with:
           name: GCC-bounded-legacy-control-inventory
+          retention-days: 30
           path: qa/results/legacy-inventory/report/

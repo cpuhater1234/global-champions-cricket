@@ -111,10 +111,10 @@ jobs:
         if: always()
         with:
           name: GCC-v117-optimisation-integration-evidence
+          retention-days: 30
           path: |
             qa/results/control-a/v8_markup_snapshot.json
             qa/results/control-b/v8_markup_snapshot.json
-            qa/results/PLAY_GCC_optimized.html
             qa/results/font-optimization.json
             qa/results/modular-baseline-build.json
             qa/results/modular-font-build.json
