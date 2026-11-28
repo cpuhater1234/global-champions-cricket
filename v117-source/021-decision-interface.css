@@ -14,6 +14,7 @@
 #g8app .gccui .gccuiKicker{display:block;font-size:12px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ui-muted);margin-bottom:5px}
 #g8app .gccui .gccuiHeading p{color:var(--ui-muted);margin-top:6px;font-size:14px}
 /* Draft-specific density keeps the first decision near the top of the viewport. */
+#g8app .gccuiDraft{max-width:72rem;margin-inline:auto}
 #g8app:has(.gccuiDraft) #g8hud{padding:10px 16px!important;min-height:0!important}
 #g8app:has(.gccuiDraft) .g8hudclub{flex-wrap:nowrap!important;gap:10px!important}
 #g8app:has(.gccuiDraft) .g8hudclub>div{min-width:0!important;width:auto!important}

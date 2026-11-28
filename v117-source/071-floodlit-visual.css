@@ -154,6 +154,8 @@
   border:1px solid var(--gcc-line)!important;border-top:3px solid var(--gcc-role,#e2b368)!important;
   border-radius:12px!important;position:relative;overflow:hidden;
   transition:transform .22s var(--vx-ease),box-shadow .22s var(--vx-ease),border-color .22s}
+#g8stage#g8stage#g8stage .gccuiDraft .gccuiPlayers .gccuiPlayer{background:var(--gcc-panel)!important}
+#g8stage#g8stage#g8stage .gccuiDraft .gccuiPlayers .gccuiPlayerScout:not(:hover){background:transparent}
 #g8stage#g8stage#g8stage .gccuiPlayer::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:radial-gradient(120px 90px at 0% 0%,color-mix(in srgb,var(--gcc-role,#e2b368) 32%,transparent),transparent 70%)}
 #g8stage#g8stage#g8stage .gccuiPlayer:hover{transform:translateY(-4px);border-color:var(--gcc-role,#e2b368)!important;

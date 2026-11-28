@@ -315,6 +315,11 @@ small,.g8fine,p,td,option{font-weight:600}
 .g8conditionends>span{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:0 0 auto}
 .g8board,.g8moredata .g8board,.g8contract{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
 .g8phasecards,.g8overplan{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.g8resultread{container-type:inline-size}
+.g8resultread>.g8phasecards{grid-template-columns:minmax(0,1fr)}
+@container (min-width:50rem){
+  .g8resultread>.g8phasecards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .g8abilitybar{grid-template-columns:minmax(0,5.1rem) minmax(0,1fr) 2rem}
 .g8tradeplayer .g8abilitybar{grid-template-columns:minmax(0,5.1rem) minmax(0,1fr) 2rem}
 .g8comparebars>div{grid-template-columns:minmax(0,6rem) minmax(0,1fr) auto}

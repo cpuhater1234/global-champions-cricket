@@ -315,6 +315,11 @@ small,.g8fine,p,td,option{font-weight:600}
 .g8conditionends>span{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:0 0 auto}
 .g8board,.g8moredata .g8board,.g8contract{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
 .g8phasecards,.g8overplan{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.g8resultread{container-type:inline-size}
+.g8resultread>.g8phasecards{grid-template-columns:minmax(0,1fr)}
+@container (min-width:50rem){
+  .g8resultread>.g8phasecards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .g8abilitybar{grid-template-columns:minmax(0,5.1rem) minmax(0,1fr) 2rem}
 .g8tradeplayer .g8abilitybar{grid-template-columns:minmax(0,5.1rem) minmax(0,1fr) 2rem}
 .g8comparebars>div{grid-template-columns:minmax(0,6rem) minmax(0,1fr) auto}
@@ -2907,6 +2912,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .gccui .gccuiKicker{display:block;font-size:12px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ui-muted);margin-bottom:5px}
 #g8app .gccui .gccuiHeading p{color:var(--ui-muted);margin-top:6px;font-size:14px}
 /* Draft-specific density keeps the first decision near the top of the viewport. */
+#g8app .gccuiDraft{max-width:72rem;margin-inline:auto}
 #g8app:has(.gccuiDraft) #g8hud{padding:10px 16px!important;min-height:0!important}
 #g8app:has(.gccuiDraft) .g8hudclub{flex-wrap:nowrap!important;gap:10px!important}
 #g8app:has(.gccuiDraft) .g8hudclub>div{min-width:0!important;width:auto!important}
@@ -12890,6 +12896,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   border:1px solid var(--gcc-line)!important;border-top:3px solid var(--gcc-role,#e2b368)!important;
   border-radius:12px!important;position:relative;overflow:hidden;
   transition:transform .22s var(--vx-ease),box-shadow .22s var(--vx-ease),border-color .22s}
+#g8stage#g8stage#g8stage .gccuiDraft .gccuiPlayers .gccuiPlayer{background:var(--gcc-panel)!important}
+#g8stage#g8stage#g8stage .gccuiDraft .gccuiPlayers .gccuiPlayerScout:not(:hover){background:transparent}
 #g8stage#g8stage#g8stage .gccuiPlayer::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:radial-gradient(120px 90px at 0% 0%,color-mix(in srgb,var(--gcc-role,#e2b368) 32%,transparent),transparent 70%)}
 #g8stage#g8stage#g8stage .gccuiPlayer:hover{transform:translateY(-4px);border-color:var(--gcc-role,#e2b368)!important;
@@ -13615,7 +13623,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   content:""; width:1.6em; height:2px; background:currentColor; opacity:.68;
 }
 #g8app#g8app#g8app .g8hero>.g8welcomepanel>p:not(.g8leagueformat) {
-  max-width:45ch; text-align:center; margin:0 auto!important; line-height:1.5!important;
+  max-width:54ch; text-wrap:pretty; text-align:center; margin:0 auto!important; line-height:1.5!important;
 }
 #g8app#g8app#g8app .g8hero .g8leagueformat {
   display:grid!important; grid-template-columns:minmax(0,1fr); align-items:center;
