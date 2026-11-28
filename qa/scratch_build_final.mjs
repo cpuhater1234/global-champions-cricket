@@ -1095,6 +1095,35 @@ patchOnce("draft consistent body padding", "#g8app .gccuiCompanion>:not(.gccuiCl
 patchOnce("draft body opening", "</header>${roster.length<11?X.draftCompanion()", "</header><div class=\"gccuiCompanionBody\">${roster.length<11?X.draftCompanion()");
 patchOnce("draft body closing", ":X.draftCompanion()}</aside>", ":X.draftCompanion()}</div></aside>");
 patchOnce("draft sealed order neutral markup", "const orderCard=(c,i,annual,revealed=true)=>`<article data-key=\"order-${i}\" class=\"g8club g8ordercard ${c.abbr===own()?'g8ordermine':''} ${revealed?'':'g8orderhidden'}\" style=\"--accent:${esc(c.c)};--order-ink:${esc(X.clubInk(c))}\"><div class=\"g8orderrank\" ${revealed?'':'aria-hidden=\"true\"'}><span>Pick</span><b>${i+1}</b></div>${badge(c).replace('class=\"g8badge',`${revealed?'':'aria-hidden=\"true\" '}class=\"g8badge`)}<div class=\"g8orderidentity\" ${revealed?'':'aria-hidden=\"true\"'}><h3>${esc(c.name)}</h3>${c.abbr===own()?'<b class=\"g8orderstatus\">YOUR CLUB</b>':''}</div>${revealed?'':`<div class=\"g8ordercover\"><span>Drawing</span><b>${i+1}</b><small>Awaiting draw</small></div>`}</article>`;", "const orderCard=(c,i,annual,revealed=true)=>!revealed?`<article data-key=\"order-${i}\" class=\"g8club g8ordercard g8orderhidden\"><div class=\"g8ordercover\"><span>Drawing</span><b>${i+1}</b><small>Awaiting draw</small></div></article>`:`<article data-key=\"order-${i}\" class=\"g8club g8ordercard ${c.abbr===own()?'g8ordermine':''}\" style=\"--accent:${esc(c.c)};--order-ink:${esc(X.clubInk(c))}\"><div class=\"g8orderrank\"><span>Pick</span><b>${i+1}</b></div>${badge(c)}<div class=\"g8orderidentity\"><h3>${esc(c.name)}</h3>${c.abbr===own()?'<b class=\"g8orderstatus\">YOUR CLUB</b>':''}</div></article>`;");
+// The report is one sentence, then the abilities, then one attribute list.
+patchOnce('report sentence first',
+  "const abilities=`<section class=\"g8scoutability\"><h3>${icon('cricket')}Core abilities</h3><div class=\"g8skillgrid\">${[['Batting',p.bat],['Bowling',p.bowl],['Fielding',p.fielding],...(R.isKeeper(p)?[['Wicketkeeping',p.keeping]]:[])].map(([label,n])=>X.abilityRead(label,n)).join('')}</div></section>`;\n  const content=tab==='management'?management:tab==='skills'?X.playerRead(p,'skills')+X.playerPhases(p):`<div class=\"gccuiProfileOverview\">${abilities}${X.playerRead(p,'overview')}</div>`;",
+  "const abilities=`<section class=\"g8scoutability\"><div class=\"gccuiSkillList\">${[['Batting',p.bat],['Bowling',p.bowl],['Fielding',p.fielding],...(R.isKeeper(p)?[['Wicketkeeping',p.keeping]]:[])].map(([label,n])=>X.abilityRead(label,n)).join('')}</div></section>`;\n  const content=tab==='management'?management:tab==='skills'?X.playerRead(p,'skills')+X.playerPhases(p):`<div class=\"gccuiProfileOverview\">${X.playerRead(p,'overview')}${abilities}${X.playerRecord(p)}</div>`;"
+);
+patchOnce('report attribute list',
+  "const groups=[['Batting technique',[['Against pace',p.pacePlay],['Against spin',p.spinPlay],['Shot control',p.control]]],['Strokeplay & running',[['Power hitting',p.power],['Running between wickets',p.running],['Finishing',p.finishing]]],...(R.bowlingWorkload(p)>0?[['Bowling skills',[['Bowling accuracy',p.bowlControl],['Variations',p.variation]]]]:[]),['Mental attributes',[['Temperament',p.temperament],['Leadership',p.leadership]]]];\n  if(p.role==='BOWL'){const i=groups.findIndex(([title])=>title==='Bowling skills');if(i>=0)groups.unshift(groups.splice(i,1)[0]);}\n  const skills=groups.map(([title,rows])=>`<section class=\"g8skillcategory g8skill-${title.startsWith('Bowling')?'bowling':title.startsWith('Mental')?'mental':'batting'}\"><h3>${esc(title)}</h3>${rows.map(([label,value])=>X.abilityRead(label,value)).join('')}</section>`).join('');",
+  "const bowls=R.bowlingWorkload(p)>0,batting=[['Against pace',p.pacePlay],['Against spin',p.spinPlay],['Shot control',p.control],['Power hitting',p.power],['Running between wickets',p.running],['Finishing',p.finishing]],bowling=bowls?[['Bowling accuracy',p.bowlControl],['Variations',p.variation]]:[],rows=[...(p.role==='BOWL'?bowling:batting),...(p.role==='BOWL'?batting:bowling),['Temperament',p.temperament],['Leadership',p.leadership]];\n  const skills=rows.map(([label,value])=>X.abilityRead(label,value)).join('');"
+);
+patchOnce('report drop skill cards',
+  "const skillContent=`<div class=\"g8scoutcategories\">${skills}</div><p>Scouting confidence · ${esc(conf)}</p>`;\n  return `<div class=\"g8playerdetail\">${section==='skills'?`<section class=\"gccuiFullSkills\"><h3>Detailed skills</h3>${skillContent}</section>`:outlook+X.playerRecord(p)+(section==='overview'?'':`<details class=\"g8moredata\"><summary>Detailed skills</summary>${skillContent}</details>`)}</div>`;",
+  "const skillContent=`<div class=\"gccuiSkillList\">${skills}</div>`;\n  return `<div class=\"g8playerdetail\">${section==='skills'?skillContent:outlook}</div>`;"
+);
+patchOnce('report drop confidence value',
+  ",conf=window.GCC8_SCOUTING.publicView(p,s.year).confidence.toLowerCase()",
+  ""
+);
+patchOnce('report drop ahead label',
+  "<section class=\"g8scoutoutlook\"><span class=\"g8eyebrow\">AHEAD</span><h3>",
+  "<section class=\"g8scoutoutlook\"><h3>"
+);
+patchOnce('report one column',
+  "#g8dialog[data-prompt=player] .gccuiProfileOverview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 24px;align-items:start}",
+  "#g8dialog[data-prompt=player] .gccuiProfileOverview{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 0;align-items:start}"
+);
+patchOnce('report list rule',
+  "    --home-title-wrap:normal;\n    --home-title-align:center;\n  }\n}\n</style>\n</body></html>\n",
+  "    --home-title-wrap:normal;\n    --home-title-align:center;\n  }\n}\n#g8dialog .gccuiSkillList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}\n</style>\n</body></html>\n"
+);
 fs.writeFileSync(OUT_HTML, content);
 const candidateHtml = path.join(__dirname, 'candidates', 'v116-authenticity-candidate.html');
 fs.writeFileSync(candidateHtml, content);

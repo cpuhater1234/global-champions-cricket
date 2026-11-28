@@ -4,9 +4,9 @@
 
 - Working branch: `qa/v117-consolidated-review`.
 - Game checkpoint: [3919c73](https://github.com/cpuhater1234/global-champions-cricket/commit/3919c73d83f34248272d60f0d97c36649446fca8), synchronized at 06:48 UTC.
-- Playable: `PLAY_v117.html`; candidate: `qa/candidates/v116-authenticity-candidate.html`. Both share Git blob `86649fac6e6390a10083db294c46427abfed74e7`.
-- Recorded SHA-256: `FB7A838D48CC6EB67FE21B33EF1660AFB045A172458C95ECA8764C1333EF66EC`; 6,657,502 UTF-8 bytes from blob inspection.
-- Latest changes: sealed draft order markup; full-width club header, separate scrolling roster body, consistent roster padding; earlier rolling home format, signing-wire and club-guide alignment fixes retained in the maintained builder.
+- Playable: `PLAY_v117.html`; candidate: `qa/candidates/v116-authenticity-candidate.html`.
+- Recorded SHA-256: `CE0222FBD0CBE22AB498810695E128A27579C7EC83C609FDDABFE1247B975BCD`.
+- Latest changes: the player report is one sentence, then the three abilities, then one attribute list. A bowler’s list starts with bowling. Scouting confidence is not on the report. Draft rows are unchanged.
 - Rebuild: `mkdir -p qa/results && node qa/scratch_build_final.mjs`. Verify rebuilt output against the pin and playable. Do not patch the generated HTML alone.
 - The synchronization commit records promotion by the existing QA workflow; independent full-career and browser evidence on this exact fingerprint has not been retrieved. Historical test results below are not certification of this fingerprint.
 - Separate [size audit branch](https://github.com/cpuhater1234/global-champions-cricket/tree/refactor/v117-size-audit-3919c73) is based on this checkpoint. Its WOFF2 candidate is experimental; no optimized playable has been promoted. Retain offline single-file play, assets, historical players, saves and seeded cricket behavior.
