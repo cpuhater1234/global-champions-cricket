@@ -7,6 +7,7 @@ on:
       - 'qa/v117_home_menu_recipe.json'
       - 'tools/stage_v117_home_menu.py'
       - 'qa/v117_home_menu_browser.py'
+      - 'qa/v117_guide_browser.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +43,9 @@ jobs:
       - name: Native ticker and top-right menu interactions
         if: success() || failure()
         run: python qa/v117_home_menu_browser.py "$GCC8_TEST_BUILD" qa/results/final-acceptance/home-menu
+      - name: Actual menu guide dialogs and expanded controls
+        if: success() || failure()
+        run: python qa/v117_guide_browser.py "$GCC8_TEST_BUILD" qa/results/final-acceptance/guide-review
       - name: Confirm source integrity
         if: always()
         run: git diff --exit-code HEAD
