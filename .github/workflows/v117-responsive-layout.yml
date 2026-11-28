@@ -1,0 +1,71 @@
+name: GCC responsive layout review
+on:
+  push:
+    branches: [review/v117-header-typography]
+    paths: ['.github/workflows/v117-responsive-layout.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GCC8_TEST_BUILD: PLAY_v117.html
+      GCC8_TEST_LAYOUT: '1'
+      GCC8_TEST_DETERMINISTIC_UI: '1'
+      GCC8_TEST_REPORT_DIR: /tmp/gcc-header-fixtures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and pin the revised source
+        run: |
+          set -euo pipefail
+          echo '2e2d54e1dc745aff2731d6fca6066fa0096b9661174e02a4b5c096f1749ceefb  PLAY_v117.html' | sha256sum -c
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from tools.build_v117_modules import sha
+          root=Path('v117-source')
+          def edit(name, old, new):
+              css=root/name
+              data=css.read_text()
+              assert data.count(old)==1, name
+              css.write_text(data.replace(old,new))
+          old='max-width:45ch; text-align:center; margin:0 auto!important; line-height:1.5!important;'
+          edit('075-home-signing-composition.css',old,old.replace('45ch;','54ch; text-wrap:pretty;'))
+          old='.g8phasecards,.g8overplan{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}'
+          edit('003-foundation-style.css',old,old+'\n.g8resultread{container-type:inline-size}\n.g8resultread>.g8phasecards{grid-template-columns:minmax(0,1fr)}\n@container (min-width:50rem){\n  .g8resultread>.g8phasecards{grid-template-columns:repeat(3,minmax(0,1fr))}\n}')
+          old='/* Draft-specific density keeps the first decision near the top of the viewport. */'
+          edit('021-decision-interface.css',old,old+'\n#g8app .gccuiDraft{max-width:72rem;margin-inline:auto}')
+          old='#g8stage#g8stage#g8stage .gccuiPlayer::before{'
+          edit('071-floodlit-visual.css',old,'#g8stage#g8stage#g8stage .gccuiDraft .gccuiPlayers .gccuiPlayer{background:var(--gcc-panel)!important}\n#g8stage#g8stage#g8stage .gccuiDraft .gccuiPlayers .gccuiPlayerScout:not(:hover){background:transparent}\n'+old)
+          p=root/'manifest.json'
+          m=json.loads(p.read_text())
+          parts=[]
+          for row in m['segments']:
+              data=(root/row['file']).read_bytes()
+              row.update(bytes=len(data),sha256=sha(data))
+              parts.append(data)
+          html=b''.join(parts)
+          pin=sha(html)
+          assert pin=='8EBF551B02E690DBEF04A8D4CF6496FAF7D1804BCC28DB939DEF92BA81F9FE3B'
+          builder=Path('tools/build_v117_modules.py')
+          builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',builder.read_text().replace(m['reviewSha256'],pin)))
+          m.update(reviewSha256=pin,reviewBytes=len(html))
+          p.write_text(json.dumps(m,indent=2)+'\n')
+          for path in ('PLAY_v117.html','qa/candidates/v116-authenticity-candidate.html'):
+              Path(path).write_bytes(html)
+          Path('qa/candidates/CANDIDATE_SHA256.txt').write_text(pin+'\n')
+          PY
+          python tools/build_v117_modules.py --output /tmp/gcc-headers-review.html
+          cmp /tmp/gcc-headers-review.html PLAY_v117.html
+      - name: Publish the verified review source and playable
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
+          git commit -m 'Refine responsive draft, home and innings layouts'
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
