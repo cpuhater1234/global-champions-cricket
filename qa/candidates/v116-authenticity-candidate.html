@@ -3501,9 +3501,9 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8dialog[data-prompt=player] .g8ordereditor .g8button{min-height:44px!important;padding:8px 12px!important}
 #g8dialog[data-prompt=player] .gccuiProfilePanel{min-width:0}
 #g8dialog[data-prompt=player] .gccuiProfileOverview{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 0;align-items:start}
-#g8dialog[data-prompt=player] .gccuiProfileOverview>.g8playerdetail{display:contents!important}
+#g8dialog[data-prompt=player] .gccuiSkillList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutability{margin:0!important;min-width:0;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook{margin:0!important;min-width:0;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8gccrecord{grid-column:1/-1;margin:0!important;padding:16px 0 0!important;background:transparent!important;border:0!important;border-top:1px solid var(--gcc-line)!important;border-radius:0!important;box-shadow:none!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8recordstats{margin-top:10px!important;gap:12px}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8recordstats>div{padding:10px!important}
@@ -3515,12 +3515,10 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8dialog[data-prompt=player] .gccuiProfilePanel .g8playercontext{margin:12px 0!important}
 #g8dialog[data-prompt=player] .gccuiProfilePanel .g8managementactions{margin:12px 0!important;gap:8px}
 #g8dialog[data-prompt=player] .gccuiProfilePanel .g8managementactions .g8button{min-height:44px!important;padding:10px 12px!important;font-size:13px!important}
-#g8dialog[data-prompt=player] .gccuiFullSkills{min-width:0}
-#g8dialog[data-prompt=player] .gccuiFullSkills>h3{font-size:18px!important;margin:0 0 14px!important}
-#g8dialog[data-prompt=player] .gccuiFullSkills .g8scoutcategories{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#g8dialog[data-prompt=player] .gccuiFullSkills .g8skillcategory{padding:14px!important;min-width:0}
-#g8dialog[data-prompt=player] .gccuiFullSkills .g8skillcategory:last-child:nth-child(odd){grid-column:1/-1}
-@media(max-width:760px){#g8dialog[data-prompt=player] .gccuiProfileOverview{grid-template-columns:1fr}#g8dialog[data-prompt=player] .gccuiFullSkills .g8scoutcategories{grid-template-columns:1fr}#g8dialog[data-prompt=player] .gccuiProfileViews .g8button{flex:1 1 96px;padding:8px!important;font-size:14px!important;white-space:normal}#g8dialog[data-prompt=player] .gccuiProfileViews .g8button span{font-size:14px!important}#g8dialog[data-prompt=player] .g8modalbody{padding:12px!important}#g8dialog[data-prompt=player] .g8ordereditor{flex-wrap:wrap}#g8dialog[data-prompt=player] .g8ordereditor .g8actions{flex-wrap:wrap}#g8dialog[data-prompt=player] .gccuiProfileOverview .g8recordstats{gap:8px}#g8dialog[data-prompt=player] .gccuiProfileOverview .g8recordstats strong{font-size:25px!important}}
+
+
+
+@media(max-width:760px){#g8dialog[data-prompt=player] .gccuiProfileOverview{grid-template-columns:1fr}#g8dialog[data-prompt=player] .gccuiProfileViews .g8button{flex:1 1 96px;padding:8px!important;font-size:14px!important;white-space:normal}#g8dialog[data-prompt=player] .gccuiProfileViews .g8button span{font-size:14px!important}#g8dialog[data-prompt=player] .g8modalbody{padding:12px!important}#g8dialog[data-prompt=player] .g8ordereditor{flex-wrap:wrap}#g8dialog[data-prompt=player] .g8ordereditor .g8actions{flex-wrap:wrap}#g8dialog[data-prompt=player] .gccuiProfileOverview .g8recordstats{gap:8px}#g8dialog[data-prompt=player] .gccuiProfileOverview .g8recordstats strong{font-size:25px!important}}
 /* One player identity, with name, role, bio and rating in the sticky report head. */
 #g8dialog[data-prompt=player] .gccuiProfileHead{display:grid!important;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:14px 16px!important;padding:16px!important;position:sticky!important;top:0;z-index:5;background:var(--gcc-panel)!important;border-bottom:1px solid var(--gcc-line)!important}
 #g8dialog[data-prompt=player] .gccuiProfileHead>.g8dialogclose{grid-column:2;grid-row:1;width:44px;height:44px;margin:0!important}
@@ -3537,10 +3535,10 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiProfileViews{padding:0!important;margin:0!important;border:0!important;flex:1;min-width:0}
 #g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiDossierActions{margin:0;flex-shrink:0}
 #g8dialog[data-prompt=player] .gccuiDossierActions{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook{text-align:left!important}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook h3{font-size:18px!important;line-height:1.35!important;text-align:left!important;text-transform:none!important;font-style:normal!important;margin:6px 0 10px!important}
-#g8dialog[data-prompt=player] .gccuiFullSkills .g8skillcategory{background:var(--gcc-panel)!important;border:1px solid var(--gcc-line)!important;border-top:3px solid var(--gcc-accent)!important;box-shadow:none!important}
-#g8dialog[data-prompt=player] .gccuiFullSkills .g8skillcategory h3{font-size:16px!important;line-height:1.4!important;text-transform:none!important;text-align:left!important;font-style:normal!important;margin:0 0 10px!important;padding:0 0 8px!important;border-color:var(--gcc-line)!important}
+
+
+
+
 #g8dialog[data-prompt=player] .gccuiProfilePanel>.g8relationship header>h3{font-size:20px!important;line-height:1.3!important;margin:0!important;text-transform:none!important}
 #g8dialog[data-prompt=player] .gccuiProfilePanel .g8concernreason{background:var(--gcc-raised)!important;border-left:3px solid var(--gcc-accent)!important}
 #g8dialog[data-prompt=player] .gccuiProfilePanel .g8commitment.active{background:var(--gcc-raised)!important;border-color:var(--gcc-line)!important;border-left:3px solid var(--gcc-accent)!important;color:var(--gcc-text)!important}
@@ -3757,8 +3755,8 @@ html:has(#g8dialog[open]){overflow:hidden}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8developmentbadge{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:transparent!important;border:0!important;padding:4px 0!important;margin:0 0 8px!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8developmentbadge b{font-size:24px!important;line-height:1.2!important}
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8developmentbadge span{font-size:13px!important}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook .g8moredata{margin:8px 0!important;padding:0!important;border:0!important;background:transparent!important}
-#g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutoutlook .g8moredata summary{min-height:44px;padding:10px 0!important;font-size:14px!important}
+
+
 #g8dialog[data-prompt=player] .gccuiProfileOverview .g8scoutjob{background:transparent!important;border:0!important;padding:0!important;margin-top:8px!important;color:var(--gcc-muted)!important;font-size:13px!important}
 @media(max-width:760px){#g8dialog[data-prompt=player] .gccuiDossierRail{flex-direction:column;align-items:stretch;gap:10px}#g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiProfileViews{width:100%}#g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiDossierActions>.g8button{width:100%}#g8dialog[data-prompt=player] .gccuiProfileOverview{grid-template-columns:minmax(0,1fr);gap:20px}}
 
@@ -11293,13 +11291,10 @@ function validSave(save){
   const batting=[['Powerplay',R.batPhaseScore(p,'powerplay')],['Middle',R.batPhaseScore(p,'middle')],['Death',R.batPhaseScore(p,'death')]],bowling=[['New ball',R.bowlPhaseScore(p,'newBall')],['Middle',R.bowlPhaseScore(p,'middle')],['Death',R.bowlPhaseScore(p,'death')]];
   return X.disclosure('Innings phases',`<div class="g8playerphases">${group('Batting','cricket',batting)}${R.bowlingWorkload(p)>0?group('Bowling','cricket-ball',bowling):''}</div>`);
  };
- X.playerRead=(p,section='all')=>{
-  const scout=read.scout(p.id),tags=F.roleTags(p).filter(t=>!t.includes('LOWER MIDDLE')),d=(p.dynastyCareer?.debutYear??2008)<s.year?s.dynasty?.developmentByYear?.[s.year]?.find(r=>r.playerId===p.id):null;
+ X.playerAttributes=p=>{
   const bowls=R.bowlingWorkload(p)>0,batting=[['Against pace',p.pacePlay],['Against spin',p.spinPlay],['Shot control',p.control],['Power hitting',p.power],['Running between wickets',p.running],['Finishing',p.finishing]],bowling=bowls?[['Bowling accuracy',p.bowlControl],['Variations',p.variation]]:[],rows=[...(p.role==='BOWL'?bowling:batting),...(p.role==='BOWL'?batting:bowling),['Temperament',p.temperament],['Leadership',p.leadership]];
   const skills=rows.map(([label,value])=>X.abilityRead(label,value)).join('');
-  const outlook=`<section class="g8scoutoutlook"><h3>${esc(p.overall>=90?(s.year-p.birthYear>=34?'Still worth his place. The years are against him':s.year-p.birthYear<=25?'A rare player, and still getting better':'A rare player, in his best years'):p.overall>=82&&s.year-p.birthYear<=28?'Ready for a full season':scout?.outlook||'Not enough to judge yet')}</h3>${d?`<div class="g8developmentbadge"><b>${d.fromOverall} → ${d.toOverall}</b><span>Since last season</span></div>${window.GCC8_DEVELOPMENT.changes(d).length?`<details class="g8moredata"><summary>Skill changes this year</summary><ul class="g8skillchanges">${window.GCC8_DEVELOPMENT.changes(d).map(c=>`<li class="${c.delta>0?'up':'down'}"><span>${esc(c.label)}</span><b>${c.delta>0?'+':''}${c.delta}</b><small>${c.from} → ${c.to}</small></li>`).join('')}</ul></details>`:d.skills?'':'<p class="g8fine">Skill changes were not recorded in this older season.</p>'}`:''}${R.bowlingWorkload(p)>0?`<span class="g8scoutjob">${esc(X.bowlingRole(p))}</span>`:''}${p.dynastyReplacement?`<span class="g8scoutjob">${esc(X.contractStatus(p))}</span>`:''}</section>`;
-  const skillContent=`<div class="gccuiSkillList">${skills}</div>`;
-  return `<div class="g8playerdetail">${section==='skills'?skillContent:outlook}</div>`;
+  return `<div class="gccuiSkillList">${skills}</div>`;
  };
  X.conditionRead=(label,key,value=0)=>{const band=F.groundBand(value,key),ends=key==='boundary'?['Large','Short']:key==='spin'?['Skids on','Grips']:['Less help','More help'];return `<div class="g8conditionread"><div><b>${esc(label)}</b><strong>${esc(band.label)}</strong></div><div class="g8conditiongauge" role="img" aria-label="${esc(label)}: ${esc(band.label)}"><span style="--position:${Math.max(5,Math.min(95,50+Number(value||0)*10))}%"></span></div><div class="g8conditionends"><span>${ends[0]}</span><span>${key==='boundary'?'Balanced':'Neutral'}</span><span>${ends[1]}</span></div></div>`;};
  X.groundDetail=c=>{
@@ -12117,9 +12112,10 @@ function validSave(save){
   const management=X.managementPlayer(p),tab=['overview','skills',...(management?['management']:[])].includes(ui.playerTab)?ui.playerTab:'overview';
   const views=[['overview','Overview'],['skills','Attributes'],...(management?[['management','Management']]:[])];
   const nav=views.map(([key,label])=>btn(label,'playerTab',[key],`g8ghost ${tab===key?'selected':''}`).replace('type="button"',`type="button" id="gccuiProfileView-${key}" aria-pressed="${tab===key}"`)).join('');
+  const age=s.year-(p.birthYear||s.year-28),careerStage=age<=25?(p.overall>=85?'High upside':'Still learning'):age<34?'Best years':'On the way out';
   const abilities=`<section class="g8scoutability"><div class="gccuiSkillList">${[['Batting',p.bat],['Bowling',p.bowl],['Fielding',p.fielding],...(R.isKeeper(p)?[['Wicketkeeping',p.keeping]]:[])].map(([label,n])=>X.abilityRead(label,n)).join('')}</div></section>`;
-  const content=tab==='management'?management:tab==='skills'?X.playerRead(p,'skills')+X.playerPhases(p):`<div class="gccuiProfileOverview">${X.playerRead(p,'overview')}${abilities}${X.playerRecord(p)}</div>`;
-  return `<section class="g8scoutsummary gccuiDossierIdentity g8role-${esc(p.role)}"><div class="g8nameandrating"><div class="gccuiIdentityText"><h3>${esc(X.roleLine(p))}</h3><p class="g8scoutmeta"><span>${esc(p.country)}</span><span>Age ${s.year-(p.birthYear||s.year-28)}</span><span>${esc(X.injury(p)?.status||X.form(p))}</span></p></div><span class="gccuiDossierRating"><small>Overall</small>${rate(p.overall)}</span></div></section>${actions?`<div class="gccuiDossierActions">${actions}</div>`:''}<div class="gccuiProfileViews" role="group" aria-label="Player report views">${nav}</div>${selected&&tab!=='management'?`<section class="g8ordereditor"><span>Batting position ${position+1}</span><div class="g8actions">${btn('↑','move',[p.id,-1],'g8small',position===0)}${btn('↓','move',[p.id,1],'g8small',position===s.battingOrder.length-1)}${btn('Move to bench','remove',[p.id],'g8small')}</div></section>`:''}<section class="gccuiProfilePanel" aria-label="${views.find(([key])=>key===tab)[1]} for ${esc(p.name)}">${content}</section>`;
+  const content=tab==='management'?management:tab==='skills'?X.playerAttributes(p)+X.playerPhases(p):`<div class="gccuiProfileOverview">${abilities}${X.playerRecord(p)}</div>`;
+  return `<section class="g8scoutsummary gccuiDossierIdentity g8role-${esc(p.role)}"><div class="g8nameandrating"><div class="gccuiIdentityText"><h3>${esc(X.roleLine(p))}</h3><p class="g8scoutmeta"><span>${esc(p.country)}</span><span>Age ${age}</span><span>${careerStage}</span><span>${esc(X.injury(p)?.status||X.form(p))}</span></p></div><span class="gccuiDossierRating"><small>Overall</small>${rate(p.overall)}</span></div></section>${actions?`<div class="gccuiDossierActions">${actions}</div>`:''}<div class="gccuiProfileViews" role="group" aria-label="Player report views">${nav}</div>${selected&&tab!=='management'?`<section class="g8ordereditor"><span>Batting position ${position+1}</span><div class="g8actions">${btn('↑','move',[p.id,-1],'g8small',position===0)}${btn('↓','move',[p.id,1],'g8small',position===s.battingOrder.length-1)}${btn('Move to bench','remove',[p.id],'g8small')}</div></section>`:''}<section class="gccuiProfilePanel" aria-label="${views.find(([key])=>key===tab)[1]} for ${esc(p.name)}">${content}</section>`;
  };
  X.battingOrderNote=r=>{const winner=[r?.home,r?.away].find(c=>c?.abbr===r?.toss?.winner);if(winner&&['bat','bowl'].includes(r.toss.decision))return `${winner.name} won the toss and chose to ${r.toss.decision==='bat'?'bat':'field'}.`;const first=r?.battingFirst||r?.scorecard?.innings?.[0]?.club;return first?`${first.name} bat first.`:'';};
  X.preMatchReveal=()=>{const r=ui.result,call=X.thisSelection?.()||'';return `<div class="gccui gccuiPreMatch"><section class="gccuiPanel gccuiPreMatchPanel" aria-label="${r.toss?'Toss result':'Batting order'}"><p class="gccuiTossRound">${s.year} · ${r.round?'Round '+r.round:'Finals'}</p><h1>${esc(X.battingOrderNote(r))}</h1><p class="gccuiTossVenue">${esc(r.home.ground)}</p>${call?`<p class="gccuiOpenQuestion" role="status">${esc(call)}</p>`:''}<footer class="gccuiPreMatchActions">${btn('Start match','startPlayback',[],'g8primary')}${btn('Show result','matchSkip',[],'g8ghost')}</footer></section></div>`;};
@@ -12517,6 +12513,7 @@ function validSave(save){
   finally{G.closeModal();busy=false;const resetPosition=pendingScrollTop;pendingScrollTop=false;if(resetPosition&&(ui.view==='draft'||annual())&&X.draftCurrent(annual()))pendingFocus='#gccuiDraftTurnTitle';if(pendingFocus){const target=document.querySelector(pendingFocus);pendingFocus=null;target?.focus?.({preventScroll:true});if(resetPosition&&target?.id==='gccuiDraftTurnTitle')window.scrollTo({left:0,top:0,behavior:'instant'});else target?.scrollIntoView?.({block:'center',behavior:'instant'});}else if(resetPosition)window.scrollTo({left:0,top:0,behavior:'instant'});else if(ui.view===view&&sceneKey()===scene)window.scrollTo({left:x,top:y,behavior:'instant'});}
  };
  document.addEventListener('click',event=>{if(!event.target.closest?.('.gccUtilityMenu'))closeUtilityMenu();});
+ document.addEventListener('focusin',event=>{if(!event.target.closest?.('.gccUtilityMenu'))closeUtilityMenu();});
  dialog.addEventListener('keydown', event => {
   if (event.key !== 'Tab' || !dialog.open || ui.modal !== 'archiveSeason') return;
   const body = dialog.querySelector('.g8modalbody');
@@ -14104,28 +14101,6 @@ p,li{text-wrap:pretty}
   border-color:#0c4227!important;
   box-shadow:none!important;
 }
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{
-  align-self:start;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  padding:0!important;
-  min-height:0!important;
-  box-sizing:border-box;
-}
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook>h3{
-  margin:2px 0 0!important;
-  color:var(--gcc-text,#eef5fa)!important;
-  font-size:16px!important;
-  letter-spacing:0!important;
-  text-transform:none!important;
-  line-height:1.3!important;
-}
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook .g8developmentbadge{
-  margin:0 0 12px!important;
-  padding:0 0 12px!important;
-  border-bottom:1px solid var(--gcc-line)!important;
-}
 #g8dialog[data-prompt="player"] .gccuiProfileOverview .g8gccrecord{
   margin-top:14px!important;
   padding-top:12px!important;
@@ -14144,7 +14119,6 @@ p,li{text-wrap:pretty}
   #g8dialog[data-prompt="player"] .gccuiDossierIdentity h3{font-size:16px!important;line-height:1.15!important}
   #g8dialog[data-prompt="player"] .gccuiDossierRating{font-size:23px!important}
   #g8dialog[data-prompt="player"] .gccuiProfileViews .g8button{min-height:42px!important;font-size:13px!important}
-  #g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{min-height:0;padding:12px!important}
 }
 
 /* v116.2 captaincy board: a compact broadcast decision surface before each user match. */
@@ -14182,8 +14156,10 @@ p,li{text-wrap:pretty}
 #g8app#g8app#g8app .g8manageidentity p{margin:2px 0!important}
 #g8app .gccuiDraft .gccuiPlayers{width:min(100%,46rem);margin-inline:auto;box-sizing:border-box}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerScout{grid-template-columns:minmax(0,1fr)!important;min-height:44px}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerOverall,.gccuiPlayerBio,.gccuiPlayerRole,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerScout{grid-template-columns:44px minmax(0,1fr)!important;min-height:44px}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerBio,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity{flex-direction:row;align-items:center;column-gap:12px;flex-wrap:wrap}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{overflow-wrap:anywhere}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer>footer{grid-column:2;grid-row:1;justify-content:flex-end;padding-block:0!important}
 @media(max-width:760px){
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
@@ -14267,7 +14243,6 @@ function unusedDraftNeeds(root){
 #g8dialog .g8analysissection{background:#f4f1e3!important;color:#1d2a22!important;border:1px solid #b9b4a0!important;border-radius:4px!important}
 #g8dialog .g8scoutability>*{border-radius:8px!important}
 
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{font-size:15px!important;line-height:1.5!important;padding:8px 0 0!important}
 #g8dialog[data-prompt="player"] .g8skillgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))!important;gap:12px!important}
 
 .g8analysistiles{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:12px!important}
@@ -14618,6 +14593,5 @@ function unusedDraftNeeds(root){
     --home-title-wrap:normal;
   }
 }
-#g8dialog .gccuiSkillList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
 </style>
 </body></html>
