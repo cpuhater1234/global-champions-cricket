@@ -41,28 +41,6 @@
   border-color:#0c4227!important;
   box-shadow:none!important;
 }
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{
-  align-self:start;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  padding:0!important;
-  min-height:0!important;
-  box-sizing:border-box;
-}
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook>h3{
-  margin:2px 0 0!important;
-  color:var(--gcc-text,#eef5fa)!important;
-  font-size:16px!important;
-  letter-spacing:0!important;
-  text-transform:none!important;
-  line-height:1.3!important;
-}
-#g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook .g8developmentbadge{
-  margin:0 0 12px!important;
-  padding:0 0 12px!important;
-  border-bottom:1px solid var(--gcc-line)!important;
-}
 #g8dialog[data-prompt="player"] .gccuiProfileOverview .g8gccrecord{
   margin-top:14px!important;
   padding-top:12px!important;
@@ -81,7 +59,6 @@
   #g8dialog[data-prompt="player"] .gccuiDossierIdentity h3{font-size:16px!important;line-height:1.15!important}
   #g8dialog[data-prompt="player"] .gccuiDossierRating{font-size:23px!important}
   #g8dialog[data-prompt="player"] .gccuiProfileViews .g8button{min-height:42px!important;font-size:13px!important}
-  #g8dialog[data-prompt="player"] .gccuiProfileOverview .g8scoutoutlook{min-height:0;padding:12px!important}
 }
 
 /* v116.2 captaincy board: a compact broadcast decision surface before each user match. */
@@ -121,8 +98,8 @@
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;min-height:46px;background:var(--gcc-panel)!important}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerScout{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;min-height:44px;background:transparent!important}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:8px!important;grid-column:1;grid-row:1;min-width:0}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity>b{flex:1 1 auto;min-width:4.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{display:flex!important;flex:0 1 auto;align-items:center;gap:6px;min-width:0;overflow:hidden;font-size:12px!important;line-height:1.2!important;color:var(--gcc-muted,#a5b7c3)!important;white-space:nowrap}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity>b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{display:flex!important;flex:0 1 auto;align-items:center;gap:6px;min-width:0;font-size:12px!important;line-height:1.2!important;color:var(--gcc-muted,#a5b7c3)!important;overflow-wrap:anywhere}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole .g8icon{width:14px;height:14px;flex:none}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerOverall{grid-column:2;grid-row:1;display:flex!important;align-items:center;justify-content:flex-end;width:auto!important;min-width:2.5rem;padding:0!important;border:0!important;background:transparent!important}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers :is(.gccuiPlayerBio,.gccuiPlayerSkills,.gccuiSortRead){display:none!important}
@@ -133,6 +110,6 @@
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer{display:flex!important}
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer>footer button{width:auto!important}
  #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity{flex-direction:column!important;align-items:flex-start!important;gap:1px!important}
- #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity>b,#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{flex:none!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerIdentity>b,#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerRole{flex:none!important;max-width:100%}
 }
 

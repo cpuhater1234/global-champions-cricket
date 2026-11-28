@@ -261,7 +261,6 @@ small,.g8fine,p,td,option{font-weight:600}
 .g8scoutsummary{padding:1rem;background:#15374b;color:#eef8dd;border:2px solid #5e8996;border-left:6px solid var(--gold);border-radius:7px}
 #g8dialog .g8scoutsummary p{color:#d7e9e2}.g8scoutsummary .g8abilitybar{color:#e3f1e7}.g8scoutsummary .g8rowrating{background:var(--gold);color:var(--ink);font-size:1.7rem}
 .g8scoutsummary .g8abilitytrack{background:#325867}.g8scoutsummary .g8abilitytrack i{background:var(--gold)}
-.g8scoutoutlook{padding:1rem 0;border-block:1px solid #bdd1c9}
 .g8developmentbadge{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:.75rem;background:#e1eccf;border-left:4px solid #467d5a;border-radius:4px}.g8developmentbadge b{font-size:1.3rem}
 .g8compare{min-width:0}.g8compare h3{margin:0 0 .6rem;font-size:1.05rem}
 .g8comparebars{display:grid;gap:.6rem}.g8comparebars>div{display:grid;grid-template-columns:minmax(5rem,auto) minmax(3rem,1fr) auto;gap:.65rem;align-items:center;font-size:1rem;font-weight:800}
@@ -832,7 +831,7 @@ p,small,.g8fine{font-weight:400;line-height:1.5}small,.g8fine{font-size:1rem;col
 .g8directpick .g8candidatechoice{flex-direction:row;justify-content:flex-end;padding:.65rem 1rem;border-top:1px solid #50544f;background:#212321}
 .g8directpick .g8candidatechoice .g8button{position:relative;z-index:2}
 /* Repeated rating rows use the same label/value rhythm. */
-.g8scoutability,.g8scoutoutlook{padding:1rem;border:1px solid #5f635d;border-radius:8px;background:#282a27;margin:1rem 0}
+.g8scoutability{padding:1rem;border:1px solid #5f635d;border-radius:8px;background:#282a27;margin:1rem 0}
 .g8scoutability>h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin:0 0 .8rem}
 .g8scoutability>h3 small{color:#bfc3bb;font-size:.85rem;font-weight:400}
 .g8scoutability .g8skillgrid{display:grid;grid-template-columns:1fr;gap:0;margin:0}
@@ -917,7 +916,6 @@ p,small,.g8fine{font-weight:400;line-height:1.5}small,.g8fine{font-size:1rem;col
 .g8skill-bowling{--skillaccent:#ffb49e;background:#30272b}.g8skill-mental{--skillaccent:#bec2ba;background:#2a2c29}
 .g8skillcategory h3{color:var(--skillaccent);border-bottom-color:var(--skillaccent)}
 .g8skillcategory .g8abilitytrack i{background:var(--skillaccent)}
-.g8scoutoutlook{background:#1b243d;border-color:#4b62a6;border-top:3px solid #eaf1ff}
 .g8teamread .g8teamrating{background:#313330;border-color:#a7aba4}.g8teamread .g8teamrating span{color:#eaf1ff}
 .g8teamread .g8matchupboard>section:first-child{border-top:3px solid #cbcfc7;background:#2d2f2c}
 .g8teamread .g8matchupboard>section:nth-child(2){border-top:3px solid #ffb49e;background:#382c2e}
@@ -1586,10 +1584,6 @@ html,body{background:#191c1a}
 .g8scoutsummary .g8nameandrating h3,.g8scoutsummary .g8nameandrating p{color:#f1f5ff}
 .g8scoutability{background:#212b4a;border:1px solid #5068b0;border-radius:8px;padding:.9rem;margin-top:.8rem}
 .g8scoutability>h3{font-size:1.05rem;margin:0}
-.g8scoutoutlook{background:#65482f;border:1px solid #b69a75;border-radius:8px;padding:1rem;margin:.8rem 0}
-.g8scoutoutlook h3{color:#f1f5ff;font-size:1.25rem;margin:0 0 .45rem}
-.g8scoutoutlook p,.g8scoutoutlook .g8eyebrow{color:#f1f5ff}
-.g8scoutoutlook .g8eyebrow{font-size:.7rem;letter-spacing:.08em;margin-bottom:.3rem}
 .g8gccrecord{background:transparent;color:inherit;border:0;border-top:1px solid var(--gcc-line,#5f635d);border-radius:0;padding:.75rem 0 0;margin:.8rem 0 0}
 .g8gccrecord h3{color:#1e2742;font-size:1.05rem;margin:0}
 .g8gccrecord p.g8recordempty{color:#2c3961;margin:.6rem 0 0;line-height:1.5;font-size:.95rem}
@@ -1620,7 +1614,6 @@ html,body{background:#191c1a}
 .g8scoutmeta>span+span{border-left:1px solid #eaf1ff;padding-left:.65rem}
 #g8dialog[data-prompt="player"] .g8scoutsummary .g8rowrating{font-size:2rem;line-height:1.2;min-width:3rem;padding:.45rem;border:1px solid #eaf1ff;border-radius:6px;text-align:center}
 .g8playerdecision:empty{display:none}
-.g8scoutoutlook{text-align:center}.g8scoutoutlook .g8eyebrow{font-size:.85rem;font-weight:700}
 .g8scoutjob{display:inline-block;margin:.3rem .2rem 0;padding:.3rem .6rem;border:1px solid #b29c7e;border-radius:4px;font-size:.9rem;line-height:1.4;color:#f1f5ff}
 .g8gccrecord h3{justify-content:center}.g8gccrecord{text-align:center}
 .g8recordyear,.g8recordstats span{font-size:.9rem;font-weight:600}
@@ -2036,11 +2029,7 @@ html,body{background:#191c1a}
 #g8stage .g8heading h1{font-size:clamp(1.7rem,2.6vw,2.4rem)}
 #g8stage .g8signingtitle{font-size:clamp(1.5rem,2.2vw,2rem)}
 #g8dialog .g8modalhead h2{font-size:clamp(1.3rem,2vw,1.7rem)}
-#g8stage :is(.g8careersteps,.g8sectionhead,.g8wirehead,.g8clock,.g8annualhero,.g8matchsummary) h2,
-#g8stage .g8result>h2,
-#g8stage :is(.g8analysissection,.g8coveragehead,.g8draftsubhead,.g8draftverdict,.g8scoutability,.g8gccrecord,.g8playerphases,.g8departureguide,.g8draftscore,.g8development,.g8listdepartures,.g8nextchapter,.g8compare,.g8groundinterpretation,.g8weatherread) h3,
-#g8dialog :is(.g8briefhead,.g8guideintro,.g8guidecardhead,.g8analysissection,.g8coveragehead,.g8scoutability,.g8gccrecord,.g8playerphases,.g8groundinterpretation,.g8weatherread,.g8skillcategory,.g8scoutoutlook,.g8compare) h3,
-#g8stage .g8overfeed>h2{
+#g8stage :is(.g8careersteps,.g8sectionhead,.g8wirehead,.g8clock,.g8annualhero,.g8matchsummary) h2,#g8stage .g8result>h2,#g8stage :is(.g8analysissection,.g8coveragehead,.g8draftsubhead,.g8draftverdict,.g8scoutability,.g8gccrecord,.g8playerphases,.g8departureguide,.g8draftscore,.g8development,.g8listdepartures,.g8nextchapter,.g8compare,.g8groundinterpretation,.g8weatherread) h3,#g8dialog :is(.g8briefhead,.g8guideintro,.g8guidecardhead,.g8analysissection,.g8coveragehead,.g8scoutability,.g8gccrecord,.g8playerphases,.g8groundinterpretation,.g8weatherread,.g8skillcategory,.g8compare) h3,#g8stage .g8overfeed>h2{
  font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;
  letter-spacing:-.02em;line-height:1.4;overflow-wrap:anywhere;word-break:normal;
  min-width:0;padding-right:.18em;text-shadow:none;
@@ -2116,7 +2105,7 @@ html,body{background:#191c1a}
 /* Traits are labels, not full-width section bars. Long labels still wrap safely. */
 #g8dialog .g8briefbody>.g8groundtrait,#g8app .g8clubground>.g8groundtrait{display:inline-block;align-self:flex-start;width:fit-content;max-width:100%;background:#202a47;border-color:#4960a3;color:#eaf1ff}
 @media(forced-colors:active){#g8app,#g8app:has(.g8draftsplit){background-image:none}}
-#g8stage .g8draftaside .g8draftverdict,#g8dialog .g8scoutoutlook,#g8app .g8windowbanner,#g8app .g8ballmoment:has(>h2),#g8app .g8groundinterpretation,#g8app .g8weatherread{background:#303b3d;border-color:#74817f}
+#g8stage .g8draftaside .g8draftverdict,#g8app .g8windowbanner,#g8app .g8ballmoment:has(>h2),#g8app .g8groundinterpretation,#g8app .g8weatherread{background:#303b3d;border-color:#74817f}
 #g8dialog .g8tradepackage>.g8receive{background:#303b3d;border-color:#74817f}
 /* Guide cards use their component owner. */
 #g8stage .g8careersteps li{background:#1d2641;border-color:#6d7d70}

@@ -340,6 +340,7 @@
   finally{G.closeModal();busy=false;const resetPosition=pendingScrollTop;pendingScrollTop=false;if(resetPosition&&(ui.view==='draft'||annual())&&X.draftCurrent(annual()))pendingFocus='#gccuiDraftTurnTitle';if(pendingFocus){const target=document.querySelector(pendingFocus);pendingFocus=null;target?.focus?.({preventScroll:true});if(resetPosition&&target?.id==='gccuiDraftTurnTitle')window.scrollTo({left:0,top:0,behavior:'instant'});else target?.scrollIntoView?.({block:'center',behavior:'instant'});}else if(resetPosition)window.scrollTo({left:0,top:0,behavior:'instant'});else if(ui.view===view&&sceneKey()===scene)window.scrollTo({left:x,top:y,behavior:'instant'});}
  };
  document.addEventListener('click',event=>{if(!event.target.closest?.('.gccUtilityMenu'))closeUtilityMenu();});
+ document.addEventListener('focusin',event=>{if(!event.target.closest?.('.gccUtilityMenu'))closeUtilityMenu();});
  dialog.addEventListener('keydown', event => {
   if (event.key !== 'Tab' || !dialog.open || ui.modal !== 'archiveSeason') return;
   const body = dialog.querySelector('.g8modalbody');

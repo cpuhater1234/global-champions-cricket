@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"v117-source"
-PIN="1B0FC18F653DDFE4AF538BCACF39C0C5F1A53CB6214F6C00229D1F54E5494E1F"
-SIZE=6602354
+PIN="8C67AD3B01BE74642DF28B0BF0B2FBEA39DF77D5A6B3FF73E8253A9FD858707C"
+SIZE=6600285
 def require(ok,message):
     if not ok:raise RuntimeError(message)
 def sha(data):return hashlib.sha256(data).hexdigest().upper()

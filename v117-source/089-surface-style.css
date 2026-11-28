@@ -172,7 +172,7 @@
   color:inherit; font:600 13px/1.35 var(--vx-body, Arial, sans-serif);
 }
 .gccAbilityMeter>span { overflow-wrap:anywhere; }
-.gccAbilityMeter>b { grid-area:1 / 2; text-align:right; font-size:15px; font-variant-numeric:tabular-nums; }
+.gccAbilityMeter>b { grid-area:1 / 2; text-align:right; font-size:15px; font-variant-numeric:tabular-nums; color:var(--rating-color,inherit); }
 .gccAbilityTrack { grid-column:1/-1; height:6px; border-radius:3px; background:#758579; overflow:hidden; }
 .gccAbilityTrack>i { display:block; width:var(--ability); height:100%; background:#2d8150; }
 .g8comparesecond .gccAbilityTrack>i { background:#cfac66; }
@@ -284,3 +284,7 @@
     --home-title-wrap:normal;
   }
 }
+#g8dialog .gccuiSkillList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+#g8dialog .gccuiSkillList .gccAbilityMeter{padding:7px 0;border-top:1px solid var(--gcc-line)}
+#g8dialog .gccuiSkillList .gccAbilityMeter:first-child{border-top:0}
+#g8dialog .gccuiProfileViews:not(:has(.g8button + .g8button)){display:none}
