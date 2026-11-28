@@ -1,0 +1,20 @@
+name: GCC archived routine QA artifact pruning
+on:
+  push:
+    branches: [qa/v117-final-acceptance]
+    paths:
+      - '.github/workflows/v117-archived-artifact-pruning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  prune:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retire bounded batch of verified archived routine artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/gcc_archived_artifact_pruning.py
