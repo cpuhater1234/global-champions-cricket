@@ -1,5 +1,12 @@
-# GCC final review
+# GCC home, menu and draft review
 
-The authoritative source on `build/v117-final-consolidated` is the 91-segment direct build. Follow [the current register](docs/release/V117_FINAL_ACCEPTANCE.md); build with `python tools/build_v117_modules.py --output qa/results/review/PLAY_GCC.html`. The tracked canonical playable is `PLAY_v117.html` and matches the source exactly. Earlier staged builders are historical, not a continuation path. Do not edit a generated playable directly, do not resume speculative optimisation. Explicit human acceptance and release freeze remain outstanding.
+This review branch starts from `build/v117-final-consolidated`. The direct module builder assembles the 91 source segments in `v117-source/`. Run `python tools/build_v117_modules.py --output /tmp/GCC-review.html` to verify the tracked playable and compatibility copy.
 
-Canonical download: https://github.com/cpuhater1234/global-champions-cricket/raw/b2f29a8a78d81dec20e96583ec0b2dd8a0a306d8/PLAY_v117.html. The direct integrity workflow verifies source-only and tracked-reference assembly without storing artifacts. Final player sign-off is the only remaining gameplay acceptance gate; storage pruning is independent housekeeping.
+Review playable: [PLAY_v117.html](https://github.com/cpuhater1234/global-champions-cricket/blob/review/v117-home-menu-draft/PLAY_v117.html)
+
+- SHA-256 `F5F45274F55317E95342B73DCC30145AAD658DAB5A4E3481BA284C75AD3C1DAE`
+- 6,600,477 bytes
+- [Career regression and byte-exact rebuild](https://github.com/cpuhater1234/global-champions-cricket/actions/runs/46111060396) passed all 19 seasons and 17,036 checks with no errors. The run uploaded no artifacts.
+- Local Chromium checks covered home and menu at 320, 390, 768, 1024 and 1440 pixels. A native browser run completed the foundation draft, played Round 1 and restored the same career after reload.
+
+Profile displays stats from the browser save. Email sign-in and shared leaderboards are future product work. This branch is a review candidate. The authoritative build branch and published release remain separate.
