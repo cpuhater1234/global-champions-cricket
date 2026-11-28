@@ -34,36 +34,37 @@
   max-width:45ch; text-align:center; margin:0 auto!important; line-height:1.5!important;
 }
 #g8app#g8app#g8app .g8hero .g8leagueformat {
-  display:grid!important; grid-template-columns:minmax(0,1fr) 32px; align-items:center;
+  display:grid!important; grid-template-columns:minmax(0,1fr); align-items:center;
   width:100%; min-width:0; box-sizing:border-box; margin:0!important; padding:5px!important;
   border:1px solid #775c2c!important; border-radius:5px!important;
   background:#111610!important; box-shadow:inset 0 2px 0 #080c08!important;
   color:#ffd078!important; font:800 16px/1.5 "Courier New",monospace!important;
   font-variant-numeric:tabular-nums; letter-spacing:.10em; text-transform:uppercase;
 }
-.gccFormatRead,.gccFormatPause {
-  position:absolute!important; width:1px!important; height:1px!important; padding:0!important;
-  margin:-1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap!important;
+
+.gccFormatRead {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
 }
-.g8formatviewport{display:block;min-width:0;overflow:hidden;container-type:inline-size;height:1.65em;
-  border-inline:1px solid #3d3523;background:repeating-linear-gradient(0deg,transparent 0 2px,#0002 2px 3px)}
-.g8formattrack{display:flex;width:max-content;min-width:200%;height:100%;align-items:center;
-  animation:gccFormatMarquee 11s linear infinite;will-change:transform}
-#g8app .g8formattrack>.gccFormatRun{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;
-  min-width:100cqw;box-sizing:border-box;gap:1.05em;padding-inline:.65em;white-space:nowrap;
-  color:#ffd078!important;font:inherit!important;letter-spacing:inherit;text-shadow:0 0 5px #ffb83c50}
-.gccFormatDot{font-size:.62em;color:#d6943e}
-@keyframes gccFormatMarquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.gccFormatSwitch{display:grid;place-items:center;width:30px;height:32px;margin:0;cursor:pointer;
-  border:1px solid #775c2c;border-radius:3px;background:#29251b;color:#ffd078;font:700 14px/1 Arial,sans-serif}
-.gccFormatSwitch>span:last-child,.gccFormatPause:checked~.gccFormatSwitch>span:first-child{display:none}
-.gccFormatPause:checked~.gccFormatSwitch>span:last-child{display:block}
-.gccFormatPause:checked~.g8formatviewport .g8formattrack{animation-play-state:paused}
-.gccFormatPause:focus-visible~.gccFormatSwitch{outline:2px solid #ffd078;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){
-  #g8app#g8app#g8app .g8hero .g8leagueformat{display:block!important}
-  .gccFormatRead{position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip-path:none;white-space:normal!important;display:block;text-align:center;font-size:.85em}
-  .gccFormatPause,.gccFormatSwitch,.g8formatviewport{display:none!important}
+.g8formatviewport {
+  display:block; min-width:0; overflow:hidden; container-type:inline-size;
+  min-height:1.65em; border-inline:1px solid #3d3523;
+  background:repeating-linear-gradient(0deg,#111610 0 2px,#0f140f 2px 3px);
+}
+.g8formattrack {
+  display:flex; width:max-content; min-width:200%; min-height:1.65em; align-items:center;
+  animation:gccFormatMarquee 20s linear infinite;
+}
+#g8app .g8formattrack>.gccFormatRun {
+  display:grid; flex:0 0 auto; grid-template-columns:repeat(3,minmax(0,1fr) 1.25em);
+  align-items:center; text-align:center; width:max(100cqw,60ch); box-sizing:border-box; white-space:nowrap;
+  color:#ffd078!important; font:inherit!important; letter-spacing:inherit; text-shadow:0 0 5px #ffb83c50;
+}
+.gccFormatDot { justify-self:center; width:.34em; height:.34em; background:#d6943e; transform:rotate(45deg); }
+@keyframes gccFormatMarquee { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+@media(prefers-reduced-motion:reduce) {
+  .g8formatviewport { display:none; }
+  .gccFormatRead { position:static; width:auto; height:auto; overflow:visible; clip-path:none; white-space:normal;
+    padding:.15em .35em; text-align:center; font-size:.85em; letter-spacing:.025em; }
 }
 #g8app#g8app#g8app .g8hero .g8welcomeactions {
   margin:0!important; padding:0!important; display:grid!important;

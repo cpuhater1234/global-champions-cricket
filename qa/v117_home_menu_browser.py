@@ -28,10 +28,14 @@ with sync_playwright() as pw:
         page.wait_for_timeout(220)
         x2=track.evaluate("el=>new DOMMatrix(getComputedStyle(el).transform).m41")
         assert x2>x1+1,(width,x1,x2)
-        page.locator(".gccFormatSwitch").click()
-        assert track.evaluate("el=>getComputedStyle(el).animationPlayState")=="paused"
-        page.locator(".gccFormatSwitch").click()
-        assert track.evaluate("el=>getComputedStyle(el).animationPlayState")=="running"
+        assert page.locator(".gccFormatSwitch,.gccFormatPause").count()==0
+        geometry=track.evaluate("""el=>{
+            const nodes=[...el.querySelectorAll('.gccFormatRun>span')];
+            const bounds=nodes.map(n=>{const range=document.createRange();range.selectNodeContents(n);return n.matches('.gccFormatDot')?n.getBoundingClientRect():range.getBoundingClientRect()});
+            const [a,b,c]=nodes.slice(0,6).filter(n=>!n.matches('.gccFormatDot')).map(n=>{const r=n.getBoundingClientRect();return (r.left+r.right)/2});
+            return {duration:getComputedStyle(el).animationDuration,clearance:Math.min(...bounds.slice(1).map((r,i)=>r.left-bounds[i].right)),uneven:Math.abs((b-a)-(c-b))};
+        }""")
+        assert geometry["duration"]=="20s" and geometry["clearance"]>=4 and geometry["uneven"]<1.5,(width,geometry)
         page.screenshot(path=str(out/f"home-{width}.png"),animations="allow")
         menu=page.locator(".gccUtilityMenu")
         summary=menu.locator("summary")
@@ -64,5 +68,5 @@ with sync_playwright() as pw:
         reduced.goto(build.as_uri())
         assert reduced.locator(".gccFormatRead").is_visible() and not reduced.locator(".g8formatviewport").is_visible()
         reduced.close()
-        print(f"PASS {width}px: continuous rightward ticker, pause, reduced motion, menu bounds, keyboard, action and outside dismissal",flush=True)
+        print(f"PASS {width}px: continuous evenly spaced ticker, clear separators, reduced motion, menu bounds, keyboard, action and outside dismissal",flush=True)
     browser.close()
