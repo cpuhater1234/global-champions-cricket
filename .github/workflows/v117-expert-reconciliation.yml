@@ -22,24 +22,17 @@ jobs:
       - name: Reconcile the source and verify the playable fingerprint
         run: |
           set -euo pipefail
-          echo '686c0eb5c313aca8be6fa73019c9ecd823316beaf96f95f9cf6bac451c305c51  PLAY_v117.html' | sha256sum -c
+          echo '13cb366dd046e29eed0694805c195988a43db471ea68a6c2fc5e739b2c04ab75  PLAY_v117.html' | sha256sum -c
           python - <<'PY'
           import hashlib,json,re
           from pathlib import Path
           sha=lambda data:hashlib.sha256(data).hexdigest().upper()
           root=Path('v117-source')
-          profile=root/'021-decision-interface.css'
-          data=profile.read_text()
-          old='#g8dialog .gccProfileStat>h3{margin:0;color:inherit;font-size:15px}'
-          assert data.count(old)==1
-          profile.write_text(data.replace(old,old.replace('color:inherit','color:#1d2a22!important')))
-          style=root/'071-floodlit-visual.css'
+          style=root/'079-cleanup-style.css'
           data=style.read_text()
-          for tier in ('elite','strong'):
-              old=f'[data-tier="{tier}"]) .gccuiPlayerOverall{{\n  background:#1c2620'
-              assert data.count(old)==1
-              data=data.replace(old,old.replace('.gccuiPlayerOverall{','.gccuiPlayerOverall:not(:where(.gccuiDraft .gccuiPlayers *)){'))
-          style.write_text(data)
+          old='#g8app#g8app#g8app :is(.g8hero,.gccuiPreMatch) .g8eyebrow{color:var(--gcc-brand)!important}'
+          assert data.count(old)==1
+          style.write_text(data.replace(old,old+'\n#g8app#g8app#g8app [data-view=legacy] .g8hero .g8eyebrow{color:var(--gcc-text)!important}'))
           p=root/'manifest.json'
           manifest=json.loads(p.read_text())
           parts=[]
@@ -49,7 +42,7 @@ jobs:
               parts.append(data)
           html=b''.join(parts)
           pin=sha(html)
-          assert pin=='13CB366DD046E29EED0694805C195988A43DB471EA68A6C2FC5E739B2C04AB75', pin
+          assert pin=='4335F903CEC785EF1CBDFD284F97FB2014834DAD2745248259E45473BC2250CE', pin
           builder=Path('tools/build_v117_modules.py')
           builder.write_text(re.sub(r'(?m)^SIZE=\d+$',f'SIZE={len(html)}',builder.read_text().replace(manifest['reviewSha256'],pin)))
           manifest.update(reviewSha256=pin,reviewBytes=len(html))
@@ -67,5 +60,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt
-          git commit -m 'Resolve draft rating and Profile contrast conflicts'
+          git commit -m 'Improve contrast on the Legacy screen'
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
