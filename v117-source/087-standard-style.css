@@ -18,8 +18,8 @@
 #g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground strong{text-align:left!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important}
 #g8stage#g8stage#g8stage .g8invitationgrid .gccuiClubMeta{display:none!important}
 #g8stage#g8stage#g8stage .g8invitationgrid .g8clubbody h3{min-height:0!important}
-#g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important;min-height:0!important}
-#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills,#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerBio{display:none!important}
+#g8app#g8app#g8app .gccuiPlayers:not(.gccuiDraft .gccuiPlayers) .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important;min-height:0!important}
+#g8app#g8app#g8app .gccuiPlayers:not(.gccuiDraft .gccuiPlayers) .gccuiPlayerSkills,#g8app#g8app#g8app .gccuiPlayers:not(.gccuiDraft .gccuiPlayers) .gccuiPlayerBio{display:none!important}
 #g8dialog#g8dialog#g8dialog .g8clubidentitypanel{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px!important;margin:0 0 8px!important;padding:0!important;min-height:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 #g8dialog#g8dialog#g8dialog .g8clubidentitytext{flex:1 0 100%!important;margin:0!important;font-size:14px!important;line-height:1.4!important}
 #g8app .gccuiResultTop{flex-wrap:wrap}

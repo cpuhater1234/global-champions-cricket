@@ -10,6 +10,8 @@
 }
 #g8app#g8app#g8app .g8hero>.g8welcomepanel>.g8eyebrow {
   margin:0!important; width:100%; text-align:center;
+  font:800 clamp(.86rem,1.5vw,1.1rem)/1.35 var(--vx-display,Arial,sans-serif);
+  letter-spacing:.09em; color:#ffd078!important;
 }
 #g8app#g8app#g8app .g8hero .gccBrandTitle {
   width:min(100%,27rem); grid-template-columns:var(--home-title-columns,96px minmax(0,1fr))!important;justify-items:var(--home-title-justify,normal);
@@ -18,42 +20,51 @@
 #g8app#g8app#g8app .g8hero .gccBrandTitle>.gccBrandStart { width:var(--home-title-badge,96px)!important; }
 #g8app#g8app#g8app .g8hero .gccBrandWordmark {
   font-size:clamp(2rem,3.5vw,2.6rem)!important; white-space:var(--home-title-wrap,nowrap)!important;
-  text-align:var(--home-title-align,left)!important; line-height:1!important;
+  text-align:center!important; line-height:1!important;
+}
+#g8app .gccBrandCricket {
+  display:flex; align-items:center; justify-content:center; gap:.65em; margin-top:.38em;
+  font-size:.62em; font-weight:800; letter-spacing:.24em; text-indent:.24em;
+  color:#ffd078; -webkit-text-fill-color:currentColor;
+}
+.gccBrandCricket::before,.gccBrandCricket::after {
+  content:""; width:1.6em; height:2px; background:currentColor; opacity:.68;
 }
 #g8app#g8app#g8app .g8hero>.g8welcomepanel>p:not(.g8leagueformat) {
   max-width:45ch; text-align:center; margin:0 auto!important; line-height:1.5!important;
 }
 #g8app#g8app#g8app .g8hero .g8leagueformat {
-  display:grid!important; grid-template-columns:minmax(0,1fr) 32px; align-items:center;
+  display:grid!important; grid-template-columns:minmax(0,1fr); align-items:center;
   width:100%; min-width:0; box-sizing:border-box; margin:0!important; padding:5px!important;
   border:1px solid #775c2c!important; border-radius:5px!important;
   background:#111610!important; box-shadow:inset 0 2px 0 #080c08!important;
   color:#ffd078!important; font:800 16px/1.5 "Courier New",monospace!important;
   font-variant-numeric:tabular-nums; letter-spacing:.10em; text-transform:uppercase;
 }
-.gccFormatRead,.gccFormatPause {
-  position:absolute!important; width:1px!important; height:1px!important; padding:0!important;
-  margin:-1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap!important;
+.gccFormatRead,.g8formatviewport { grid-area:1 / 1; }
+.gccFormatRead {
+  padding:.15em .35em; text-align:center; color:inherit; font-size:.85em; letter-spacing:.025em;
 }
-.g8formatviewport{display:block;min-width:0;overflow:hidden;container-type:inline-size;height:1.65em;
-  border-inline:1px solid #3d3523;background:repeating-linear-gradient(0deg,transparent 0 2px,#0002 2px 3px)}
-.g8formattrack{display:flex;width:max-content;min-width:200%;height:100%;align-items:center;
-  animation:gccFormatMarquee 11s linear infinite;will-change:transform}
-#g8app .g8formattrack>.gccFormatRun{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;
-  min-width:100cqw;box-sizing:border-box;gap:1.05em;padding-inline:.65em;white-space:nowrap;
-  color:#ffd078!important;font:inherit!important;letter-spacing:inherit;text-shadow:0 0 5px #ffb83c50}
-.gccFormatDot{font-size:.62em;color:#d6943e}
-@keyframes gccFormatMarquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.gccFormatSwitch{display:grid;place-items:center;width:30px;height:32px;margin:0;cursor:pointer;
-  border:1px solid #775c2c;border-radius:3px;background:#29251b;color:#ffd078;font:700 14px/1 Arial,sans-serif}
-.gccFormatSwitch>span:last-child,.gccFormatPause:checked~.gccFormatSwitch>span:first-child{display:none}
-.gccFormatPause:checked~.gccFormatSwitch>span:last-child{display:block}
-.gccFormatPause:checked~.g8formatviewport .g8formattrack{animation-play-state:paused}
-.gccFormatPause:focus-visible~.gccFormatSwitch{outline:2px solid #ffd078;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){
-  #g8app#g8app#g8app .g8hero .g8leagueformat{display:block!important}
-  .gccFormatRead{position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip-path:none;white-space:normal!important;display:block;text-align:center;font-size:.85em}
-  .gccFormatPause,.gccFormatSwitch,.g8formatviewport{display:none!important}
+.g8formatviewport {
+  display:block; min-width:0; overflow:hidden; container-type:inline-size;
+  height:100%; min-height:1.65em; border-inline:1px solid #3d3523;
+  background:repeating-linear-gradient(0deg,#111610 0 2px,#0f140f 2px 3px);
+  animation:gccFormatSettle 4.8s steps(1,end) forwards;
+}
+.g8formattrack {
+  display:flex; width:max-content; min-width:200%; height:100%; align-items:center;
+  animation:gccFormatMarquee 4.8s linear;
+}
+#g8app .g8formattrack>.gccFormatRun {
+  display:flex; flex:0 0 auto; align-items:center; justify-content:space-around;
+  min-width:100cqw; box-sizing:border-box; gap:1.05em; padding-inline:.65em; white-space:nowrap;
+  color:#ffd078!important; font:inherit!important; letter-spacing:inherit; text-shadow:0 0 5px #ffb83c50;
+}
+.gccFormatDot { font-size:.62em; color:#d6943e; }
+@keyframes gccFormatMarquee { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+@keyframes gccFormatSettle { to { visibility:hidden; } }
+@media(prefers-reduced-motion:reduce) {
+  .g8formatviewport { display:none; }
 }
 #g8app#g8app#g8app .g8hero .g8welcomeactions {
   margin:0!important; padding:0!important; display:grid!important;
@@ -77,8 +88,8 @@
 }
 #g8app#g8app#g8app .g8days>span.active { border-color:var(--vx-glow)!important; }
 @media(max-width:600px) {
-  #g8app#g8app#g8app .g8hero .gccBrandTitle { grid-template-columns:72px minmax(0,1fr)!important; gap:12px!important; }
-  #g8app#g8app#g8app .g8hero .gccBrandTitle>.gccBrandStart { width:72px!important; }
+  #g8app#g8app#g8app .g8hero .gccBrandTitle { grid-template-columns:minmax(0,1fr)!important; justify-items:center; gap:8px!important; }
+  #g8app#g8app#g8app .g8hero .gccBrandTitle>.gccBrandStart { width:64px!important; }
   #g8app#g8app#g8app .g8hero .gccBrandWordmark { font-size:clamp(1.4rem,7vw,2.2rem)!important; }
   #g8app#g8app#g8app .g8hero .g8leagueformat { font-size:14px!important; }
 }

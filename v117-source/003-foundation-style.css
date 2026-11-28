@@ -1670,12 +1670,12 @@ html,body{background:#191c1a}
 .g8ballarena{align-items:start}.g8livefixture{align-items:stretch}.g8livefixture>span{align-self:stretch}.g8overfeed>h2{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.g8overfeed>h2>small{font-size:.8rem;line-height:1.4;color:#eaf1ff}.g8earlierovers{margin-top:.65rem}
 
 /* Home format is one solid, balanced panel, never highlighted words. */
-.g8welcomepanel>.g8leagueformat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:1.4rem 0;padding:.8rem 0;border:1px solid #5b72b6;border-radius:8px;background:#1b243d;text-align:center}
-.g8leagueformat>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.25rem .5rem;min-width:0}
-.g8leagueformat>div+div{border-left:1px solid #455a9a}
-.g8leagueformat strong{font-size:1.8rem;line-height:1.15;font-weight:800;color:#f1f5ff;font-variant-numeric:tabular-nums}
-.g8leagueformat span{font-size:.9rem;line-height:1.4;font-weight:600;color:#eaf1ff;background:none;border:0;padding:0}
-@container(max-width:20rem){.g8welcomepanel>.g8leagueformat{grid-template-columns:minmax(0,1fr);padding:0}.g8leagueformat>div{flex-direction:row;justify-content:center;gap:.75rem;padding:.6rem}.g8leagueformat>div+div{border-left:0;border-top:1px solid #455a9a}.g8leagueformat strong{font-size:1.5rem;min-width:2ch;text-align:right}.g8leagueformat span{min-width:7ch;text-align:left}}
+
+
+
+
+
+@container(max-width:20rem){}
 /* Guide components are owned by the decision-interface guide stylesheet. */
 
 /* Solid club identities and a contained, readable draft balance panel. */
@@ -1683,8 +1683,7 @@ html,body{background:#191c1a}
 .g8ordergrid .g8club.g8ordercard .g8orderrank,.g8ordergrid .g8club.g8ordercard .g8orderidentity h3,.g8ordergrid .g8club.g8ordercard .g8orderstatus{color:var(--gcc-text,#eef5fa)}
 .g8ordergrid .g8ordermine{outline:3px solid #f1f5ff;outline-offset:3px}
 .g8ordercard>.g8badge{border:1px solid currentColor;box-shadow:none}
-.g8snakeintro{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.7rem 1rem;margin:0 0 1.25rem;padding:1rem 1.2rem;background:#14274c;color:#fff;border:1px solid #5477ad;border-left:4px solid #345fd0;border-radius:8px;line-height:1.5}
-.g8snakeintro strong{display:block;width:fit-content;padding:.35rem .6rem;background:#214caf;color:#fff;border:1px solid #7a9bdd;border-radius:3px;font-size:.8rem;line-height:1.4;letter-spacing:.09em;text-transform:uppercase}.g8snakeintro span{display:block;color:#fff;font-size:1rem;line-height:1.5;font-weight:700}
+.g8snakeintro{margin:0 0 1.25rem;padding:.25rem 0 .25rem .9rem;border-left:3px solid #79baff;color:#a9d4ff;font-size:.95rem;line-height:1.55}
 .g8draftaside .g8draftverdict{display:block;box-sizing:border-box;min-width:0;background:#5b4731;border:1px solid #ab916d;border-radius:10px;padding:1rem;margin:1rem 0}
 .g8draftaside .g8draftverdict h3{font-size:1rem;line-height:1.5;text-align:center;margin:0 0 .85rem;color:#f1f5ff;overflow-wrap:anywhere}
 .g8draftaside .g8draftcoverage{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
@@ -1692,7 +1691,7 @@ html,body{background:#191c1a}
 .g8draftaside .g8draftcoverage>span b{color:inherit;flex-shrink:0}
 
 /* Rules appear at the decision, with further detail kept optional. */
-.g8snakeintro p{grid-column:1/-1;flex-basis:auto;margin:0;padding-top:.65rem;border-top:1px solid #506a97;font-size:.95rem;line-height:1.55;color:#dce6fa}
+
 .g8rulenote,.g8departureguide,.g8pickguide{box-sizing:border-box;min-width:0;padding:1rem 1.2rem;margin:1rem 0;background:#f1f5ff;color:#1d2640;border:1px solid #f1f5ff;border-radius:10px}
 .g8rulenote strong,.g8departureguide h3{display:block;margin:0;font-size:1.05rem;line-height:1.5;color:#1d2640}
 .g8rulenote p,.g8departureguide p,.g8pickguide p{margin:.5rem 0 0;font-size:1rem;font-weight:500;line-height:1.6;color:#1d2640}
@@ -2285,7 +2284,7 @@ html,body{background:#191c1a}
 
 #g8app .g8directpick.g8recruitcard .g8candidatechoice{border-top:1px solid #4d668b}
 #g8stage .g8wirepanel .g8wireline{box-shadow:0 3px 0 #050b18}
-@media(max-width:760px){#g8dialog .g8briefbody>.g8clubpriorities{flex:0;grid-template-rows:none}#g8dialog .g8clubpriorities>li{padding:1rem 0}#g8stage .g8snakeintro{grid-template-columns:minmax(0,1fr)}#g8stage .g8snakeintro p{grid-column:auto}}
+@media(max-width:760px){#g8dialog .g8briefbody>.g8clubpriorities{flex:0;grid-template-rows:none}#g8dialog .g8clubpriorities>li{padding:1rem 0}#g8stage }
 @media(forced-colors:active){#g8app .g8recruitcard .g8candidateidentity::after{display:none}}
 /* Dark controls own both their fill and ink, including trade selectors. */
 #g8app :is(input,textarea),#g8dialog :is(input,textarea){background:#183b81;color:#fff;color-scheme:dark;border-color:#7696cf}

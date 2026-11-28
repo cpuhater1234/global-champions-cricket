@@ -35,6 +35,28 @@
   const verdict=!n?'Your squad starts here':n<11?'Building your XI':!keepers?'No recognised keeper':'Review your squad balance';
   return {ps,n,slots,profile,keepers,batters,top,legal,trusted,bowling,options:fit.filter(p=>R.bowlingWorkload(p)>0).length,verdict,gaps};
  };
+ X.draftSquadAnalysis=()=>{
+  const d=X.draftRead(),s=G.state,history=s.dynasty?.history||[],recorded=history.some(year=>year.year===s.year);
+  const total=(entry,key)=>Number(entry?.[key])||0;
+  const rows=d.ps.map(p=>{
+   const season=s.playerSeasonStats?.[p.id],career={matches:0,runs:0,wickets:0};
+   for(const {playerStats} of history)for(const key of Object.keys(career))career[key]+=total(playerStats?.[p.id],key);
+   if(!recorded)for(const key of Object.keys(career))career[key]+=total(season,key);
+   return {p,career,season};
+  });
+  const table=(scope,title)=>{
+   const played=rows.filter(row=>total(row[scope],'matches')>0);
+   if(!played.length)return '<p>No matches recorded for these players yet.</p>';
+   played.sort((a,b)=>total(b[scope],'runs')-total(a[scope],'runs')||total(b[scope],'wickets')-total(a[scope],'wickets')||a.p.name.localeCompare(b.p.name));
+   return `<table class="gccSquadRecords"><caption>${title}</caption><thead><tr><th scope="col">Player</th><th scope="col">Mat</th><th scope="col">Runs</th><th scope="col">Wkts</th></tr></thead><tbody>${played.map(row=>`<tr><th scope="row">${esc(row.p.name)}<small>${esc(({AR:'All-rounder','WK-BAT':'Wicketkeeper'})[row.p.role]||(row.p.role==='BOWL'?X.bowlingType(row.p):X.battingJob(row.p)))}</small></th><td>${total(row[scope],'matches')}</td><td>${total(row[scope],'runs')}</td><td>${total(row[scope],'wickets')}</td></tr>`).join('')}</tbody></table>`;
+  };
+  const leader=(key,label)=>{
+   const first=[...rows].sort((a,b)=>b.career[key]-a.career[key]||a.p.name.localeCompare(b.p.name))[0];
+   return first?.career[key]?`<div><span>${label}</span><strong>${first.career[key]}</strong><small>${esc(first.p.name)}</small></div>`:'';
+  };
+  const figures=[['Selected',d.n+'/15'],['Keepers',d.keepers],['Bowling options',d.options]];
+  return `<section class="gccSquadAnalysis"><header class="gccSquadOverview"><div><h3>${esc(s.userClub.name)}</h3></div>${d.n>=11?X.draftSquadSummary(d):''}</header><div class="gccSquadFigures">${figures.map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')}</div><section class="gccSquadForm"><h3>Career record</h3><p>GCC matches across all clubs for your selected players.</p>${rows.some(x=>x.career.runs||x.career.wickets)?`<div class="gccSquadFigures">${leader('runs','Most runs')}${leader('wickets','Most wickets')}</div>`:''}${table('career','Career totals')}</section>${X.disclosure(s.year+' season',table('season',s.year+' totals'))}</section>`;
+ };
  X.draftSquadSummary=(d=X.draftRead())=>{
   const available=d.ps.filter(p=>injury(p)?.status!=='OUT').length;
   return `<section class="g8draftsummary g8draftscore" aria-label="Best XI"><div class="g8draftscorevalue" style="--rating-color:${available?X.ratingTone(d.profile.overall):'#c5d9e8'}"><strong>${available?Math.round(d.profile.overall):'—'}</strong></div><div><h3>Best XI</h3><p>${available<11?`From ${available} player${available===1?'':'s'} so far`:'Best XI from this squad'}</p></div></section>`;

@@ -1670,12 +1670,12 @@ html,body{background:#191c1a}
 .g8ballarena{align-items:start}.g8livefixture{align-items:stretch}.g8livefixture>span{align-self:stretch}.g8overfeed>h2{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.g8overfeed>h2>small{font-size:.8rem;line-height:1.4;color:#eaf1ff}.g8earlierovers{margin-top:.65rem}
 
 /* Home format is one solid, balanced panel, never highlighted words. */
-.g8welcomepanel>.g8leagueformat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:1.4rem 0;padding:.8rem 0;border:1px solid #5b72b6;border-radius:8px;background:#1b243d;text-align:center}
-.g8leagueformat>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.25rem .5rem;min-width:0}
-.g8leagueformat>div+div{border-left:1px solid #455a9a}
-.g8leagueformat strong{font-size:1.8rem;line-height:1.15;font-weight:800;color:#f1f5ff;font-variant-numeric:tabular-nums}
-.g8leagueformat span{font-size:.9rem;line-height:1.4;font-weight:600;color:#eaf1ff;background:none;border:0;padding:0}
-@container(max-width:20rem){.g8welcomepanel>.g8leagueformat{grid-template-columns:minmax(0,1fr);padding:0}.g8leagueformat>div{flex-direction:row;justify-content:center;gap:.75rem;padding:.6rem}.g8leagueformat>div+div{border-left:0;border-top:1px solid #455a9a}.g8leagueformat strong{font-size:1.5rem;min-width:2ch;text-align:right}.g8leagueformat span{min-width:7ch;text-align:left}}
+
+
+
+
+
+@container(max-width:20rem){}
 /* Guide components are owned by the decision-interface guide stylesheet. */
 
 /* Solid club identities and a contained, readable draft balance panel. */
@@ -1683,8 +1683,7 @@ html,body{background:#191c1a}
 .g8ordergrid .g8club.g8ordercard .g8orderrank,.g8ordergrid .g8club.g8ordercard .g8orderidentity h3,.g8ordergrid .g8club.g8ordercard .g8orderstatus{color:var(--gcc-text,#eef5fa)}
 .g8ordergrid .g8ordermine{outline:3px solid #f1f5ff;outline-offset:3px}
 .g8ordercard>.g8badge{border:1px solid currentColor;box-shadow:none}
-.g8snakeintro{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.7rem 1rem;margin:0 0 1.25rem;padding:1rem 1.2rem;background:#14274c;color:#fff;border:1px solid #5477ad;border-left:4px solid #345fd0;border-radius:8px;line-height:1.5}
-.g8snakeintro strong{display:block;width:fit-content;padding:.35rem .6rem;background:#214caf;color:#fff;border:1px solid #7a9bdd;border-radius:3px;font-size:.8rem;line-height:1.4;letter-spacing:.09em;text-transform:uppercase}.g8snakeintro span{display:block;color:#fff;font-size:1rem;line-height:1.5;font-weight:700}
+.g8snakeintro{margin:0 0 1.25rem;padding:.25rem 0 .25rem .9rem;border-left:3px solid #79baff;color:#a9d4ff;font-size:.95rem;line-height:1.55}
 .g8draftaside .g8draftverdict{display:block;box-sizing:border-box;min-width:0;background:#5b4731;border:1px solid #ab916d;border-radius:10px;padding:1rem;margin:1rem 0}
 .g8draftaside .g8draftverdict h3{font-size:1rem;line-height:1.5;text-align:center;margin:0 0 .85rem;color:#f1f5ff;overflow-wrap:anywhere}
 .g8draftaside .g8draftcoverage{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
@@ -1692,7 +1691,7 @@ html,body{background:#191c1a}
 .g8draftaside .g8draftcoverage>span b{color:inherit;flex-shrink:0}
 
 /* Rules appear at the decision, with further detail kept optional. */
-.g8snakeintro p{grid-column:1/-1;flex-basis:auto;margin:0;padding-top:.65rem;border-top:1px solid #506a97;font-size:.95rem;line-height:1.55;color:#dce6fa}
+
 .g8rulenote,.g8departureguide,.g8pickguide{box-sizing:border-box;min-width:0;padding:1rem 1.2rem;margin:1rem 0;background:#f1f5ff;color:#1d2640;border:1px solid #f1f5ff;border-radius:10px}
 .g8rulenote strong,.g8departureguide h3{display:block;margin:0;font-size:1.05rem;line-height:1.5;color:#1d2640}
 .g8rulenote p,.g8departureguide p,.g8pickguide p{margin:.5rem 0 0;font-size:1rem;font-weight:500;line-height:1.6;color:#1d2640}
@@ -2285,7 +2284,7 @@ html,body{background:#191c1a}
 
 #g8app .g8directpick.g8recruitcard .g8candidatechoice{border-top:1px solid #4d668b}
 #g8stage .g8wirepanel .g8wireline{box-shadow:0 3px 0 #050b18}
-@media(max-width:760px){#g8dialog .g8briefbody>.g8clubpriorities{flex:0;grid-template-rows:none}#g8dialog .g8clubpriorities>li{padding:1rem 0}#g8stage .g8snakeintro{grid-template-columns:minmax(0,1fr)}#g8stage .g8snakeintro p{grid-column:auto}}
+@media(max-width:760px){#g8dialog .g8briefbody>.g8clubpriorities{flex:0;grid-template-rows:none}#g8dialog .g8clubpriorities>li{padding:1rem 0}#g8stage }
 @media(forced-colors:active){#g8app .g8recruitcard .g8candidateidentity::after{display:none}}
 /* Dark controls own both their fill and ink, including trade selectors. */
 #g8app :is(input,textarea),#g8dialog :is(input,textarea){background:#183b81;color:#fff;color-scheme:dark;border-color:#7696cf}
@@ -2606,8 +2605,6 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8feedback{background:var(--gcc-panel,#282828)!important;color:var(--gcc-text,#f1f1f1)!important;border:2px solid var(--gcc-line,#666)!important;border-left:4px solid var(--gcc-accent,#ed7547)!important}
 /* Browser follow-through: paint every shared surface, including legacy inner cards. */
 #g8app .g8welcomepanel{background:var(--gcc-raised)!important;border-color:var(--gcc-line)!important;border-top:4px solid var(--gcc-accent)!important}
-#g8app .g8leagueformat{background:var(--gcc-raised)!important;border-color:var(--gcc-line)!important}
-#g8app .g8leagueformat>div{border-color:var(--gcc-line)!important}
 #g8app .g8heroart,#g8app .g8arenaheader{background:var(--gcc-inset)!important;border-color:var(--gcc-line)!important}
 #g8app .g8heroart>p{background:var(--gcc-panel)!important;color:#e8e5dc!important}
 #g8app .g8button[aria-current=page]{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--gcc-accent)!important;box-shadow:none!important}
@@ -2652,7 +2649,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8dialog :is(.g8give,.g8receive){background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8dialog :is(.g8give,.g8receive) :is(h2,h3,h4,p,span,b,strong,.g8eyebrow){color:var(--gcc-text)!important}
 /* Guide glyphs use their component owner. */
-#g8app :is(.g8introbrief,.g8careerlaunch,.g8careersteps>li,.g8snakeintro,.g8sealed,.g8search,.g8player,.g8candidate){background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
+#g8app :is(.g8introbrief,.g8careerlaunch,.g8careersteps>li,.g8sealed,.g8search,.g8player,.g8candidate){background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app .g8candidate{background:var(--gcc-raised)!important}
 #g8app .g8player .g8cardheader{border-color:var(--gcc-line)!important}
 #g8app .g8player :is(.g8playercountry,.g8playerage,.g8cardjob){color:#d4d4cd!important}
@@ -2945,7 +2942,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .gccuiDraft .gccuiTurn p{display:none}
 #g8app .gccui .gccuiDraftGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);gap:16px;align-items:start}
 @media(min-width:1100px) and (min-height:700px){
- #g8app .gccuiDraftGrid>.gccuiCompanion{position:sticky;top:calc(var(--gcc-hud-height,170px) + 16px);align-self:start;max-height:calc(100dvh - var(--gcc-hud-height,170px) - 32px);display:flex;flex-direction:column;overflow:hidden} #g8app .gccuiDraftGrid .gccuiCompanionBody{min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+ #g8app .gccuiDraftGrid>.gccuiCompanion{position:sticky;top:calc(var(--gcc-hud-height,170px) + 16px);align-self:start;max-height:calc(100dvh - var(--gcc-hud-height,170px) - 32px);display:flex;flex-direction:column;overflow:hidden} #g8app .gccuiDraftGrid .gccuiCompanionBody{min-height:0;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--gcc-muted) var(--gcc-inset);overscroll-behavior:contain}
 }
 #g8app .gccui .gccuiFilters{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:16px 20px;border-bottom:1px solid var(--ui-rule);background:var(--gcc-raised)}
 #g8app .gccui .gccuiFilters label{display:flex;flex-direction:column;gap:7px;font-size:12px;line-height:1.4;font-weight:700;color:var(--ui-muted);min-width:0}
@@ -2977,13 +2974,13 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .gccui .gccuiPlayer>footer>.gccuiScoutAction{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;background:transparent;border:0;color:#dce6ea;font-family:var(--vx-display);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.25;cursor:pointer;padding:10px 14px}
 #g8app .gccui .gccuiPlayer>footer>.gccuiScoutAction:hover{color:#fff;text-decoration:underline}
 #g8app .gccui .gccuiPoolFooter{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--ui-rule);font-size:13px;color:var(--ui-muted)}
-#g8app .gccui .gccuiClubHead{display:flex;flex:none;align-items:center;gap:14px;padding:20px;background:var(--ui-team);color:var(--club-ink,#fff);border-bottom:2px solid #121719;min-width:0;box-sizing:border-box}
+#g8app .gccui .gccuiClubHead{display:flex;flex:none;align-items:center;gap:14px;padding:20px;background:var(--club-accent);color:var(--club-ink,#fff);border-bottom:2px solid var(--ui-rule);min-width:0;box-sizing:border-box}
 #g8app .gccui .gccuiClubHead :is(h2,p,.gccuiKicker){color:inherit!important}
 #g8app .gccui .gccuiClubHead h2{font-size:22px}
 #g8app .gccui .gccuiClubHead p{font-size:13px;font-weight:700;margin-top:7px}
 #g8app .gccui .gccuiClubHead>.g8badge{width:50px;height:50px;min-width:50px;border-color:currentColor}
 #g8app .gccui .gccuiCompanionBody>.g8sectionhead{display:none!important}
-#g8app .gccui .gccuiCompanionBody{display:flex;flex-direction:column;gap:10px;padding:10px;box-sizing:border-box;min-width:0}
+#g8app .gccui .gccuiCompanionBody{background:var(--gcc-inset);display:flex;flex-direction:column;gap:10px;padding:10px;box-sizing:border-box;min-width:0}
 #g8app .gccui .gccuiCompanion .g8draftscore{border-left-color:var(--ui-team)!important}
 #g8app .gccui .gccuiCompanion .g8draftpicked{width:100%;justify-content:space-between!important}
 #g8app .gccui .gccuiCompanion .g8actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -3210,13 +3207,12 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 /* Home: keep the career actions visible and preserve the whole ground photo. */
 #g8app .g8hero{min-height:0!important;align-items:stretch!important;gap:24px!important}
 #g8app .g8welcomepanel{display:flex!important;padding:20px!important}
-#g8app .g8welcomepanel>.g8eyebrow{font-size:12px!important;line-height:1.4!important;margin:0!important;letter-spacing:.08em!important}
 #g8app .gccBrandStart{width:190px}
 #g8app .g8welcomepanel>p{font-size:15px!important;line-height:1.45!important;margin:0!important}
 #g8app .g8heroart .g8homestadium .g8stadiumphoto{background:#17191a!important}
 #g8app .g8heroart .g8homestadium>figcaption{padding:10px 12px!important;font-size:13px!important;min-height:62px!important}
 @media(min-width:761px) and (max-height:800px){#g8app .gccBrandStart{width:144px}#g8app .g8welcomepanel{gap:10px!important}#g8app .g8welcomeactions>.g8button{min-height:52px!important}}
-@media(max-width:760px){#g8app .g8hero{gap:18px!important}#g8app .gccBrandStart{width:170px}#g8app .g8heroart .g8homestadium>.g8venueframe{min-height:0!important;flex:none!important;aspect-ratio:4/3}#g8app .g8leagueformat>div{flex-direction:column!important}#g8app .g8leagueformat strong,#g8app .g8leagueformat span{min-width:0!important;text-align:center!important}#g8app .g8leagueformat>div+div{border-top:0!important;border-left:1px solid var(--gcc-line)!important}}
+@media(max-width:760px){#g8app .g8hero{gap:18px!important}#g8app .gccBrandStart{width:170px}#g8app .g8heroart .g8homestadium>.g8venueframe{min-height:0!important;flex:none!important;aspect-ratio:4/3}}
 /* Player popup: grouped identity and compact ability comparisons. */
 #g8dialog[data-prompt=player]{width:min(840px,calc(100vw - 24px))!important}
 #g8dialog[data-prompt=player] .g8modalhead{padding:12px 18px!important}
@@ -3277,7 +3273,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .gccui .gccuiScheduleCard>footer .won{color:#98d6a5}
 #g8app .gccui .gccuiScheduleCard>footer .lost{color:#efaaa3}
 @media(max-width:760px){#g8app .gccui .gccuiSchedule{grid-template-columns:1fr}#g8app .gccuiTableView .g8finals{grid-template-columns:1fr!important}#g8app .gccuiTableView .g8finals .g8table{min-width:440px!important}}
-@media(max-width:760px){#g8app .g8welcomepanel>.g8leagueformat{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
 /* Rendered follow-through: bounded ground crop and concise preparation rows. */
 #g8app .g8heroart .g8homestadium .g8stadiumphoto{object-fit:cover!important;object-position:center center!important}
 #g8dialog[data-prompt=teamAnalysis] .g8coverread{width:auto!important;flex:0 1 auto!important;text-align:right!important}
@@ -3628,14 +3624,16 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8dialog .gccGuideDisclosure>summary:hover{background:#34483a}
 #g8dialog .gccGuideDisclosure>summary:focus-visible{outline-offset:-4px!important}
 #g8dialog .gccGuideDisclosureBody{padding:10px;min-width:0}
+#g8dialog .gccProfileStat{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#g8dialog .gccProfileStat>h3{margin:0;color:inherit;font-size:15px}
+#g8dialog .gccProfileStat>strong{font-size:24px;font-variant-numeric:tabular-nums;color:inherit}
 #g8dialog .g8guidefooter{display:grid;gap:10px;min-width:0;margin:14px 0 0;padding:14px 0 0;border-top:1px solid #647568}
-#g8dialog .g8guidefooter>nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;min-width:0}
+#g8dialog .g8guidefooter>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
 #g8dialog .gccGuideNav{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:9px 10px;border:1px solid #647568;border-radius:4px;background:#243229;color:#f2efe4;font:700 14px/1.3 var(--vx-body,Arial,sans-serif);text-align:center;white-space:normal;cursor:pointer}
 #g8dialog .gccGuideNav:hover:enabled{background:#34483a;border-color:#a5c6ad}
 #g8dialog .gccGuideNav[aria-current=page]{background:#f4f1e3;color:#1d2a22;border-color:#b9b4a0;opacity:1;cursor:default}
 #g8dialog .gccGuideNav>span{color:inherit;min-width:0;overflow-wrap:anywhere}
 #g8dialog .g8guidefooter>.g8primary{width:100%;min-height:44px}
-#g8dialog .g8guide :is(.g8guidenote,.g8guideclosing){margin:0;padding:13px 15px;border:1px solid #647568;border-left:4px solid #c66a2e;border-radius:4px;background:#243229;color:#f2efe4!important;font:600 14px/1.5 var(--vx-body,Arial,sans-serif)}
 @media(max-width:650px){
   #g8dialog :is(.g8guidegrid,.g8rulegrid,.g8guidefooter>nav){grid-template-columns:minmax(0,1fr)}
   #g8dialog .g8guideintro{padding:14px}
@@ -3879,7 +3877,6 @@ html:has(#g8dialog[open]){overflow:hidden}
 #g8app .g8wirepanel .g8wireout .g8stamp{background:#512b31!important;color:#ffe9ec!important;border-color:#a3636b!important}
 #g8app .g8ordergrid :is(.g8orderhidden,.g8ordercover){background:var(--gcc-raised)!important;border-color:var(--gcc-line)!important;color:var(--gcc-text)!important}
 #g8app .g8invitationgrid .g8sealedlabel{background:var(--gcc-raised)!important;color:var(--gcc-text)!important}
-#g8app .g8snakeintro>strong{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 
 /* Compact setup summaries retain identity and reachable, consistent controls. */
 #g8app .gccuiClubMeta{display:none}
@@ -11475,6 +11472,28 @@ function validSave(save){
   const verdict=!n?'Your squad starts here':n<11?'Building your XI':!keepers?'No recognised keeper':'Review your squad balance';
   return {ps,n,slots,profile,keepers,batters,top,legal,trusted,bowling,options:fit.filter(p=>R.bowlingWorkload(p)>0).length,verdict,gaps};
  };
+ X.draftSquadAnalysis=()=>{
+  const d=X.draftRead(),s=G.state,history=s.dynasty?.history||[],recorded=history.some(year=>year.year===s.year);
+  const total=(entry,key)=>Number(entry?.[key])||0;
+  const rows=d.ps.map(p=>{
+   const season=s.playerSeasonStats?.[p.id],career={matches:0,runs:0,wickets:0};
+   for(const {playerStats} of history)for(const key of Object.keys(career))career[key]+=total(playerStats?.[p.id],key);
+   if(!recorded)for(const key of Object.keys(career))career[key]+=total(season,key);
+   return {p,career,season};
+  });
+  const table=(scope,title)=>{
+   const played=rows.filter(row=>total(row[scope],'matches')>0);
+   if(!played.length)return '<p>No matches recorded for these players yet.</p>';
+   played.sort((a,b)=>total(b[scope],'runs')-total(a[scope],'runs')||total(b[scope],'wickets')-total(a[scope],'wickets')||a.p.name.localeCompare(b.p.name));
+   return `<table class="gccSquadRecords"><caption>${title}</caption><thead><tr><th scope="col">Player</th><th scope="col">Mat</th><th scope="col">Runs</th><th scope="col">Wkts</th></tr></thead><tbody>${played.map(row=>`<tr><th scope="row">${esc(row.p.name)}<small>${esc(({AR:'All-rounder','WK-BAT':'Wicketkeeper'})[row.p.role]||(row.p.role==='BOWL'?X.bowlingType(row.p):X.battingJob(row.p)))}</small></th><td>${total(row[scope],'matches')}</td><td>${total(row[scope],'runs')}</td><td>${total(row[scope],'wickets')}</td></tr>`).join('')}</tbody></table>`;
+  };
+  const leader=(key,label)=>{
+   const first=[...rows].sort((a,b)=>b.career[key]-a.career[key]||a.p.name.localeCompare(b.p.name))[0];
+   return first?.career[key]?`<div><span>${label}</span><strong>${first.career[key]}</strong><small>${esc(first.p.name)}</small></div>`:'';
+  };
+  const figures=[['Selected',d.n+'/15'],['Keepers',d.keepers],['Bowling options',d.options]];
+  return `<section class="gccSquadAnalysis"><header class="gccSquadOverview"><div><h3>${esc(s.userClub.name)}</h3></div>${d.n>=11?X.draftSquadSummary(d):''}</header><div class="gccSquadFigures">${figures.map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')}</div><section class="gccSquadForm"><h3>Career record</h3><p>GCC matches across all clubs for your selected players.</p>${rows.some(x=>x.career.runs||x.career.wickets)?`<div class="gccSquadFigures">${leader('runs','Most runs')}${leader('wickets','Most wickets')}</div>`:''}${table('career','Career totals')}</section>${X.disclosure(s.year+' season',table('season',s.year+' totals'))}</section>`;
+ };
  X.draftSquadSummary=(d=X.draftRead())=>{
   const available=d.ps.filter(p=>injury(p)?.status!=='OUT').length;
   return `<section class="g8draftsummary g8draftscore" aria-label="Best XI"><div class="g8draftscorevalue" style="--rating-color:${available?X.ratingTone(d.profile.overall):'#c5d9e8'}"><strong>${available?Math.round(d.profile.overall):'—'}</strong></div><div><h3>Best XI</h3><p>${available<11?`From ${available} player${available===1?'':'s'} so far`:'Best XI from this squad'}</p></div></section>`;
@@ -11825,7 +11844,12 @@ function validSave(save){
  return `<article data-key="club-${i}" style="--accent:${esc(c.c)};--club-ink:${esc(X.clubInk(c))};--club-secondary:${esc(c.a||'#7fe0ee')}" class="g8club g8franchise ${choose?'g8selectable':''} ${selected?'selected':''}"><div class="g8clubcover"><span class="g8clubwatermark" aria-hidden="true">${esc(c.abbr)}</span>${badge(c)}<div class="g8clubticket"><span class="g8clubcompetition">${esc(c.league)}</span><span class="g8clubentry">${selected?'YOUR SELECTION':`CLUB ${i+1}`}</span></div></div><div class="g8clubbody"><div class="g8clublocation">${esc(story.city)} · ${esc(c.displayRegion||c.region)}</div><h3>${esc(c.name)}</h3><div class="gccuiClubMeta">${esc(c.league)} · ${esc(c.displayRegion||c.region)}</div><div class="g8clubground" title="${esc(c.ground)}"><div>${X.icon('building-stadium')}<strong>${esc(cardGround(c))}</strong></div></div><div class="g8clubcardaction">${action}</div></div></article>`;
  };
  const rosterList=()=>{const cutting=s.dynasty?.offseason?.phase==='cuts'&&roster().length>15;return `<ol class="g8roster">${roster().map(p=>`<li><div><b>${esc(p.name)} <span class="g8rowrating" aria-label="Current player rating ${p.overall}">${p.overall}</span></b><small>${esc(X.roleLine(p))}</small></div>${cutting?btn('Release','finalCut',[p.id],'g8small').replace('type="button"',`type="button" aria-label="Release ${esc(p.name)}"`):btn('Scout','inspect',[p.id],'g8small')}</li>`).join('')}</ol>`};
- v.home=()=>{const saved=X.hasSave();let resume=s;if(!s.dynasty?.started){try{resume=JSON.parse(localStorage.getItem('gcc_dynasty_v8')||localStorage.getItem('gcc_dynasty_v7_2')||'null')?.state||s;}catch{resume=s;}}const resumeTeam=resume.league?.find(c=>c.abbr===resume.userClub?.abbr)||resume.userClub;const resumeClub=window.GCC8_BLAST_NAMES[resume.userClub?.abbr]||resume.userClub?.name,resumeYear=Number(resume.year);const resumeNote=resumeClub&&Number.isInteger(resumeYear)&&resumeYear>=2008&&resumeYear<=2026?`${esc(resumeClub)} · ${resumeYear} season`:'Saved career';const newCareer=primary=>`<button type="button" class="g8button ${primary?'g8primary':'g8ghost'}" data-action="play" data-args="[]"><span class="g8continuelabel">Start new career</span><span class="g8resumemeta">Choose your club · 2008</span></button>`;return `<section class="g8hero"><div class="g8welcomepanel"><span class="g8gccsignature" aria-hidden="true">GCC</span><span class="g8panelart" aria-hidden="true">${X.icon('cricket-ball')}</span><span class="g8eyebrow">A new order in cricket · 2008–2026</span><h1 class="gccBrandTitle"><button type="button" class="gccBrandStart" data-action="play" data-args="[]" aria-label="Start a Global Champions Cricket career"><svg class="gccBrandHero" viewBox="0 0 1222 1287" role="img" aria-label="Global Champions Cricket"><use href="#gcc-brand-crest"></use></svg></button><span class="gccBrandWordmark">Global Champions<br>Cricket</span></h1><p>A Saudi-backed breakaway challenges cricket’s old order. Eight clubs join. The world’s players choose sides. One club is yours to build.</p><p class="g8leagueformat"><span class="gccFormatRead">8 clubs, 15-player draft, 19 seasons</span><input type="checkbox" class="gccFormatPause" id="gccFormatPause" aria-label="Pause rolling subtitle"><span class="g8formatviewport" aria-hidden="true"><span class="g8formattrack"><span class="gccFormatRun"><span>8 CLUBS</span><span class="gccFormatDot">◆</span><span>15-PLAYER DRAFT</span><span class="gccFormatDot">◆</span><span>19 SEASONS</span><span class="gccFormatDot">◆</span></span><span class="gccFormatRun"><span>8 CLUBS</span><span class="gccFormatDot">◆</span><span>15-PLAYER DRAFT</span><span class="gccFormatDot">◆</span><span>19 SEASONS</span><span class="gccFormatDot">◆</span></span></span></span><label class="gccFormatSwitch" for="gccFormatPause" aria-hidden="true"><span>Ⅱ</span><span>▶</span></label></p><div class="g8actions g8welcomeactions">${saved?`<button type="button" class="g8button g8primary g8continueclub" data-action="continue" style="--resumeclub:${esc(resumeTeam?.c||'#ed7547')};--resumetext:${esc(X.clubInk(resumeTeam))};--gcc-accent:var(--resumeclub);--gcc-accent-ink:var(--resumetext);--club-ink:var(--resumetext)"><span class="g8continuelabel">Continue career</span><span class="g8resumemeta">${resumeNote}</span></button>`+newCareer(false):newCareer(true)}</div></div><div class="g8heroart"><div class="g8arenaheader"><span class="g8arenatitle"><span>THE GLOBAL ARENA</span></span><span>T20 CRICKET</span></div>${X.homeStadium()} <p>FIFTEEN IN THE SQUAD. ELEVEN ON THE FIELD. ONE CHAMPION.</p></div></section>`;};
+ X.careerProfileState=()=>{
+  if(s.dynasty?.started)return s;
+  try{return JSON.parse(localStorage.getItem('gcc_dynasty_v8')||localStorage.getItem('gcc_dynasty_v7_2')||'null')?.state||s;}
+  catch{return s;}
+ };
+ v.home=()=>{const saved=X.hasSave(),resume=X.careerProfileState();const resumeTeam=resume.league?.find(c=>c.abbr===resume.userClub?.abbr)||resume.userClub;const resumeClub=window.GCC8_BLAST_NAMES[resume.userClub?.abbr]||resume.userClub?.name,resumeYear=Number(resume.year);const resumeNote=resumeClub&&Number.isInteger(resumeYear)&&resumeYear>=2008&&resumeYear<=2026?`${esc(resumeClub)} · ${resumeYear} season`:'Saved career';const newCareer=primary=>`<button type="button" class="g8button ${primary?'g8primary':'g8ghost'}" data-action="play" data-args="[]"><span class="g8continuelabel">Start new career</span><span class="g8resumemeta">Choose your club · 2008</span></button>`;return `<section class="g8hero"><div class="g8welcomepanel"><span class="g8gccsignature" aria-hidden="true">GCC</span><span class="g8panelart" aria-hidden="true">${X.icon('cricket-ball')}</span><span class="g8eyebrow">Build a T20 dynasty · 2008–2026</span><h1 class="gccBrandTitle"><button type="button" class="gccBrandStart" data-action="play" data-args="[]" aria-label="Start a Global Champions Cricket career"><svg class="gccBrandHero" viewBox="0 0 1222 1287" role="img" aria-label="Global Champions Cricket"><use href="#gcc-brand-crest"></use></svg></button><span class="gccBrandWordmark"><span>Global Champions</span> <span class="gccBrandCricket">Cricket</span></span></h1><p>Take charge of one of eight clubs in a breakaway T20 league. Draft your squad, pick your XI and follow matches ball by ball. Trade, develop players and rebuild through nineteen seasons.</p><p class="g8leagueformat"><span class="gccFormatRead">8 clubs, 15-player draft, 19 seasons</span><span class="g8formatviewport" aria-hidden="true"><span class="g8formattrack"><span class="gccFormatRun"><span>8 CLUBS</span><span class="gccFormatDot">◆</span><span>15-PLAYER DRAFT</span><span class="gccFormatDot">◆</span><span>19 SEASONS</span><span class="gccFormatDot">◆</span></span><span class="gccFormatRun"><span>8 CLUBS</span><span class="gccFormatDot">◆</span><span>15-PLAYER DRAFT</span><span class="gccFormatDot">◆</span><span>19 SEASONS</span><span class="gccFormatDot">◆</span></span></span></span></p><div class="g8actions g8welcomeactions">${saved?`<button type="button" class="g8button g8primary g8continueclub" data-action="continue" style="--resumeclub:${esc(resumeTeam?.c||'#ed7547')};--resumetext:${esc(X.clubInk(resumeTeam))};--gcc-accent:var(--resumeclub);--gcc-accent-ink:var(--resumetext);--club-ink:var(--resumetext)"><span class="g8continuelabel">Continue career</span><span class="g8resumemeta">${resumeNote}</span></button>`+newCareer(false):newCareer(true)}</div></div><div class="g8heroart"><div class="g8arenaheader"><span class="g8arenatitle"><span>THE GLOBAL ARENA</span></span><span>T20 CRICKET</span></div>${X.homeStadium()} <p>FIFTEEN IN THE SQUAD. ELEVEN ON THE FIELD. ONE CHAMPION.</p></div></section>`;};
  v.story=()=>`<section class="g8story g8careerintro"><div class="g8introbrief"><div class="g8introcopy"><span class="g8eyebrow">THE BREAKAWAY · 2008</span><h1>A new league. Your club.</h1><p>Saudi investors launch a global T20 breakaway. Eight clubs leave their domestic competitions. Take charge of one and build a dynasty.</p></div><div class="g8introart" aria-hidden="true">${X.icon('stumps')}</div></div><ol class="g8careersteps"><li><b>1</b><div><h2>League signings</h2><p>Five days decide which players enter the draft.</p></div></li><li><b>2</b><div><h2>Draft your squad</h2><p>Take turns with seven rival clubs. Choose fifteen players.</p></div></li><li><b>3</b><div><h2>Name your XI</h2><p>Pick eleven, set the batting order and take the field.</p></div></li></ol><div class="g8careerlaunch"><div class="g8actions">${btn('Reveal the eight clubs','world',[],'g8primary')}${btn('Back','home',[],'g8ghost')}</div></div></section>`;
  v.leagueDraw=()=>heading('The breakaway','The eight clubs.','')+X.revealControls('league',ui.reveal?.count??ui.revealed,'Choose your club','clubs')+`<div class="g8clubgrid g8revealgrid g8invitationgrid">${s.league.map((c,i)=>i<(ui.reveal?.count??ui.revealed)?clubCard(c,i):`<div data-key="club-${i}" class="g8sealed g8invitationsealed"><div class="g8revealreserve" aria-hidden="true" inert>${clubCard(c,i)}</div><div class="g8sealedlabel"><span>INVITATION</span><b>${i+1}</b><small>Still sealed</small></div></div>`).join('')}</div>`;
  v.clubs=()=>{
@@ -11842,7 +11866,7 @@ function validSave(save){
  X.previousSelection=()=>{const previous=s.dynasty?.previousXI;if(!previous||previous.year!==s.year-1)return [];const eligible=new Map(roster().filter(p=>!p.dynastyRetired&&X.injury(p)?.status!=='OUT').map(p=>[p.id,p]));return [...new Set([...(previous.order||[]),...(previous.ids||[])])].filter(id=>(previous.ids||[]).includes(id)&&eligible.has(id)).slice(0,11).map(id=>eligible.get(id));};
  X.orderReveal=(annual=false)=>{
   const order=annual?s.dynasty.offseason.lottery.map(club):s.draftOrder,count=ui.reveal?.count??8;
-  return heading(`${s.year} · ${annual?'ANNUAL':'FOUNDATION'} DRAW`,'Draft order','')+`<section class="g8snakeintro" aria-label="Draft format"><strong>Snake draft</strong><span>The order reverses each round.</span><p>A fresh order is drawn every year, regardless of league finish. No point tanking in the GCC.</p></section>`+X.revealControls(annual?'annual':'draft',count,'Enter the draft room',annual?'annualDraft':'beginDraft')+`<div class="g8clubgrid g8revealgrid g8ordergrid">${order.map((c,i)=>orderCard(c,i,annual,i<count)).join('')}</div>${annual&&count===8?`<div class="g8actions">${btn('Trade after the draw','trade',[false],'g8ghost')}</div>`:''}`;
+  return heading(`${s.year} · ${annual?'ANNUAL':'FOUNDATION'} DRAW`,'Draft order','')+`<p class="g8snakeintro"><strong>Snake draft.</strong> The order reverses each round. A fresh order is drawn every year, regardless of league finish.</p>`+X.revealControls(annual?'annual':'draft',count,'Enter the draft room',annual?'annualDraft':'beginDraft')+`<div class="g8clubgrid g8revealgrid g8ordergrid">${order.map((c,i)=>orderCard(c,i,annual,i<count)).join('')}</div>${annual&&count===8?`<div class="g8actions">${btn('Trade after the draw','trade',[false],'g8ghost')}</div>`:''}`;
  };
  v.draftDraw=()=>X.orderReveal(false);
  X.draftCurrent=(annual=false)=>{
@@ -11992,9 +12016,10 @@ function validSave(save){
   const value=ui.sort==='keeping'?(R.isKeeper(p)?p.keeping:null):bat[ui.sort]?R.batPhaseScore(p,bat[ui.sort]):bowl[ui.sort]?(R.bowlingWorkload(p)?R.bowlPhaseScore(p,bowl[ui.sort]):null):p.overall;
   return `<div class="gccuiSortRead"><span>${esc(label)}</span>${value===null?'<strong>—</strong>':rate(Math.round(value))}</div>`;
  };
+ const countryCodes={Australia:'AUS',England:'ENG',India:'IND',Pakistan:'PAK',Bangladesh:'BAN',Afghanistan:'AFG',Ireland:'IRE',Scotland:'SCO',Netherlands:'NED',Zimbabwe:'ZIM',Canada:'CAN',Nepal:'NEP',Namibia:'NAM',Oman:'OMA','Hong Kong':'HKG','New Zealand':'NZ','South Africa':'SA','Sri Lanka':'SL','West Indies':'WI','United Arab Emirates':'UAE','United States':'USA'};
  const card=(p,disabled,scoutOnly=false)=>{
   const attrs=R.isKeeper(p)?[['Batting',p.bat],['Keeping',p.keeping]]:p.role==='BOWL'?[['Bowling',p.bowl],['Accuracy',p.bowlControl],['Fielding',p.fielding]]:p.role==='AR'?[['Batting',p.bat],['Bowling',p.bowl],['Fielding',p.fielding]]:[['Batting',p.bat],['Power',p.power],['Fielding',p.fielding]];
-  return `<article class="gccuiPlayer g8role-${esc(p.role)}" data-key="player-${p.id}"><button class="gccuiPlayerScout" type="button" data-action="inspect" data-args="[${p.id}]" aria-label="Scout ${esc(p.name)}"><span class="gccuiPlayerOverall"><span class="gccuiPlayerMonogram" aria-hidden="true">${esc(p.name.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join(''))}</span>${rate(p.overall)}<small>OVR</small></span><span class="gccuiPlayerIdentity"><b>${esc(p.name)}</b><span class="gccuiPlayerBio">${esc(p.country)}<span>Age ${s.year-p.birthYear}</span></span><span class="gccuiPlayerRole">${icon(roleGlyph(p))}${esc(roleName(p))}</span></span></button><dl class="gccuiPlayerSkills" style="--skill-count:${attrs.length}">${attrs.map(([label,n])=>`<div><dt>${esc(label)}</dt><dd>${rate(n)}</dd></div>`).join('')}</dl>${scoutOnly?'':sortedSkill(p)}<footer><button type="button" class="gccuiScoutAction" data-action="inspect" data-args="[${p.id}]" aria-label="Full report for ${esc(p.name)}">${icon('search')}Scout</button>${scoutOnly?'':btn('Pick','draftPlayer',[p.id],'g8primary',disabled).replace('type="button"',`type="button" aria-label="Pick ${esc(p.name)}"`)}</footer></article>`;
+  return `<article class="gccuiPlayer g8role-${esc(p.role)}" data-key="player-${p.id}"><button class="gccuiPlayerScout" type="button" data-action="inspect" data-args="[${p.id}]" aria-label="Scout ${esc(p.name)}"><span class="gccuiPlayerOverall"><span class="gccuiPlayerMonogram" aria-hidden="true">${esc(p.name.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join(''))}</span>${rate(p.overall)}<small>OVR</small></span><span class="gccuiPlayerIdentity"><b>${esc(p.name)}</b><span class="gccuiPlayerBio"><abbr title="${esc(p.country)}">${esc(countryCodes[p.country]||p.country)}</abbr><span>Age ${s.year-p.birthYear}</span></span><span class="gccuiPlayerRole">${icon(roleGlyph(p))}${esc(roleName(p))}</span></span></button><dl class="gccuiPlayerSkills" style="--skill-count:${attrs.length}">${attrs.map(([label,n])=>`<div><dt>${esc(label)}</dt><dd>${rate(n)}</dd></div>`).join('')}</dl>${scoutOnly?'':sortedSkill(p)}<footer><button type="button" class="gccuiScoutAction" data-action="inspect" data-args="[${p.id}]" aria-label="Full report for ${esc(p.name)}">${icon('search')}Scout</button>${scoutOnly?'':btn('Pick','draftPlayer',[p.id],'g8primary',disabled).replace('type="button"',`type="button" aria-label="Pick ${esc(p.name)}"`)}</footer></article>`;
  };
  X.arrivalCard=p=>card(p,true,true);
  const filters=()=>`<div class="gccuiFilters"><label for="g8search">Find player<input id="g8search" type="search" data-input="search" placeholder="Name or country" value="${esc(ui.search)}"></label><label for="g8filter">Role<select id="g8filter" data-input="filter">${[['ALL','All players'],['BAT','Batters'],['WK-BAT','Wicketkeepers'],['AR','All-rounders'],['BOWL','Bowlers']].map(([k,v])=>`<option value="${k}" ${ui.filter===k?'selected':''}>${v}</option>`).join('')}</select></label><label for="g8sort">Sort by<select id="g8sort" data-input="sort">${[['overall','Overall ability'],['keeping','Keeping'],...X.phases.slice(0,6)].map(([k,v])=>`<option value="${k}" ${ui.sort===k?'selected':''}>${v}</option>`).join('')}</select></label></div>`;
@@ -12011,7 +12036,7 @@ function validSave(save){
  };
  X.decisionDraft=(annual=false)=>{
   const current=X.draftCurrent(annual),mine=current?.club.abbr===s.userClub?.abbr,list=X.pool(annual),roster=X.roster();
-  return `<div class="gccui gccuiDraft">${title(`${s.year} · ${annual?'Annual':'Foundation'} draft`,'Build your squad','Fifteen places. Every pick changes your options.','arrows-sort')}<section class="gccuiTurn" aria-label="Current draft turn"><div class="gccuiTurnMark">${current?badge(current.club):icon('shield-check')}</div><div><span class="gccuiKicker">${current?`${current.supplementary?'Supplementary':'Round '+current.round} · Pick ${current.number}`:'Draft complete'}</span><h2${current?' id="gccuiDraftTurnTitle" tabindex="-1"':''}>${current?(mine?'Your pick':esc(current.club.name)+' are choosing'):'Squad complete'}</h2><p>${current?(mine?'Scout a player, then make your selection.':'Watch the room or skip to your next selection.'):'Review your players and name the opening XI.'}</p></div><div class="gccuiTurnActions" aria-label="Draft controls">${btn('Squad · '+roster.length+'/15','draftSquad',[],'g8ghost gccuiMobileSquad').replace('type="button"','type="button" aria-haspopup="dialog"')}${current?btn(`Speed ${[1,2,4][s.draftSpeedIndex||0]}×`,'draftSpeed',[],'g8ghost')+btn('Skip to my pick','skipPick',[],'g8ghost',mine):btn(annual?'Review final list':'Enter the team room',annual?'annualList':'team',[],'g8primary')}</div></section>${annual?X.scoutingBrief():''}<div class="gccuiDraftGrid"><section class="gccuiPanel gccuiPool"><header class="gccuiPanelHead"><h2>${icon('search')}Available players</h2><span>${list.length} available</span></header>${filters()}<div id="g8pool">${X.poolBoard(annual)}</div></section><aside class="gccuiPanel gccuiCompanion" aria-label="Your draft squad"><header class="gccuiClubHead">${badge(s.userClub)}<div><span class="gccuiKicker">Your club</span><h2>${esc(s.userClub.name)}</h2><p>${roster.length}/15 players selected</p></div></header><div class="gccuiCompanionBody">${roster.length<11?X.draftCompanion().replace(/<section class="g8draftsummary g8draftscore"[\s\S]*?<\/section>/,''):X.draftCompanion()}</div></aside></div><div class="gccuiHelp">${annual?X.pickGuide():X.disclosure('Draft guide',X.ruleNote('The fifteen','A keeper, and enough bowlers. You name the XI after the draft. No trades in the first season.'))}</div></div>`;
+  return `<div class="gccui gccuiDraft">${title(`${s.year} · ${annual?'Annual':'Foundation'} draft`,'Build your squad','Fifteen places. Every pick changes your options.','arrows-sort')}<section class="gccuiTurn" aria-label="Current draft turn"><div class="gccuiTurnMark">${current?badge(current.club):icon('shield-check')}</div><div><span class="gccuiKicker">${current?`${current.supplementary?'Supplementary':'Round '+current.round} · Pick ${current.number}`:'Draft complete'}</span><h2${current?' id="gccuiDraftTurnTitle" tabindex="-1"':''}>${current?(mine?'Your pick':esc(current.club.name)+' are choosing'):'Squad complete'}</h2><p>${current?(mine?'Scout a player, then make your selection.':'Watch the room or skip to your next selection.'):'Review your players and name the opening XI.'}</p></div><div class="gccuiTurnActions" aria-label="Draft controls">${btn('Squad · '+roster.length+'/15','draftSquad',[],'g8ghost gccuiMobileSquad').replace('type="button"','type="button" aria-haspopup="dialog"')}${current?btn(`Speed ${[1,2,4][s.draftSpeedIndex||0]}×`,'draftSpeed',[],'g8ghost')+btn('Skip to my pick','skipPick',[],'g8ghost',mine):btn(annual?'Review final list':'Enter the team room',annual?'annualList':'team',[],'g8primary')}</div></section>${annual?X.scoutingBrief():''}<div class="gccuiDraftGrid"><section class="gccuiPanel gccuiPool"><header class="gccuiPanelHead"><h2>${icon('search')}Available players</h2><span>${list.length} available</span></header>${filters()}<div id="g8pool">${X.poolBoard(annual)}</div></section><aside class="gccuiPanel gccuiCompanion" aria-label="Your draft squad"><header class="gccuiClubHead">${badge(s.userClub)}<div><h2>${esc(s.userClub.name)}</h2><p>${roster.length}/15 players selected</p></div></header><div class="gccuiCompanionBody">${X.draftCompanion()}</div></aside></div><div class="gccuiHelp">${annual?X.pickGuide():X.disclosure('Draft guide',X.ruleNote('The fifteen','A keeper, and enough bowlers. You name the XI after the draft. No trades in the first season.'))}</div></div>`;
  };
  X.views.draft=()=>X.decisionDraft(false);
  const dynasty=X.views.dynasty;X.views.dynasty=()=>s.dynasty?.offseason?.phase==='draft'?X.offseasonSteps()+X.decisionDraft(true):`<div class="gccui gccuiCampaign gccuiCareer">${dynasty()}</div>`;
@@ -12188,7 +12213,7 @@ function validSave(save){
   X.patch(stage,body);X.accessibleTables(stage);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)for(const card of stage.querySelectorAll('.g8revealgrid>[data-key]:not(.g8sealed):not(.g8orderhidden)'))if(sealedKeys.has(card.dataset.key))card.classList.contains('g8ordercard')?card.animate([{opacity:.15,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:480,easing:'cubic-bezier(.2,.7,.3,1)'}):card.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.2,.7,.3,1)'});
   const menuAction=(label,action,args,disabled=false)=>btn(label,action,args,'',disabled).replace('class="g8button ','class="gccMenuItem ');
-  X.patch(hud,`<div class="g8hudclub"><button type="button" class="g8brand" data-action="home" data-args="[]" aria-label="Global Champions Cricket home"><svg class="gccBrandMini" viewBox="0 0 1222 1287" aria-hidden="true"><use href="#gcc-brand-crest"></use></svg></button>${presentationClub?`${badge(presentationClub)}<div><strong>${esc(presentationClub.name)}</strong><small>${s.year} · ${['matchReveal','result'].includes(ui.view)?(ui.result?.round?'Round '+ui.result.round:'Finals'):s.dynasty?.offseason?'Offseason':s.finals&&s.finals.stage!=='done'?'Finals':s.fullSchedule.length?(s.round===14?'Season complete':'Round '+(s.round+1)):s.year===2008?'Foundation':'Preseason'}</small></div>`:''}</div><p class="g8headerslogan">BUILD YOUR XI. <span>LEAVE A LEGACY.</span></p><nav aria-label="Game menu"><details class="gccUtilityMenu"><summary>Menu</summary><div>${presentationClub?menuAction('Club archive','archive',[],!s.dynasty?.history?.length):''}${menuAction('How to play','how',[])}${menuAction('How it works','howItWorks',[])}${menuAction('The breakaway story','breakawayStory',[])}</div></details></nav>${X.careerNavigation()}${saveStatus()}`);
+  X.patch(hud,`<div class="g8hudclub"><button type="button" class="g8brand" data-action="home" data-args="[]" aria-label="Global Champions Cricket home"><svg class="gccBrandMini" viewBox="0 0 1222 1287" aria-hidden="true"><use href="#gcc-brand-crest"></use></svg></button>${presentationClub?`${badge(presentationClub)}<div><strong>${esc(presentationClub.name)}</strong><small>${s.year} · ${['matchReveal','result'].includes(ui.view)?(ui.result?.round?'Round '+ui.result.round:'Finals'):s.dynasty?.offseason?'Offseason':s.finals&&s.finals.stage!=='done'?'Finals':s.fullSchedule.length?(s.round===14?'Season complete':'Round '+(s.round+1)):s.year===2008?'Foundation':'Preseason'}</small></div>`:''}</div><p class="g8headerslogan">BUILD YOUR XI. <span>LEAVE A LEGACY.</span></p><nav aria-label="Game menu"><details class="gccUtilityMenu"><summary>Menu</summary><div>${menuAction('Profile','careerProfile',[])}${menuAction('How to play','how',[])}${menuAction('How it works','howItWorks',[])}${menuAction('The breakaway story','breakawayStory',[])}${menuAction('Stuff for nerds','nerdGuide',[])}</div></details></nav>${X.careerNavigation()}${saveStatus()}`);
   if(changed){stage.focus({preventScroll:true});window.scrollTo({top:0,left:0,behavior:'instant'});}
   else{
    const next=(id&&document.getElementById(id))||(focusAction?[...(focusInHud?hud:stage).querySelectorAll('button[data-action]')].find(b=>b.dataset.action===focusAction&&b.dataset.args===focusArgs):null);if(next&&!next.disabled){next.focus({preventScroll:true});if(typeof next.setSelectionRange==='function'&&start!==null)try{next.setSelectionRange(start,end);}catch{}}
@@ -12296,7 +12321,7 @@ function validSave(save){
  function restorePresentation(){ui.seasonBrief=X.cleanSeasonBrief(s.dynasty?.v8UI?.seasonBrief);cancelReveal();ui.reveal=null;clock.resume();const savedReveal=s.dynasty.v8Reveal,view=X.screen();setView(view==='world'?'clubs':view);if(savedReveal&&savedReveal.year===s.year&&savedReveal.count<=8){if(savedReveal.kind==='league'){setView('leagueDraw');startReveal('league',savedReveal);}else if(savedReveal.kind==='draft'){window.GCC8_FOUNDATION_READ.pauseDraft();setView('draftDraw');startReveal('draft',savedReveal);}else if(savedReveal.kind==='annual'&&s.dynasty.offseason?.phase==='lottery'){setView('dynasty');startReveal('annual',savedReveal);}render(false);}else if(view==='dynasty'&&s.dynasty.offseason?.phase==='lottery'){startReveal('annual',{count:8,running:false});render(false);}const savedUI=s.dynasty.v8UI;if(savedUI){ui.teamReturn=savedUI.teamReturn;ui.seasonTab=savedUI.seasonTab;ui.result=s.results.find(r=>r.round===savedUI.resultRound)||null;archiveReturn=views[savedUI.archiveReturn]?savedUI.archiveReturn:'season';if(savedUI.view==='team'&&s.fullSchedule.length){G.go('team');setView('team');}else if(savedUI.view==='result'&&!savedUI.resultFinal){ui.result=s.results.find(r=>r.round===savedUI.resultRound);if(ui.result)setView('result');}else if(savedUI.view==='archive')setView('archive');render(false);}else if(view==='archive')archiveReturn=s.dynasty.careerClosed?'legacy':s.dynasty.offseason?'dynasty':s.dynasty.archiveReturnScreen||'season';cancelMatchTimer();ui.match=null;const savedMatch=s.dynasty.v8Match;if(savedMatch&&savedMatch.year===s.year){const r=matchFromReference(savedMatch.reference);if(r){ui.match={...savedMatch};ui.result=r;if(savedUI?.view==='matchReveal')beginMatch(r,savedMatch.returnView,savedMatch);}}if(annual())D.runCpuDraftUntilUser(false);}
  bind('continue',['home'],()=>{assert(X.hasSave(),'There is no saved dynasty.');ui.newCareer=false;ui.draftShown=X.draftPageSize();if(!X.hasStoredSave()&&s.dynasty?.started){setView(views[ui.resumeView]?ui.resumeView:'team');announce('Continuing this session. This browser has not saved your progress.');return;}const recovery=read.recoveryInfo?.(),useCheckpoint=recovery&&(!recovery.browser||(recovery.checkpoint.savedAt??-Infinity)>(recovery.browser.savedAt??-Infinity));assert((recovery?read.resolveRecovery(useCheckpoint):D.resumeSave())===true,'The save could not be restored. Your saved data has been kept.');restorePresentation();});
  const guideCard=(icon,title,copy,number='')=>`<section class="g8guidecard"><div class="g8guidecardhead">${number?`<span class="g8guidenumber">${number}</span>`:X.icon(icon)}<h3>${title}</h3></div><p>${copy}</p></section>`;
- const guideFooter=active=>`<footer class="g8guidefooter"><nav aria-label="Game guides">${[['how','How to play'],['howItWorks','How it works'],['breakawayStory','The breakaway story']].map(([key,label])=>btn(label,key,[],`${key===active?'g8guidecurrent':''}`,key===active).replace('class="g8button ','class="gccGuideNav ').replace('type="button"',`type="button" ${key===active?'aria-current="page"':''}`)).join('')}</nav>${btn('Back to game','close',[],'g8primary')}</footer>`;
+ const guideFooter=active=>`<footer class="g8guidefooter"><nav aria-label="Game guides">${[['how','How to play'],['howItWorks','How it works'],['breakawayStory','The breakaway story'],['nerdGuide','Stuff for nerds']].map(([key,label])=>btn(label,key,[],`${key===active?'g8guidecurrent':''}`,key===active).replace('class="g8button ','class="gccGuideNav ').replace('type="button"',`type="button" ${key===active?'aria-current="page"':''}`)).join('')}</nav>${btn('Back to game','close',[],'g8primary')}</footer>`;
  const guideDisclosure=(label,body)=>`<details class="gccGuideDisclosure"><summary>${esc(label)}</summary><div class="gccGuideDisclosureBody">${body}</div></details>`;
  const guideIntro=(eyebrow,title,copy,opening=null)=>`<header class="g8guideintro"><span class="g8eyebrow">${eyebrow}</span><h3>${title}</h3>${copy?`<p>${copy}</p>`:''}${opening?`<p class="g8storyopening">${opening}</p>`:''}</header>`;
  bind('how','*',()=>modal('How to play',`<article class="g8guide g8playguide">${guideIntro('YOUR FIRST SEASON','From the draft to the final.','Build your squad, name your XI and take your club through the season.')}<div class="g8guidegrid">${[
@@ -12314,12 +12339,33 @@ function validSave(save){
  ['cricket-ball','Allow for uncertainty','Matches are simulated delivery by delivery. Ability, form, conditions and the match situation influence outcomes. A stronger side has an advantage, not a guarantee.'],
  ['cricket','Use the scorebook','The feed shows each over and the key moments. Open the scorebook for the full result. Look for patterns across matches before judging a player or changing your plan.'],
  ['stumps','Think beyond this season','Players develop, age and retire. Skills can change even when overall stays level. Scouting outlooks are estimates; development reports show the changes that have happened.']
- ].map(([icon,title,copy])=>guideCard(icon,title,copy)).join('')}</div><p class="g8guidenote">Speed and skip change the presentation, not your players’ ability or the match result.</p></article>${guideFooter('howItWorks')}`,'howItWorks'));
- bind('breakawayStory','*',()=>modal('The breakaway story',`<article class="g8guide g8breakawayguide">${guideIntro('AN ALTERNATE CRICKET HISTORY · 2008','One offer. Eight clubs. A new balance of power.','Twenty20 has changed the sound of cricket. Now Saudi-backed investors want to change who runs it.','Eight clubs leave their domestic competitions for one global T20 league. They bring their colours and their grounds. The playing lists are another matter.')}<div class="g8storychapters">${[
- ['cricket-ball','Five days to choose a side','The established competitions still have their pull. So does the promise of a new stage. For five days, players decide whether to enter the breakaway. Until the window closes, nobody knows how strong the draft pool will be.'],
- ['cricket','Build an eleven worth watching','Fifteen places in your squad. Seven rivals reading the same board. The opener, the death bowler, the keeper: every pick shapes the side. A famous name is only a start. Your ground, your balance and your XI decide what follows.'],
- ['stumps','Make the years count','Fourteen league matches lead to the finals. Beyond them, players develop, veterans retire and the next draft brings another judgement call. From 2008 to the final season in 2026, the challenge is to build a club that lasts.']
- ].map(([icon,title,copy])=>guideCard(icon,title,copy)).join('')}</div><p class="g8guideclosing">The league has made its break. What will your club make of it?</p></article>${guideFooter('breakawayStory')}`,'breakawayStory'));
+ ].map(([icon,title,copy])=>guideCard(icon,title,copy)).join('')}</div></article>${guideFooter('howItWorks')}`,'howItWorks'));
+ bind('breakawayStory','*',()=>modal('The breakaway story',`<article class="g8guide g8breakawayguide">${guideIntro('AN ALTERNATE CRICKET HISTORY · JULY 2008','The summer eight clubs walked away','Twenty20 was barely five years old when a group of Saudi investors put a proposal to eight clubs across India, Australia and England. Leave the domestic competitions and play each other, home and away, in a league of their own. By July, all eight had signed.','The clubs kept their colours and their grounds. The players had a choice. An invitation to the new league meant a place in the draft, with no promise of playing for the club they already called home.')}<div class="g8storychapters">${[
+ ['cricket-ball','Five days for an answer','Some players saw a chance to spend their summers facing the best from three countries. Others had places to lose in the leagues that had made their names. The organisers gave them five days to decide. Every acceptance changed the draft board, and every refusal sent a club looking for someone else.'],
+ ['cricket','The first draft','When the window closed, all eight clubs drew for draft position. Each had fifteen places to fill. Supporters could turn up for the first home match and find a favourite batter in visiting colours. In the draft room, there was a more immediate problem. Leave the keeper one round too long and there might be no one left you trusted behind the stumps.'],
+ ['stumps','After the first final','Fourteen league rounds gave way to the first finals series. By the next draft, some of the players who took a chance on the league had already played their last innings. Young players arrived every year, clubs started trading, and names that barely drew a mention in 2008 had time to become club greats before the final season in 2026.']
+ ].map(([icon,title,copy])=>guideCard(icon,title,copy)).join('')}</div></article>${guideFooter('breakawayStory')}`,'breakawayStory'));
+ bind('careerProfile','*',()=>{
+  const career=X.careerProfileState(),record=career.dynasty?.manager;
+  const clubName=career.userClub&&(window.GCC8_BLAST_NAMES[career.userClub.abbr]||career.userClub.name);
+  const stats=clubName&&record?[
+   ['Seasons completed',Array.isArray(career.dynasty.history)?career.dynasty.history.length:Object.values(career.dynasty.archivedYears||{}).filter(Boolean).length],
+   ['League wins',record.wins||0],
+   ['Finals campaigns',record.finalsApps||0],
+   ['Titles',record.titles||0]
+  ]:[];
+  const summary=clubName?guideIntro('CAREER PROFILE',esc(clubName),'These stats cover completed seasons in the career saved in this browser.'):guideIntro('CAREER PROFILE','Your first season awaits','Choose a club to begin. Your completed seasons and results will appear here.');
+  const metrics=stats.length?`<div class="g8guidegrid">${stats.map(([label,value])=>`<section class="g8guidecard gccProfileStat"><h3>${label}</h3><strong>${value}</strong></section>`).join('')}</div>`:'';
+  modal('Profile',`<article class="g8guide">${summary}${metrics}</article><footer class="g8guidefooter">${btn('Back to game','close',[],'g8primary')}</footer>`,'careerProfile');
+ });
+ bind('nerdGuide','*',()=>modal('Stuff for nerds',`<article class="g8guide">${guideIntro('BEHIND THE SCORECARD','How the game holds together','GCC follows one club from its first draft in 2008 to its final season in 2026. The league remembers who you picked, what happened on the field and who was still around when the next season began.')}<div class="g8guidegrid">${[
+  ['users-group','A league with a memory','The player pool changes over time as new players arrive, established players develop and veterans retire. Squads carry over between seasons, so a good draft pick can solve a problem for years.'],
+  ['arrows-sort','Seven rivals on the same board','Computer clubs draft from the same eligible players you see. They weigh current ability, future upside and gaps in their squads. A run on keepers or quick bowlers can change the options left by your next turn.'],
+  ['stumps','The XI shapes the contest','Your batting order decides who faces which part of the innings. Bowling roles, pitch conditions and boundary dimensions also matter. A side built for its home ground can look very different away.'],
+  ['cricket-ball','Every ball goes in the book','The simulation works forward through the innings. A wicket changes who comes in, and a chase changes as the target and balls remaining move. The scorecard, partnerships and wickets come from those deliveries.'],
+  ['cricket','The career after the scorecard','Results feed the league table, finals and club record. Player development, retirements, trades and the annual draft change the next squad. An early pick can matter long after the season it was made.'],
+  ['shield-check','How the game runs','GCC is a standalone browser game. Its interface, cricket simulation and career rules run on your device, and the career save stays in this browser. The league can carry on without a server deciding matches.']
+ ].map(([icon,title,copy])=>guideCard(icon,title,copy)).join('')}</div></article>${guideFooter('nerdGuide')}`,'nerdGuide'));
  bind('close','*',()=>{const back=ui.modal==='player'?ui.scoutReturn:null,scroll=ui.scoutReturnScroll;ui.scoutReturn=null;ui.scoutReturnScroll=null;if(back==='mobileSquad'){const id=Number(ui.selectedPlayer);draftSquadDialog();if(Number.isFinite(scroll))dialog.scrollTop=scroll;content.querySelector(`.gccuiPickedPlayer[data-args="[${id}]"]`)?.focus({preventScroll:true});return;}closeDialog();if(back==='trade'){tradeDialog();content.querySelector(`[data-trade-scout="${Number(ui.selectedPlayer)}"]`)?.focus({preventScroll:true});}else if(back==='tradeReview'){ui.modal='trade';commands.propose();}if(back&&ui.modal&&Number.isFinite(scroll))dialog.scrollTop=scroll;});
  bind('signingRun',['recruit'],()=>G.runRecruitment());
  bind('signingSpeed',['recruit'],()=>{G.cycleRecruitSpeed();announce(['Signing speed 1×','Signing speed 2×','Signing speed 4×'][s.recruit.speedIndex],true);});
@@ -12370,7 +12416,7 @@ function validSave(save){
   assert(ui.view==='draft'||annual(),'The draft room is closed.');
   assert(['analysis','picks'].includes(kind),'Choose squad analysis or recent picks.');
   const picks=annual()?s.dynasty.offseason.picks:s.picks;
-  modal(kind==='analysis'?'Squad analysis':'Recent picks',kind==='analysis'?X.teamRead(true):`<div class="g8pickhistory">${picks.length?picks.map((p,i)=>({...p,displayPick:p.slot??i+1})).slice(-16).reverse().map(p=>{const abbr=p.team||p.owner,club=s.league.find(c=>c.abbr===abbr);return `<article style="--pickclub:${esc(club?.c||'#91b9d2')}"><span class="g8picknumber">Pick ${p.displayPick}</span><b>${esc(G.byId(p.player??p.playerId)?.name||'No selection')}</b>${club?X.badge(club):`<span>${esc(abbr)}</span>`}</article>`;}).join(''):'<p>No selections yet. Each club’s picks will appear here.</p>'}</div>`,'draftDetail');
+  modal(kind==='analysis'?'Squad analysis':'Recent picks',kind==='analysis'?X.draftSquadAnalysis():`<div class="g8pickhistory">${picks.length?picks.map((p,i)=>({...p,displayPick:p.slot??i+1})).slice(-16).reverse().map(p=>{const abbr=p.team||p.owner,club=s.league.find(c=>c.abbr===abbr);return `<article style="--pickclub:${esc(club?.c||'#91b9d2')}"><span class="g8picknumber">Pick ${p.displayPick}</span><b>${esc(G.byId(p.player??p.playerId)?.name||'No selection')}</b>${club?X.badge(club):`<span>${esc(abbr)}</span>`}</article>`;}).join(''):'<p>No selections yet. Each club’s picks will appear here.</p>'}</div>`,'draftDetail');
  });
  bind('rating',['team','review','draft','dynasty'],(key,squad=false)=>{assert(phases.some(([k])=>k===key),'Choose a cricket rating.');const p=squad?X.squadProfile():profile();modal(phases.find(([k])=>k===key)[1],`<p>${Math.round(p[key])}/99 · ${esc(R.explanation(key,p))}</p><p>XI ability ${Math.round(p.overall)}/99 · Roles ${Math.round(p.roleFit)}/99 · Keeping ${Math.round(p.keeping)}/99</p>${X.phaseOptions(key,squad)}`);});
  bind('lodge',['team'],()=>{assert(!s.pendingSwapIn,'Finish or cancel your swap before lodging the XI.');assert(!read.xiProblem(),read.xiProblem());G.cancelSwap();if(ui.teamReturn==='finals'&&s.finals){G.go('finals');setView('finals');}else{G.startSeason();assert(s.fullSchedule.length===14,'The fixture could not be created.');ui.seasonTab='matchday';setView('season');}});
@@ -12704,7 +12750,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #g8app#g8app#g8app,#g8app#g8app#g8app button,#g8app#g8app#g8app input,#g8app#g8app#g8app select{font-family:var(--vx-body)!important}
 #g8app#g8app#g8app h1,#g8app#g8app#g8app h2,#g8app#g8app#g8app .g8eyebrow,#g8app#g8app#g8app .gccuiKicker,#g8app#g8app#g8app .g8arenaheader,
 #g8app#g8app#g8app .g8clubwatermark,#g8app#g8app#g8app .g8badge,#g8app#g8app#g8app .gccBrandWordmark,
-#g8app#g8app#g8app .g8leagueformat strong,#g8app#g8app#g8app .gccuiRating,#g8app#g8app#g8app .gccuiPlayerOverall small{
+#g8app#g8app#g8app .gccuiRating,#g8app#g8app#g8app .gccuiPlayerOverall small{
   font-family:var(--vx-display)!important}
 
 /* 2 ─ Flat pitch. No floodlights, no second sky. */
@@ -13539,6 +13585,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 #g8app#g8app#g8app .g8hero>.g8welcomepanel>.g8eyebrow {
   margin:0!important; width:100%; text-align:center;
+  font:800 clamp(.86rem,1.5vw,1.1rem)/1.35 var(--vx-display,Arial,sans-serif);
+  letter-spacing:.09em; color:#ffd078!important;
 }
 #g8app#g8app#g8app .g8hero .gccBrandTitle {
   width:min(100%,27rem); grid-template-columns:var(--home-title-columns,96px minmax(0,1fr))!important;justify-items:var(--home-title-justify,normal);
@@ -13547,42 +13595,51 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #g8app#g8app#g8app .g8hero .gccBrandTitle>.gccBrandStart { width:var(--home-title-badge,96px)!important; }
 #g8app#g8app#g8app .g8hero .gccBrandWordmark {
   font-size:clamp(2rem,3.5vw,2.6rem)!important; white-space:var(--home-title-wrap,nowrap)!important;
-  text-align:var(--home-title-align,left)!important; line-height:1!important;
+  text-align:center!important; line-height:1!important;
+}
+#g8app .gccBrandCricket {
+  display:flex; align-items:center; justify-content:center; gap:.65em; margin-top:.38em;
+  font-size:.62em; font-weight:800; letter-spacing:.24em; text-indent:.24em;
+  color:#ffd078; -webkit-text-fill-color:currentColor;
+}
+.gccBrandCricket::before,.gccBrandCricket::after {
+  content:""; width:1.6em; height:2px; background:currentColor; opacity:.68;
 }
 #g8app#g8app#g8app .g8hero>.g8welcomepanel>p:not(.g8leagueformat) {
   max-width:45ch; text-align:center; margin:0 auto!important; line-height:1.5!important;
 }
 #g8app#g8app#g8app .g8hero .g8leagueformat {
-  display:grid!important; grid-template-columns:minmax(0,1fr) 32px; align-items:center;
+  display:grid!important; grid-template-columns:minmax(0,1fr); align-items:center;
   width:100%; min-width:0; box-sizing:border-box; margin:0!important; padding:5px!important;
   border:1px solid #775c2c!important; border-radius:5px!important;
   background:#111610!important; box-shadow:inset 0 2px 0 #080c08!important;
   color:#ffd078!important; font:800 16px/1.5 "Courier New",monospace!important;
   font-variant-numeric:tabular-nums; letter-spacing:.10em; text-transform:uppercase;
 }
-.gccFormatRead,.gccFormatPause {
-  position:absolute!important; width:1px!important; height:1px!important; padding:0!important;
-  margin:-1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap!important;
+.gccFormatRead,.g8formatviewport { grid-area:1 / 1; }
+.gccFormatRead {
+  padding:.15em .35em; text-align:center; color:inherit; font-size:.85em; letter-spacing:.025em;
 }
-.g8formatviewport{display:block;min-width:0;overflow:hidden;container-type:inline-size;height:1.65em;
-  border-inline:1px solid #3d3523;background:repeating-linear-gradient(0deg,transparent 0 2px,#0002 2px 3px)}
-.g8formattrack{display:flex;width:max-content;min-width:200%;height:100%;align-items:center;
-  animation:gccFormatMarquee 11s linear infinite;will-change:transform}
-#g8app .g8formattrack>.gccFormatRun{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;
-  min-width:100cqw;box-sizing:border-box;gap:1.05em;padding-inline:.65em;white-space:nowrap;
-  color:#ffd078!important;font:inherit!important;letter-spacing:inherit;text-shadow:0 0 5px #ffb83c50}
-.gccFormatDot{font-size:.62em;color:#d6943e}
-@keyframes gccFormatMarquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.gccFormatSwitch{display:grid;place-items:center;width:30px;height:32px;margin:0;cursor:pointer;
-  border:1px solid #775c2c;border-radius:3px;background:#29251b;color:#ffd078;font:700 14px/1 Arial,sans-serif}
-.gccFormatSwitch>span:last-child,.gccFormatPause:checked~.gccFormatSwitch>span:first-child{display:none}
-.gccFormatPause:checked~.gccFormatSwitch>span:last-child{display:block}
-.gccFormatPause:checked~.g8formatviewport .g8formattrack{animation-play-state:paused}
-.gccFormatPause:focus-visible~.gccFormatSwitch{outline:2px solid #ffd078;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){
-  #g8app#g8app#g8app .g8hero .g8leagueformat{display:block!important}
-  .gccFormatRead{position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip-path:none;white-space:normal!important;display:block;text-align:center;font-size:.85em}
-  .gccFormatPause,.gccFormatSwitch,.g8formatviewport{display:none!important}
+.g8formatviewport {
+  display:block; min-width:0; overflow:hidden; container-type:inline-size;
+  height:100%; min-height:1.65em; border-inline:1px solid #3d3523;
+  background:repeating-linear-gradient(0deg,#111610 0 2px,#0f140f 2px 3px);
+  animation:gccFormatSettle 4.8s steps(1,end) forwards;
+}
+.g8formattrack {
+  display:flex; width:max-content; min-width:200%; height:100%; align-items:center;
+  animation:gccFormatMarquee 4.8s linear;
+}
+#g8app .g8formattrack>.gccFormatRun {
+  display:flex; flex:0 0 auto; align-items:center; justify-content:space-around;
+  min-width:100cqw; box-sizing:border-box; gap:1.05em; padding-inline:.65em; white-space:nowrap;
+  color:#ffd078!important; font:inherit!important; letter-spacing:inherit; text-shadow:0 0 5px #ffb83c50;
+}
+.gccFormatDot { font-size:.62em; color:#d6943e; }
+@keyframes gccFormatMarquee { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+@keyframes gccFormatSettle { to { visibility:hidden; } }
+@media(prefers-reduced-motion:reduce) {
+  .g8formatviewport { display:none; }
 }
 #g8app#g8app#g8app .g8hero .g8welcomeactions {
   margin:0!important; padding:0!important; display:grid!important;
@@ -13606,8 +13663,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 #g8app#g8app#g8app .g8days>span.active { border-color:var(--vx-glow)!important; }
 @media(max-width:600px) {
-  #g8app#g8app#g8app .g8hero .gccBrandTitle { grid-template-columns:72px minmax(0,1fr)!important; gap:12px!important; }
-  #g8app#g8app#g8app .g8hero .gccBrandTitle>.gccBrandStart { width:72px!important; }
+  #g8app#g8app#g8app .g8hero .gccBrandTitle { grid-template-columns:minmax(0,1fr)!important; justify-items:center; gap:8px!important; }
+  #g8app#g8app#g8app .g8hero .gccBrandTitle>.gccBrandStart { width:64px!important; }
   #g8app#g8app#g8app .g8hero .gccBrandWordmark { font-size:clamp(1.4rem,7vw,2.2rem)!important; }
   #g8app#g8app#g8app .g8hero .g8leagueformat { font-size:14px!important; }
 }
@@ -14098,6 +14155,23 @@ p,li{text-wrap:pretty}
 #g8app#g8app#g8app .gccuiPickedPlayer>.gccuiRating{font-size:18px!important}
 #g8app#g8app#g8app .g8managerow{padding:8px 0!important;align-items:center!important}
 #g8app#g8app#g8app .g8manageidentity p{margin:2px 0!important}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer {
+  grid-template-columns:minmax(0,1fr) auto!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerSkills,
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiSortRead {
+  grid-column:1/-1; grid-row:auto; justify-content:flex-start!important;
+  flex-wrap:wrap; padding:4px 10px 8px!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayer>footer {
+  grid-column:2; grid-row:1; flex-wrap:wrap; justify-content:flex-end; align-self:stretch;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiScoutAction {
+  display:inline-flex!important; padding:6px;
+}
+@media(max-width:500px) {
+  #g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiScoutAction { display:none!important; }
+}
 @media(max-width:760px){
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important}
  #g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills{grid-column:1/-1;justify-content:flex-start!important;padding:0 10px 8px!important}
@@ -14157,8 +14231,8 @@ function unusedDraftNeeds(root){
 #g8stage#g8stage#g8stage :is(.g8invitationgrid,.g8clubchooser) .g8clubground strong{text-align:left!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important}
 #g8stage#g8stage#g8stage .g8invitationgrid .gccuiClubMeta{display:none!important}
 #g8stage#g8stage#g8stage .g8invitationgrid .g8clubbody h3{min-height:0!important}
-#g8app#g8app#g8app .gccuiPlayers .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important;min-height:0!important}
-#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerSkills,#g8app#g8app#g8app .gccuiPlayers .gccuiPlayerBio{display:none!important}
+#g8app#g8app#g8app .gccuiPlayers:not(.gccuiDraft .gccuiPlayers) .gccuiPlayer{grid-template-columns:minmax(0,1fr) auto!important;min-height:0!important}
+#g8app#g8app#g8app .gccuiPlayers:not(.gccuiDraft .gccuiPlayers) .gccuiPlayerSkills,#g8app#g8app#g8app .gccuiPlayers:not(.gccuiDraft .gccuiPlayers) .gccuiPlayerBio{display:none!important}
 #g8dialog#g8dialog#g8dialog .g8clubidentitypanel{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px!important;margin:0 0 8px!important;padding:0!important;min-height:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 #g8dialog#g8dialog#g8dialog .g8clubidentitytext{flex:1 0 100%!important;margin:0!important;font-size:14px!important;line-height:1.4!important}
 #g8app .gccuiResultTop{flex-wrap:wrap}
@@ -14426,6 +14500,27 @@ function unusedDraftNeeds(root){
 #g8dialog .gccTeamAnalysis {
   padding:14px; background:#f4f1e3; border:1px solid #b9b4a0; border-radius:6px; color:#1d2a22;
 }
+#g8dialog .gccSquadAnalysis { display:grid; gap:12px; min-width:0; }
+#g8dialog .gccSquadOverview {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px; border:1px solid #647568; border-left:4px solid var(--club-accent);
+  border-radius:5px; background:#243229; color:#f2efe4;
+}
+#g8dialog .gccSquadOverview h3,#g8dialog .gccSquadForm h3 { margin:0; color:inherit; }
+#g8dialog .gccSquadOverview .g8draftsummary { margin:0; }
+#g8dialog .gccSquadFigures { display:flex; flex-wrap:wrap; gap:8px; }
+#g8dialog .gccSquadFigures>div {
+  flex:1 1 6rem; min-width:0; display:grid; gap:4px; padding:10px; text-align:center;
+  border:1px solid #647568; border-radius:5px; background:#243229; color:#f2efe4;
+}
+#g8dialog .gccSquadFigures strong { font-size:22px; font-variant-numeric:tabular-nums; }
+#g8dialog .gccSquadForm { display:grid; gap:8px; padding:12px; border:1px solid #647568; border-radius:5px; }
+#g8dialog .gccSquadForm p { margin:0; }
+#g8dialog .gccSquadRecords { width:100%; min-width:0; table-layout:auto; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+#g8dialog .gccSquadRecords caption { text-align:left; padding:6px 4px; font-weight:700; }
+#g8dialog .gccSquadRecords :is(th,td) { padding:7px 4px; border-bottom:1px solid #647568; text-align:center; }
+#g8dialog .gccSquadRecords th:first-child { text-align:left; overflow-wrap:anywhere; }
+#g8dialog .gccSquadRecords small { display:block; font-weight:400; }
 .gccAnalysisHeader { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; padding-bottom:10px; }
 .gccAnalysisHeader>.g8eyebrow { color:#1d2a22!important; margin:0; }
 .gccAnalysisOverall { display:flex; align-items:baseline; gap:8px; }
@@ -14508,7 +14603,6 @@ function unusedDraftNeeds(root){
     --home-title-justify:center;
     --home-title-badge:84px;
     --home-title-wrap:normal;
-    --home-title-align:center;
   }
 }
 </style>

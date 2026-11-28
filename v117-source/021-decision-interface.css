@@ -49,7 +49,7 @@
 #g8app .gccuiDraft .gccuiTurn p{display:none}
 #g8app .gccui .gccuiDraftGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);gap:16px;align-items:start}
 @media(min-width:1100px) and (min-height:700px){
- #g8app .gccuiDraftGrid>.gccuiCompanion{position:sticky;top:calc(var(--gcc-hud-height,170px) + 16px);align-self:start;max-height:calc(100dvh - var(--gcc-hud-height,170px) - 32px);display:flex;flex-direction:column;overflow:hidden} #g8app .gccuiDraftGrid .gccuiCompanionBody{min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+ #g8app .gccuiDraftGrid>.gccuiCompanion{position:sticky;top:calc(var(--gcc-hud-height,170px) + 16px);align-self:start;max-height:calc(100dvh - var(--gcc-hud-height,170px) - 32px);display:flex;flex-direction:column;overflow:hidden} #g8app .gccuiDraftGrid .gccuiCompanionBody{min-height:0;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--gcc-muted) var(--gcc-inset);overscroll-behavior:contain}
 }
 #g8app .gccui .gccuiFilters{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:16px 20px;border-bottom:1px solid var(--ui-rule);background:var(--gcc-raised)}
 #g8app .gccui .gccuiFilters label{display:flex;flex-direction:column;gap:7px;font-size:12px;line-height:1.4;font-weight:700;color:var(--ui-muted);min-width:0}
@@ -81,13 +81,13 @@
 #g8app .gccui .gccuiPlayer>footer>.gccuiScoutAction{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;background:transparent;border:0;color:#dce6ea;font-family:var(--vx-display);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.25;cursor:pointer;padding:10px 14px}
 #g8app .gccui .gccuiPlayer>footer>.gccuiScoutAction:hover{color:#fff;text-decoration:underline}
 #g8app .gccui .gccuiPoolFooter{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--ui-rule);font-size:13px;color:var(--ui-muted)}
-#g8app .gccui .gccuiClubHead{display:flex;flex:none;align-items:center;gap:14px;padding:20px;background:var(--ui-team);color:var(--club-ink,#fff);border-bottom:2px solid #121719;min-width:0;box-sizing:border-box}
+#g8app .gccui .gccuiClubHead{display:flex;flex:none;align-items:center;gap:14px;padding:20px;background:var(--club-accent);color:var(--club-ink,#fff);border-bottom:2px solid var(--ui-rule);min-width:0;box-sizing:border-box}
 #g8app .gccui .gccuiClubHead :is(h2,p,.gccuiKicker){color:inherit!important}
 #g8app .gccui .gccuiClubHead h2{font-size:22px}
 #g8app .gccui .gccuiClubHead p{font-size:13px;font-weight:700;margin-top:7px}
 #g8app .gccui .gccuiClubHead>.g8badge{width:50px;height:50px;min-width:50px;border-color:currentColor}
 #g8app .gccui .gccuiCompanionBody>.g8sectionhead{display:none!important}
-#g8app .gccui .gccuiCompanionBody{display:flex;flex-direction:column;gap:10px;padding:10px;box-sizing:border-box;min-width:0}
+#g8app .gccui .gccuiCompanionBody{background:var(--gcc-inset);display:flex;flex-direction:column;gap:10px;padding:10px;box-sizing:border-box;min-width:0}
 #g8app .gccui .gccuiCompanion .g8draftscore{border-left-color:var(--ui-team)!important}
 #g8app .gccui .gccuiCompanion .g8draftpicked{width:100%;justify-content:space-between!important}
 #g8app .gccui .gccuiCompanion .g8actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -314,13 +314,12 @@
 /* Home: keep the career actions visible and preserve the whole ground photo. */
 #g8app .g8hero{min-height:0!important;align-items:stretch!important;gap:24px!important}
 #g8app .g8welcomepanel{display:flex!important;padding:20px!important}
-#g8app .g8welcomepanel>.g8eyebrow{font-size:12px!important;line-height:1.4!important;margin:0!important;letter-spacing:.08em!important}
 #g8app .gccBrandStart{width:190px}
 #g8app .g8welcomepanel>p{font-size:15px!important;line-height:1.45!important;margin:0!important}
 #g8app .g8heroart .g8homestadium .g8stadiumphoto{background:#17191a!important}
 #g8app .g8heroart .g8homestadium>figcaption{padding:10px 12px!important;font-size:13px!important;min-height:62px!important}
 @media(min-width:761px) and (max-height:800px){#g8app .gccBrandStart{width:144px}#g8app .g8welcomepanel{gap:10px!important}#g8app .g8welcomeactions>.g8button{min-height:52px!important}}
-@media(max-width:760px){#g8app .g8hero{gap:18px!important}#g8app .gccBrandStart{width:170px}#g8app .g8heroart .g8homestadium>.g8venueframe{min-height:0!important;flex:none!important;aspect-ratio:4/3}#g8app .g8leagueformat>div{flex-direction:column!important}#g8app .g8leagueformat strong,#g8app .g8leagueformat span{min-width:0!important;text-align:center!important}#g8app .g8leagueformat>div+div{border-top:0!important;border-left:1px solid var(--gcc-line)!important}}
+@media(max-width:760px){#g8app .g8hero{gap:18px!important}#g8app .gccBrandStart{width:170px}#g8app .g8heroart .g8homestadium>.g8venueframe{min-height:0!important;flex:none!important;aspect-ratio:4/3}}
 /* Player popup: grouped identity and compact ability comparisons. */
 #g8dialog[data-prompt=player]{width:min(840px,calc(100vw - 24px))!important}
 #g8dialog[data-prompt=player] .g8modalhead{padding:12px 18px!important}
@@ -381,7 +380,7 @@
 #g8app .gccui .gccuiScheduleCard>footer .won{color:#98d6a5}
 #g8app .gccui .gccuiScheduleCard>footer .lost{color:#efaaa3}
 @media(max-width:760px){#g8app .gccui .gccuiSchedule{grid-template-columns:1fr}#g8app .gccuiTableView .g8finals{grid-template-columns:1fr!important}#g8app .gccuiTableView .g8finals .g8table{min-width:440px!important}}
-@media(max-width:760px){#g8app .g8welcomepanel>.g8leagueformat{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
 /* Rendered follow-through: bounded ground crop and concise preparation rows. */
 #g8app .g8heroart .g8homestadium .g8stadiumphoto{object-fit:cover!important;object-position:center center!important}
 #g8dialog[data-prompt=teamAnalysis] .g8coverread{width:auto!important;flex:0 1 auto!important;text-align:right!important}
@@ -732,14 +731,16 @@
 #g8dialog .gccGuideDisclosure>summary:hover{background:#34483a}
 #g8dialog .gccGuideDisclosure>summary:focus-visible{outline-offset:-4px!important}
 #g8dialog .gccGuideDisclosureBody{padding:10px;min-width:0}
+#g8dialog .gccProfileStat{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#g8dialog .gccProfileStat>h3{margin:0;color:inherit;font-size:15px}
+#g8dialog .gccProfileStat>strong{font-size:24px;font-variant-numeric:tabular-nums;color:inherit}
 #g8dialog .g8guidefooter{display:grid;gap:10px;min-width:0;margin:14px 0 0;padding:14px 0 0;border-top:1px solid #647568}
-#g8dialog .g8guidefooter>nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;min-width:0}
+#g8dialog .g8guidefooter>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
 #g8dialog .gccGuideNav{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:9px 10px;border:1px solid #647568;border-radius:4px;background:#243229;color:#f2efe4;font:700 14px/1.3 var(--vx-body,Arial,sans-serif);text-align:center;white-space:normal;cursor:pointer}
 #g8dialog .gccGuideNav:hover:enabled{background:#34483a;border-color:#a5c6ad}
 #g8dialog .gccGuideNav[aria-current=page]{background:#f4f1e3;color:#1d2a22;border-color:#b9b4a0;opacity:1;cursor:default}
 #g8dialog .gccGuideNav>span{color:inherit;min-width:0;overflow-wrap:anywhere}
 #g8dialog .g8guidefooter>.g8primary{width:100%;min-height:44px}
-#g8dialog .g8guide :is(.g8guidenote,.g8guideclosing){margin:0;padding:13px 15px;border:1px solid #647568;border-left:4px solid #c66a2e;border-radius:4px;background:#243229;color:#f2efe4!important;font:600 14px/1.5 var(--vx-body,Arial,sans-serif)}
 @media(max-width:650px){
   #g8dialog :is(.g8guidegrid,.g8rulegrid,.g8guidefooter>nav){grid-template-columns:minmax(0,1fr)}
   #g8dialog .g8guideintro{padding:14px}
@@ -983,7 +984,6 @@ html:has(#g8dialog[open]){overflow:hidden}
 #g8app .g8wirepanel .g8wireout .g8stamp{background:#512b31!important;color:#ffe9ec!important;border-color:#a3636b!important}
 #g8app .g8ordergrid :is(.g8orderhidden,.g8ordercover){background:var(--gcc-raised)!important;border-color:var(--gcc-line)!important;color:var(--gcc-text)!important}
 #g8app .g8invitationgrid .g8sealedlabel{background:var(--gcc-raised)!important;color:var(--gcc-text)!important}
-#g8app .g8snakeintro>strong{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 
 /* Compact setup summaries retain identity and reachable, consistent controls. */
 #g8app .gccuiClubMeta{display:none}

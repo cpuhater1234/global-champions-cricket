@@ -50,8 +50,6 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8feedback{background:var(--gcc-panel,#282828)!important;color:var(--gcc-text,#f1f1f1)!important;border:2px solid var(--gcc-line,#666)!important;border-left:4px solid var(--gcc-accent,#ed7547)!important}
 /* Browser follow-through: paint every shared surface, including legacy inner cards. */
 #g8app .g8welcomepanel{background:var(--gcc-raised)!important;border-color:var(--gcc-line)!important;border-top:4px solid var(--gcc-accent)!important}
-#g8app .g8leagueformat{background:var(--gcc-raised)!important;border-color:var(--gcc-line)!important}
-#g8app .g8leagueformat>div{border-color:var(--gcc-line)!important}
 #g8app .g8heroart,#g8app .g8arenaheader{background:var(--gcc-inset)!important;border-color:var(--gcc-line)!important}
 #g8app .g8heroart>p{background:var(--gcc-panel)!important;color:#e8e5dc!important}
 #g8app .g8button[aria-current=page]{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--gcc-accent)!important;box-shadow:none!important}
@@ -96,7 +94,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8dialog :is(.g8give,.g8receive){background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8dialog :is(.g8give,.g8receive) :is(h2,h3,h4,p,span,b,strong,.g8eyebrow){color:var(--gcc-text)!important}
 /* Guide glyphs use their component owner. */
-#g8app :is(.g8introbrief,.g8careerlaunch,.g8careersteps>li,.g8snakeintro,.g8sealed,.g8search,.g8player,.g8candidate){background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
+#g8app :is(.g8introbrief,.g8careerlaunch,.g8careersteps>li,.g8sealed,.g8search,.g8player,.g8candidate){background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app .g8candidate{background:var(--gcc-raised)!important}
 #g8app .g8player .g8cardheader{border-color:var(--gcc-line)!important}
 #g8app .g8player :is(.g8playercountry,.g8playerage,.g8cardjob){color:#d4d4cd!important}
