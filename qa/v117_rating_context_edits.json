@@ -1,0 +1,10 @@
+[
+  {
+    "before": "const list=X.pool(annual),mine=X.draftCurrent(annual)?.club.abbr===s.userClub?.abbr;\n  return `<div class=\"gccuiPlayers\">",
+    "after": "const list=X.pool(annual),mine=X.draftCurrent(annual)?.club.abbr===s.userClub?.abbr;\n  const metric=ui.sort==='overall'?'Overall ability':ui.sort==='keeping'?'Keeping':X.phases.find(([key])=>key===ui.sort)?.[1]||'Overall ability';\n  const notApplicable=ui.sort==='keeping'||['newBall','middleBowl','death'].includes(ui.sort);\n  return `<p class=\"gccuiDraftHint\">Ratings: <strong>${esc(metric)}</strong>${notApplicable?' · — means not applicable':''}. Select a player’s name to scout.</p><div class=\"gccuiPlayers\">"
+  },
+  {
+    "before": "${filters()}<p class=\"gccuiDraftHint\">Select a player’s name to scout them.</p><div id=\"g8pool\">",
+    "after": "${filters()}<div id=\"g8pool\">"
+  }
+]

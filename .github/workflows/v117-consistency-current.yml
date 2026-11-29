@@ -1,0 +1,47 @@
+name: GCC current-pin consistency and specialist sort
+on:
+  push:
+    branches: [review/v117-keeper-recovery]
+    paths: ['.github/workflows/v117-consistency-current.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GCC8_TEST_DETERMINISTIC_UI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact source integration
+        run: |
+          python tools/stage_v117_rating_context.py
+          python tools/build_v117_modules.py --output /tmp/gcc-consistency.html
+          cmp /tmp/gcc-consistency.html PLAY_v117.html
+      - name: Generate fresh fixtures and test native rating context plus wider CSS diagnostics
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_LAYOUT=1 GCC8_TEST_BUILD=/tmp/gcc-consistency.html GCC8_TEST_REPORT_DIR=/tmp/gcc-fixtures node qa/structural-risk/career-run.mjs
+          python qa/v117_consistency_current.py PLAY_v117.html /tmp/gcc-fixtures/v8_markup_snapshot.json /tmp/gcc-consistency
+      - name: Publish isolated review candidate and compact diagnostic record
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/v117-keeper-recovery
+          target=review/v117-current-consistency
+          test -z "$(git ls-remote --heads origin "refs/heads/$target")"
+          pin=$(cat qa/candidates/CANDIDATE_SHA256.txt)
+          cp /tmp/gcc-consistency/consistency.json docs/release/V117_CURRENT_CONSISTENCY.json
+          printf '# GCC current consistency review\n\nCurrent pin: %s. Source directly reproducible. Specialist sort visibility passed live checks. See V117_CURRENT_CONSISTENCY.json for diagnostic findings; do not treat those as confirmed defects or release clearance. Prior keeper recovery verified. No protected release promotion.\n' "$pin" > NEXT_SESSION.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v117-source/065-mounted-controls.js v117-source/manifest.json tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt docs/release/V117_CURRENT_CONSISTENCY.json NEXT_SESSION.md
+          git commit -m "Clarify specialist draft ratings and record current-pin consistency audit"
+          git push origin "HEAD:refs/heads/$target"
