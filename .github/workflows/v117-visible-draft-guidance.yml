@@ -1,0 +1,40 @@
+name: GCC visible late-draft guidance
+on:
+  push:
+    branches: [review/v117-keeper-recovery]
+    paths: ['.github/workflows/v117-visible-draft-guidance.yml']
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild with rating context and visible keeper guidance
+        run: |
+          python tools/stage_v117_rating_context.py
+          python tools/stage_v117_visible_draft_guidance.py
+          python tools/build_v117_modules.py --output /tmp/gcc-guidance.html
+          cmp /tmp/gcc-guidance.html PLAY_v117.html
+      - name: Exercise actual late-draft warning at five widths
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python qa/v117_visible_draft_guidance.py PLAY_v117.html
+      - name: Preserve tested review candidate separately
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/v117-keeper-recovery
+          target=review/v117-visible-draft-guidance
+          test -z "$(git ls-remote --heads origin "refs/heads/$target")"
+          pin=$(cat qa/candidates/CANDIDATE_SHA256.txt)
+          printf '# GCC visible draft guidance review\n\nCurrent pin: %s. Direct source rebuild, five-width live late-draft guidance checks passed. Contains specialist sort context and keeper recovery. Wider consistency results must be reconciled before any release promotion.\n' "$pin" > NEXT_SESSION.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v117-source/065-mounted-controls.js v117-source/manifest.json tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt NEXT_SESSION.md
+          git commit -m "Make late-draft keeper warning visible in the compact pool"
+          git push origin "HEAD:refs/heads/$target"
