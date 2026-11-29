@@ -1,0 +1,37 @@
+[
+  {
+    "module": "049-dynasty-engine.js",
+    "before": "if(!xi.some(id=>isKeeper(pById(id))))return 'Select a recognised wicketkeeper before the next match.';return ''}",
+    "after": "if(!xi.some(id=>isKeeper(pById(id)))&&roster(state.userClub.abbr).some(isKeeper))return 'Select a recognised wicketkeeper before the next match.';return ''}\n  // A historical or deliberately drafted list with no specialist must remain playable.\n  // Keep the existing injury-cover route when a recognised keeper is on the list.\n  // The existing match model uses the highest keeping rating in the XI; never change a rating or roster.\n  function emergencyKeeper(){if(!state.userClub||userXIProblem())return null;const xi=state.xi.map(pById);if(xi.some(isKeeper))return null;const p=xi.slice().sort((a,b)=>(b.keeping||0)-(a.keeping||0))[0];return p?{id:p.id,name:p.name,keeping:Number(p.keeping||0)}:null}"
+  },
+  {
+    "module": "049-dynasty-engine.js",
+    "before": "xiProblem:()=>userXIProblem(),fresh:",
+    "after": "xiProblem:()=>userXIProblem(),emergencyKeeper:()=>emergencyKeeper(),fresh:"
+  },
+  {
+    "module": "065-mounted-controls.js",
+    "before": "const problem=X.read.xiProblem(),openQ=ui.teamReturn==='finals'||problem?'':(X.nextCommitment()||''),roster=X.roster()",
+    "after": "const problem=X.read.xiProblem(),emergency=X.read.emergencyKeeper(),openQ=emergency?`No specialist keeper in the squad. ${emergency.name} takes the gloves (keeping ${emergency.keeping}).`:ui.teamReturn==='finals'||problem?'':(X.nextCommitment()||''),roster=X.roster()"
+  },
+  {
+    "module": "065-mounted-controls.js",
+    "before": "opponent=fx.home.abbr===s.userClub.abbr?fx.away:fx.home;\n  return `<div class=\"gccui gccuiMatchday\">",
+    "after": "opponent=fx.home.abbr===s.userClub.abbr?fx.away:fx.home,emergency=problem?null:X.read.emergencyKeeper();\n  return `<div class=\"gccui gccuiMatchday\">"
+  },
+  {
+    "module": "065-mounted-controls.js",
+    "before": "${problem?`<small class=\"gccuiXIReady\">${esc(problem)}</small>`:''}",
+    "after": "${problem?`<small class=\"gccuiXIReady\">${esc(problem)}</small>`:emergency?`<small class=\"gccuiXIReady\">${esc(emergency.name)} keeps wicket (keeping ${emergency.keeping}).</small>`:''}"
+  },
+  {
+    "module": "065-mounted-controls.js",
+    "before": "'Build your squad','Fifteen places. Every pick changes your options.','arrows-sort'",
+    "after": "'Build your squad',roster.length>=12&&roster.length<15&&!roster.some(R.isKeeper)?'No specialist keeper selected. Consider drafting one before the last pick.':'Fifteen places. Every pick changes your options.','arrows-sort'"
+  },
+  {
+    "module": "061-list-management.js",
+    "before": "Choose a recognised keeper and an attack suited to the contest. Part-time bowlers can contribute; judge their skills, roles and the conditions alongside your main bowlers.",
+    "after": "Choose a recognised keeper when your squad has one. With no specialist on the list, the best keeper in your XI takes the gloves at their actual rating. Choose an attack suited to the contest."
+  }
+]

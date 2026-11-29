@@ -1,0 +1,47 @@
+name: GCC keeper recovery and presentation regression
+on:
+  push:
+    branches: [review/v117-presentation-polish]
+    paths: ['.github/workflows/v117-keeper-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Pin and integrate the exact review source
+        run: |
+          set -euo pipefail
+          cp PLAY_v117.html /tmp/gcc-keeper-before.html
+          python tools/stage_v117_keeper_recovery.py
+          python tools/build_v117_modules.py --output /tmp/gcc-keeper-after.html
+          cmp /tmp/gcc-keeper-after.html PLAY_v117.html
+      - name: Reproduce old deadlock and verify new and existing career recovery
+        run: node qa/v117_keeper_recovery.mjs /tmp/gcc-keeper-before.html /tmp/gcc-keeper-after.html
+      - name: Compare complete two-season career scorecards and decisions
+        run: |
+          set -euo pipefail
+          GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_BUILD=/tmp/gcc-keeper-before.html GCC8_TEST_REPORT_DIR=/tmp/gcc-before node qa/structural-risk/career-run.mjs
+          GCC8_TEST_LAST_YEAR=2009 GCC8_TEST_SCOREBOOKS=1 GCC8_TEST_BUILD=/tmp/gcc-keeper-after.html GCC8_TEST_REPORT_DIR=/tmp/gcc-after node qa/structural-risk/career-run.mjs
+          cmp /tmp/gcc-before/v8_scorebooks.json /tmp/gcc-after/v8_scorebooks.json
+          cmp /tmp/gcc-before/observations.json /tmp/gcc-after/observations.json
+      - name: Publish tested source only to an isolated review branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/v117-presentation-polish
+          target=review/v117-keeper-recovery
+          test -z "$(git ls-remote --heads origin "refs/heads/$target")"
+          pin=$(cat qa/candidates/CANDIDATE_SHA256.txt)
+          bytes=$(wc -c < PLAY_v117.html)
+          printf '# GCC keeper recovery review\n\nCurrent pin: %s (%s bytes).\n\nDirect 91-module source rebuild, real keeperless draft and historic-save recovery, ordinary specialist guards and paired two-season career parity passed. No ratings or score engine changes. Browser validation, broader consistency review and independent human playtest remain open. Do not promote release refs.\n' "$pin" "$bytes" > NEXT_SESSION.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v117-source tools/build_v117_modules.py PLAY_v117.html qa/candidates/v116-authenticity-candidate.html qa/candidates/CANDIDATE_SHA256.txt NEXT_SESSION.md
+          git commit -m "Resolve keeperless squad deadlock and preserve specialist selection"
+          git push origin "HEAD:refs/heads/$target"
