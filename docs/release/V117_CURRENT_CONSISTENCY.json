@@ -1,0 +1,54 @@
+{
+  "scope": "rendered fixture and native menu/sort diagnostics; not human visual signoff",
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "fixtureStates": 30,
+  "scans": {
+    "live-menu": 25,
+    "live-menu-expanded": 25,
+    "live-sort": 40,
+    "fixture": 150,
+    "fixture-expanded": 150
+  },
+  "flagCounts": {
+    "clipped-text": 10
+  },
+  "liveDiagnostics": [],
+  "browserErrors": [],
+  "groups": [
+    {
+      "kind": "clipped-text",
+      "element": "span.g8liveread",
+      "parent": "div.gcc-sr",
+      "count": 10,
+      "states": [
+        "matchPlayback"
+      ],
+      "widths": [
+        320,
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "sample": {
+        "kind": "clipped-text",
+        "element": "span.g8liveread",
+        "parent": "div.gcc-sr",
+        "text": "Mumbai Indians: 0 for 0 after 0.0 overs. Batting first.",
+        "clip": "div.gcc-sr",
+        "scroll": 405,
+        "client": 1,
+        "owners": [],
+        "state": "matchPlayback",
+        "width": 320,
+        "mode": "fixture"
+      }
+    }
+  ]
+}
