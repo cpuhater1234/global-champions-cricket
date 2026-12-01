@@ -14,6 +14,8 @@ concurrency:
 jobs:
   certify:
     if: github.ref == 'refs/heads/work/v9-react'
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -42,6 +44,22 @@ jobs:
           python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
           cd "$RUNNER_TEMP"
           sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256"
+      - name: Extract and commit remaining resolved CSS owners
+        run: |
+          set -euo pipefail
+          python v9/extract_resolved_styles.py "$RUNNER_TEMP/GCC_v9.html" "$GITHUB_WORKSPACE/v9"
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          cd "$RUNNER_TEMP"
+          sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add v9/styles
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add the remaining six resolved v9 stylesheet owners'
+            git push origin HEAD:refs/heads/work/v9-react
+          fi
       - name: Install test browser
         id: browser
         run: |

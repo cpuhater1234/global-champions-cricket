@@ -1,9 +1,19 @@
 # v9 stylesheet ownership
 
-These 17 stylesheets are resolved, directly editable v9 source. The builder substitutes each into its existing position in the pinned segment manifest. It does not append a style block or alter ordering. The pinned historical archive remains untouched for reproducible game logic and the unmigrated styles.
+All 23 CSS owners in the pinned segment manifest are directly maintained in this directory. The builder substitutes them at their original manifest positions; it does not append a new stylesheet or change cascade order.
 
-At migration, every file was verified byte-for-byte against the corresponding style block in the 007f75e9 career-design playable. Six historical repository copies differed from those exact bytes and were reconciled before import. The four pre-match transformations are now retired; edit 029-match-preparation.css directly. The build rejects any later compatibility transformation that mutates a direct owner.
+The resolved files are extracted from the exact v9 candidate and checked against fixed SHA-256 fingerprints. Six historical owners were transformed by the existing build process before extraction; their resolved bytes are now the maintained source. The build applies those six after compatibility transformations so the old transformations cannot silently alter the maintained output.
 
-The other six pinned CSS owners (003, 021, 069, 071, 083 and 089) and the additional generated style block still use the existing build process. This is an incremental ownership migration, not a declaration that the cascade is free of conflicting selectors. Embedded asset/font owners require particular care.
+`083-perfection-style.css` contains the resolved base owner. The separate `v9/draft.css` fragment is appended to it during the build and remains independently editable. This preserves the original CSS boundary while avoiding a manually copied merged block.
 
-For further design work, edit the owning file, run the existing build, inspect the resulting playable, and update playable.sha256 only after validation. Do not add another stylesheet or bypass the existing browser tests.
+## Rules
+
+- Preserve the original segment order from `manifest.json`.
+- Edit the owning file, not a new global override block.
+- Keep responsive rules beside the component they govern where possible.
+- Do not consolidate selectors merely because their text repeats; first prove that their cascade, media and state conditions are equivalent.
+- Treat the large foundation and embedded-font files as specialised owners. Do not minify, rewrite or regenerate their embedded data as part of cosmetic work.
+- Rebuild with `python build.py GCC_v9.html`, then verify `sha256sum --check playable.sha256`.
+- Keep simulation, career randomisation, save codec and player data outside presentation refactors.
+
+This migration is an ownership improvement, not a claim that all redundant selectors or legacy declarations have been removed. The next CSS pass is a measured selector/reachability audit followed by small, screenshot-backed consolidation.

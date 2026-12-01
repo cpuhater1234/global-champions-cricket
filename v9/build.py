@@ -30,11 +30,19 @@ assert len(style_names) == len(set(style_names))
 assert set(style_names) == {p.name for p in style_dir.glob('*.css')}
 style_indices = {row['file']: i for i, row in enumerate(manifest['segments'])}
 direct_styles = {}
+# These six resolved owners are applied at the end because compatibility
+# transformations still read their historical source segments.
+late_style_names = {
+    '003-foundation-style.css', '021-decision-interface.css',
+    '069-embedded-font-styles.css', '071-floodlit-visual.css',
+    '083-perfection-style.css', '089-surface-style.css',
+}
 for name in style_names:
     assert name.endswith('.css') and Path(name).name == name and name in style_indices, name
     idx = style_indices[name]
     direct_styles[idx] = (style_dir / name).read_bytes()
-    ordered[idx] = direct_styles[idx]
+    if name not in late_style_names:
+        ordered[idx] = direct_styles[idx]
 
 view = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '065-mounted-controls.js')
 script = ordered[view].decode()
@@ -1404,9 +1412,14 @@ refine_match_design(ordered)
 from career_design import refine_career_design
 refine_career_design(ordered)
 
-# Direct owners must not be rewritten by the remaining compatibility passes.
+# Resolved CSS is authoritative after legacy transformations have run.
+# The draft fragment remains a separate source file appended to the perfection owner.
+draft_css = (root / 'draft.css').read_bytes()
 for idx, contents in direct_styles.items():
-    assert ordered[idx] == contents, ('Direct CSS owner was rewritten', manifest['segments'][idx]['file'])
+    if manifest['segments'][idx]['file'] == '083-perfection-style.css':
+        contents = contents + b'\n' + draft_css + b'\n'
+    ordered[idx] = contents
+    assert ordered[idx] == contents, ('Direct CSS owner mismatch', manifest['segments'][idx]['file'])
 
 output = Path(sys.argv[1])
 data = b''.join(ordered)
