@@ -439,11 +439,17 @@
   font-variant-numeric: tabular-nums;
 }
 #g8dialog .gcc-extras-dnb {
-  overflow-wrap: break-word;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 480px) {
   #g8dialog .gcc-scoreinnings .gcc-extras {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #g8dialog .gcc-extras-dnb {
+    max-width: 100%;
   }
 }
 
