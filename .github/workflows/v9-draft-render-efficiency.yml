@@ -1,0 +1,68 @@
+name: GCC v9 draft rendering efficiency
+on:
+  push:
+    branches: [qa/v9-draft-render-efficiency]
+permissions:
+  contents: read
+jobs:
+  career:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: webkit
+            seed: 101
+            variant: baseline
+          - browser: webkit
+            seed: 101
+            variant: memoized
+          - browser: webkit
+            seed: 202
+            variant: memoized
+          - browser: chromium
+            seed: 101
+            variant: memoized
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build exact comparison variant
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.variant }}" = baseline ]; then
+            git show 0bc5e11f2ced2489b746ff93f6b46bd7e07b3979:v9/components/01-roster-and-ratings.jsx > v9/components/01-roster-and-ratings.jsx
+          fi
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/repeat.html"
+          cmp "$RUNNER_TEMP/GCC_v9.html" "$RUNNER_TEMP/repeat.html"
+      - name: Install pinned browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Verify native draft selection and complete career without snapshot tracing
+        env:
+          DEBUG: pw:browser
+        run: |
+          set -o pipefail
+          python v9/check_v117_browser_cert.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(sha256sum "$RUNNER_TEMP/GCC_v9.html" | cut -d ' ' -f1)" --browser ${{ matrix.browser }} --seed ${{ matrix.seed }} --full-career --require-annual-draft --native-storage --layout-report "$RUNNER_TEMP/layout.json" --pointer-evidence "$RUNNER_TEMP/pointer" 2>&1 | tee "$RUNNER_TEMP/career.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: draft-${{ matrix.variant }}-${{ matrix.browser }}-${{ matrix.seed }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/pointer/
+            ${{ runner.temp }}/layout.json
+            ${{ runner.temp }}/career.log

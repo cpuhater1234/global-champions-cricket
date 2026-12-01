@@ -1,4 +1,5 @@
 import json
+import subprocess
 from argparse import ArgumentParser
 from functools import partial
 from hashlib import sha256

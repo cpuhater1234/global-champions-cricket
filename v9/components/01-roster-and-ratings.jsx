@@ -8,12 +8,20 @@ function Rating({value, band, tone}) {
     <strong className="gccRatingValue" data-tier={band} style={{'--rating-color': tone}}>{value}</strong>;
 }
 
-function PlayerRow({player, canPick}) {
-  const {id, name, age, role, roleLabel, roleIcon, rating, metric} = player;
+// View models are recreated by the controller on every render. Compare the
+// displayed fields explicitly rather than relying on object identity.
+// Keep static scout content separate from the changing Pick availability.
+function sameDraftPlayer(a,b) {
+  return a.id===b.id && a.name===b.name && a.age===b.age &&
+    a.role===b.role && a.roleLabel===b.roleLabel && a.roleIcon===b.roleIcon &&
+    a.metric===b.metric && a.rating.value===b.rating.value &&
+    a.rating.band===b.rating.band && a.rating.tone===b.rating.tone;
+}
+
+const DraftScoutButton = React.memo(function DraftScoutButton({player}) {
+  const {id, name, age, roleLabel, roleIcon, rating, metric} = player;
   const args = JSON.stringify([id]);
-  return (
-    <article className={`gccuiPlayer g8role-${role}`} data-key={`player-${id}`}>
-      <button className="gccuiPlayerScout" type="button" data-action="inspect" data-args={args}
+  return <button className="gccuiPlayerScout" type="button" data-action="inspect" data-args={args}
         aria-label={`Scout ${name}`} aria-description={`${metric}: ${rating.value ?? 'not applicable'}`}>
         <span className="gccuiPlayerOverall" title={metric}><Rating {...rating}/></span>
         <span className="gccuiPlayerIdentity">
@@ -23,12 +31,20 @@ function PlayerRow({player, canPick}) {
             {roleLabel}
           </span>
         </span>
-      </button>
+      </button>;
+}, (a,b)=>sameDraftPlayer(a.player,b.player));
+
+const PlayerRow = React.memo(function PlayerRow({player, canPick}) {
+  const {id, name, role} = player;
+  const args = JSON.stringify([id]);
+  return (
+    <article className={`gccuiPlayer g8role-${role}`} data-key={`player-${id}`}>
+      <DraftScoutButton player={player}/>
       <footer><button type="button" className="g8button g8primary" data-action="draftPlayer"
         data-args={args} disabled={!canPick} aria-label={`Pick ${name}`}><span>Pick</span></button></footer>
     </article>
   );
-}
+}, (a,b)=>a.canPick===b.canPick && sameDraftPlayer(a.player,b.player));
 
 function PlayerPool({players, canPick, metric, notApplicable}) {
   return (
