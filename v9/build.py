@@ -1417,7 +1417,7 @@ refine_career_design(ordered)
 draft_css = (root / 'draft.css').read_bytes()
 for idx, contents in direct_styles.items():
     if manifest['segments'][idx]['file'] == '083-perfection-style.css':
-        contents = contents + b'\n' + draft_css + b'\n'
+        contents = contents + draft_css + b'\n'
     ordered[idx] = contents
     assert ordered[idx] == contents, ('Direct CSS owner mismatch', manifest['segments'][idx]['file'])
 
