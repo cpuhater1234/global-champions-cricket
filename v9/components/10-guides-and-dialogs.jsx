@@ -40,7 +40,8 @@ function GuideBody({active,sectionClass,gridClass,intro,cards,rules,icons}) {
       <div className={gridClass}><GuideCards cards={cards}/></div>
       {rules.length > 0 && <div className="g8guiderules">{rules.map(rule =>
         <details className="gccGuideDisclosure" key={rule.heading}>
-          <summary>{rule.heading}</summary>
+          <summary onMouseDown={event=>{if(event.button===0)event.preventDefault();}}
+            onClick={event=>event.currentTarget.focus({preventScroll:true})}>{rule.heading}</summary>
           <div className="gccGuideDisclosureBody">
             <div className="g8rulegrid"><GuideCards cards={rule.cards}/></div>
           </div>

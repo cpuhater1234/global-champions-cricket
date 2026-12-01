@@ -47,7 +47,12 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Independent scorebook and guide checks
+        run: |
+          set -o pipefail
+          python v9/check_browser_edges.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 v9/playable.sha256)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/browser-edges" | tee "$RUNNER_TEMP/edges.log"
       - name: Full career and native storage
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: |
           set -o pipefail
           python v9/check_v117_browser_cert.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 v9/playable.sha256)" --browser ${{ matrix.browser }} --full-career --require-annual-draft --native-storage --layout-report "$RUNNER_TEMP/layout.json" | tee "$RUNNER_TEMP/career.log"
@@ -67,3 +72,5 @@ jobs:
             ${{ runner.temp }}/save.log
             ${{ runner.temp }}/guide-disclosure-failure.png
             ${{ runner.temp }}/scorebook-extras-failure.png
+            ${{ runner.temp }}/browser-edges/
+            ${{ runner.temp }}/edges.log

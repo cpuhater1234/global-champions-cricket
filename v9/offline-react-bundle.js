@@ -1670,7 +1670,8 @@ function GuideBody({ active, sectionClass, gridClass, intro, cards, rules, icons
             React.createElement("div", { className: gridClass },
                 React.createElement(GuideCards, { cards: cards })),
             rules.length > 0 && React.createElement("div", { className: "g8guiderules" }, rules.map(rule => React.createElement("details", { className: "gccGuideDisclosure", key: rule.heading },
-                React.createElement("summary", null, rule.heading),
+                React.createElement("summary", { onMouseDown: event => { if (event.button === 0)
+                        event.preventDefault(); }, onClick: event => event.currentTarget.focus({ preventScroll: true }) }, rule.heading),
                 React.createElement("div", { className: "gccGuideDisclosureBody" },
                     React.createElement("div", { className: "g8rulegrid" },
                         React.createElement(GuideCards, { cards: rule.cards }))))))),
