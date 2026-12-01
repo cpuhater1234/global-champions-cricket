@@ -1,0 +1,467 @@
+/* Center the career introduction copy within its own panel. */
+#g8app .g8careerintro .g8introcopy {
+  text-align: center;
+}
+#g8app#g8app#g8app .g8careerintro .g8introbrief .g8introcopy > p {
+  max-width: 58ch;
+  margin-inline: auto !important;
+}
+
+/* Draft room and Scout share the same scorebook paper and floodlit greens. */
+#g8app .gccV9Draft,
+#g8dialog [data-v9-scout] {
+  --draft-paper: #f1e8d4;
+  --draft-ink: #26382c;
+  --draft-gold: #e1bb76;
+  --draft-frame: #617767;
+  --draft-turf: #22372d;
+}
+
+#g8app .gccV9Desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  margin-block-end: 16px;
+  border: 1px solid #8a977b;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--draft-turf);
+}
+#g8app#g8app#g8app#g8app .gccV9Desk > .gccuiHeading {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(16px, 2.6vw, 34px);
+  background: var(--draft-paper);
+}
+#g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading :is(h1, p) {
+  color: var(--draft-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+#g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading .gccuiKicker {
+  color: #77501f !important;
+}
+#g8app#g8app#g8app .gccV9Desk > .gccuiTurn {
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 16px clamp(14px, 2vw, 26px);
+  border: 0;
+  border-radius: 0;
+  background: var(--draft-turf);
+}
+#g8app#g8app#g8app .gccV9Desk > .gccuiTurn[data-v9-turn="user"] {
+  background: #294438;
+}
+#g8app#g8app#g8app#g8app .gccV9Desk .gccuiTurn .gccuiKicker {
+  color: var(--draft-gold) !important;
+}
+#g8app#g8app#g8app .gccV9Desk .gccuiTurn h2 {
+  font-size: clamp(1.45rem, 2.7vw, 2.25rem) !important;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+#g8app#g8app .gccV9Desk .gccuiTurn p:empty { display: none; }
+#g8app#g8app#g8app .gccV9Desk .gccuiTurnActions {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+#g8app .gccV9Desk .gccuiTurnActions [data-action="skipPick"]:enabled {
+  background: #396348;
+  border-color: #74937c;
+}
+@media (max-width: 760px) {
+  #g8app .gccV9Desk { grid-template-columns: minmax(0, 1fr); }
+  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions > .g8button > span:last-child {
+    white-space: nowrap;
+  }
+  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions svg {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions > [data-action="skipPick"]:enabled,
+  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions > :is([data-action="team"], [data-action="annualList"]) {
+    grid-column: 1 / -1;
+  }
+}
+#g8app#g8app#g8app#g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
+  background: #2a3f33;
+  border-bottom: 0;
+}
+#g8app#g8app#g8app#g8app .gccV9Draft :is(.gccuiPool,.gccuiCompanion) {
+  border-top: 1px solid var(--draft-frame) !important;
+}
+
+#g8app#g8app#g8app .gccV9Draft .gccuiDraftHint {
+  margin-block: 0;
+  padding-block: 12px;
+}
+
+#g8app#g8app .gccV9Draft .gccDraftScroll {
+  border-color: var(--draft-frame);
+  background: #17231d;
+}
+#g8app#g8app .gccV9Draft .gccDraftColumns {
+  background: #31483b;
+  color: #efe7d6;
+  font-size: 12px;
+}
+.gccV9RoleIcon { display: inline-flex; flex: none; }
+.gccV9Draft [data-v9-draft] .gccuiPlayerOverall { font-variant-numeric: tabular-nums; }
+#g8app#g8app#g8app .gccV9Draft [data-v9-draft] [data-action=draftPlayer]:enabled {
+  background: #214c36 !important;
+  border-color: #72977e !important;
+  box-shadow: inset 0 1px #ffffff19 !important;
+}
+#g8app#g8app#g8app .gccV9Draft [data-v9-draft] [data-action=draftPlayer]:enabled:is(:hover, :focus-visible) {
+  background: #327653 !important;
+  border-color: #bdd2b9 !important;
+}
+
+#g8dialog#g8dialog[data-prompt="player"] [data-v9-scout] > .g8nameandrating {
+  background: var(--draft-paper);
+  border: 1px solid #c8ae81;
+  border-left: 4px solid #b68143;
+  border-radius: 8px;
+  padding: 12px !important;
+  align-items: center;
+}
+#g8dialog#g8dialog#g8dialog[data-prompt="player"] [data-v9-scout] :is(#g8dialogTitle, h3, .g8scoutmeta, .g8scoutmeta span, .gccuiDossierRating small, .gccRatingValue) {
+  color: var(--draft-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+@media (min-width: 361px) and (max-width: 600px) {
+  #g8app#g8app .gccV9Draft .gccuiFilters:has(#g8sort) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  #g8dialog#g8dialog[data-prompt="player"] [data-v9-scout] > .g8nameandrating {
+    grid-template-columns: minmax(0, 1fr) 54px !important;
+    padding: 10px !important;
+  }
+}
+
+/* XI selection shares the draft's compact paper-and-turf desk. */
+#g8app#g8app#g8app .gccV9SelectionDesk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid #8a977b;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#g8app .gccV9SelectionTitle {
+  background: #f1e8d4;
+  color: #26382c;
+  padding: clamp(16px, 2.4vw, 30px);
+  align-content: center;
+}
+#g8app .gccV9SelectionTitle > span {
+  color: #77501f;
+  font-weight: 800;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#g8app#g8app#g8app .gccV9SelectionTitle h1 {
+  margin: 5px 0 0;
+  color: #26382c !important;
+  -webkit-text-fill-color: currentColor !important;
+  font: 700 clamp(1.8rem, 3vw, 3rem)/1.08 var(--vx-display, sans-serif);
+}
+#g8app .gccV9SelectionTitle p {
+  margin: 8px 0 0;
+  color: #26382c;
+}
+#g8app#g8app#g8app .gccV9SelectionDesk > .gccuiSelectionStatus {
+  align-self: stretch;
+  align-content: center;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #294438;
+}
+@media (max-width: 760px) {
+  #g8app#g8app#g8app .gccV9SelectionDesk { grid-template-columns: minmax(0, 1fr); }
+}
+
+.gccV9OrderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 8px;
+}
+
+.gccV9PreviewBadge {
+  display: contents;
+}
+
+/* Role and rating share the row midpoint with the player name. */
+@media (min-width: 761px) {
+  #g8app .gccV9Draft .gccDraftScroll .gccuiPlayerIdentity > b {
+    align-self: center;
+  }
+}
+
+/* Match playback keeps its heading and rows inside the same panel inset. */
+#g8stage .gcc-history [data-v9-over-history] {
+  padding: var(--gcc-v9-panel-inset) !important;
+}
+#g8stage [data-v9-over-history] > h2 {
+  align-items: center;
+  margin-block: 0 12px;
+  padding-inline: 0;
+}
+
+/* A club mark carries its own contrast-checked ink across all surfaces. */
+#g8app#g8app .g8badge[style*="--clubtext"]:not(.g8hubclub .g8badge),
+#g8dialog#g8dialog .g8badge[style*="--clubtext"]:not(.g8hubclub .g8badge) {
+  color: var(--clubtext) !important;
+}
+
+/* Narrow screens show the five season destinations in one aligned row. */
+@media (max-width: 600px) {
+  #g8app #g8hud#g8hud#g8hud > .g8careernav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    overflow: visible;
+  }
+  #g8app #g8hud#g8hud#g8hud .g8careernav .g8navitem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 4px 1px !important;
+    font-size: 11px !important;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+  #g8app #g8hud .g8careernav .g8navitem svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* The nested offseason development card retains an inset inside its frame. */
+#g8stage#g8stage .g8annualdevelopment [data-v9-development] {
+  padding: var(--gcc-v9-panel-inset) !important;
+}
+
+/* The match workspace shares its rhythm with draft and scouting. */
+:where(#g8app, #g8dialog) {
+  --gcc-v9-panel-inset: clamp(12px, 1.35vw, 18px);
+  --gcc-v9-label-gap: 6px;
+}
+
+#g8app .gccV9ScreenHeading {
+  align-items: center;
+}
+
+#g8app .gccV9HeadingCopy {
+  min-width: 0;
+}
+
+#g8app#g8app .gccV9HeadingCopy > h1 {
+  text-wrap: balance;
+  line-height: 1.08;
+}
+
+#g8app .gccV9PanelHeading {
+  gap: 8px 12px;
+  padding-inline: var(--gcc-v9-panel-inset);
+}
+
+#g8app .gccV9PanelHeading > h2 {
+  min-width: 0;
+  gap: 8px;
+  align-items: center;
+}
+
+#g8app .gccV9PanelHeading > span {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The postseason transition uses dark ink on its scorebook-paper surface. */
+#g8stage#g8stage#g8stage .g8seasoncomplete {
+  margin-block-end: var(--gcc-v9-panel-inset);
+}
+#g8app#g8app #g8stage#g8stage .g8seasoncomplete h2 {
+  color: #1d3025 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+#g8app#g8app #g8stage#g8stage .g8seasoncomplete .g8eyebrow {
+  color: #765120 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* The short career confirmations share one centred copy and action layout. */
+.gccV9CareerChoice {
+  display: grid;
+  gap: 16px;
+}
+.gccV9CareerChoiceCopy {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.gccV9CareerChoiceCopy > p {
+  max-inline-size: 46ch;
+  margin: 0;
+  text-wrap: balance;
+}
+.gccV9CareerChoice > .g8actions {
+  justify-content: center;
+}
+
+/* Keep the preview's two actions aligned and readable beside each other. */
+#g8dialog[data-prompt="prepare"] [data-v9-preview] .g8preflightactions > .g8button {
+  align-items: center;
+  gap: 6px;
+  padding-inline: 8px !important;
+}
+#g8dialog[data-prompt="prepare"] [data-v9-preview] .g8preflightactions > .g8button > span:last-child {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  #g8dialog[data-prompt="prepare"] [data-v9-preview] .g8preflightactions > .g8button > span:not(:last-child) {
+    display: none;
+  }
+}
+
+/* Matchday and playback use dedicated action layouts at phone widths. */
+@media (max-width: 600px) {
+  #g8app#g8app#g8app .gccuiCommandCentre .gccuiFixtureActions > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  #g8app#g8app#g8app .gccuiCommandCentre .gccuiFixtureActions > div > button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+  #g8app#g8app#g8app .gccuiCommandCentre .gccuiFixtureActions > div > [data-action="watchNext"] {
+    grid-column: 1 / -1;
+  }
+
+  #g8app#g8app#g8app .gcc-broadcast [data-v9-playback] {
+    padding-inline: 0;
+  }
+  #g8app .gcc-broadcast [data-v9-playback] > .g8actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 6px;
+  }
+  #g8app#g8app#g8app .gcc-broadcast [data-v9-playback] button {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 4px !important;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
+
+/* Keep innings totals together while long club names wrap at word boundaries. */
+#g8dialog .gcc-scoreinnings > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 12px;
+}
+#g8dialog .gcc-scoreinnings > header h2 {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+#g8dialog .gcc-scoreinnings > header > strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Scorecard links align across both innings, even when one club name wraps. */
+#g8dialog .gccScorebookJump > div {
+  grid-template-rows: 1fr auto;
+  align-items: center;
+}
+#g8dialog .gccScorebookJump > div > strong {
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+#g8app #g8dialog#g8dialog .gccScorebookJump .g8button.g8small {
+  min-height: 44px !important;
+  padding-inline: 6px !important;
+  min-width: 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* Wrap between dismissals and keep each score and over together. */
+#g8dialog .gcc-fow > p:has(> span) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-block: 4px 0;
+}
+#g8dialog .gcc-fow > p > span {
+  margin-inline: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep the extras total fixed while unused batters wrap in their own column. */
+#g8dialog .gcc-scoreinnings .gcc-extras {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 3px 16px;
+}
+#g8dialog .gcc-extras-total {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#g8dialog .gcc-extras-dnb {
+  overflow-wrap: break-word;
+}
+@media (max-width: 480px) {
+  #g8dialog .gcc-scoreinnings .gcc-extras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Keep numeric scorecard columns stable and leave the remaining width for names. */
+#g8dialog .gcc-scoreinnings :is(.gcc-batting, .gcc-bowling) :is(th, td):not(:first-child) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  #g8dialog .gcc-scoreinnings .gcc-bowling {
+    table-layout: fixed;
+    width: 100%;
+  }
+  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-bowling :is(th, td):not(:first-child) {
+    width: 32px;
+    padding-inline: 2px !important;
+  }
+  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-bowling :is(th, td):last-child {
+    width: 42px;
+  }
+}
