@@ -1,0 +1,18 @@
+
+#g8dialog .gccScorebookJump{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:10px;margin-block:0 14px}
+#g8dialog .gccScorebookJump>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border:1px solid var(--gcc-line);border-radius:6px}
+#g8dialog .gccScorebookJump>div>strong{grid-column:1/-1;color:var(--gcc-text)}
+#g8dialog .gccScorebookJump .g8button{min-height:44px}
+#g8dialog .gcc-scoreinnings caption:focus-visible{outline:2px solid #efb47e;outline-offset:-3px}
+#g8dialog .gccDismissalRow{display:none}
+@media(max-width:480px){
+ #g8dialog .gccDismissalInline{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #g8dialog .gccDismissalRow{display:table-row}
+ #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gccDismissalRow>td{text-align:left;padding:3px 10px 9px!important;color:#d9e2db;font-size:12px!important}
+}
+@media(max-width:360px){
+  #g8dialog .gcc-batting{table-layout:fixed;width:100%}
+  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:2px!important}
+  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):last-child{width:42px}
+  #g8dialog .gcc-batting tbody th{overflow-wrap:anywhere}
+}

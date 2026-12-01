@@ -1,0 +1,4 @@
+
+@media (max-width:360px){
+  #g8app .gccui .gccuiFilters:has(#g8sort){grid-template-columns:minmax(0,1fr)}
+}

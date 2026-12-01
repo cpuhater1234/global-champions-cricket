@@ -32,8 +32,4 @@ def refine_match_design(ordered):
     edit('grid-template-rows:clamp(1.6rem,4vw,2.7rem) auto;', 'grid-template-rows:clamp(1.6rem,4vw,3.1rem) auto;')
     edit('font:800 clamp(1.6rem,4vw,2.7rem)/1 var(--vx-display,Arial,sans-serif)!important;', 'font:800 clamp(1.6rem,4vw,3.1rem)/1 var(--vx-display,Arial,sans-serif)!important;')
     edit('#g8app .gccuiLiveSide>header>.g8badge { display:none!important; }', '#g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>header>.gccV9PreviewBadge { display:none!important; }')
-    # Pre-match is a career moment rather than a tiny text notification.
-    edit('width:min(100%,620px); max-width:none; margin-inline:auto;', 'width:min(100%,760px); max-width:none; margin-inline:auto;')
-    edit('padding:clamp(14px,3vw,22px); text-align:left;', 'padding:clamp(24px,4vw,44px); text-align:left;')
-    edit('margin:4px 0!important; font-size:clamp(1.25rem,2.5vw,1.75rem)!important;', 'margin:12px 0!important; font-size:clamp(1.5rem,3vw,2.5rem)!important;')
-    edit('gap:8px; margin-top:12px;\n}\n#g8app .gccuiPreMatch .gccuiPreMatchActions button', 'gap:12px; margin-top:24px;\n}\n#g8app .gccuiPreMatch .gccuiPreMatchActions button')
+    # Pre-match is directly maintained in styles/029-match-preparation.css.

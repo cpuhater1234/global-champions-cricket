@@ -22,6 +22,20 @@ with zipfile.ZipFile(archive) as source:
     ordered = [source.read(prefix + row['file']) for row in manifest['segments']]
     assert hashlib.sha256(b''.join(ordered)).hexdigest() == pin
 
+# Resolved v9 style owners replace the corresponding pinned segments in place.
+# The manifest is a source-ownership register, not an additional stylesheet layer.
+style_dir = root / 'styles'
+style_names = json.loads((style_dir / 'manifest.json').read_text())
+assert len(style_names) == len(set(style_names))
+assert set(style_names) == {p.name for p in style_dir.glob('*.css')}
+style_indices = {row['file']: i for i, row in enumerate(manifest['segments'])}
+direct_styles = {}
+for name in style_names:
+    assert name.endswith('.css') and Path(name).name == name and name in style_indices, name
+    idx = style_indices[name]
+    direct_styles[idx] = (style_dir / name).read_bytes()
+    ordered[idx] = direct_styles[idx]
+
 view = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '065-mounted-controls.js')
 script = ordered[view].decode()
 script=script.replace(' X.arrivalCard=p=>card(p,true,true);', """ X.arrivalCard=p=>card(p,true,true);
@@ -1389,6 +1403,10 @@ from match_design import refine_match_design
 refine_match_design(ordered)
 from career_design import refine_career_design
 refine_career_design(ordered)
+
+# Direct owners must not be rewritten by the remaining compatibility passes.
+for idx, contents in direct_styles.items():
+    assert ordered[idx] == contents, ('Direct CSS owner was rewritten', manifest['segments'][idx]['file'])
 
 output = Path(sys.argv[1])
 data = b''.join(ordered)
