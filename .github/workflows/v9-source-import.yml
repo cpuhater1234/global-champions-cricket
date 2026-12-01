@@ -61,6 +61,11 @@ jobs:
         run: |
           set -o pipefail
           python v9/check_selection_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 v9/playable.sha256)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/selection-design" | tee "$RUNNER_TEMP/selection-design.log"
+      - name: Match presentation and tactics geometry
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          set -o pipefail
+          python v9/check_match_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 v9/playable.sha256)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/match-design" | tee "$RUNNER_TEMP/match-design.log"
       - name: Full career and native storage
         if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: |
@@ -88,3 +93,5 @@ jobs:
             ${{ runner.temp }}/premium-controls.log
             ${{ runner.temp }}/selection-design/
             ${{ runner.temp }}/selection-design.log
+            ${{ runner.temp }}/match-design/
+            ${{ runner.temp }}/match-design.log
