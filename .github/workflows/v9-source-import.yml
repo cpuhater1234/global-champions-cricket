@@ -41,7 +41,10 @@ jobs:
       - name: Rebuild and verify candidate
         id: build
         run: |
-          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          cp "$RUNNER_TEMP/GCC_v9.html" "$RUNNER_TEMP/GCC_v9_baseline.html"
+          python v9/build.py "$RUNNER_TEMP/GCC_v9_rebuilt.html"
+          python v9/compare_resolved_playables.py "$RUNNER_TEMP/GCC_v9_baseline.html" "$RUNNER_TEMP/GCC_v9_rebuilt.html"
+          mv "$RUNNER_TEMP/GCC_v9_rebuilt.html" "$RUNNER_TEMP/GCC_v9.html"
           cd "$RUNNER_TEMP"
           sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256"
       - name: Extract and commit remaining resolved CSS owners
