@@ -350,20 +350,4 @@
 
 
 
-/* Reveal club cards: accent line sits behind the 3-letter badge, and is quieter */
-#g8app#g8app#g8app .g8revealgrid .g8clubcover,
-#g8app#g8app#g8app .g8invitationgrid .g8clubcover,
-#g8app#g8app#g8app .g8clubgrid.g8revealgrid .g8clubcover{
-  position: relative !important;
-  border-bottom-width: 2px !important;
-  border-bottom-color: color-mix(in srgb, var(--accent, var(--club, #3a4f5e)) 55%, transparent) !important;
-}
-#g8app#g8app#g8app .g8revealgrid .g8clubcover > .g8badge,
-#g8app#g8app#g8app .g8invitationgrid .g8clubcover > .g8badge,
-#g8app#g8app#g8app .g8clubgrid.g8revealgrid .g8clubcover > .g8badge{
-  position: relative !important;
-  z-index: 2 !important;
-  isolation: isolate !important;
-  background: var(--club, #111) !important;
-  box-shadow: 0 0 0 3px var(--club, #111) !important;
-}
+
