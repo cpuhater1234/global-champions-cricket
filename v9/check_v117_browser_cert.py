@@ -134,12 +134,47 @@ with sync_playwright() as w:
             disclosures = body.locator('details')
             assert disclosures.count() == 3
             for item in disclosures.all():
-                item.locator('summary').click()
-                # Native details activation can settle on the next browser frame.
-                # Require both the actual open state and visible content.
-                item.locator('.g8guidecard').first.wait_for(state='visible', timeout=5000)
-                assert item.get_attribute('open') is not None, (label, item.locator('summary').text_content())
-                assert item.locator('.g8guidecard').first.is_visible()
+                summary = item.locator('summary')
+                card = item.locator('.g8guidecard').first
+                # Record actual pointer delivery and native toggle state; do not
+                # force open the element or skip the user's interaction.
+                item.evaluate("""e => {
+                    window.gccGuideTrace = [];
+                    window.gccGuideTraceAbort?.abort();
+                    window.gccGuideTraceAbort = new AbortController();
+                    const signal = window.gccGuideTraceAbort.signal;
+                    const record = ev => window.gccGuideTrace.push({
+                        type: ev.type, target: ev.target.tagName, cls: ev.target.className,
+                        prevented: ev.defaultPrevented, open: e.open,
+                        x: ev.clientX, y: ev.clientY
+                    });
+                    for (const name of ['pointerdown','pointerup','click'])
+                        document.addEventListener(name, record, {capture:true, once:true, signal});
+                    e.addEventListener('toggle', record, {once:true, signal});
+                }""")
+                try:
+                    summary.click()
+                    card.wait_for(state='visible', timeout=5000)
+                    assert item.get_attribute('open') is not None, (label, summary.text_content())
+                    assert card.is_visible()
+                except Exception:
+                    print('GUIDE_DISCLOSURE_DIAGNOSTIC', json.dumps(item.evaluate("""e => {
+                        const s=e.querySelector('summary'), c=e.querySelector('.g8guidecard'),
+                              box=s.getBoundingClientRect(), hit=document.elementFromPoint(box.x+box.width/2,box.y+box.height/2);
+                        const info=n=>({tag:n.tagName,cls:n.className,rect:n.getBoundingClientRect().toJSON(),
+                            display:getComputedStyle(n).display,visibility:getComputedStyle(n).visibility,
+                            overflow:getComputedStyle(n).overflow,pointerEvents:getComputedStyle(n).pointerEvents});
+                        return {open:e.open, summary:s.textContent, details:info(e), control:info(s), card:info(c),
+                            hit:hit?info(hit):null, active:document.activeElement?.tagName,
+                            viewport:[innerWidth,innerHeight], trace:window.gccGuideTrace};
+                    }"""), ensure_ascii=True), flush=True)
+                    if options.layout_report:
+                        p.screenshot(path=str(options.layout_report.with_name('guide-disclosure-failure.png')))
+                    raise
+                finally:
+                    item.evaluate("""e => {
+                        window.gccGuideTraceAbort?.abort();
+                    }""")
         p.keyboard.press('Escape')
     print('PASS React profile and all four game guides, including rule disclosures')
 
