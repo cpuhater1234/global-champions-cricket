@@ -1,0 +1,100 @@
+name: GCC v9 source import and certification
+on:
+  push:
+    branches: [work/v9-react]
+    paths: [GCC_v9_React_Match_Result_Focus_Source.zip]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gcc-v9-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/work/v9-react'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      source_commit: ${{ steps.import.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and unpack pinned source
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          from zipfile import ZipFile
+          archive = Path('GCC_v9_React_Match_Result_Focus_Source.zip')
+          assert archive.is_file(), 'Upload the exact source archive to work/v9-react first.'
+          assert sha256(archive.read_bytes()).hexdigest() == '2781e0bfa28e8e7f19d17119025719a913974df4e87a6830ca6c6813d0db22f7', 'Archive fingerprint mismatch'
+          dest = Path('v9')
+          dest.mkdir(exist_ok=True)
+          allowed = {'build.py','draft.jsx','draft.css','offline-react-bundle.js','react-runtime.js.part','react-runtime.sha256','finals-ui.html.part','compile_offline.cjs','package.json','package-lock.json','GCC_v117_Draft_Visual_Refinement_Source.zip','career_endurance.js','README.md','MIGRATION.md','ACCEPTANCE.md'}
+          with ZipFile(archive) as z:
+              names = z.namelist()
+              assert len(names) == len(set(names))
+              assert allowed <= set(names)
+              for name in names:
+                  if name in allowed or (name.startswith('check_') and name.endswith('.py') and '/' not in name and '\\' not in name):
+                      (dest / name).write_bytes(z.read(name))
+          PY
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          echo '462f9b4f9d2984bf078f9d0dceec38ab0f402c553076f5e1649269874a6e0e3b  '"$RUNNER_TEMP/GCC_v9.html" | sha256sum -c -
+      - name: Commit verified editable source to development branch
+        id: import
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add v9/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import exact GCC v9 React source checkpoint'
+            git push origin HEAD:refs/heads/work/v9-react
+          fi
+          echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-v9-unreleased-candidate
+          path: ${{ runner.temp }}/GCC_v9.html
+  certify:
+    needs: import
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.source_commit }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Rebuild and verify exact candidate
+        run: |
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          echo '462f9b4f9d2984bf078f9d0dceec38ab0f402c553076f5e1649269874a6e0e3b  '"$RUNNER_TEMP/GCC_v9.html" | sha256sum -c -
+      - name: Full career and native storage
+        run: |
+          set -o pipefail
+          python v9/check_v117_browser_cert.py "$RUNNER_TEMP/GCC_v9.html" --sha256 462f9b4f9d2984bf078f9d0dceec38ab0f402c553076f5e1649269874a6e0e3b --browser ${{ matrix.browser }} --full-career --require-annual-draft --native-storage --layout-report "$RUNNER_TEMP/layout.json" | tee "$RUNNER_TEMP/career.log"
+      - name: Native save recovery
+        if: always()
+        run: |
+          set -o pipefail
+          python v9/check_native_save.py "$RUNNER_TEMP/GCC_v9.html" --sha256 462f9b4f9d2984bf078f9d0dceec38ab0f402c553076f5e1649269874a6e0e3b --browser ${{ matrix.browser }} | tee "$RUNNER_TEMP/save.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v9-certification-${{ matrix.browser }}
+          path: |
+            ${{ runner.temp }}/layout.json
+            ${{ runner.temp }}/career.log
+            ${{ runner.temp }}/save.log
