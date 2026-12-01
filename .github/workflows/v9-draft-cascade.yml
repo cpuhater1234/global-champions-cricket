@@ -51,6 +51,10 @@ jobs:
       - name: Compare exact CSS deletion on the same DOM at fixed viewports
         run: |
           python v9/check_cascade_fixed.py "$RUNNER_TEMP/base/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/fixed/evidence"
+      - name: Compare independent builds at fixed viewports and matched draft turns
+        if: always() && !cancelled()
+        run: |
+          python v9/check_cascade_independent.py "$RUNNER_TEMP/base/GCC_v9.html" "$RUNNER_TEMP/candidate/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/independent/evidence"
       - name: Compare live baseline and candidate control geometry
         if: always() && !cancelled()
         run: |
@@ -75,3 +79,4 @@ jobs:
             ${{ runner.temp }}/base/evidence/
             ${{ runner.temp }}/candidate/evidence/
             ${{ runner.temp }}/fixed/evidence/
+            ${{ runner.temp }}/independent/evidence/
