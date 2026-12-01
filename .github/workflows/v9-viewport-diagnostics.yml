@@ -29,9 +29,14 @@ jobs:
           python -m playwright install --with-deps ${{ matrix.browser }}
       - name: Compare bare browser, injected game, and real offline file
         run: python v9/check_viewport_diagnostics.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/viewport"
+      - name: Isolate stylesheet, markup, and live observer behaviour
+        if: always() && !cancelled()
+        run: python v9/check_viewport_isolation.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/isolation"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: viewport-${{ matrix.browser }}
           retention-days: 7
-          path: ${{ runner.temp }}/viewport/
+          path: |
+            ${{ runner.temp }}/viewport/
+            ${{ runner.temp }}/isolation/
