@@ -30,18 +30,15 @@ assert len(style_names) == len(set(style_names))
 assert set(style_names) == {p.name for p in style_dir.glob('*.css')}
 style_indices = {row['file']: i for i, row in enumerate(manifest['segments'])}
 direct_styles = {}
-# These six resolved owners are applied at the end because compatibility
-# transformations still read their historical source segments.
-late_style_names = {
-    '003-foundation-style.css', '021-decision-interface.css',
-    '069-embedded-font-styles.css', '071-floodlit-visual.css',
-    '083-perfection-style.css', '089-surface-style.css',
-}
+css_segment_names = {row['file'] for row in manifest['segments'] if row['file'].endswith('.css')}
+full_css_ownership = set(style_names) == css_segment_names
 for name in style_names:
     assert name.endswith('.css') and Path(name).name == name and name in style_indices, name
     idx = style_indices[name]
     direct_styles[idx] = (style_dir / name).read_bytes()
-    if name not in late_style_names:
+    # Before the last six owners are extracted, keep the historical transform
+    # path available to generate the exact resolved baseline once.
+    if not full_css_ownership:
         ordered[idx] = direct_styles[idx]
 
 view = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '065-mounted-controls.js')
@@ -1128,255 +1125,256 @@ script=script[:a]+""" X.archiveSeasonData=h=>({year:h.year,summary:`${h.wins}-${
  X.archiveSeasonBody=h=>window.GCCV9.archiveSeason(X.archiveSeasonData(h));"""+script[b:]
 ordered[view] = script.encode()
 
-# Tune the owning broadcast rule so the campaign panel shares the draft surface.
-broadcast = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '071-floodlit-visual.css')
-ribbon_start = b'#g8app#g8app #g8stage .gccuiCampaignRibbon{display:grid;'
-ribbon_end = b'#g8app#g8app #g8stage .gccuiCampaignRibbon>div:last-child'
-sheet = ordered[broadcast]
-start = sheet.index(ribbon_start)
-end = sheet.index(ribbon_end, start)
-ribbon = sheet[start:end].replace(
-    b'linear-gradient(180deg,rgba(19,40,64,.8),rgba(9,20,32,.95))',
-    b'linear-gradient(180deg,#25382e,#192920)',
-).replace(b'padding:.9rem 1.1rem;', b'padding:var(--gcc-v9-panel-inset);gap:var(--gcc-v9-label-gap);')
-ordered[broadcast] = sheet[:start] + ribbon + sheet[end:]
+if not full_css_ownership:
+    # Tune the owning broadcast rule so the campaign panel shares the draft surface.
+    broadcast = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '071-floodlit-visual.css')
+    ribbon_start = b'#g8app#g8app #g8stage .gccuiCampaignRibbon{display:grid;'
+    ribbon_end = b'#g8app#g8app #g8stage .gccuiCampaignRibbon>div:last-child'
+    sheet = ordered[broadcast]
+    start = sheet.index(ribbon_start)
+    end = sheet.index(ribbon_end, start)
+    ribbon = sheet[start:end].replace(
+        b'linear-gradient(180deg,rgba(19,40,64,.8),rgba(9,20,32,.95))',
+        b'linear-gradient(180deg,#25382e,#192920)',
+    ).replace(b'padding:.9rem 1.1rem;', b'padding:var(--gcc-v9-panel-inset);gap:var(--gcc-v9-label-gap);')
+    ordered[broadcast] = sheet[:start] + ribbon + sheet[end:]
 
-css = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '083-perfection-style.css')
-# The draft grid aligns the columns. Alternating row surfaces separate players.
-draft_rules = ordered[css]
-draft_start = draft_rules.index(b'#g8app .gccuiDraft #g8pool{container-type:')
-draft_end = draft_rules.index(b'@media', draft_start)
-draft_block = draft_rules[draft_start:draft_end]
-divider_selectors = (b'.gccDraftColumns::after{', b'.gccDraftColumnLabels>span+span{', b'.gccuiPlayer+.gccuiPlayer{')
-draft_block = b''.join(line for line in draft_block.splitlines(keepends=True)
-                       if not any(selector in line for selector in divider_selectors))
-draft_block = re.sub(rb'border-left:1px solid var\(--draft-(?:rule|detail)\)(?:!important)?;', b'', draft_block)
-draft_block = draft_block.replace(b'--draft-rule:#435247;--draft-detail:#35463b;', b'').replace(
-    b'background:var(--gcc-panel)!important;box-shadow:none!important;align-self:stretch',
-    b'background:#1a2820!important;box-shadow:none!important;align-self:stretch',
-).replace(b'background:#25392c!important', b'background:#2c4034!important')
-ordered[css] = draft_rules[:draft_start] + draft_block + draft_rules[draft_end:] + b'\n' + (root / 'draft.css').read_bytes() + b'\n'
-# Preserve the shared select indicator; the draft previously reset the full background.
-old=b'.gccuiDraft .gccuiFilters :is(#g8search,select){background:#243128!important;'
-new=b'.gccuiDraft .gccuiFilters :is(#g8search,select){background-color:#243128!important;'
-assert ordered[css].count(old)==1
-ordered[css]=ordered[css].replace(old,new,1)
-
-
-# Shared meter geometry: modify the original surface rules, not a new override layer.
-surface = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '089-surface-style.css')
-def replace_owned(sheet, old, new):
-    assert sheet.count(old)==1, old[:100]
-    return sheet.replace(old,new,1)
-sheet=ordered[surface]
-sheet=replace_owned(sheet, b'display:grid; grid-template-columns:minmax(0,1fr) 3ch; gap:6px 10px;\n  align-items:center; min-width:0; padding:8px 0;', b'display:grid; grid-template-columns:minmax(0,1fr) 3ch; gap:4px 10px;\n  align-items:center; min-width:0; padding:4px 0;')
-sheet=replace_owned(sheet, b'.gccAbilityMeter>span { overflow-wrap:anywhere; }', b'.gccAbilityMeter>span { min-width:0; overflow-wrap:break-word; }')
-sheet=replace_owned(sheet, b'.gccAbilityMeter>b { grid-area:1 / 2;', b'.gccAbilityMeter>b { grid-area:1 / -2;')
-sheet=replace_owned(sheet, b'.gccAbilityTrack { grid-column:1/-1; height:6px; border-radius:3px;', b'.gccAbilityTrack { grid-column:1/-1; height:7px; border-radius:4px;')
-sheet=replace_owned(sheet, b'.gccSkillMeters{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}', b""".gccSkillMeters{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0;container-type:inline-size}
-@container (min-width: 340px) {
-  :is(#g8app,#g8dialog) .gccSkillMeters .gccAbilityMeter {
-    grid-template-columns:minmax(0, 1.2fr) minmax(72px, 1fr) 3ch;
-    gap:12px; min-height:32px;
-  }
-  .gccSkillMeters .gccAbilityTrack {grid-area:1 / 2;}
-}""")
-sheet=replace_owned(sheet, b'.gccSkillMeters .gccAbilityMeter{border-top:1px solid var(--gcc-line)}\n.gccSkillMeters .gccAbilityMeter:first-child{border-top:0}', b'')
-sheet=replace_owned(sheet, b'--gcc-analysis-inset:14px; padding:var(--gcc-analysis-inset);', b'--gcc-analysis-inset:var(--gcc-v9-panel-inset,14px); display:grid; gap:12px; padding:var(--gcc-analysis-inset);')
-sheet=replace_owned(sheet, b'gap:8px 14px; padding-bottom:10px;', b'gap:8px 14px; padding-bottom:0;')
-sheet=replace_owned(sheet, b'.gccAnalysisSection>h3 { margin:8px 0;', b'.gccAnalysisSection>h3 { margin:0 0 8px;')
-sheet=replace_owned(sheet, b"""  --gcc-disclosure-local-gutter:var(--gcc-analysis-inset);
-  margin:12px calc(-1 * var(--gcc-analysis-inset)) 0;
-  border-inline:0; border-radius:0;""", b"""  margin:0; border:0; border-radius:5px; background:transparent;""")
-# Season analysis is a comparison dashboard, not a nested paper scorebook.
-# Semantic metric cards: each statistic owns its label and value.
-start=sheet.index(b'/* League match averages, shared by Matchday and Season Review. */')
-end=sheet.index(b'/* Age is draft-specific:',start)
-old=sheet[start:end]
-assert b'.gccSeasonMetric dd strong' in old and b'@container (max-width:25rem)' in old
-sheet=sheet[:start]+b'''/* League match averages, shared by Matchday and Season Review. */
-.gccSeasonAnalysis{container-type:inline-size;color:#edf3ed;background:transparent;border:0;padding:0;margin-block:12px;min-width:0}
-#g8app .gccSeasonAnalysis>.gccSeasonSample{color:#b9cbbd!important;margin:0 0 10px;font-size:.875rem;font-weight:650}
-.gccSeasonMetrics{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
-.gccSeasonMetric{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.7fr));align-items:center;gap:8px 12px;padding:12px 14px;background:#263a2e;border:0;border-radius:6px;min-width:0}
-.gccSeasonMetric h3{font-size:1rem;font-weight:750;color:#edf3ed;line-height:1.3;margin:0;min-width:0;overflow-wrap:break-word}
-.gccSeasonMetric dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;min-width:0;grid-column:2/-1}
-.gccSeasonMetric dl>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:4px;min-width:0}
-.gccSeasonMetric dt{color:#c0d1c2;font-size:.8rem;line-height:1.3;overflow-wrap:break-word}
-.gccSeasonMetric dd{color:#fff;font-size:1.375rem;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;margin:0}
-@container (max-width:25rem){
- .gccSeasonMetric{grid-template-columns:repeat(2,minmax(0,1fr))}
- .gccSeasonMetric h3,.gccSeasonMetric dl{grid-column:1/-1}
-}
-@container (min-width:42rem){
- .gccSeasonMetrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
- .gccSeasonMetric{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:12px 10px;padding:14px}
- .gccSeasonMetric h3,.gccSeasonMetric dl{grid-column:1/-1}
-}
+    css = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '083-perfection-style.css')
+    # The draft grid aligns the columns. Alternating row surfaces separate players.
+    draft_rules = ordered[css]
+    draft_start = draft_rules.index(b'#g8app .gccuiDraft #g8pool{container-type:')
+    draft_end = draft_rules.index(b'@media', draft_start)
+    draft_block = draft_rules[draft_start:draft_end]
+    divider_selectors = (b'.gccDraftColumns::after{', b'.gccDraftColumnLabels>span+span{', b'.gccuiPlayer+.gccuiPlayer{')
+    draft_block = b''.join(line for line in draft_block.splitlines(keepends=True)
+                           if not any(selector in line for selector in divider_selectors))
+    draft_block = re.sub(rb'border-left:1px solid var\(--draft-(?:rule|detail)\)(?:!important)?;', b'', draft_block)
+    draft_block = draft_block.replace(b'--draft-rule:#435247;--draft-detail:#35463b;', b'').replace(
+        b'background:var(--gcc-panel)!important;box-shadow:none!important;align-self:stretch',
+        b'background:#1a2820!important;box-shadow:none!important;align-self:stretch',
+    ).replace(b'background:#25392c!important', b'background:#2c4034!important')
+    ordered[css] = draft_rules[:draft_start] + draft_block + draft_rules[draft_end:] + b'\n' + (root / 'draft.css').read_bytes() + b'\n'
+    # Preserve the shared select indicator; the draft previously reset the full background.
+    old=b'.gccuiDraft .gccuiFilters :is(#g8search,select){background:#243128!important;'
+    new=b'.gccuiDraft .gccuiFilters :is(#g8search,select){background-color:#243128!important;'
+    assert ordered[css].count(old)==1
+    ordered[css]=ordered[css].replace(old,new,1)
 
 
-'''+sheet[end:]
-# React development owns its own geometry in the existing shared surface stylesheet.
-# Legacy g8development rules remain available to the pinned legacy renderer only.
-anchor=b'/* Age is draft-specific:'
-assert sheet.count(anchor)==1
-sheet=sheet.replace(anchor,b"""/* Returning-player development: single presentation, shared by offseason and team analysis. */
-.gccDevPanel{container-type:inline-size;display:grid;gap:14px;min-width:0;color:#edf3ed;background:#1d2b23;border:0;border-radius:8px;padding:var(--gcc-v9-panel-inset,14px);margin:12px 0}
-.g8annualdevelopment .gccDevPanel{margin:0;background:transparent}
-.gccDevHeading{display:grid;gap:6px;min-width:0}
-:is(#g8app,#g8dialog) .gccDevHeading>span{font-size:.75rem;font-weight:750;letter-spacing:.07em;color:#b9cbbd}
-:is(#g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog) .gccDevHeading h3{font:750 1.25rem/1.25 var(--vx-body,Arial,sans-serif)!important;color:#edf3ed!important;margin:0;text-transform:none!important;letter-spacing:normal!important;overflow-wrap:break-word}
-:is(#g8app,#g8dialog) .gccDevHeading p,:is(#g8app,#g8dialog) .gccDevNote{font-size:.85rem;line-height:1.45;color:#b9cbbd!important;margin:0}
-.gccDevSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
-.gccDevSummary>div{min-width:0;background:#263a2e;border-radius:6px;padding:10px 6px;text-align:center;display:grid;gap:4px}
-.gccDevSummary dt{font-size:.8rem;line-height:1.3;overflow-wrap:break-word;color:#c0d1c2}
-.gccDevSummary dd{font-size:1.5rem;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;margin:0}
-:is(#g8app,#g8dialog) .gccDevPanel .gccDevUp{color:#a8dfa9!important}:is(#g8app,#g8dialog) .gccDevPanel .gccDevDown{color:#ffb5a5!important}:is(#g8app,#g8dialog) .gccDevPanel .gccDevSteady{color:#e4eae4!important}
-.gccDevGroup{display:grid;gap:8px;min-width:0}
-:is(#g8app,#g8dialog) .gccDevGroup h4{font-size:.95rem;color:#edf3ed!important;line-height:1.3;margin:0}
-.gccDevGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-items:start}
-.gccDevRow{display:grid;gap:4px;min-width:0;background:#263a2e;border-radius:6px;padding:10px 12px}
-.gccDevRow>header{display:grid;grid-template-columns:minmax(0,1fr) max-content 3ch;align-items:center;gap:8px;min-width:0}
-.gccDevName{font-size:.95rem;line-height:1.3;overflow-wrap:break-word;min-width:0;color:#edf3ed}
-.gccDevOverall{white-space:nowrap;font-size:.95rem;color:#edf3ed;font-variant-numeric:tabular-nums}
-.gccDevOverall strong{font-size:1.125rem;color:#fff}
-.gccDevTransition{color:#b9cbbd;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gccDevDelta{text-align:right;font-size:1rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-:is(#g8app,#g8dialog) :is(.gccDevDetail,.gccDevAll){--gcc-disclosure-min-height:44px;--gcc-disclosure-summary-padding:10px 8px;--gcc-disclosure-body-padding:0;background:transparent!important;border:0!important;padding:0!important;margin:0!important;min-width:0;box-shadow:none!important}
-:is(#g8app,#g8dialog) :is(.gccDevDetail,.gccDevAll)>summary{cursor:pointer;color:#dbe8d9!important;min-height:44px;padding:10px 0!important;line-height:1.4;font-size:.85rem;font-weight:650;box-sizing:border-box}
-.gccDevAll>.gccDevGrid{margin-top:8px}.gccDevSkills{list-style:none;display:grid;gap:6px;margin:0;padding:4px 0;min-width:0}
-.gccDevSkills li{display:grid;grid-template-columns:minmax(0,1fr) max-content 3ch;gap:8px;align-items:center;font-size:.85rem;min-width:0}
-.gccDevSkills li>span:first-child{overflow-wrap:break-word;color:#edf3ed}.gccDevSkills li>b{text-align:right;font-variant-numeric:tabular-nums}
-@container (min-width:42rem){.gccDevGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container (max-width:15rem){.gccDevRow{padding:8px}.gccDevRow>header{grid-template-columns:minmax(0,1fr) 3ch}.gccDevName{grid-column:1/-1}.gccDevSummary dt{font-size:.7rem}.gccDevSummary>div{padding-inline:3px}}
+    # Shared meter geometry: modify the original surface rules, not a new override layer.
+    surface = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '089-surface-style.css')
+    def replace_owned(sheet, old, new):
+        assert sheet.count(old)==1, old[:100]
+        return sheet.replace(old,new,1)
+    sheet=ordered[surface]
+    sheet=replace_owned(sheet, b'display:grid; grid-template-columns:minmax(0,1fr) 3ch; gap:6px 10px;\n  align-items:center; min-width:0; padding:8px 0;', b'display:grid; grid-template-columns:minmax(0,1fr) 3ch; gap:4px 10px;\n  align-items:center; min-width:0; padding:4px 0;')
+    sheet=replace_owned(sheet, b'.gccAbilityMeter>span { overflow-wrap:anywhere; }', b'.gccAbilityMeter>span { min-width:0; overflow-wrap:break-word; }')
+    sheet=replace_owned(sheet, b'.gccAbilityMeter>b { grid-area:1 / 2;', b'.gccAbilityMeter>b { grid-area:1 / -2;')
+    sheet=replace_owned(sheet, b'.gccAbilityTrack { grid-column:1/-1; height:6px; border-radius:3px;', b'.gccAbilityTrack { grid-column:1/-1; height:7px; border-radius:4px;')
+    sheet=replace_owned(sheet, b'.gccSkillMeters{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}', b""".gccSkillMeters{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0;container-type:inline-size}
+    @container (min-width: 340px) {
+      :is(#g8app,#g8dialog) .gccSkillMeters .gccAbilityMeter {
+        grid-template-columns:minmax(0, 1.2fr) minmax(72px, 1fr) 3ch;
+        gap:12px; min-height:32px;
+      }
+      .gccSkillMeters .gccAbilityTrack {grid-area:1 / 2;}
+    }""")
+    sheet=replace_owned(sheet, b'.gccSkillMeters .gccAbilityMeter{border-top:1px solid var(--gcc-line)}\n.gccSkillMeters .gccAbilityMeter:first-child{border-top:0}', b'')
+    sheet=replace_owned(sheet, b'--gcc-analysis-inset:14px; padding:var(--gcc-analysis-inset);', b'--gcc-analysis-inset:var(--gcc-v9-panel-inset,14px); display:grid; gap:12px; padding:var(--gcc-analysis-inset);')
+    sheet=replace_owned(sheet, b'gap:8px 14px; padding-bottom:10px;', b'gap:8px 14px; padding-bottom:0;')
+    sheet=replace_owned(sheet, b'.gccAnalysisSection>h3 { margin:8px 0;', b'.gccAnalysisSection>h3 { margin:0 0 8px;')
+    sheet=replace_owned(sheet, b"""  --gcc-disclosure-local-gutter:var(--gcc-analysis-inset);
+      margin:12px calc(-1 * var(--gcc-analysis-inset)) 0;
+      border-inline:0; border-radius:0;""", b"""  margin:0; border:0; border-radius:5px; background:transparent;""")
+    # Season analysis is a comparison dashboard, not a nested paper scorebook.
+    # Semantic metric cards: each statistic owns its label and value.
+    start=sheet.index(b'/* League match averages, shared by Matchday and Season Review. */')
+    end=sheet.index(b'/* Age is draft-specific:',start)
+    old=sheet[start:end]
+    assert b'.gccSeasonMetric dd strong' in old and b'@container (max-width:25rem)' in old
+    sheet=sheet[:start]+b'''/* League match averages, shared by Matchday and Season Review. */
+    .gccSeasonAnalysis{container-type:inline-size;color:#edf3ed;background:transparent;border:0;padding:0;margin-block:12px;min-width:0}
+    #g8app .gccSeasonAnalysis>.gccSeasonSample{color:#b9cbbd!important;margin:0 0 10px;font-size:.875rem;font-weight:650}
+    .gccSeasonMetrics{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+    .gccSeasonMetric{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.7fr));align-items:center;gap:8px 12px;padding:12px 14px;background:#263a2e;border:0;border-radius:6px;min-width:0}
+    .gccSeasonMetric h3{font-size:1rem;font-weight:750;color:#edf3ed;line-height:1.3;margin:0;min-width:0;overflow-wrap:break-word}
+    .gccSeasonMetric dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;min-width:0;grid-column:2/-1}
+    .gccSeasonMetric dl>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:4px;min-width:0}
+    .gccSeasonMetric dt{color:#c0d1c2;font-size:.8rem;line-height:1.3;overflow-wrap:break-word}
+    .gccSeasonMetric dd{color:#fff;font-size:1.375rem;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;margin:0}
+    @container (max-width:25rem){
+     .gccSeasonMetric{grid-template-columns:repeat(2,minmax(0,1fr))}
+     .gccSeasonMetric h3,.gccSeasonMetric dl{grid-column:1/-1}
+    }
+    @container (min-width:42rem){
+     .gccSeasonMetrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+     .gccSeasonMetric{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:12px 10px;padding:14px}
+     .gccSeasonMetric h3,.gccSeasonMetric dl{grid-column:1/-1}
+    }
 
-"""+anchor,1)
-# Replace the legacy hero's own stale palette at its original foundation rule.
-foundation=next(i for i,row in enumerate(manifest['segments']) if row['file']=='003-foundation-style.css')
-ordered[foundation]=replace_owned(ordered[foundation],b'#g8stage[data-view="legacy"] .g8hero>div:first-child{background:#212b49;border-color:#556cb2}',b'#g8stage[data-view="legacy"] .g8hero>div:first-child{background:#1d2b23;border-color:#617767}')
-# Archive and Legacy use their own semantic layout rather than the old card selectors.
-sheet += b'''
-/* Career archive: achievement-first, factual history, no predictive metrics. */
-.gccHistory{display:grid;gap:16px;min-width:0}
-.gccHistoryHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:var(--gcc-v9-panel-inset,14px);background:#151e19;border:1px solid var(--gcc-line);border-left:3px solid var(--accent,#ed7547);border-radius:6px;min-width:0}
-.gccHistoryHeader>div{min-width:0}
-#g8app .gccHistoryHeader h1{font-size:clamp(1.65rem,4vw,3.25rem)!important;line-height:1.1!important;margin:4px 0 0!important;overflow-wrap:break-word}
-.gccHistoryHeader .g8actions{margin:0!important}
-#g8app .gccHistoryHeader .g8button{min-height:44px!important}
-.gccHistorySummary{background:#1d2b23;border:1px solid var(--gcc-line);border-radius:8px;padding:var(--gcc-v9-panel-inset,14px);display:grid;gap:10px;min-width:0}
-#g8app .gccHistorySummary h2,#g8app .gccHistorySeasons>h2,#g8app .gccHistoryRecords h2{font-size:1.25rem!important;line-height:1.25!important;margin:0!important;color:#edf3ed!important;letter-spacing:normal!important;text-transform:none!important;overflow-wrap:break-word}
-#g8app .gccHistorySummary>p{color:#c0d1c2!important;font-size:.875rem!important;line-height:1.35;margin:0!important}
-.gccHistoryMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;min-width:0}
-.gccHistoryMetrics>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;justify-items:center;align-items:start;gap:6px;min-width:0;background:#263a2e;border-radius:6px;padding:12px 6px;text-align:center}
-.gccHistoryMetrics dt{color:#c0d1c2;font-size:.8125rem;line-height:1.25;overflow-wrap:break-word}
-.gccHistoryMetrics dd{color:#fff;font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(1.15rem,2.2vw,1.75rem);line-height:1.15;margin:0;overflow-wrap:break-word;max-width:100%}
-.gccHistorySeasons{display:grid;gap:10px;min-width:0}
-.gccHistorySeasonGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:10px;min-width:0}
-.gccHistorySeason{display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;min-width:0;padding:14px;background:#1d2b23;border:1px solid var(--gcc-line);border-radius:8px}
-.gccHistorySeason.is-champion{background:#293b2b;border-color:#a08c54}
-.gccHistorySeason>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
-.gccHistorySeason>header>strong{color:#e0c58a;font-size:1.35rem;line-height:1.2;font-variant-numeric:tabular-nums}
-#g8app .gccHistorySeason h3{font-size:1rem!important;line-height:1.3!important;margin:0!important;color:#edf3ed!important;overflow-wrap:break-word;letter-spacing:normal!important;text-transform:none!important}
-#g8app .gccHistorySeason>p{font-size:.875rem!important;line-height:1.4!important;color:#edf3ed!important;margin:0!important;overflow-wrap:break-word}
-#g8app .gccHistorySeason>p.gccHistoryChampion{color:#c0d1c2!important;font-size:.8125rem!important}
-#g8app .gccHistorySeason>.g8button{grid-row:4;justify-self:start;min-height:44px!important;margin:4px 0 0!important}
-.gccHistoryRecords,.gccHistoryRecords>section{display:grid;gap:12px;min-width:0}
-.gccHistoryRecordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:8px;min-width:0}
-.gccHistoryRecord{background:#263a2e;border-radius:6px;padding:12px;display:grid;gap:5px;align-content:start;min-width:0}
-.gccHistoryRecord>span,.gccHistoryList li>span{font-size:.8125rem;color:#c0d1c2;line-height:1.35;overflow-wrap:break-word}
-.gccHistoryRecord>strong{color:#fff;font-weight:800;font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
-.gccHistoryRecord>b,.gccHistoryList li>b{color:#edf3ed;font-size:.9rem;line-height:1.35;overflow-wrap:break-word}
-.gccHistoryDisclosure{margin:0!important;min-width:0}
-.gccHistoryList{list-style:none;display:grid;gap:8px;padding:0;margin:0;min-width:0}
-.gccHistoryList li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;background:#263a2e;border-radius:6px;padding:10px;min-width:0}
-.gccHistoryList li>span{text-align:right}
-#g8app .gccHistoryEmpty{margin:0!important;color:#c0d1c2!important;font-size:.875rem!important;line-height:1.4}
-.gccHistoryLegacyBody{display:grid;gap:16px;min-width:0}
-.gccHistoryLegacyBody>.gccHistorySummary{padding:0;border:0;background:transparent}
-#g8app .gccHistoryLegacyBody>h1,#g8app .gccHistoryLegacyBody>p{margin:0!important}
-.gccLegacyRating{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#c0d1c2;padding:4px 0 0}
-.gccLegacyRating>strong{color:#e0c58a;font-size:1.375rem;font-variant-numeric:tabular-nums}
-.gccLegacyRating small{font-size:.875rem;font-weight:500;color:#c0d1c2}
-@media(max-width:420px){.gccHistoryMetrics{gap:5px}.gccHistoryMetrics>div{padding-inline:4px}.gccHistoryMetrics dt{font-size:.75rem}.gccHistorySeason{padding:12px}.gccHistoryList li{grid-template-columns:1fr;gap:3px}.gccHistoryList li>span{text-align:left}}
-'''
-ordered[surface]=sheet
-# Both rating disclosures inherit the same native details control, without double insets.
-disclosure = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '021-decision-interface.css')
-sheet=ordered[disclosure]
-# Native trade geometry: replace the previous legacy-specific package owner.
-trade_start=sheet.index(b'/* Trading: the shared club choice')
-trade_end=sheet.index(b'/* Keep the trade decision available',trade_start)
-sheet=sheet[:trade_start]+b"""/* React trade package: one surface per side and essential player information. */
-.gccTradePackage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin:12px 0}
-.gccTradeSide{min-width:0;background:#1d2b23;border:1px solid var(--gcc-line);border-radius:8px;padding:12px;display:grid;gap:10px}
-#g8dialog .gccTradeSide>h3{font:750 1.125rem/1.3 var(--vx-body,Arial,sans-serif)!important;margin:0!important;text-transform:none!important;letter-spacing:normal!important;display:flex;align-items:center;gap:8px}
-.gccTradeSide-give>h3{color:#ffd0aa!important}.gccTradeSide-receive>h3{color:#a8dfa9!important}
-.gccTradeField{min-width:0;display:grid;gap:8px}
-#g8dialog .gccTradeField label{display:grid;gap:5px;min-width:0;font-size:.875rem!important;line-height:1.35!important;margin:0!important}
-#g8dialog .gccTradeField select{width:100%;min-width:0;min-height:44px;margin:0!important;font-size:.875rem!important}
-.gccTradePartner{margin:12px 0}.gccTradePartner .gccTradeField>label{grid-template-columns:minmax(80px,110px) minmax(0,1fr);align-items:center}
-.gccTradePlayer{display:grid;gap:6px;min-width:0;padding:10px;background:#263a2e;border-radius:6px}
-.gccTradePlayer>header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-#g8dialog .gccTradePlayer h3{font:750 1rem/1.3 var(--vx-body,Arial,sans-serif)!important;letter-spacing:normal!important;text-transform:none!important;margin:0!important;overflow-wrap:break-word}
-#g8dialog .gccTradePlayer p{font-size:.8125rem!important;color:#c0d1c2!important;line-height:1.35!important;margin:0!important;overflow-wrap:break-word}
-#g8dialog#g8dialog#g8dialog .gccTradePlayer .g8button{min-height:44px!important;width:100%}
- .gccTradeRestrictions{display:grid;gap:6px;margin:12px 0;min-width:0}
-#g8dialog .gccTradeRestrictions>p{font-size:.875rem!important;line-height:1.45!important;margin:0!important;overflow-wrap:break-word}
-.gccTradeAssetList{display:grid;gap:8px}.gccTradeAssetList article{display:grid;gap:3px;min-width:0}
-.gccTradeAssetList article>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
-@media(max-width:620px){.gccTradePackage{grid-template-columns:minmax(0,1fr)}.gccTradePartner .gccTradeField>label{grid-template-columns:1fr}}
-"""+sheet[trade_end:]
-sheet=replace_owned(sheet,b'padding:14px var(--gcc-disclosure-gutter) 16px!important;min-width:0',b'padding:var(--gcc-disclosure-body-padding,14px var(--gcc-disclosure-gutter) 16px)!important;min-width:0')
-sheet=replace_owned(sheet,b'min-height:50px!important;padding:11px var(--gcc-disclosure-gutter)!important;',b'min-height:var(--gcc-disclosure-min-height,50px)!important;padding:var(--gcc-disclosure-summary-padding,11px var(--gcc-disclosure-gutter))!important;')
-sheet += b"""
-:is(#g8stage,#g8dialog) :is(.gccTeamAnalysis,.g8playerdetail) > .gccGuideDisclosure {
-  --gcc-disclosure-body-padding:8px 0 0;
-  --gcc-disclosure-min-height:44px;
-  --gcc-disclosure-summary-padding:8px 10px;
-  border:0; background:transparent;
-}
-"""
-# Shared panel hierarchy: one frame, one inset, no redundant heading rule.
-# The draft retains its own compact raised header; table headers remain unchanged.
-for old,new in (
- (b'gap:16px;padding:0 0 20px;margin:0 0 20px;border-bottom:2px solid var(--ui-rule)',b'gap:12px;padding:0;margin:0 0 16px;border-bottom:0'),
- (b'gap:16px;min-height:64px;padding:16px 20px;background:var(--gcc-raised);border-bottom:1px solid var(--ui-line)',b'gap:8px 12px;min-height:52px;padding:12px var(--gcc-v9-panel-inset);background:transparent;border-bottom:0;flex-wrap:wrap'),
- (b'.gccuiPanelHead h2{display:flex;align-items:center;gap:10px;font-size:18px}',b'.gccuiPanelHead h2{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.2;min-width:0;margin:0;overflow-wrap:break-word}'),
- (b'.gccuiPanelHead>span{font-size:12px;color:var(--ui-muted);font-weight:700}',b'.gccuiPanelHead>span{font-size:12px;color:var(--ui-muted);font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0}'),
- (b'.gccuiPanelHead{padding:14px 16px;min-height:56px}',b'.gccuiPanelHead{padding:12px var(--gcc-v9-panel-inset);min-height:52px}'),
- (b'.gccuiSelection .gccuiPanelHead{min-height:48px;padding:10px 14px}',b'.gccuiSelection .gccuiPanelHead{min-height:52px;padding:12px var(--gcc-v9-panel-inset)}'),
- (b'.gccuiSelection .gccuiPanelHead{min-height:40px;padding:8px 10px}',b'.gccuiSelection .gccuiPanelHead{min-height:48px;padding:10px var(--gcc-v9-panel-inset)}'),
- (b'.gccuiLatestMatch>div{display:grid;gap:12px;padding:16px}',b'.gccuiLatestMatch>div{display:grid;gap:12px;padding:0 var(--gcc-v9-panel-inset) var(--gcc-v9-panel-inset)}'),
- (b'gap:12px;border-top:1px solid var(--ui-line);padding:8px 0',b'gap:12px;border-top:0;padding:5px 0'),
- (b'.gccuiMatchdayInfo>.gccuiPanelHead{flex-wrap:wrap;gap:10px;padding:14px 16px}',b'.gccuiMatchdayInfo>.gccuiPanelHead{flex-wrap:wrap;gap:8px 12px;padding:12px var(--gcc-v9-panel-inset)}'),
- (b'.gccuiMatchdayInfo>.gccuiPanelHead h2{font-size:16px}',b'.gccuiMatchdayInfo>.gccuiPanelHead h2{font-size:18px}'),
- (b'.gccuiMatchdayInfo>div{padding:0 16px 14px}',b'.gccuiMatchdayInfo>div{display:grid;gap:8px;padding:0 var(--gcc-v9-panel-inset) var(--gcc-v9-panel-inset)}'),
- (b'.gccuiMatchdayInfo details{margin:12px 0 0!important}',b'.gccuiMatchdayInfo details{margin:0!important}'),
-):
-    sheet=replace_owned(sheet,old,new)
-# The two XI lists use alternating surfaces, not extra horizontal rules.
-for selector in (b'.gccuiOrderRow{display:grid;',b'.gccuiBenchRow{display:grid;',b'.gccuiOrderHint{padding:14px 20px;'):
-    start=sheet.index(selector);end=sheet.index(b'}',start)+1
-    rule=sheet[start:end]
-    assert b'border-bottom:1px solid var(--ui-rule);' in rule
-    sheet=sheet[:start]+rule.replace(b'border-bottom:1px solid var(--ui-rule);',b'border-bottom:0;')+sheet[end:]
-sheet=replace_owned(sheet,b'.gccuiSelection .gccuiOrderHint{padding:10px 14px}',b'.gccuiSelection .gccuiOrderHint{padding:0 var(--gcc-v9-panel-inset) 10px}')
-sheet=replace_owned(sheet,b'.gccuiSelection .gccuiOrderHint{padding:6px 10px;',b'.gccuiSelection .gccuiOrderHint{padding:0 var(--gcc-v9-panel-inset) 8px;')
-# Compact desktop XI rows without reducing the existing button targets or mobile layout.
-sheet=replace_owned(sheet,b'.gccuiSelection .gccuiOrderRow,#g8app .gccuiSelection .gccuiBenchRow{min-height:88px;padding:10px 12px}',b'.gccuiSelection .gccuiOrderRow,#g8app .gccuiSelection .gccuiBenchRow{min-height:64px;padding:8px 12px}')
-sheet=replace_owned(sheet,b'.gccuiSelection .gccuiSelectionActions .g8button span{font-size:12px}',b'.gccuiSelection .gccuiSelectionActions .g8button span{font-size:14px;line-height:1.2}')
-ordered[disclosure]=sheet
-sheet=ordered[broadcast]
-# Separate generic legacy cards from the React panel palette so other surfaces stay intact.
-old=b'#g8stage#g8stage#g8stage .gccuiPanel,#g8stage#g8stage#g8stage .gccuiSquad,'
-assert sheet.count(old)==1
-sheet=sheet.replace(old,b'#g8stage#g8stage#g8stage .gccuiSquad,',1)
-anchor=b'#g8stage#g8stage#g8stage .gccuiPanelHead h2{'
-assert sheet.count(anchor)==1
-sheet=sheet.replace(anchor,b'#g8stage#g8stage#g8stage .gccuiPanel{background:#1d2b23!important;border:1px solid var(--gcc-line)!important;border-radius:12px!important;box-shadow:none}\n'+anchor,1)
-sheet=replace_owned(sheet,b'.gccuiSelectionStatus{background:linear-gradient(180deg,rgba(19,40,64,.85),rgba(9,20,32,.95))!important;',b'.gccuiSelectionStatus{background:#294438!important;')
-sheet=replace_owned(sheet,b'.gccuiPanelHead h2{font-size:1.5rem}',b'.gccuiPanelHead h2{font-size:clamp(1.125rem,1.45vw,1.375rem);line-height:1.2}')
-ordered[broadcast]=sheet
+
+    '''+sheet[end:]
+    # React development owns its own geometry in the existing shared surface stylesheet.
+    # Legacy g8development rules remain available to the pinned legacy renderer only.
+    anchor=b'/* Age is draft-specific:'
+    assert sheet.count(anchor)==1
+    sheet=sheet.replace(anchor,b"""/* Returning-player development: single presentation, shared by offseason and team analysis. */
+    .gccDevPanel{container-type:inline-size;display:grid;gap:14px;min-width:0;color:#edf3ed;background:#1d2b23;border:0;border-radius:8px;padding:var(--gcc-v9-panel-inset,14px);margin:12px 0}
+    .g8annualdevelopment .gccDevPanel{margin:0;background:transparent}
+    .gccDevHeading{display:grid;gap:6px;min-width:0}
+    :is(#g8app,#g8dialog) .gccDevHeading>span{font-size:.75rem;font-weight:750;letter-spacing:.07em;color:#b9cbbd}
+    :is(#g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog) .gccDevHeading h3{font:750 1.25rem/1.25 var(--vx-body,Arial,sans-serif)!important;color:#edf3ed!important;margin:0;text-transform:none!important;letter-spacing:normal!important;overflow-wrap:break-word}
+    :is(#g8app,#g8dialog) .gccDevHeading p,:is(#g8app,#g8dialog) .gccDevNote{font-size:.85rem;line-height:1.45;color:#b9cbbd!important;margin:0}
+    .gccDevSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+    .gccDevSummary>div{min-width:0;background:#263a2e;border-radius:6px;padding:10px 6px;text-align:center;display:grid;gap:4px}
+    .gccDevSummary dt{font-size:.8rem;line-height:1.3;overflow-wrap:break-word;color:#c0d1c2}
+    .gccDevSummary dd{font-size:1.5rem;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;margin:0}
+    :is(#g8app,#g8dialog) .gccDevPanel .gccDevUp{color:#a8dfa9!important}:is(#g8app,#g8dialog) .gccDevPanel .gccDevDown{color:#ffb5a5!important}:is(#g8app,#g8dialog) .gccDevPanel .gccDevSteady{color:#e4eae4!important}
+    .gccDevGroup{display:grid;gap:8px;min-width:0}
+    :is(#g8app,#g8dialog) .gccDevGroup h4{font-size:.95rem;color:#edf3ed!important;line-height:1.3;margin:0}
+    .gccDevGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-items:start}
+    .gccDevRow{display:grid;gap:4px;min-width:0;background:#263a2e;border-radius:6px;padding:10px 12px}
+    .gccDevRow>header{display:grid;grid-template-columns:minmax(0,1fr) max-content 3ch;align-items:center;gap:8px;min-width:0}
+    .gccDevName{font-size:.95rem;line-height:1.3;overflow-wrap:break-word;min-width:0;color:#edf3ed}
+    .gccDevOverall{white-space:nowrap;font-size:.95rem;color:#edf3ed;font-variant-numeric:tabular-nums}
+    .gccDevOverall strong{font-size:1.125rem;color:#fff}
+    .gccDevTransition{color:#b9cbbd;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .gccDevDelta{text-align:right;font-size:1rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+    :is(#g8app,#g8dialog) :is(.gccDevDetail,.gccDevAll){--gcc-disclosure-min-height:44px;--gcc-disclosure-summary-padding:10px 8px;--gcc-disclosure-body-padding:0;background:transparent!important;border:0!important;padding:0!important;margin:0!important;min-width:0;box-shadow:none!important}
+    :is(#g8app,#g8dialog) :is(.gccDevDetail,.gccDevAll)>summary{cursor:pointer;color:#dbe8d9!important;min-height:44px;padding:10px 0!important;line-height:1.4;font-size:.85rem;font-weight:650;box-sizing:border-box}
+    .gccDevAll>.gccDevGrid{margin-top:8px}.gccDevSkills{list-style:none;display:grid;gap:6px;margin:0;padding:4px 0;min-width:0}
+    .gccDevSkills li{display:grid;grid-template-columns:minmax(0,1fr) max-content 3ch;gap:8px;align-items:center;font-size:.85rem;min-width:0}
+    .gccDevSkills li>span:first-child{overflow-wrap:break-word;color:#edf3ed}.gccDevSkills li>b{text-align:right;font-variant-numeric:tabular-nums}
+    @container (min-width:42rem){.gccDevGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @container (max-width:15rem){.gccDevRow{padding:8px}.gccDevRow>header{grid-template-columns:minmax(0,1fr) 3ch}.gccDevName{grid-column:1/-1}.gccDevSummary dt{font-size:.7rem}.gccDevSummary>div{padding-inline:3px}}
+
+    """+anchor,1)
+    # Replace the legacy hero's own stale palette at its original foundation rule.
+    foundation=next(i for i,row in enumerate(manifest['segments']) if row['file']=='003-foundation-style.css')
+    ordered[foundation]=replace_owned(ordered[foundation],b'#g8stage[data-view="legacy"] .g8hero>div:first-child{background:#212b49;border-color:#556cb2}',b'#g8stage[data-view="legacy"] .g8hero>div:first-child{background:#1d2b23;border-color:#617767}')
+    # Archive and Legacy use their own semantic layout rather than the old card selectors.
+    sheet += b'''
+    /* Career archive: achievement-first, factual history, no predictive metrics. */
+    .gccHistory{display:grid;gap:16px;min-width:0}
+    .gccHistoryHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:var(--gcc-v9-panel-inset,14px);background:#151e19;border:1px solid var(--gcc-line);border-left:3px solid var(--accent,#ed7547);border-radius:6px;min-width:0}
+    .gccHistoryHeader>div{min-width:0}
+    #g8app .gccHistoryHeader h1{font-size:clamp(1.65rem,4vw,3.25rem)!important;line-height:1.1!important;margin:4px 0 0!important;overflow-wrap:break-word}
+    .gccHistoryHeader .g8actions{margin:0!important}
+    #g8app .gccHistoryHeader .g8button{min-height:44px!important}
+    .gccHistorySummary{background:#1d2b23;border:1px solid var(--gcc-line);border-radius:8px;padding:var(--gcc-v9-panel-inset,14px);display:grid;gap:10px;min-width:0}
+    #g8app .gccHistorySummary h2,#g8app .gccHistorySeasons>h2,#g8app .gccHistoryRecords h2{font-size:1.25rem!important;line-height:1.25!important;margin:0!important;color:#edf3ed!important;letter-spacing:normal!important;text-transform:none!important;overflow-wrap:break-word}
+    #g8app .gccHistorySummary>p{color:#c0d1c2!important;font-size:.875rem!important;line-height:1.35;margin:0!important}
+    .gccHistoryMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;min-width:0}
+    .gccHistoryMetrics>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;justify-items:center;align-items:start;gap:6px;min-width:0;background:#263a2e;border-radius:6px;padding:12px 6px;text-align:center}
+    .gccHistoryMetrics dt{color:#c0d1c2;font-size:.8125rem;line-height:1.25;overflow-wrap:break-word}
+    .gccHistoryMetrics dd{color:#fff;font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(1.15rem,2.2vw,1.75rem);line-height:1.15;margin:0;overflow-wrap:break-word;max-width:100%}
+    .gccHistorySeasons{display:grid;gap:10px;min-width:0}
+    .gccHistorySeasonGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:10px;min-width:0}
+    .gccHistorySeason{display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;min-width:0;padding:14px;background:#1d2b23;border:1px solid var(--gcc-line);border-radius:8px}
+    .gccHistorySeason.is-champion{background:#293b2b;border-color:#a08c54}
+    .gccHistorySeason>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
+    .gccHistorySeason>header>strong{color:#e0c58a;font-size:1.35rem;line-height:1.2;font-variant-numeric:tabular-nums}
+    #g8app .gccHistorySeason h3{font-size:1rem!important;line-height:1.3!important;margin:0!important;color:#edf3ed!important;overflow-wrap:break-word;letter-spacing:normal!important;text-transform:none!important}
+    #g8app .gccHistorySeason>p{font-size:.875rem!important;line-height:1.4!important;color:#edf3ed!important;margin:0!important;overflow-wrap:break-word}
+    #g8app .gccHistorySeason>p.gccHistoryChampion{color:#c0d1c2!important;font-size:.8125rem!important}
+    #g8app .gccHistorySeason>.g8button{grid-row:4;justify-self:start;min-height:44px!important;margin:4px 0 0!important}
+    .gccHistoryRecords,.gccHistoryRecords>section{display:grid;gap:12px;min-width:0}
+    .gccHistoryRecordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:8px;min-width:0}
+    .gccHistoryRecord{background:#263a2e;border-radius:6px;padding:12px;display:grid;gap:5px;align-content:start;min-width:0}
+    .gccHistoryRecord>span,.gccHistoryList li>span{font-size:.8125rem;color:#c0d1c2;line-height:1.35;overflow-wrap:break-word}
+    .gccHistoryRecord>strong{color:#fff;font-weight:800;font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+    .gccHistoryRecord>b,.gccHistoryList li>b{color:#edf3ed;font-size:.9rem;line-height:1.35;overflow-wrap:break-word}
+    .gccHistoryDisclosure{margin:0!important;min-width:0}
+    .gccHistoryList{list-style:none;display:grid;gap:8px;padding:0;margin:0;min-width:0}
+    .gccHistoryList li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;background:#263a2e;border-radius:6px;padding:10px;min-width:0}
+    .gccHistoryList li>span{text-align:right}
+    #g8app .gccHistoryEmpty{margin:0!important;color:#c0d1c2!important;font-size:.875rem!important;line-height:1.4}
+    .gccHistoryLegacyBody{display:grid;gap:16px;min-width:0}
+    .gccHistoryLegacyBody>.gccHistorySummary{padding:0;border:0;background:transparent}
+    #g8app .gccHistoryLegacyBody>h1,#g8app .gccHistoryLegacyBody>p{margin:0!important}
+    .gccLegacyRating{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#c0d1c2;padding:4px 0 0}
+    .gccLegacyRating>strong{color:#e0c58a;font-size:1.375rem;font-variant-numeric:tabular-nums}
+    .gccLegacyRating small{font-size:.875rem;font-weight:500;color:#c0d1c2}
+    @media(max-width:420px){.gccHistoryMetrics{gap:5px}.gccHistoryMetrics>div{padding-inline:4px}.gccHistoryMetrics dt{font-size:.75rem}.gccHistorySeason{padding:12px}.gccHistoryList li{grid-template-columns:1fr;gap:3px}.gccHistoryList li>span{text-align:left}}
+    '''
+    ordered[surface]=sheet
+    # Both rating disclosures inherit the same native details control, without double insets.
+    disclosure = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '021-decision-interface.css')
+    sheet=ordered[disclosure]
+    # Native trade geometry: replace the previous legacy-specific package owner.
+    trade_start=sheet.index(b'/* Trading: the shared club choice')
+    trade_end=sheet.index(b'/* Keep the trade decision available',trade_start)
+    sheet=sheet[:trade_start]+b"""/* React trade package: one surface per side and essential player information. */
+    .gccTradePackage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin:12px 0}
+    .gccTradeSide{min-width:0;background:#1d2b23;border:1px solid var(--gcc-line);border-radius:8px;padding:12px;display:grid;gap:10px}
+    #g8dialog .gccTradeSide>h3{font:750 1.125rem/1.3 var(--vx-body,Arial,sans-serif)!important;margin:0!important;text-transform:none!important;letter-spacing:normal!important;display:flex;align-items:center;gap:8px}
+    .gccTradeSide-give>h3{color:#ffd0aa!important}.gccTradeSide-receive>h3{color:#a8dfa9!important}
+    .gccTradeField{min-width:0;display:grid;gap:8px}
+    #g8dialog .gccTradeField label{display:grid;gap:5px;min-width:0;font-size:.875rem!important;line-height:1.35!important;margin:0!important}
+    #g8dialog .gccTradeField select{width:100%;min-width:0;min-height:44px;margin:0!important;font-size:.875rem!important}
+    .gccTradePartner{margin:12px 0}.gccTradePartner .gccTradeField>label{grid-template-columns:minmax(80px,110px) minmax(0,1fr);align-items:center}
+    .gccTradePlayer{display:grid;gap:6px;min-width:0;padding:10px;background:#263a2e;border-radius:6px}
+    .gccTradePlayer>header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+    #g8dialog .gccTradePlayer h3{font:750 1rem/1.3 var(--vx-body,Arial,sans-serif)!important;letter-spacing:normal!important;text-transform:none!important;margin:0!important;overflow-wrap:break-word}
+    #g8dialog .gccTradePlayer p{font-size:.8125rem!important;color:#c0d1c2!important;line-height:1.35!important;margin:0!important;overflow-wrap:break-word}
+    #g8dialog#g8dialog#g8dialog .gccTradePlayer .g8button{min-height:44px!important;width:100%}
+     .gccTradeRestrictions{display:grid;gap:6px;margin:12px 0;min-width:0}
+    #g8dialog .gccTradeRestrictions>p{font-size:.875rem!important;line-height:1.45!important;margin:0!important;overflow-wrap:break-word}
+    .gccTradeAssetList{display:grid;gap:8px}.gccTradeAssetList article{display:grid;gap:3px;min-width:0}
+    .gccTradeAssetList article>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+    @media(max-width:620px){.gccTradePackage{grid-template-columns:minmax(0,1fr)}.gccTradePartner .gccTradeField>label{grid-template-columns:1fr}}
+    """+sheet[trade_end:]
+    sheet=replace_owned(sheet,b'padding:14px var(--gcc-disclosure-gutter) 16px!important;min-width:0',b'padding:var(--gcc-disclosure-body-padding,14px var(--gcc-disclosure-gutter) 16px)!important;min-width:0')
+    sheet=replace_owned(sheet,b'min-height:50px!important;padding:11px var(--gcc-disclosure-gutter)!important;',b'min-height:var(--gcc-disclosure-min-height,50px)!important;padding:var(--gcc-disclosure-summary-padding,11px var(--gcc-disclosure-gutter))!important;')
+    sheet += b"""
+    :is(#g8stage,#g8dialog) :is(.gccTeamAnalysis,.g8playerdetail) > .gccGuideDisclosure {
+      --gcc-disclosure-body-padding:8px 0 0;
+      --gcc-disclosure-min-height:44px;
+      --gcc-disclosure-summary-padding:8px 10px;
+      border:0; background:transparent;
+    }
+    """
+    # Shared panel hierarchy: one frame, one inset, no redundant heading rule.
+    # The draft retains its own compact raised header; table headers remain unchanged.
+    for old,new in (
+     (b'gap:16px;padding:0 0 20px;margin:0 0 20px;border-bottom:2px solid var(--ui-rule)',b'gap:12px;padding:0;margin:0 0 16px;border-bottom:0'),
+     (b'gap:16px;min-height:64px;padding:16px 20px;background:var(--gcc-raised);border-bottom:1px solid var(--ui-line)',b'gap:8px 12px;min-height:52px;padding:12px var(--gcc-v9-panel-inset);background:transparent;border-bottom:0;flex-wrap:wrap'),
+     (b'.gccuiPanelHead h2{display:flex;align-items:center;gap:10px;font-size:18px}',b'.gccuiPanelHead h2{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.2;min-width:0;margin:0;overflow-wrap:break-word}'),
+     (b'.gccuiPanelHead>span{font-size:12px;color:var(--ui-muted);font-weight:700}',b'.gccuiPanelHead>span{font-size:12px;color:var(--ui-muted);font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0}'),
+     (b'.gccuiPanelHead{padding:14px 16px;min-height:56px}',b'.gccuiPanelHead{padding:12px var(--gcc-v9-panel-inset);min-height:52px}'),
+     (b'.gccuiSelection .gccuiPanelHead{min-height:48px;padding:10px 14px}',b'.gccuiSelection .gccuiPanelHead{min-height:52px;padding:12px var(--gcc-v9-panel-inset)}'),
+     (b'.gccuiSelection .gccuiPanelHead{min-height:40px;padding:8px 10px}',b'.gccuiSelection .gccuiPanelHead{min-height:48px;padding:10px var(--gcc-v9-panel-inset)}'),
+     (b'.gccuiLatestMatch>div{display:grid;gap:12px;padding:16px}',b'.gccuiLatestMatch>div{display:grid;gap:12px;padding:0 var(--gcc-v9-panel-inset) var(--gcc-v9-panel-inset)}'),
+     (b'gap:12px;border-top:1px solid var(--ui-line);padding:8px 0',b'gap:12px;border-top:0;padding:5px 0'),
+     (b'.gccuiMatchdayInfo>.gccuiPanelHead{flex-wrap:wrap;gap:10px;padding:14px 16px}',b'.gccuiMatchdayInfo>.gccuiPanelHead{flex-wrap:wrap;gap:8px 12px;padding:12px var(--gcc-v9-panel-inset)}'),
+     (b'.gccuiMatchdayInfo>.gccuiPanelHead h2{font-size:16px}',b'.gccuiMatchdayInfo>.gccuiPanelHead h2{font-size:18px}'),
+     (b'.gccuiMatchdayInfo>div{padding:0 16px 14px}',b'.gccuiMatchdayInfo>div{display:grid;gap:8px;padding:0 var(--gcc-v9-panel-inset) var(--gcc-v9-panel-inset)}'),
+     (b'.gccuiMatchdayInfo details{margin:12px 0 0!important}',b'.gccuiMatchdayInfo details{margin:0!important}'),
+    ):
+        sheet=replace_owned(sheet,old,new)
+    # The two XI lists use alternating surfaces, not extra horizontal rules.
+    for selector in (b'.gccuiOrderRow{display:grid;',b'.gccuiBenchRow{display:grid;',b'.gccuiOrderHint{padding:14px 20px;'):
+        start=sheet.index(selector);end=sheet.index(b'}',start)+1
+        rule=sheet[start:end]
+        assert b'border-bottom:1px solid var(--ui-rule);' in rule
+        sheet=sheet[:start]+rule.replace(b'border-bottom:1px solid var(--ui-rule);',b'border-bottom:0;')+sheet[end:]
+    sheet=replace_owned(sheet,b'.gccuiSelection .gccuiOrderHint{padding:10px 14px}',b'.gccuiSelection .gccuiOrderHint{padding:0 var(--gcc-v9-panel-inset) 10px}')
+    sheet=replace_owned(sheet,b'.gccuiSelection .gccuiOrderHint{padding:6px 10px;',b'.gccuiSelection .gccuiOrderHint{padding:0 var(--gcc-v9-panel-inset) 8px;')
+    # Compact desktop XI rows without reducing the existing button targets or mobile layout.
+    sheet=replace_owned(sheet,b'.gccuiSelection .gccuiOrderRow,#g8app .gccuiSelection .gccuiBenchRow{min-height:88px;padding:10px 12px}',b'.gccuiSelection .gccuiOrderRow,#g8app .gccuiSelection .gccuiBenchRow{min-height:64px;padding:8px 12px}')
+    sheet=replace_owned(sheet,b'.gccuiSelection .gccuiSelectionActions .g8button span{font-size:12px}',b'.gccuiSelection .gccuiSelectionActions .g8button span{font-size:14px;line-height:1.2}')
+    ordered[disclosure]=sheet
+    sheet=ordered[broadcast]
+    # Separate generic legacy cards from the React panel palette so other surfaces stay intact.
+    old=b'#g8stage#g8stage#g8stage .gccuiPanel,#g8stage#g8stage#g8stage .gccuiSquad,'
+    assert sheet.count(old)==1
+    sheet=sheet.replace(old,b'#g8stage#g8stage#g8stage .gccuiSquad,',1)
+    anchor=b'#g8stage#g8stage#g8stage .gccuiPanelHead h2{'
+    assert sheet.count(anchor)==1
+    sheet=sheet.replace(anchor,b'#g8stage#g8stage#g8stage .gccuiPanel{background:#1d2b23!important;border:1px solid var(--gcc-line)!important;border-radius:12px!important;box-shadow:none}\n'+anchor,1)
+    sheet=replace_owned(sheet,b'.gccuiSelectionStatus{background:linear-gradient(180deg,rgba(19,40,64,.85),rgba(9,20,32,.95))!important;',b'.gccuiSelectionStatus{background:#294438!important;')
+    sheet=replace_owned(sheet,b'.gccuiPanelHead h2{font-size:1.5rem}',b'.gccuiPanelHead h2{font-size:clamp(1.125rem,1.45vw,1.375rem);line-height:1.2}')
+    ordered[broadcast]=sheet
 
 behavior = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '085-perfection-behaviour.js')
 ordered[behavior] = ordered[behavior].replace(b"if(wire.dataset.gccV116==='quiet')", b"if(wire.closest('[data-v9-signing]')||wire.dataset.gccV116==='quiet')", 1)
