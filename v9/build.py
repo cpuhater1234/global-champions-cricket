@@ -1378,37 +1378,38 @@ if not full_css_ownership:
 
 behavior = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '085-perfection-behaviour.js')
 ordered[behavior] = ordered[behavior].replace(b"if(wire.dataset.gccV116==='quiet')", b"if(wire.closest('[data-v9-signing]')||wire.dataset.gccV116==='quiet')", 1)
-# Guide and profile components share the turf palette, with cream reserved for scorebooks.
-# Edit the original decision-interface owner rather than layering new global selectors.
-guide_owner = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '021-decision-interface.css')
-sheet = ordered[guide_owner]
-changes = [
-    (b'padding:18px 20px;background:#243229;border:1px solid #647568;border-top:4px solid #c66a2e;border-radius:5px;min-width:0', b'padding:var(--gcc-v9-panel-inset,16px);background:#24362b;border:0;border-radius:6px;min-width:0'),
-    (b'margin-top:12px;padding-top:12px;border-top:1px solid #647568', b'margin-top:12px'),
-    (b'gap:9px;min-width:0;margin:0;padding:15px;background:#f4f1e3;border:1px solid #b9b4a0;border-top:3px solid #c66a2e;border-radius:4px;box-shadow:none;color:#1d2a22', b'gap:8px;min-width:0;margin:0;padding:var(--gcc-v9-panel-inset,16px);background:#263a2e;border:0;border-radius:6px;box-shadow:none;color:#edf3ed'),
-    (b'overflow-wrap:anywhere;color:#1d2a22!important;font:800 19px/1.25', b'overflow-wrap:break-word;color:#edf3ed!important;font:800 19px/1.25'),
-    (b'height:24px;color:#99481f;opacity:1', b'height:24px;color:#e6c17b;opacity:1'),
-    (b'background:#1d2a22;color:#f2efe4;border:1px solid #3a463c;border-radius:4px;font:800 17px', b'background:#18271e;color:#e6c17b;border:0;border-radius:5px;font:800 17px'),
-    (b'margin:0;color:#1d2a22!important;font:400 14px/1.55', b'margin:0;color:#dce8dc!important;font:400 14px/1.55'),
-    (b'.gccProfileStat>h3{margin:0;color:#1d2a22!important;font-size:15px}', b'.gccProfileStat>h3{margin:0;color:#edf3ed!important;font-size:15px}'),
-    (b'margin:14px 0 0;padding:14px 0 0;border-top:1px solid #647568', b'margin:16px 0 0;padding:0;border:0'),
-    (b'background:#f4f1e3;color:#1d2a22;border-color:#b9b4a0;opacity:1;cursor:default', b'background:#b6d89d;color:#172619;border-color:#b6d89d;opacity:1;cursor:default'),
-]
-for old,new in changes:
-    sheet=replace_owned(sheet,old,new)
-ordered[guide_owner]=sheet
+if not full_css_ownership:
+    # Guide and profile components share the turf palette, with cream reserved for scorebooks.
+    # Edit the original decision-interface owner rather than layering new global selectors.
+    guide_owner = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '021-decision-interface.css')
+    sheet = ordered[guide_owner]
+    changes = [
+        (b'padding:18px 20px;background:#243229;border:1px solid #647568;border-top:4px solid #c66a2e;border-radius:5px;min-width:0', b'padding:var(--gcc-v9-panel-inset,16px);background:#24362b;border:0;border-radius:6px;min-width:0'),
+        (b'margin-top:12px;padding-top:12px;border-top:1px solid #647568', b'margin-top:12px'),
+        (b'gap:9px;min-width:0;margin:0;padding:15px;background:#f4f1e3;border:1px solid #b9b4a0;border-top:3px solid #c66a2e;border-radius:4px;box-shadow:none;color:#1d2a22', b'gap:8px;min-width:0;margin:0;padding:var(--gcc-v9-panel-inset,16px);background:#263a2e;border:0;border-radius:6px;box-shadow:none;color:#edf3ed'),
+        (b'overflow-wrap:anywhere;color:#1d2a22!important;font:800 19px/1.25', b'overflow-wrap:break-word;color:#edf3ed!important;font:800 19px/1.25'),
+        (b'height:24px;color:#99481f;opacity:1', b'height:24px;color:#e6c17b;opacity:1'),
+        (b'background:#1d2a22;color:#f2efe4;border:1px solid #3a463c;border-radius:4px;font:800 17px', b'background:#18271e;color:#e6c17b;border:0;border-radius:5px;font:800 17px'),
+        (b'margin:0;color:#1d2a22!important;font:400 14px/1.55', b'margin:0;color:#dce8dc!important;font:400 14px/1.55'),
+        (b'.gccProfileStat>h3{margin:0;color:#1d2a22!important;font-size:15px}', b'.gccProfileStat>h3{margin:0;color:#edf3ed!important;font-size:15px}'),
+        (b'margin:14px 0 0;padding:14px 0 0;border-top:1px solid #647568', b'margin:16px 0 0;padding:0;border:0'),
+        (b'background:#f4f1e3;color:#1d2a22;border-color:#b9b4a0;opacity:1;cursor:default', b'background:#b6d89d;color:#172619;border-color:#b6d89d;opacity:1;cursor:default'),
+    ]
+    for old,new in changes:
+        sheet=replace_owned(sheet,old,new)
+    ordered[guide_owner]=sheet
 
-# Replace the shared interaction rules in their existing owning stylesheets.
-from control_design import refine_controls
-ordered[surface], ordered[disclosure] = refine_controls(ordered[surface], ordered[disclosure])
-from player_design import refine_player_design
-ordered[surface], ordered[disclosure] = refine_player_design(ordered[surface], ordered[disclosure])
-from selection_design import refine_selection_design
-ordered[surface], ordered[css] = refine_selection_design(ordered[surface], ordered[css])
-from match_design import refine_match_design
-refine_match_design(ordered)
-from career_design import refine_career_design
-refine_career_design(ordered)
+    # Replace the shared interaction rules in their existing owning stylesheets.
+    from control_design import refine_controls
+    ordered[surface], ordered[disclosure] = refine_controls(ordered[surface], ordered[disclosure])
+    from player_design import refine_player_design
+    ordered[surface], ordered[disclosure] = refine_player_design(ordered[surface], ordered[disclosure])
+    from selection_design import refine_selection_design
+    ordered[surface], ordered[css] = refine_selection_design(ordered[surface], ordered[css])
+    from match_design import refine_match_design
+    refine_match_design(ordered)
+    from career_design import refine_career_design
+    refine_career_design(ordered)
 
 # Resolved CSS is authoritative after legacy transformations have run.
 # The draft fragment remains a separate source file appended to the perfection owner.
