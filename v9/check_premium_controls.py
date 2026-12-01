@@ -9,7 +9,13 @@ args.evidence.mkdir(parents=True,exist_ok=True)
 rows=[];errors=[]
 with sync_playwright() as w:
  b=getattr(w,args.browser).launch(executable_path=args.executable);p=b.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce');p.set_default_timeout(8000);p.on('pageerror',lambda e:errors.append(str(e)))
- p.set_content(args.playable.read_text(),wait_until='domcontentloaded');p.wait_for_function('GCC8.read.storageReady()===true');p.evaluate('document.fonts.ready')
+ # Seed both browser sessions before the game scripts execute. The on-disk hash remains verified.
+ html=args.playable.read_text()
+ seed='<script>(()=>{let s=101;Math.random=()=>((s=(1664525*s+1013904223)>>>0)/4294967296)})()</script>'
+ import re
+ html,count=re.subn(r'(<head(?:\s[^>]*)?>)',lambda m:m.group(1)+seed,html,count=1,flags=re.I)
+ assert count==1,'Missing document head'
+ p.set_content(html,wait_until='domcontentloaded');p.wait_for_function('GCC8.read.storageReady()===true');p.evaluate('document.fonts.ready')
  menu=p.locator('nav[aria-label="Game menu"]');summary=menu.locator('summary');summary.click()
  for width in (320,390,768,1440):
   resize_viewport(p,{'width':width,'height':900})

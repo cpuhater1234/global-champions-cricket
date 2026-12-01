@@ -50,6 +50,13 @@ MEASURE = """() => {
 
 def resize_viewport(page, viewport):
     """Wait for actual browser media-query state and rendered frames after resize."""
+    # Independently confirm CSS media-query application, not just matchMedia().
+    # The hidden probe has no effect on game layout or accessibility.
+    page.evaluate("""({width,height})=>{
+        let style=document.getElementById('gcc-test-viewport-probe');
+        if(!style){style=document.createElement('style');style.id='gcc-test-viewport-probe';document.head.append(style)}
+        style.textContent=':root{--gcc-test-viewport: pending}@media(width: '+width+'px) and (height: '+height+'px){:root{--gcc-test-viewport: ready}}';
+    }""", viewport)
     page.set_viewport_size(viewport)
     # WebKit can report the new innerWidth while retaining the preceding viewport's
     # media-query styles until the rendering update. Test the browser's actual
@@ -60,8 +67,9 @@ def resize_viewport(page, viewport):
         matchMedia(`(height: ${height}px)`).matches &&
         matchMedia('(max-width: 480px)').matches === (width <= 480)
     """, arg=viewport, timeout=5000)
+    page.wait_for_function("""()=>getComputedStyle(document.documentElement).getPropertyValue('--gcc-test-viewport').trim()==='ready'""",timeout=5000)
     assert page.evaluate("""async ({width,height}) => {
-        for (let frame=0;frame<4;frame++) {
+        for (let frame=0;frame<8;frame++) {
             await new Promise(requestAnimationFrame);
             // Flush layout on the root, without checking any game-specific outcome.
             document.documentElement.getBoundingClientRect();
