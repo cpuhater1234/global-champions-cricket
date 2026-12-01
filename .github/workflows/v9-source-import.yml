@@ -27,6 +27,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recompile editable React source
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          git diff --exit-code -- v9/offline-react-bundle.js
       - name: Rebuild and verify candidate
         id: build
         run: |

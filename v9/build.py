@@ -11,14 +11,11 @@ root = Path(__file__).resolve().parent
 archive = root / 'GCC_v117_Draft_Visual_Refinement_Source.zip'
 prefix = 'GCC_v117_Draft_Visual_Refinement_Source/v117-source/'
 pin = 'c58f506d48e30aca86c41755dee049838fe52b3e0ced5b72437ff79bf64afdb2'
-# Canonical offline bundle is pinned to this checkpoint; --compile-react recompiles JSX.
+# Canonical compilation uses the same pinned runtime and JSX emitter as the
+# checked-in offline bundle. Assemble the ordered component sources first.
 if '--compile-react' in sys.argv:
-    bundle = subprocess.check_output([
-        str(root / 'node_modules/.bin/esbuild'), 'draft.jsx',
-        '--bundle', '--minify', '--legal-comments=inline', '--define:process.env.NODE_ENV="production"',
-    ], cwd=root)
-else:
-    bundle = (root / 'offline-react-bundle.js').read_bytes()
+    subprocess.run(['node', 'compile_offline.cjs'], cwd=root, check=True)
+bundle = (root / 'offline-react-bundle.js').read_bytes()
 assert b'</script' not in bundle.lower()
 with zipfile.ZipFile(archive) as source:
     manifest = json.loads(source.read(prefix + 'manifest.json'))

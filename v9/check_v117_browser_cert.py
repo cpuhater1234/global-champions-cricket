@@ -153,6 +153,20 @@ with sync_playwright() as w:
                     e.addEventListener('toggle', record, {once:true, signal});
                 }""")
                 try:
+                    # The preceding responsive audit resizes the modal repeatedly.
+                    # Scroll as a player would, then let native scroll/layout settle
+                    # before sending the real pointer click. Never force it open.
+                    assert summary.evaluate("""async e => {
+                        e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+                        let previous='', stable=0;
+                        for(let frame=0;frame<60;frame++) {
+                            await new Promise(requestAnimationFrame);
+                            const r=e.getBoundingClientRect(), key=[r.x,r.y,r.width,r.height].map(n=>Math.round(n*10)).join(',');
+                            stable=key===previous?stable+1:0;previous=key;
+                            if(stable>=4)return true;
+                        }
+                        return false;
+                    }"""), (label, summary.text_content(), 'unstable geometry before click')
                     summary.click()
                     card.wait_for(state='visible', timeout=5000)
                     assert item.get_attribute('open') is not None, (label, summary.text_content())
