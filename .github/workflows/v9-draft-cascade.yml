@@ -48,7 +48,11 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Compare exact CSS deletion on the same DOM at fixed viewports
+        run: |
+          python v9/check_cascade_fixed.py "$RUNNER_TEMP/base/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/fixed/evidence"
       - name: Compare live baseline and candidate control geometry
+        if: always() && !cancelled()
         run: |
           set -euo pipefail
           for version in base candidate; do
@@ -70,3 +74,4 @@ jobs:
           path: |
             ${{ runner.temp }}/base/evidence/
             ${{ runner.temp }}/candidate/evidence/
+            ${{ runner.temp }}/fixed/evidence/
