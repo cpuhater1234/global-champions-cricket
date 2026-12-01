@@ -21,6 +21,12 @@ with sync_playwright() as w:
   for width in (320,390,768,1440):
    resize(width)
    check_hud(label,width)
+   if label=='live':
+    broadcast=p.locator('.gcc-livegrid')
+    surfaces=broadcast.evaluate("""e=>({overflow:e.scrollWidth-e.clientWidth,panels:[...e.children].map(n=>({bg:getComputedStyle(n).backgroundColor,border:getComputedStyle(n).borderTopWidth,overflow:n.scrollWidth-n.clientWidth})),align:getComputedStyle(e).alignItems,gap:getComputedStyle(e).gap})""")
+    assert surfaces['overflow']<=1 and surfaces['align']=='start' and surfaces['gap']=='12px',(width,surfaces)
+    assert len(surfaces['panels'])==2 and all(x['overflow']<=1 and x['border']=='2px' and x['bg']=='rgb(32, 43, 36)' for x in surfaces['panels']),(width,surfaces)
+    print('PASS independent broadcast panels',width,flush=True)
    data=root.evaluate('''e=>{const r=n=>n.getBoundingClientRect(),visible=n=>r(n).width>0&&r(n).height>0&&!n.closest('details:not([open])'),badges=[...e.querySelectorAll('.g8previewside,.gccuiLiveSide')].map(n=>{const mark=n.querySelector('.gccV9PreviewBadge'),name=n.querySelector('h2,h3');return {name:name.textContent,visible:visible(mark),gap:r(name).left-r(mark).right,overflow:name.scrollWidth-name.clientWidth}}),controls=[...e.querySelectorAll('button,select')].filter(visible).map(n=>({label:n.textContent,height:r(n).height,overflow:n.scrollWidth-n.clientWidth}));return {overflow:e.scrollWidth-e.clientWidth,pageOverflow:document.documentElement.scrollWidth-innerWidth,badges,controls,scoreSides:[...e.querySelectorAll('.gccuiLiveSide>div>strong')].map(n=>({score:n.textContent,overflow:n.scrollWidth-n.clientWidth})),tactics:[...e.querySelectorAll('.gccTacticsGrid select')].map(n=>({height:r(n).height,width:r(n).width,y:r(n).top}))}}''')
    assert data['overflow']<=1 and data['pageOverflow']<=1,(label,width,data)
    assert all(n['overflow']<=1 and (not n['visible'] or n['gap']>=4) for n in data['badges']),(label,width,data)

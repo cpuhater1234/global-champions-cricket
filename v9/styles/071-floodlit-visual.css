@@ -386,19 +386,19 @@
 /* 16 ─ Live scoreboard */
 #g8app#g8app#g8app .g8ballarena{border:0!important;background:none!important;box-shadow:none!important}
 
-#g8app .gccuiLiveScoreboard { padding:16px; background:#1d2c25; border-radius:8px; }
+#g8app .gccuiLiveScoreboard { padding:16px; background:#202b24; border:2px solid #566459; border-radius:8px; }
 #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLivePhase {
   margin:0 0 8px!important; font:700 .75rem/1.25 var(--vx-body,Arial,sans-serif)!important;
-  color:var(--gcc-muted); letter-spacing:.07em!important;
+  color:#e1bb76; letter-spacing:.07em!important;
 }
 #g8app .gccuiLiveSides {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
 }
 #g8app .gccuiLiveSide {
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px;
-  min-width:0; padding:14px; background:#15221c; border-left:4px solid transparent; border-radius:4px;
+  min-width:0; padding:14px; background:#18231c; border:1px solid #526458; border-left:5px solid var(--side); border-radius:5px;
 }
-#g8app .gccuiLiveSide.is-batting { background:#2c4033; border-left-color:var(--side); }
+#g8app .gccuiLiveSide.is-batting { background:#304638; border-color:#819287; border-left-color:var(--side); }
 #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>header {
   display:flex; align-items:center; gap:8px; min-width:0; min-height:0; padding:0; margin:0;
   background:none!important; color:var(--gcc-text)!important;
@@ -437,8 +437,8 @@
 #g8app#g8app#g8app .gcc-broadcast .g8playbackcontrols button {
   min-height:44px; padding-inline:10px; align-self:stretch; justify-content:center;
 }
-#g8app#g8app#g8app .gcc-broadcast :is(.gcc-delivery,.gcc-crease) { padding:12px; }
-#g8app .gcc-currentover { margin-top:12px; }
+#g8app#g8app#g8app .gcc-broadcast :is(.gcc-delivery,.gcc-crease) { padding:16px; }
+#g8app .gcc-currentover { margin-top:12px; padding:12px; background:#26382d; border:1px solid #526458; border-radius:5px; }
 #g8app .gcc-currentover h3 {
   font:700 .95rem/1.35 var(--vx-display, Arial, sans-serif);
   letter-spacing:.1em; text-transform:uppercase; color:var(--gcc-muted);
@@ -446,8 +446,8 @@
 #g8app .gcc-currentover>div { display:flex; flex-wrap:wrap; gap:8px; }
 #g8app .gcc-currentover>div>span {
   display:grid; place-items:center; min-width:2.3rem; min-height:2.3rem;
-  border:1px solid var(--ball-border, #365675); border-radius:50%;
-  background:var(--ball-fill, #1b3249); color:#fff; font-weight:800;
+  border:1px solid var(--ball-border, #819287); border-radius:50%;
+  background:var(--ball-fill, #34493b); color:#fff; font-weight:800;
 }
 #g8app .gcc-currentover .is-four { --ball-fill:#12683e; --ball-border:#3ddc97; }
 #g8app .gcc-currentover .is-six { --ball-fill:#6734a2; --ball-border:#ffd24a; }
@@ -458,7 +458,7 @@
 #g8app#g8app#g8app .gcc-broadcast .gcc-crease table :is(th,td) { padding-block:7px!important; }
 #g8app#g8app#g8app .gcc-broadcast .gcc-bowler { margin-top:12px; padding:10px 12px; }
 #g8app#g8app#g8app .gcc-broadcast .gcc-moment.gcc-normal {
-  background:var(--gcc-inset)!important; border:0!important;
+  background:#26382d!important; border:1px solid #526458!important; border-left:4px solid #e1bb76!important;
 }
 @media(max-width:700px) {
   #g8app .gccuiLiveSides { grid-template-columns:minmax(0,1fr); gap:4px; }
@@ -472,15 +472,14 @@
   #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong { font-size:1.6rem!important; }
   #g8app#g8app#g8app .gccuiLiveScoreboard .gccuiLiveSide>div>strong.gccuiWaitingScore { font-size:.8rem!important; }
 }
-#g8app#g8app#g8app .gcc-livegrid{border:1px solid var(--gcc-line);border-radius:12px;overflow:hidden;
-  background:rgba(7,19,30,.7)!important}
-#g8app#g8app#g8app .gcc-delivery,#g8app#g8app#g8app .gcc-crease{background:none!important;border-color:var(--gcc-line)!important}
+#g8app#g8app#g8app .gcc-livegrid{align-items:start;gap:12px;border:0;border-radius:0;overflow:visible;background:transparent!important}
+#g8app#g8app#g8app .gcc-delivery,#g8app#g8app#g8app .gcc-crease{background:#202b24!important;border:2px solid #566459!important;border-radius:8px;min-width:0}
 
 /* 17 ─ The ball-by-ball "moment": bigger, and it reacts to fours, sixes, wickets */
 @keyframes vx-pop{0%{transform:scale(.97);opacity:.4}60%{transform:scale(1.015)}100%{transform:none;opacity:1}}
 #g8app#g8app#g8app .gcc-moment{
-  background:linear-gradient(120deg,var(--gcc-raised),var(--gcc-panel))!important;
-  border:1px solid var(--gcc-line)!important;border-left:6px solid #3d5b78!important;border-radius:12px!important;
+  background:#26382d!important;
+  border:1px solid #526458!important;border-left:4px solid #e1bb76!important;border-radius:5px!important;min-height:118px;
   animation:vx-pop .38s var(--vx-ease) both!important}
 #g8app#g8app#g8app .gcc-moment .gcc-event{font-family:var(--vx-display)!important;font-size:5.4rem!important;font-weight:800;
   background:none!important;line-height:.9;color:#fff!important}
@@ -504,12 +503,12 @@
 #g8app#g8app#g8app .gcc-crease h2,#g8app#g8app#g8app .gcc-history h2{font-size:1.15rem;letter-spacing:.14em}
 #g8app#g8app#g8app .gcc-crease table th{letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;color:var(--gcc-muted)}
 #g8app#g8app#g8app .gcc-crease table td b{font-family:var(--vx-display);font-size:1.4rem}
-#g8app#g8app#g8app .gcc-bowler{background:linear-gradient(180deg,var(--gcc-raised),var(--gcc-panel))!important;
-  border:1px solid var(--gcc-line)!important;border-top:3px solid #f0c15a!important;border-radius:8px}
+#g8app#g8app#g8app .gcc-bowler{background:#26382d!important;
+  border:1px solid #526458!important;border-top:3px solid #e1bb76!important;border-radius:5px}
 #g8app#g8app#g8app .gcc-bowler strong{font-family:var(--vx-display);font-size:2rem}
 /* Keep changing live statistics aligned across proportional and display faces. */
 #g8app#g8app#g8app .gcc-crease :is(td,td b),#g8app#g8app#g8app .gcc-bowler :is(strong,strong small){font-variant-numeric:tabular-nums}
-#g8app#g8app#g8app .gcc-history{background:rgba(7,19,30,.7)!important;border:1px solid var(--gcc-line)!important;border-radius:12px;overflow:hidden}
+#g8app#g8app#g8app .gcc-history{background:#202b24!important;border:2px solid #566459!important;border-radius:8px;overflow:hidden}
 #g8app#g8app#g8app .gcc-history>*{background-color:transparent!important}
 #g8app#g8app#g8app .gcc-history .g8overrow,#g8app#g8app#g8app .gcc-history article,#g8app#g8app#g8app .gcc-history li{background:rgba(255,255,255,.04)!important;
   border:1px solid var(--gcc-line)!important;border-radius:8px}

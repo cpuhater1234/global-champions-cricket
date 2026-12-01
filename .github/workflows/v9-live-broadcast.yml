@@ -1,0 +1,38 @@
+name: GCC v9 live broadcast design
+on:
+  push:
+    branches: [qa/v9-live-broadcast]
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build candidate and verify deterministic bytes
+        run: |
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/repeat.html"
+          cmp "$RUNNER_TEMP/GCC_v9.html" "$RUNNER_TEMP/repeat.html"
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Certify live broadcast, match controls and HUD clearance
+        run: python v9/check_match_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(sha256sum "$RUNNER_TEMP/GCC_v9.html" | cut -d ' ' -f1)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/match"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-broadcast-${{ matrix.browser }}
+          retention-days: 14
+          path: ${{ runner.temp }}/match/
