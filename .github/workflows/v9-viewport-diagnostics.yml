@@ -1,0 +1,37 @@
+name: GCC v9 viewport diagnostics
+on:
+  push:
+    branches: [qa/v9-viewport-diagnostics]
+permissions:
+  contents: read
+jobs:
+  viewport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact baseline
+        run: |
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Compare bare browser, injected game, and real offline file
+        run: python v9/check_viewport_diagnostics.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/viewport"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viewport-${{ matrix.browser }}
+          retention-days: 7
+          path: ${{ runner.temp }}/viewport/
