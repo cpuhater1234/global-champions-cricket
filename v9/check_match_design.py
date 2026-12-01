@@ -18,7 +18,7 @@ with sync_playwright() as w:
   assert p.evaluate("""()=>document.documentElement.style.getPropertyValue('--gcc-hud-height')===Math.ceil(document.getElementById('g8hud').getBoundingClientRect().height)+'px'"""),(label,width,'stale HUD clearance')
   assert not errors,(label,width,errors)
  def audit(label,root):
-  for width in (320,390,768,1440):
+  for width in ((320,390,620,768,1440) if label=='preview' else (320,390,768,1440)):
    resize(width)
    check_hud(label,width)
    if label=='live':
@@ -34,6 +34,16 @@ with sync_playwright() as w:
     assert len(surfaces['sides'])==2 and all(x['overflow']<=1 and x['bg']=='rgb(24, 35, 28)' for x in surfaces['sides']),(width,surfaces)
     if width<=760:assert all(x['header']<=100 for x in surfaces['sides']),(width,surfaces)
     print('PASS result surface and mobile geometry',width,flush=True)
+   if label=='preview':
+    tactics=p.locator('#g8dialog .gccMatchTactics')
+    phase_geometry=tactics.evaluate("""e=>({overflow:e.scrollWidth-e.clientWidth,border:getComputedStyle(e).borderLeftWidth,panels:[...e.querySelectorAll('.gccTacticsGrid>label')].map(n=>{const r=n.getBoundingClientRect(),s=n.querySelector('select'),sr=s.getBoundingClientRect(),phase=n.querySelector('.gccTacticsPhase');return {width:r.width,height:r.height,top:r.top,selectHeight:sr.height,selectWidth:sr.width,overflow:n.scrollWidth-n.clientWidth,selectOverflow:s.scrollWidth-s.clientWidth,phaseOverflow:phase.scrollWidth-phase.clientWidth,bg:getComputedStyle(n).backgroundColor}})})""")
+    assert phase_geometry['overflow']<=1 and phase_geometry['border']=='2px' and len(phase_geometry['panels'])==3 and all(x['overflow']<=1 and x['phaseOverflow']<=1 and x['selectOverflow']<=1 and x['selectHeight']>=44 and x['bg']=='rgb(38, 56, 45)' for x in phase_geometry['panels']),(width,phase_geometry)
+    for control in tactics.locator('select').all():
+     assert control.evaluate("""e=>{const c=getComputedStyle(e),ctx=document.createElement('canvas').getContext('2d');ctx.font=c.font;return [...e.options].every(o=>ctx.measureText(o.text).width<=e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)+1)}"""),width
+     for value in ('attack','control','matchup'):
+      control.select_option(value);assert control.input_value()==value
+    tactics.screenshot(path=str(args.evidence/f'tactics-{width}.png'),animations='disabled')
+    print('PASS phase panels and all tactic options',width,flush=True)
    data=root.evaluate('''e=>{const r=n=>n.getBoundingClientRect(),visible=n=>r(n).width>0&&r(n).height>0&&!n.closest('details:not([open])'),badges=[...e.querySelectorAll('.g8previewside,.gccuiLiveSide')].map(n=>{const mark=n.querySelector('.gccV9PreviewBadge'),name=n.querySelector('h2,h3');return {name:name.textContent,visible:visible(mark),gap:r(name).left-r(mark).right,overflow:name.scrollWidth-name.clientWidth}}),controls=[...e.querySelectorAll('button,select')].filter(visible).map(n=>({label:n.textContent,height:r(n).height,overflow:n.scrollWidth-n.clientWidth}));return {overflow:e.scrollWidth-e.clientWidth,pageOverflow:document.documentElement.scrollWidth-innerWidth,badges,controls,scoreSides:[...e.querySelectorAll('.gccuiLiveSide>div>strong')].map(n=>({score:n.textContent,overflow:n.scrollWidth-n.clientWidth})),tactics:[...e.querySelectorAll('.gccTacticsGrid select')].map(n=>({height:r(n).height,width:r(n).width,y:r(n).top}))}}''')
    assert data['overflow']<=1 and data['pageOverflow']<=1,(label,width,data)
    assert all(n['overflow']<=1 and (not n['visible'] or n['gap']>=4) for n in data['badges']),(label,width,data)

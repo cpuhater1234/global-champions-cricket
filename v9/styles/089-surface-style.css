@@ -235,25 +235,33 @@
 }
 
 #g8dialog .gccMatchTactics {
-  margin-top:16px; padding:16px; border:0; border-radius:6px;
-  background:#24362b; color:#f2efe4;
+  margin-top:16px; padding:14px; border:2px solid #566459; border-radius:8px;
+  background:#202b24; color:#f2efe4;
 }
 #g8dialog .gccMatchTactics h3 {
   margin:0 0 12px; font-size:18px; line-height:1.25; letter-spacing:.02em;
 }
 .gccTacticsGrid {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;
 }
-.gccTacticsGrid>label { display:grid; gap:10px; min-width:0; align-content:start; }
-.gccTacticsPhase { display:grid; align-content:center; gap:2px; min-width:0; line-height:1.2; }
-.gccTacticsPhase>b { font-size:14px; }
-.gccTacticsPhase>small { color:#b9c9be; font-size:12px; font-weight:500; }
+.gccTacticsGrid>label {
+  display:grid; gap:10px; min-width:0; align-content:start; padding:12px;
+  border:1px solid #65776a; border-top:3px solid #e1bb76; border-radius:5px;
+  background:#26382d;
+}
+.gccTacticsPhase { display:grid; align-content:center; gap:3px; min-width:0; line-height:1.25; }
+.gccTacticsPhase>b { font-size:15px; }
+.gccTacticsPhase>small { color:#c6d1c8; font-size:12px; font-weight:500; }
 #g8dialog .gccPreviewSection { margin:0 0 8px; border-bottom:0; }
 @media(max-width:620px) {
   .gccTacticsGrid { grid-template-columns:minmax(0,1fr); gap:8px; }
-  .gccTacticsGrid>label { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:center; gap:8px; }
-  #g8dialog .gccMatchTactics { padding:11px; }
-  #g8dialog .gccTacticsGrid select { padding-inline:12px 32px; background-position:right 9px center; }
+  .gccTacticsGrid>label { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:center; gap:8px; padding:8px; border-top:1px solid #65776a; border-left:3px solid #e1bb76; }
+  #g8dialog .gccMatchTactics { padding:10px; }
+  #g8dialog .gccTacticsGrid select { padding-inline:10px 28px; background-position:right 8px center; }
+}
+@media(max-width:360px) {
+  .gccTacticsGrid>label { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .gccTacticsPhase { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 10px; }
 }
 
 @media(max-width:360px) {
