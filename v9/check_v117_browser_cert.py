@@ -19,6 +19,8 @@ parser.add_argument("--require-annual-draft", action="store_true")
 parser.add_argument("--full-career", action="store_true")
 parser.add_argument("--native-storage", action="store_true", help="Use real browser storage on loopback HTTP.")
 parser.add_argument("--layout-report", type=Path)
+parser.add_argument("--pointer-evidence", type=Path, help="Capture native draft pointer timing and hit testing.")
+parser.add_argument("--pointer-trace", action="store_true", help="Optional heavyweight Playwright trace; off for endurance runs.")
 options = parser.parse_args()
 assert sha256(options.playable.read_bytes()).hexdigest() == options.sha256.lower(), "Wrong playable"
 print(f"Build {options.sha256.upper()} in {options.browser}", flush=True)
@@ -425,9 +427,77 @@ with sync_playwright() as w:
 
             assert section.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
             p.keyboard.press("Enter")
+    # Preserve the real user pointer interaction. A failed click must never
+    # be replaced by a dispatcher call or retried after a possible selection.
+    if options.pointer_evidence:
+        options.pointer_evidence.mkdir(parents=True, exist_ok=True)
+        if options.pointer_trace:
+            p.context.tracing.start(screenshots=True, snapshots=True, sources=False)
+        p.on("crash", lambda _: print("BROWSER_PAGE_CRASH", flush=True))
+        p.evaluate("""() => {
+            window.__gccPointerEvents=[];
+            for(const type of ['pointerdown','pointerup','mousedown','mouseup','click','focusin','focusout','close']){
+                document.addEventListener(type,e=>{
+                    const target=e.target.closest?.('[data-action]')||e.target;
+                    window.__gccPointerEvents.push({type,time:performance.now(),tag:target.tagName,
+                        action:target.dataset?.action||null,args:target.dataset?.args||null,
+                        x:e.clientX??null,y:e.clientY??null, trusted:e.isTrusted,
+                        dialog:!!document.querySelector('#g8dialog[open]')});
+                    if(window.__gccPointerEvents.length>120)window.__gccPointerEvents.shift();
+                },true);
+            }
+        }""")
+    def pointer_state():
+        return p.evaluate("""() => {
+            const button=document.querySelector('#g8stage [data-action=draftPlayer]:enabled');
+            const r=button?.getBoundingClientRect(),scroll=document.querySelector('.gccDraftScroll');
+            const x=r&&r.left+r.width/2,y=r&&r.top+r.height/2;
+            const hit=r&&document.elementFromPoint(x,y);
+            return {view:document.querySelector('#g8stage')?.dataset.view,viewport:[innerWidth,innerHeight],
+              scroll:[window.scrollX,window.scrollY,scroll?.scrollTop],openDialog:!!document.querySelector('#g8dialog[open]'),
+              active:document.activeElement?.outerHTML.slice(0,500),button:button?.outerHTML,
+              rect:r?.toJSON(),hit:hit?.outerHTML.slice(0,500),
+              selected:GCC8.roster().map(p=>p.id),savePending:GCC8.read.savePending(),
+              events:window.__gccPointerEvents||[]};
+        }""")
+    def process_memory():
+        rows=[]
+        for line in subprocess.check_output(['ps','-eo','pid,ppid,rss,comm'],text=True).splitlines()[1:]:
+            parts=line.split(maxsplit=3)
+            if len(parts)==4 and any(x in parts[3].lower() for x in ('webkit','minibrowser','chromium','firefox')):
+                rows.append(dict(pid=int(parts[0]),ppid=int(parts[1]),rss_kib=int(parts[2]),process=parts[3]))
+        return rows
     for i in range(15):
         go('skipPick')
-        p.locator('#g8stage [data-action=draftPlayer]:enabled').first.click()
+        pick=p.locator('#g8stage [data-action=draftPlayer]:enabled').first
+        before=p.evaluate('GCC8.roster().map(p=>p.id)')
+        target=pick.get_attribute('data-args')
+        print('DRAFT_POINTER_START',i,target,'roster',len(before),flush=True)
+        try:
+            if options.pointer_evidence:
+                state=pointer_state()
+                state['processes']=process_memory()
+                state['dom']=p.evaluate('()=>({nodes:document.querySelectorAll("*").length,rows:document.querySelectorAll(".gccDraftScroll article").length})')
+                print('DRAFT_RESOURCE',i,json.dumps({'dom':state['dom'],'processes':state['processes']}),flush=True)
+                (options.pointer_evidence/f'pick-{i:02d}-before.json').write_text(json.dumps(state,indent=2))
+            pick.click()
+            after=p.evaluate('GCC8.roster().map(p=>p.id)')
+            assert len(after)==len(before)+1 and json.loads(target)[0] in after,(i,target,before,after)
+            print('DRAFT_POINTER_PASS',i,target,'roster',len(after),flush=True)
+        except Exception:
+            if options.pointer_evidence:
+                print('DRAFT_RESOURCE_FAILURE',json.dumps(process_memory()),flush=True)
+                try:
+                    (options.pointer_evidence/f'pick-{i:02d}-failure.json').write_text(json.dumps(pointer_state(),indent=2))
+                    p.screenshot(path=str(options.pointer_evidence/f'pick-{i:02d}-failure.png'),timeout=5000)
+                except Exception as evidence_error:
+                    print('POINTER_EVIDENCE_ERROR',str(evidence_error),flush=True)
+                if options.pointer_trace:
+                    try:
+                        p.context.tracing.stop(path=str(options.pointer_evidence/'pointer-failure-trace.zip'))
+                    except Exception as trace_error:
+                        print('POINTER_TRACE_ERROR',str(trace_error),flush=True)
+            raise
         if p.locator('#g8dialog[open]').count():p.keyboard.press('Escape')
         if i in (0, 10):
             resize_viewport(p, {"width":390,"height":850})
@@ -444,6 +514,9 @@ with sync_playwright() as w:
             assert p.locator("#g8dialog .gccAnalysisOverall").count() == 1
             p.keyboard.press("Escape")
             resize_viewport(p, {"width":390,"height":850})
+
+    if options.pointer_evidence and options.pointer_trace:
+        p.context.tracing.stop(path=str(options.pointer_evidence/'pointer-success-trace.zip'))
 
     go('team')
     for width in [320,390,768,1024,1440]:
