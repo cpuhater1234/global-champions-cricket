@@ -45,7 +45,10 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add v9/styles v9/draft.css v9/build.py v9/build_resolved.py
-            git diff --cached --check
+            # Historical CSS is intentionally byte-exact, including whitespace.
+            # Keep the normal check on code/docs and the conflict-marker check on CSS.
+            git diff --cached --check -- . ':(exclude)v9/styles/*.css' ':(exclude)v9/draft.css'
+            git -c core.whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab diff --cached --check -- v9/styles/*.css v9/draft.css
             test "$(git ls-remote origin refs/heads/work/v9-react | cut -f1)" = "$GITHUB_SHA"
             git commit -m 'Complete exact CSS ownership migration and retire active style transforms'
             git push origin HEAD:refs/heads/work/v9-react
