@@ -892,17 +892,38 @@ with sync_playwright() as w:
                 return getComputedStyle(entry).whiteSpace === 'nowrap' && over.right <= box.right + 1 &&
                     over.left >= score.right - 1 && entry.scrollWidth <= entry.clientWidth + 1;
             })"""), width
-        assert p.locator('#g8dialog .gcc-extras').evaluate_all("""(rows, narrow) =>
-            rows.length === 2 && rows.every(row => {
+        extras_geometry = p.locator('#g8dialog .gcc-extras').evaluate_all("""(rows, narrow) =>
+            rows.map(row => {
                 const total = row.querySelector('.gcc-extras-total');
                 const unused = row.querySelector('.gcc-extras-dnb');
-                if (!total || row.scrollWidth > row.clientWidth + 1 ||
-                    getComputedStyle(total).whiteSpace !== 'nowrap') return false;
-                if (!unused) return true;
-                const a = total.getBoundingClientRect();
-                const b = unused.getBoundingClientRect();
-                return narrow ? b.top >= a.bottom : b.left > a.right;
-            })""", width <= 480), width
+                const measure = el => {
+                    if (!el) return null;
+                    const rect = el.getBoundingClientRect();
+                    const style = getComputedStyle(el);
+                    return {rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height,
+                        top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right},
+                        scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,
+                        display:style.display,whiteSpace:style.whiteSpace,
+                        alignItems:style.alignItems,flexDirection:style.flexDirection,
+                        gap:style.gap,padding:style.padding,maxWidth:style.maxWidth,
+                        overflowWrap:style.overflowWrap,text:el.textContent};
+                };
+                const a = measure(total), b = measure(unused), box = measure(row);
+                const failures = [];
+                if (!a) failures.push('missing extras total');
+                if (box.scrollWidth > box.clientWidth + 1) failures.push('row overflows horizontally');
+                if (a && a.whiteSpace !== 'nowrap') failures.push('extras total wraps');
+                if (a && b && !(narrow ? b.rect.top >= a.rect.bottom : b.rect.left > a.rect.right))
+                    failures.push('incorrect child placement');
+                return {box,total:a,unused:b,narrow,failures};
+            })""", width <= 480)
+        if len(extras_geometry) != 2 or any(row['failures'] for row in extras_geometry):
+            print('SCOREBOOK_EXTRAS_DIAGNOSTIC', json.dumps({
+                'width': width, 'rows': extras_geometry
+            }, ensure_ascii=True), flush=True)
+            if options.layout_report:
+                p.screenshot(path=str(options.layout_report.with_name('scorebook-extras-failure.png')))
+        assert len(extras_geometry) == 2 and not any(row['failures'] for row in extras_geometry), (width, extras_geometry)
         assert p.locator('#g8dialog .gcc-scoreinnings table').evaluate_all("""tables =>
             tables.length === 4 && tables.every(table => {
                 const columns = [...table.querySelectorAll('thead th')].slice(1);
