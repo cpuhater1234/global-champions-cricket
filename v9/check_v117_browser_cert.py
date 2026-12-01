@@ -256,6 +256,8 @@ with sync_playwright() as w:
         p.locator('#g8dialog').get_by_role('button',name=button,exact=True).click()
         p.locator('#g8dialog').get_by_role('heading',name=title,exact=True).wait_for()
         p.keyboard.press('Escape')
+        p.locator('#g8dialog[open]').wait_for(state='hidden')
+        p.wait_for_function("document.activeElement?.dataset?.action==='draftSquad'",timeout=1000)
         assert p.evaluate('document.activeElement.dataset.action')=='draftSquad'
     for width in (320,390,768,1024,1440):
         resize_viewport(p, {"width":width,"height":850})

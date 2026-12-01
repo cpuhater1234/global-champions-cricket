@@ -123,6 +123,21 @@ script = script[:start] + """  const full=s.xi.length===11;
   };""" + script[end:]
 dispatch = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '067-career-dispatch.js')
 commands = ordered[dispatch].decode()
+# Explicitly preserve the draft squad opener across native dialog replacement.
+dialog_focus_runtime = (root / 'runtime' / 'dialog-focus.js').read_text()
+focus_anchor = ' function closeDialog(){'
+assert commands.count(focus_anchor)==1
+commands = commands.replace(focus_anchor, dialog_focus_runtime + '\n' + focus_anchor, 1)
+old_opener = "if(!replacing)dialogOpener=document.activeElement?.closest?.('.gccUtilityMenu')?.querySelector('summary')||document.activeElement;"
+assert commands.count(old_opener)==1
+commands = commands.replace(old_opener, "if(!replacing)dialogOpener=draftDialogTrigger||document.activeElement?.closest?.('.gccUtilityMenu')?.querySelector('summary')||document.activeElement;", 1)
+old_restore = 'opener?.focus?.({preventScroll:true});'
+assert commands.count(old_restore)==1
+commands = commands.replace(old_restore, 'restoreDialogTrigger(opener);', 1)
+old_dispatch = "if(b.matches('.g8candidate'))b.focus({preventScroll:true});X.dispatch(b.dataset.action,JSON.parse(b.dataset.args||'[]'));"
+assert commands.count(old_dispatch)==1
+commands = commands.replace(old_dispatch, "if(b.matches('.g8candidate')||b.dataset.action==='draftSquad')b.focus({preventScroll:true});if(b.dataset.action==='draftSquad')draftDialogTrigger=b;try{X.dispatch(b.dataset.action,JSON.parse(b.dataset.args||'[]'));}finally{draftDialogTrigger=null;}", 1)
+
 swap_start = commands.index('  modal(`Replace ', commands.index(" bind('swapSelected',"))
 swap_end = commands.index("\n });", swap_start)
 commands = commands[:swap_start] + """  const content={kind:'swapChoices',

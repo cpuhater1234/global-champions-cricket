@@ -22,24 +22,26 @@ with sync_playwright() as w:
     for action in ('confirmClub','signingSkip','draftDraw','revealAll','beginDraft','skipPick'):go(action)
     trigger=page.locator('#g8stage [data-action=draftSquad]')
     assert trigger.is_visible()
-    for name,title in [('Analysis','Squad analysis'),('League picks','Recent picks')]:
-     if activation=='pointer':
-      trigger.click()
-     else:
-      trigger.focus();trigger.press('Enter')
-     page.locator('#g8dialog').get_by_role('button',name=name,exact=True).click()
-     page.locator('#g8dialog').get_by_role('heading',name=title,exact=True).wait_for()
-     page.keyboard.press('Escape')
-     page.locator('#g8dialog[open]').wait_for(state='hidden')
-     focus=page.evaluate('()=>({tag:document.activeElement.tagName,action:document.activeElement.dataset.action||null})')
-     passed=focus['action']=='draftSquad'
-     rows.append(dict(width=width,activation=activation,tab=name,focus=focus,passed=passed))
-     print('FOCUS',width,activation,name,focus,passed,flush=True)
-     if not passed:page.screenshot(path=str(a.evidence/f'{width}-{activation}-{name}.png'))
+    for cycle in range(5):
+     for name,title in [('Analysis','Squad analysis'),('League picks','Recent picks')]:
+      if activation=='pointer':
+       trigger.click()
+      else:
+       trigger.focus();trigger.press('Enter')
+      page.locator('#g8dialog').get_by_role('button',name=name,exact=True).click()
+      page.locator('#g8dialog').get_by_role('heading',name=title,exact=True).wait_for()
+      page.keyboard.press('Escape')
+      page.locator('#g8dialog[open]').wait_for(state='hidden')
+      page.wait_for_function("document.activeElement?.dataset?.action==='draftSquad'",timeout=1000)
+      focus=page.evaluate('()=>({tag:document.activeElement.tagName,action:document.activeElement.dataset.action||null})')
+      passed=focus['action']=='draftSquad'
+      rows.append(dict(width=width,activation=activation,cycle=cycle,tab=name,focus=focus,passed=passed))
+      print('FOCUS',width,activation,cycle,name,focus,passed,flush=True)
+      if not passed:page.screenshot(path=str(a.evidence/f'{width}-{activation}-{name}.png'))
     if errors:rows.append(dict(width=width,activation=activation,errors=errors,passed=False))
    finally:
     page.close()
  browser.close()
 (a.evidence/'focus.json').write_text(json.dumps(rows,indent=2))
-assert len(rows)==12 and all(r['passed'] for r in rows),rows
-print('PASS 12 native focus restoration checks',flush=True)
+assert len(rows)==60 and all(r['passed'] for r in rows),rows
+print('PASS 60 native focus restoration checks',flush=True)
