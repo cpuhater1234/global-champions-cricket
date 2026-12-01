@@ -2148,7 +2148,7 @@ function DraftRoom({ year, annual, keeperWarning, turn, selected, club, speed, f
                         React.createElement("span", { className: "gccuiTurnVerb" }, "are choosing")) : 'Squad complete'),
                     React.createElement("p", null, turn ? mine ? '' : 'Watch the room or skip to your next selection.' : 'Review your players and name the opening XI.')),
                 React.createElement("div", { className: "gccuiTurnActions", "aria-label": "Draft controls" },
-                    React.createElement("button", { type: "button", className: "g8button g8ghost gccuiMobileSquad", "data-action": "draftSquad", "data-args": "[]", "aria-haspopup": "dialog" },
+                    React.createElement("button", { type: "button", className: "g8button g8ghost gccuiMobileSquad", "data-action": "draftSquad", "data-args": "[]", "aria-haspopup": "dialog", onClick: event => event.currentTarget.focus({ preventScroll: true }) },
                         React.createElement("span", null,
                             "Squad \u00B7 ",
                             selected,
