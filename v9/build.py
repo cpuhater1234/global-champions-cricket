@@ -1378,6 +1378,10 @@ for old,new in changes:
     sheet=replace_owned(sheet,old,new)
 ordered[guide_owner]=sheet
 
+# Replace the shared interaction rules in their existing owning stylesheets.
+from control_design import refine_controls
+ordered[surface], ordered[disclosure] = refine_controls(ordered[surface], ordered[disclosure])
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)

@@ -51,6 +51,11 @@ jobs:
         run: |
           set -o pipefail
           python v9/check_browser_edges.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 v9/playable.sha256)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/browser-edges" | tee "$RUNNER_TEMP/edges.log"
+      - name: Premium controls geometry and selection
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          set -o pipefail
+          python v9/check_premium_controls.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 v9/playable.sha256)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/premium-controls" | tee "$RUNNER_TEMP/premium-controls.log"
       - name: Full career and native storage
         if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: |
@@ -74,3 +79,5 @@ jobs:
             ${{ runner.temp }}/scorebook-extras-failure.png
             ${{ runner.temp }}/browser-edges/
             ${{ runner.temp }}/edges.log
+            ${{ runner.temp }}/premium-controls/
+            ${{ runner.temp }}/premium-controls.log
