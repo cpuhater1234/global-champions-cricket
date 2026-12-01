@@ -25,7 +25,6 @@ MISSING = {
     '069-embedded-font-styles.css': (14, '93ec886df88e7b056e71b28482e6f93091136eb01ddd2579f51eb0bd5b5abff1'),
     '071-floodlit-visual.css': (15, '64396eb57efb8a874d3cef14fde3203e986b6f01a973270c037894e3b5277c3a'),
     '083-perfection-style.css': (20, '5aae61c126a1a0ab6599cb996f7e35513c2a981661f57df5a517b9d924f754e3'),
-    'draft.css': (20, '5704655fabc9b117e216cd06ce2e77e60d30eed67976b9f7705e0dc12d14661f'),
     '089-surface-style.css': (22, 'd263365aa3cbc06871bded88d325079b13bc84d8065d7548922f5fa6d701e88d'),
 }
 
@@ -68,7 +67,7 @@ def main():
             assert content.count(marker) == 1, 'Could not locate the appended draft.css fragment'
             split_at = content.index(marker)
             draft_fragment = content[split_at:]
-            draft_expected = MISSING['draft.css'][1]
+            draft_expected = '5704655fabc9b117e216cd06ce2e77e60d30eed67976b9f7705e0dc12d14661f'
             draft_actual = hashlib.sha256(draft_fragment).hexdigest()
             assert draft_actual == draft_expected, f'draft.css: expected {draft_expected}, got {draft_actual}'
             (root / 'draft.css').write_bytes(draft_fragment)
