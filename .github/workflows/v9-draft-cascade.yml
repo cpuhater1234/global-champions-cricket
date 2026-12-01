@@ -1,0 +1,72 @@
+name: GCC v9 draft cascade equivalence
+on:
+  push:
+    branches: [qa/v9-draft-cascade]
+permissions:
+  contents: read
+concurrency:
+  group: gcc-v9-draft-cascade
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/checkout@v4
+        with:
+          ref: 9e5e7efd73cd691955f57ee50739cbe40070b3ec
+          path: baseline
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify isolated CSS change
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/candidate"
+          python baseline/v9/build.py "$RUNNER_TEMP/base/GCC_v9.html"
+          (cd "$RUNNER_TEMP/base" && sha256sum --check "$GITHUB_WORKSPACE/baseline/v9/playable.sha256")
+          python v9/build.py "$RUNNER_TEMP/candidate/GCC_v9.html"
+          python - "$RUNNER_TEMP/base/GCC_v9.html" "$RUNNER_TEMP/candidate/GCC_v9.html" <<'PY'
+          import sys
+          from pathlib import Path
+          before, after = (Path(p).read_bytes() for p in sys.argv[1:])
+          old = b'#g8app .gccuiDraft .gccuiFilters{padding:12px 14px;gap:12px;align-items:end}'
+          new = b'#g8app .gccuiDraft .gccuiFilters{align-items:end}'
+          assert before.count(old) == 1
+          assert before.replace(old, new, 1) == after, 'Unexpected playable differences'
+          print('PASS: only two shadowed declarations removed')
+          PY
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Compare live baseline and candidate control geometry
+        run: |
+          set -euo pipefail
+          for version in base candidate; do
+            file="$RUNNER_TEMP/$version/GCC_v9.html"
+            python v9/check_premium_controls.py "$file" --sha256 "$(sha256sum "$file" | cut -d ' ' -f1)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/$version/evidence"
+          done
+          python - "$RUNNER_TEMP/base/evidence/geometry.json" "$RUNNER_TEMP/candidate/evidence/geometry.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          a, b = (json.loads(Path(p).read_text()) for p in sys.argv[1:])
+          assert a == b, (a, b)
+          print('PASS: baseline and candidate control geometry is identical')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: draft-cascade-${{ matrix.browser }}
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/base/evidence/
+            ${{ runner.temp }}/candidate/evidence/
