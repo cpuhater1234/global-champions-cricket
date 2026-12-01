@@ -48,16 +48,41 @@ MEASURE = """() => {
 }"""
 
 
+def resize_viewport(page, viewport):
+    """Wait for actual browser media-query state and rendered frames after resize."""
+    page.set_viewport_size(viewport)
+    # WebKit can report the new innerWidth while retaining the preceding viewport's
+    # media-query styles until the rendering update. Test the browser's actual
+    # viewport, not the application-specific layout expected by an assertion.
+    page.wait_for_function("""({width,height}) =>
+        innerWidth === width && innerHeight === height &&
+        matchMedia(`(width: ${width}px)`).matches &&
+        matchMedia(`(height: ${height}px)`).matches &&
+        matchMedia('(max-width: 480px)').matches === (width <= 480)
+    """, arg=viewport, timeout=5000)
+    assert page.evaluate("""async ({width,height}) => {
+        for (let frame=0;frame<4;frame++) {
+            await new Promise(requestAnimationFrame);
+            // Flush layout on the root, without checking any game-specific outcome.
+            document.documentElement.getBoundingClientRect();
+        }
+        return innerWidth === width && innerHeight === height &&
+            matchMedia(`(width: ${width}px)`).matches &&
+            matchMedia(`(height: ${height}px)`).matches &&
+            matchMedia('(max-width: 480px)').matches === (width <= 480);
+    }""", viewport), ('Viewport did not settle', viewport)
+
+
 def measure(page, label):
     viewport = page.viewport_size
     rows = []
     try:
         for width in WIDTHS:
-            page.set_viewport_size({**viewport, "width": width})
+            resize_viewport(page, {**viewport, "width": width})
             result = page.evaluate(MEASURE)
             rows.append({"screen": label, "width": width, **result})
     finally:
-        page.set_viewport_size(viewport)
+        resize_viewport(page, viewport)
     return rows
 
 

@@ -7,7 +7,7 @@ from threading import Thread
 from urllib.parse import quote
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from check_responsive_layout import measure, write_report
+from check_responsive_layout import measure, write_report, resize_viewport
 parser = ArgumentParser(description="Run the GCC release browser journey.")
 parser.add_argument("playable", type=Path)
 parser.add_argument("--sha256", required=True)
@@ -82,14 +82,14 @@ with sync_playwright() as w:
     assert intro.locator('.g8careersteps li').count() == 3
     intro_viewport = p.viewport_size
     for width in (320, 390, 768, 1440):
-        p.set_viewport_size({**intro_viewport, "width": width})
+        resize_viewport(p, {**intro_viewport, "width": width})
         assert intro.locator(".g8introcopy > p").evaluate("""element => {
             const parent = element.parentElement.getBoundingClientRect();
             const body = element.getBoundingClientRect();
             return getComputedStyle(element).textAlign === 'center' &&
                 Math.abs((parent.left + parent.right) - (body.left + body.right)) < 2;
         }"""), width
-    p.set_viewport_size(intro_viewport)
+    resize_viewport(p, intro_viewport)
     audit('Career introduction')
     intro.get_by_role('button', name='Reveal the eight clubs').click()
     assert p.locator('#g8stage').get_attribute('data-v9-owner') == 'react'
@@ -111,7 +111,7 @@ with sync_playwright() as w:
     club=p.locator('#g8stage [data-action=club]').first
     club.click()
     assert p.locator('.g8briefhead').count()>=2
-    p.set_viewport_size({'width':1440,'height':850})
+    resize_viewport(p, {'width':1440,'height':850})
     heads=p.locator('.g8clubbrief .g8briefhead>.g8eyebrow').evaluate_all('es=>es.map(e=>e.getBoundingClientRect().top)')
     assert len(heads)==2 and abs(heads[0]-heads[1])<2,heads
     audit('Club confirmation')
@@ -193,7 +193,7 @@ with sync_playwright() as w:
     print('PASS React profile and all four game guides, including rule disclosures')
 
     assert p.locator('.g8signingfocus').count()==0
-    p.set_viewport_size({"width": 320, "height": 850})
+    resize_viewport(p, {"width": 320, "height": 850})
     assert p.locator(".g8days > span").evaluate_all("""days => days.length === 5 && days.every(day => {
         const range = document.createRange();
         range.selectNodeContents(day);
@@ -232,13 +232,13 @@ with sync_playwright() as w:
     assert p.evaluate("window.gccDraftSearch===document.querySelector('#g8search')")
     control_viewport = p.viewport_size
     for width in (320, 390, 600):
-        p.set_viewport_size({**control_viewport, "width": width})
+        resize_viewport(p, {**control_viewport, "width": width})
         assert p.locator(".gccuiTurnActions").evaluate("""group => {
             const buttons = [...group.querySelectorAll('button')].filter(button => button.offsetWidth);
             return buttons.length >= 2 && group.scrollWidth <= group.clientWidth + 1 &&
                 buttons.every(button => button.offsetHeight >= 44 && button.scrollWidth <= button.clientWidth + 1);
         }"""), width
-    p.set_viewport_size(control_viewport)
+    resize_viewport(p, control_viewport)
     audit('Draft room')
     print('PASS persistent React draft room and filter input identity', flush=True)
     disabled = p.locator(".gccuiDraft [data-action=draftPlayer]:disabled")
@@ -250,7 +250,7 @@ with sync_playwright() as w:
     go('skipPick')
     assert p.locator(".gccuiDraft [data-action=draftPlayer]:enabled").first.evaluate("(e)=>getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)"
     print("PASS active Pick remains visible")
-    p.set_viewport_size({'width':390,'height':850})
+    resize_viewport(p, {'width':390,'height':850})
     for button,title in [('Analysis','Squad analysis'),('League picks','Recent picks')]:
         p.locator('#g8stage [data-action=draftSquad]').click()
         p.locator('#g8dialog').get_by_role('button',name=button,exact=True).click()
@@ -258,7 +258,7 @@ with sync_playwright() as w:
         p.keyboard.press('Escape')
         assert p.evaluate('document.activeElement.dataset.action')=='draftSquad'
     for width in (320,390,768,1024,1440):
-        p.set_viewport_size({"width":width,"height":850})
+        resize_viewport(p, {"width":width,"height":850})
         note=p.locator(".gccuiDraftHint")
         assert note.evaluate("""element => {
             const css = getComputedStyle(element);
@@ -307,7 +307,7 @@ with sync_playwright() as w:
     assert columns.evaluate("e=>getComputedStyle(e).backgroundImage==='none'")
     assert rows.first.evaluate("e=>getComputedStyle(e).backgroundImage==='none' && getComputedStyle(e).animationName==='none'")
     for width in (320,390,768,1024,1280,1440):
-        p.set_viewport_size({"width":width,"height":850})
+        resize_viewport(p, {"width":width,"height":850})
         assert scroller.evaluate("""e=>{
             const header=e.querySelector('.gccDraftColumns');
             const row=e.querySelector('.gccuiPlayer');
@@ -316,9 +316,9 @@ with sync_playwright() as w:
             const rect=x=>x.getBoundingClientRect();
             return labels.every((x,i)=>Math.abs(rect(x).left-rect(cells[i]).left)<1 && Math.abs(rect(x).right-rect(cells[i]).right)<1) && e.scrollWidth===e.clientWidth;
         }"""), width
-    p.set_viewport_size({"width":1440,"height":850})
+    resize_viewport(p, {"width":1440,"height":850})
     for width in (320, 390, 768, 1024, 1440):
-        p.set_viewport_size({"width":width,"height":850})
+        resize_viewport(p, {"width":width,"height":850})
         assert scroller.evaluate("""e=>{
             e.scrollTop = e.scrollHeight;
             const frame=e.getBoundingClientRect();
@@ -351,7 +351,7 @@ with sync_playwright() as w:
     assert rows.count()>12 and scroller.evaluate("(e)=>e.scrollTop===0")
     print("PASS shared draft columns, alternating rows, keyboard scrolling, Scout and filter reset",flush=True)
 
-    p.set_viewport_size({"width":390,"height":850})
+    resize_viewport(p, {"width":390,"height":850})
     p.locator(".gccuiPlayerScout").first.click()
     for selector in ('[data-v9-player-header]','[data-v9-player-report]','[data-v9-player-skills] .gccAbilityMeter','[data-v9-player-phases]'):
         assert p.locator('#g8dialog '+selector).first.evaluate("e=>Object.keys(e).some(k=>k.startsWith('__reactFiber$'))"),selector
@@ -364,7 +364,7 @@ with sync_playwright() as w:
     detail = p.locator("#g8dialog details").filter(has=p.get_by_text("Detailed attributes",exact=True))
     assert detail.count()==1
     for width in (320, 768, 1440):
-        p.set_viewport_size({"width":width,"height":850})
+        resize_viewport(p, {"width":width,"height":850})
         assert 3 <= p.locator("#g8dialog .gccSkillMeters .gccAbilityMeter:visible").count() <= 4
         detail.locator("summary").focus()
         p.keyboard.press("Enter")
@@ -378,7 +378,7 @@ with sync_playwright() as w:
         })""")
         assert p.locator("#g8dialog").evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
         p.keyboard.press("Enter")
-    p.set_viewport_size({"width":390,"height":850})
+    resize_viewport(p, {"width":390,"height":850})
     audit('Player scouting')
     print("PASS scout core skills, optional details and flat draft panel")
 
@@ -392,7 +392,7 @@ with sync_playwright() as w:
         assert meters.locator(".gccAbilityTrack").count() == 3
         details = section.get_by_text("More squad ratings", exact=True)
         for width in (320, 768, 1440):
-            p.set_viewport_size({"width": width, "height": 850})
+            resize_viewport(p, {"width": width, "height": 850})
             assert section.locator(".gccAbilityMeter:visible").count() == 3
             details.focus()
             p.keyboard.press("Enter")
@@ -429,7 +429,7 @@ with sync_playwright() as w:
         p.locator('#g8stage [data-action=draftPlayer]:enabled').first.click()
         if p.locator('#g8dialog[open]').count():p.keyboard.press('Escape')
         if i in (0, 10):
-            p.set_viewport_size({"width":390,"height":850})
+            resize_viewport(p, {"width":390,"height":850})
             go("draftSquad")
             assert p.locator('#g8dialog [data-v9-draft-companion]').evaluate("e=>Object.keys(e).some(k=>k.startsWith('__reactFiber$'))")
             if i==10:
@@ -442,11 +442,11 @@ with sync_playwright() as w:
             check_analysis_meters()
             assert p.locator("#g8dialog .gccAnalysisOverall").count() == 1
             p.keyboard.press("Escape")
-            p.set_viewport_size({"width":390,"height":850})
+            resize_viewport(p, {"width":390,"height":850})
 
     go('team')
     for width in [320,390,768,1024,1440]:
-        p.set_viewport_size({'width':width,'height':850})
+        resize_viewport(p, {'width':width,'height':850})
         g=p.locator('.gccuiSelectionHeader h1').bounding_box()
         assert g['width']>110 and g['height']<84,(width,g)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -489,7 +489,7 @@ with sync_playwright() as w:
     assert ratio >= 4.5, f"XI analysis label contrast {ratio:.2f}:1"
     print(f"PASS XI analysis label contrast {ratio:.2f}:1", flush=True)
     p.keyboard.press("Escape")
-    p.set_viewport_size({"width":1280,"height":850})
+    resize_viewport(p, {"width":1280,"height":850})
     batting = p.locator('.gccuiOrderRow .gccuiRosterName')
     original_order = batting.evaluate_all('rows=>rows.map(row=>row.id)')
     assert len(original_order) == 11
@@ -530,7 +530,7 @@ with sync_playwright() as w:
     for section in ('ladder','fixtures','players','leaguePlayers'):
         go('seasonTab',section)
         if section in ("ladder","leaguePlayers"):
-            p.set_viewport_size({"width":320,"height":850})
+            resize_viewport(p, {"width":320,"height":850})
             if section=="leaguePlayers":
                 labels=p.locator("th[aria-label=Wickets],th[aria-label=Economy]")
                 assert labels.all_text_contents()==["Wkts","Econ"]
@@ -547,7 +547,7 @@ with sync_playwright() as w:
                         const r=document.createRange();r.setStart(n,start);r.setEnd(n,start+"Challengers".length);
                         return r.getClientRects().length===1;
                     }""")
-            p.set_viewport_size({"width":1440,"height":850})
+            resize_viewport(p, {"width":1440,"height":850})
 
     go('seasonTab','matchday')
 
@@ -558,7 +558,7 @@ with sync_playwright() as w:
     assert p.evaluate("window.gccMatchday===document.querySelector('[data-v9-matchday]')")
     matchday_viewport = p.viewport_size
     for width in (320, 390, 600):
-        p.set_viewport_size({**matchday_viewport, "width": width})
+        resize_viewport(p, {**matchday_viewport, "width": width})
         assert p.get_by_role("navigation", name="Season navigation").evaluate("""nav => {
             const bounds = nav.getBoundingClientRect();
             const tabs = [...nav.querySelectorAll('button')];
@@ -575,7 +575,7 @@ with sync_playwright() as w:
                 watch.top >= Math.max(review.bottom,preview.bottom)+7 &&
                 Math.abs(watch.left-bounds.left) <= 1 && Math.abs(watch.right-bounds.right) <= 1;
         }"""), width
-    p.set_viewport_size(matchday_viewport)
+    resize_viewport(p, matchday_viewport)
     print('PASS five season tabs visible at narrow widths', flush=True)
     audit('Matchday')
     print('PASS persistent React Matchday hub and fixture entry', flush=True)
@@ -612,7 +612,7 @@ with sync_playwright() as w:
     assert p.locator('.gccPreviewSection, #g8dialog [data-action=playMatch]').count()
     trigger = p.locator("#g8dialog .gccPreviewSection summary").filter(has_text="Ground & conditions")
     for width in (320,768,1440):
-        p.set_viewport_size({"width":width,"height":850})
+        resize_viewport(p, {"width":width,"height":850})
         trigger.click()
         brief=p.locator("#g8dialog .gccPitchBrief[data-v9-pitch=react]")
         assert brief.is_visible() and brief.locator("dd").count()==3
@@ -633,11 +633,11 @@ with sync_playwright() as w:
     edges = p.locator('#g8dialog [data-v9-matchup=react] .g8duel')
     assert edges.count() == 6 and edges.locator('[data-rating]').count() == 12
     for width in (320, 768, 1440):
-        p.set_viewport_size({"width":width,"height":850})
+        resize_viewport(p, {"width":width,"height":850})
         assert edges.evaluate_all("rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)")
     comparison.click()
     for width in (320, 390, 768, 1440):
-        p.set_viewport_size({"width": width, "height": 850})
+        resize_viewport(p, {"width": width, "height": 850})
         assert preview.locator('.g8preflightactions').evaluate("""group => {
             const buttons = [...group.querySelectorAll('button')];
             const bounds = buttons.map(button => button.getBoundingClientRect());
@@ -677,7 +677,7 @@ with sync_playwright() as w:
             controls = p.locator('[data-v9-playback=react]')
             playback_viewport = p.viewport_size
             for width in (320, 390, 600):
-                p.set_viewport_size({**playback_viewport, "width": width})
+                resize_viewport(p, {**playback_viewport, "width": width})
                 assert controls.evaluate("""strip => {
                     const buttons = [...strip.querySelectorAll('button')];
                     const first = buttons[0].getBoundingClientRect();
@@ -691,7 +691,7 @@ with sync_playwright() as w:
                                 button.scrollWidth <= button.clientWidth+1;
                         });
                 }"""), width
-            p.set_viewport_size(playback_viewport)
+            resize_viewport(p, playback_viewport)
             controls.get_by_role('button', name='Pause', exact=True).click()
             assert controls.get_by_role('button', name='Resume', exact=True).evaluate("e=>e===document.activeElement")
             controls.get_by_role('button', name='Speed 1×', exact=True).click()
@@ -715,7 +715,7 @@ with sync_playwright() as w:
             assert history.locator('.g8overrow').count() >= 1
             assert history.locator('.g8overdeliveries span[aria-label]').count() >= 6
             for width in (320, 390, 768, 1440):
-                p.set_viewport_size({"width": width, "height": 850})
+                resize_viewport(p, {"width": width, "height": 850})
                 assert history.evaluate("""panel => {
                     const bounds = panel.getBoundingClientRect();
                     const heading = panel.querySelector('h2').getBoundingClientRect();
@@ -787,7 +787,7 @@ with sync_playwright() as w:
             for name in ("Ground & conditions", "Season format", "Season analysis"):
                 trigger = p.locator(".gccuiCommandCentre .gccGuideDisclosure > summary").filter(has_text=name)
                 assert trigger.count()==1
-                p.set_viewport_size({"width":320,"height":850})
+                resize_viewport(p, {"width":320,"height":850})
                 trigger.focus()
                 p.keyboard.press("Enter")
                 assert trigger.evaluate("(e)=>e.parentElement.open && !e.querySelector('span') && getComputedStyle(e,'::after').width==='8px'")
@@ -795,7 +795,7 @@ with sync_playwright() as w:
                 assert trigger.evaluate("(e)=>!e.parentElement.open")
             ground = p.locator(".gccuiMatchdayInfo summary").filter(has_text="Ground & conditions")
             for width in (320, 768, 1440):
-                p.set_viewport_size({"width": width, "height": 850})
+                resize_viewport(p, {"width": width, "height": 850})
                 before = ground.bounding_box()
                 ground.click()
                 after = ground.bounding_box()
@@ -821,7 +821,7 @@ with sync_playwright() as w:
             assert panel.evaluate("e => Object.keys(e).some(k=>k.startsWith('__reactFiber$'))")
             assert panel.locator('dd').all_text_contents() == p.evaluate("GCC8.seasonAnalysisData().rows.flatMap(r=>r.metrics.map(m=>m.value))")
             for width in (320, 1440):
-                p.set_viewport_size({"width": width, "height": 850})
+                resize_viewport(p, {"width": width, "height": 850})
                 assert panel.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
                 if width == 1440:
                     assert panel.bounding_box()["width"] > p.locator(".gccuiMatchdayInfo").bounding_box()["width"]
@@ -872,7 +872,7 @@ with sync_playwright() as w:
     assert p.locator('#g8dialog .gcc-scoreinnings').first.evaluate("e=>Object.keys(e).some(k=>k.startsWith('__reactFiber$'))")
     assert p.locator('#g8dialog [data-v9-scorebook=react]').evaluate("e=>Object.keys(e).some(k=>k.startsWith('__reactFiber$'))")
     for width in (320, 390, 768, 1440):
-        p.set_viewport_size({"width": width, "height": 850})
+        resize_viewport(p, {"width": width, "height": 850})
         assert p.locator('#g8dialog .gcc-scoreinnings > header').evaluate_all("""headers =>
             headers.length === 2 && headers.every(header => {
                 const title = header.querySelector('h2');
@@ -949,7 +949,7 @@ with sync_playwright() as w:
             })"""), width
     audit('Scorebook')
     print('PASS persistent React scorebook ownership',flush=True)
-    p.set_viewport_size({'width':320,'height':850})
+    resize_viewport(p, {'width':320,'height':850})
     assert p.locator('.gccDismissalRow:visible').count()>0
     assert p.locator('.gccDismissalRow[aria-hidden=true]').count()==p.locator('.gccDismissalRow').count()
     assert p.locator('.gccDismissalInline').first.evaluate("(e)=>getComputedStyle(e).clipPath")=='inset(50%)'
@@ -963,7 +963,7 @@ with sync_playwright() as w:
     assert p.locator('#g8dialog').evaluate('(e)=>e.scrollWidth <= e.clientWidth + 1')
     assert p.locator('#gcc-book-1-bowling').evaluate('e=>e.getBoundingClientRect().top < innerHeight')
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    p.set_viewport_size({'width':1440,'height':850})
+    resize_viewport(p, {'width':1440,'height':850})
     assert p.locator('.gccDismissalRow:visible').count()==0
     assert p.locator('.gccDismissalInline').first.evaluate("(e)=>getComputedStyle(e).clipPath")=='none'
     print('PASS scorebook jump, focus and dismissals at phone and desktop widths')
@@ -1297,7 +1297,7 @@ with sync_playwright() as w:
     assert room.locator('[data-action=manageInspect]:visible').count() == 4
     assert room.locator('.g8conditionbrief').inner_text() == 'Check the pitch.'
     for width, direction in ((320, "column"), (390, "column"), (768, "row"), (1440, "row")):
-        p.set_viewport_size({"width": width, "height": 850})
+        resize_viewport(p, {"width": width, "height": 850})
         buttons = p.locator(".gccuiFinals .g8dressingroom .g8decisionline > button:visible")
         assert buttons.count() >= 4
         assert buttons.evaluate_all("""(buttons, direction) => buttons.every(button => {

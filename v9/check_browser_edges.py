@@ -2,6 +2,7 @@
 import argparse, hashlib, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from check_responsive_layout import resize_viewport
 
 parser = argparse.ArgumentParser()
 parser.add_argument('playable', type=Path)
@@ -40,7 +41,7 @@ with sync_playwright() as w:
             dialog.showModal();
         }''')
         for width in widths:
-            p.set_viewport_size({'width':width,'height':850})
+            resize_viewport(p, {'width':width,'height':850})
             rows=p.locator('#g8dialog .gcc-extras').evaluate_all('''(rows,narrow)=>rows.map(row=>{
                 const inspect=e=>{if(!e)return null;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,display:s.display,whiteSpace:s.whiteSpace,overflowWrap:s.overflowWrap,padding:s.padding,flexDirection:s.flexDirection,text:e.textContent}};
                 const box=inspect(row),total=inspect(row.querySelector('.gcc-extras-total')),unused=inspect(row.querySelector('.gcc-extras-dnb'));
@@ -63,7 +64,7 @@ with sync_playwright() as w:
         guide=p.locator('[data-v9-dialog-body="how"]')
         assert guide.locator('details').count()==3
         for width in widths:
-            p.set_viewport_size({'width':width,'height':850})
+            resize_viewport(p, {'width':width,'height':850})
         for item in guide.locator('details').all():
             summary=item.locator('summary')
             card=item.locator('.g8guidecard').first
