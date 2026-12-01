@@ -1,0 +1,500 @@
+
+/* One surface on the verified career. No glow, no glass, no gradient type.
+   Paper keeps ink. Small controls stay small. The XI and the ball ledger are untouched. */
+#g8app,#g8dialog{
+  --felt:#1d7a46;--felt-hi:#246d49;--felt-dk:#0c4227;
+  --clay:#c66a2e;--cream:#f2efe4;--paper:#f4f1e3;--ink:#1d2a22;--hairline:#3a463c;
+}
+#g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog{text-shadow:none}
+#g8hud,#g8dialog,#g8dialog::backdrop{backdrop-filter:none!important}
+#g8app#g8app#g8app{
+  background:#0d130f!important;
+}
+#g8hud{background:#171f1b!important;border-bottom:1px solid #3a463c!important}
+#g8app#g8app#g8app :is(.g8sheet,.g8result),
+#g8dialog#g8dialog#g8dialog .g8sheet{
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+  border:1px solid #b9b4a0!important;
+  border-top:4px solid var(--accent,var(--clay))!important;
+  border-radius:4px!important;
+  box-shadow:0 2px 0 rgba(9,20,16,.55)!important;
+}
+#g8app#g8app#g8app .g8sheet :is(h1,h2,h3),
+#g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){
+  background:none!important;
+}
+#g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1){
+  background:none!important;
+  -webkit-background-clip:initial!important;
+  background-clip:initial!important;
+  -webkit-text-fill-color:var(--cream)!important;
+  color:var(--cream)!important;
+  font-style:normal!important;
+  font-weight:600!important;
+  letter-spacing:.03em!important;
+  font-size:clamp(2.2rem,4.2vw,3.9rem)!important;
+  line-height:1.05!important;
+  text-shadow:none!important;
+}
+#g8app#g8app#g8app .g8welcomepanel{
+  background:#151d17!important;
+  border:1px solid var(--hairline)!important;
+  border-top:4px solid var(--clay)!important;
+  border-radius:4px!important;
+  box-shadow:0 3px 0 rgba(0,0,0,.5)!important;
+}
+#g8app#g8app#g8app .g8primary,
+#g8dialog#g8dialog#g8dialog .g8primary,
+#g8app#g8app#g8app .g8continueclub,
+#g8app#g8app#g8app .g8hero .g8welcomeactions>.g8button.g8primary,
+#g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary{
+  background:#1d7a46!important;
+  background-image:none!important;
+  color:#f2efe4!important;
+  border-color:#0c4227!important;
+  border-radius:4px!important;
+  box-shadow:0 3px 0 #0c4227!important;
+  text-shadow:none!important;
+}
+#g8app#g8app#g8app .g8primary:hover:enabled,
+#g8app#g8app#g8app .g8hero .g8welcomeactions>.g8button.g8primary:hover:enabled,
+#g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary:hover:enabled{
+  background:var(--felt-hi)!important;
+  border-color:#0c4227!important;
+  color:#f2efe4!important;
+}
+#g8app#g8app#g8app .g8primary :is(.g8continuelabel,.g8resumemeta),
+#g8app#g8app#g8app .g8continueclub :is(.g8continuelabel,.g8resumemeta),
+#g8app#g8app#g8app .g8welcomepanel .g8primary *{color:#f2efe4!important}
+#g8app#g8app#g8app .g8continueclub .g8resumemeta{opacity:1!important}
+#g8app#g8app#g8app .g8club.selected{outline:3px solid #1d7a46!important;outline-offset:1px}
+#g8app#g8app#g8app :is(button,summary,a):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+#g8app#g8app#g8app .g8button.g8small{min-height:40px!important}
+#g8app#g8app#g8app#g8app :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog#g8dialog :is(h1,h2,h3){font-style:normal!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:none!important;text-shadow:none!important}
+#g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1,.gccuiHeading h1){color:#f2efe4!important;-webkit-text-fill-color:#f2efe4!important}
+#g8app#g8app#g8app#g8app :is(.gcc-event,.gccuiOverall,.gccuiRating,.gccuiPlayerOverall,.gccuiPlayerOverall strong){text-shadow:none!important;animation:none!important;filter:none!important}
+#g8app#g8app#g8app#g8app :is(.gcc-moment,.gcc-six,.gcc-wicket){box-shadow:none!important}
+#g8app#g8app#g8app .g8clubwatermark{display:none!important}
+#g8app#g8app#g8app :is(.g8disclosure,.g8moredata)>summary{font-style:normal!important}
+#g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
+#g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
+#g8app#g8app#g8app .g8player h3{min-height:0!important}
+#g8app .g8sheet :is(.g8statrow,.g8statrow span,.g8statrow b){color:#1d2a22}
+
+/* Paper and dark-surface ownership: final acceptance contrast defects.
+   Keep championship celebrations and dark dialog development cards unchanged. */
+#g8stage#g8stage#g8stage:is([data-view=finals],[data-view=dynasty]) .g8dressingroom .g8decisionline>div>span {
+  color:#3a463c!important;
+}
+#g8stage#g8stage#g8stage .g8dressingroom .g8decisionline>button.g8ghost {
+  background:var(--ink)!important; color:var(--cream)!important; border-color:var(--hairline)!important;
+}
+#g8stage#g8stage#g8stage .g8dressingroom .g8decisionline>button.g8ghost>span {
+  color:var(--cream)!important;
+}
+#g8stage#g8stage#g8stage .g8dressingroom .g8decisionline>button.g8ghost:hover:enabled {
+  background:#34483a!important;
+}
+#g8stage#g8stage#g8stage .g8reviewsummary:not(.g8titlewon) :is(h2,p,.g8metrics strong,.g8metrics span) {
+  color:var(--ink)!important;
+}
+#g8stage#g8stage#g8stage .g8archiveyears .g8seasonbook p {
+  color:var(--cream)!important;
+}
+#g8stage#g8stage#g8stage .g8development>h3 {
+  color:var(--ink)!important;
+}
+#g8stage#g8stage#g8stage .g8development>p {
+  color:#3a463c!important;
+}
+#g8stage#g8stage#g8stage .g8dressingroom>.g8disclosure>summary {
+  background:#1d2a22!important; color:#f2efe4!important; border-color:#3a463c!important;
+}
+#g8stage#g8stage#g8stage .g8dressingroom>.g8disclosure>summary>span {
+  color:#f2efe4!important;
+}
+#g8stage#g8stage#g8stage:is([data-view=finals],[data-view=dynasty],[data-view=season]) .g8dressingroom>header>.g8eyebrow {
+  color:#99481f!important;
+}
+
+
+
+/* Menu, form controls and ratings */
+#g8hud#g8hud>nav[aria-label="Game menu"]{position:relative;justify-self:end;overflow:visible;z-index:100}
+#g8hud .gccUtilityMenu{position:relative;display:block}
+#g8hud .gccUtilityMenu>summary{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 14px;
+  list-style:none;cursor:pointer;border:1px solid #69776a;border-bottom:3px solid #0c4227;border-radius:5px;
+  background:#24372a;color:#f2efe4;font:800 17px/1 var(--vx-display,"Barlow Condensed",Arial,sans-serif);
+  letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;box-sizing:border-box;
+}
+#g8hud .gccUtilityMenu>summary::-webkit-details-marker{display:none}
+#g8hud .gccUtilityMenu>summary::before{
+  content:"";flex:0 0 14px;height:12px;background:linear-gradient(currentColor,currentColor) 0 0/100% 2px no-repeat,
+    linear-gradient(currentColor,currentColor) 0 5px/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 10px/100% 2px no-repeat;
+}
+#g8hud .gccUtilityMenu>summary::after{
+  content:"";flex:0 0 6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);
+}
+#g8hud .gccUtilityMenu[open]>summary{background:#1d7a46;border-color:#a5c6ad;color:#fff}
+#g8hud .gccUtilityMenu[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+#g8hud .gccUtilityMenu>summary:hover{background:#34483a}
+#g8hud .gccUtilityMenu>summary:focus-visible,#g8hud .gccMenuItem:focus-visible{outline:3px solid #e6c17b;outline-offset:2px}
+#g8hud .gccUtilityMenu:not([open])>div{display:none!important}
+#g8hud .gccUtilityMenu>div{
+  position:absolute;z-index:110;inset:calc(100% + 8px) 0 auto auto;display:grid;grid-template-columns:minmax(0,1fr);
+  gap:2px;width:min(18rem,calc(100vw - 24px));max-height:65vh;overflow:auto;padding:8px;box-sizing:border-box;
+  background:#202c25;border:1px solid #6a7f70;border-radius:10px;box-shadow:0 12px 28px #0009;
+}
+@media(max-width:600px){
+  #g8hud#g8hud>nav[aria-label="Game menu"],#g8hud .gccUtilityMenu{position:static}
+  #g8hud .gccUtilityMenu>div{inset:calc(100% + 8px) 12px auto auto}
+}
+#g8hud .gccMenuItem{
+  display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;margin:0;
+  box-sizing:border-box;text-align:left;white-space:normal;overflow-wrap:break-word;background:transparent;
+  border:0;border-radius:5px;color:#f2efe4;font:600 15px/1.4 var(--vx-body,Arial,sans-serif);
+  box-shadow:none;transition:none;
+}
+#g8hud .gccMenuItem>span{color:inherit;min-width:0}
+#g8hud .gccMenuItem>span:first-child{display:grid;place-items:center;color:#e6c17b}
+#g8hud .gccMenuItem[data-action=careerProfile]{margin-bottom:6px}
+#g8hud .gccMenuItem:hover:enabled{background:#34483b;color:#fff;cursor:pointer}
+#g8hud .gccMenuItem:active:enabled{background:#42604b}
+#g8hud .gccMenuItem:disabled{opacity:.55;cursor:default}
+#g8hud .gccMenuItem svg{flex:none;width:20px;height:20px;color:inherit}
+:is(#g8stage,#g8dialog) select {
+  appearance:none; box-sizing:border-box; width:100%; min-width:0; min-height:48px;
+  padding:10px 40px 10px 14px; border:1px solid #708276; border-radius:6px;
+  background:#243229 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23d3ddce' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px 16px no-repeat;
+  color:#f2efe4; color-scheme:dark; cursor:pointer;
+  font:600 15px/1.4 var(--vx-body, Arial, sans-serif);
+}
+:is(#g8stage,#g8dialog) select:disabled { cursor:default; opacity:.55; }
+@media(forced-colors:active) { :is(#g8stage,#g8dialog) select { appearance:auto; } }
+:is(#g8app,#g8dialog) .gccAbilityMeter {
+  display:grid; grid-template-columns:minmax(0,1fr) 3ch; gap:4px 10px;
+  align-items:center; min-width:0; padding:4px 0;
+  color:inherit; font:600 14px/1.4 var(--vx-body, Arial, sans-serif);
+}
+.gccAbilityMeter>span { min-width:0; overflow-wrap:break-word; }
+.gccAbilityMeter>b { grid-area:1 / -2; text-align:right; font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--rating-color,inherit); }
+.gccAbilityTrack { grid-column:1/-1; height:7px; border-radius:2px; background:#35483b; overflow:hidden; }
+.gccAbilityTrack>i { display:block; width:var(--ability); height:100%; background:#a7ce90; }
+.g8comparesecond .gccAbilityTrack>i { background:#cfac66; }
+@media(forced-colors:active){
+  .gccAbilityTrack{forced-color-adjust:none;background:Canvas;outline:1px solid CanvasText}
+  .gccAbilityTrack>i,.g8comparesecond .gccAbilityTrack>i{background:CanvasText}
+}
+.gccTeamAnalysis {
+  --gcc-analysis-inset:var(--gcc-v9-panel-inset,14px); display:grid; gap:16px; padding:var(--gcc-analysis-inset); background:#203028; border:0; border-radius:8px; color:#f2efe4;
+}
+#g8dialog .gccSquadAnalysis { display:grid; gap:12px; min-width:0; }
+#g8dialog .gccSquadOverview {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px; border:1px solid #647568; border-left:4px solid var(--club-accent);
+  border-radius:5px; background:#243229; color:#f2efe4;
+}
+#g8dialog .gccSquadOverview h3,#g8dialog .gccSquadForm h3 { margin:0; color:inherit; }
+#g8dialog .gccSquadFigures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:12px 0; background:#1d2c24; border-radius:8px; }
+#g8dialog .gccSquadFigures>div {
+  min-width:0; display:grid; grid-template-rows:1fr auto; align-items:center; gap:4px; padding:8px 6px; text-align:center;
+  border:0; border-radius:0; background:transparent; color:#f2efe4;
+}
+#g8dialog .gccSquadFigures strong { font-size:26px; font-variant-numeric:tabular-nums; }
+#g8dialog .gccSquadForm { display:grid; gap:8px; padding:12px; border:1px solid #647568; border-radius:5px; }
+#g8dialog .gccSquadForm p { margin:0; }
+.gccAnalysisHeader { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 16px; padding-bottom:0; }
+:is(#g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog) .gccAnalysisHeader>.g8eyebrow { color:#f2efe4!important; margin:0; }
+.gccAnalysisOverall { display:flex; align-items:baseline; gap:8px; grid-column:2; grid-row:1 / span 2; }
+.gccAnalysisOverall strong { font-size:34px; line-height:1; font-variant-numeric:tabular-nums; }
+.gccAnalysisCover { grid-column:1; grid-row:2; font-size:12px; font-weight:600; color:#c1d2c4; min-width:0; overflow-wrap:break-word; }
+@media(max-width:390px){.gccAnalysisOverall{flex-direction:column;align-items:flex-end;gap:2px}.gccAnalysisOverall strong{font-size:30px}}
+:is(#g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog) .gccAnalysisSection>h3 { margin:0 0 8px; color:#f2efe4!important; font-size:16px; }
+:is(#g8dialog,#g8stage) .gccTeamAnalysis>.gccGuideDisclosure {
+  margin:0; border:0; border-radius:5px; background:transparent;
+}
+
+:is(#g8stage,#g8dialog) .gccRatingValue {
+  display:block; flex:none; min-width:2ch; color:var(--gcc-text,#f2efe4);
+  font:750 var(--gcc-rating-size,1.25rem)/1.15 var(--vx-body, Arial, sans-serif);
+  text-align:center; font-variant-numeric:tabular-nums;
+}
+.gccuiPlayerOverall, .gccuiSelectionStatus { --gcc-rating-size:1.5rem; }
+.gccuiPlayerSkills { --gcc-rating-size:1rem; }
+.gccuiPickedPlayer>.gccRatingValue { flex-basis:3ch; }
+@media(max-width:600px) {
+  .gccuiSelection .gccuiOrderRow>.gccRatingValue { align-self:start; }
+}
+:is(#g8stage,#g8dialog) select:hover:enabled {
+  background-color:#304238; border-color:#9caf9e;
+}
+@media(forced-colors:active) {
+  :is(#g8stage,#g8dialog) select { background-image:none; }
+}
+
+#g8dialog .gccMatchTactics {
+  margin-top:16px; padding:16px; border:0; border-radius:6px;
+  background:#24362b; color:#f2efe4;
+}
+#g8dialog .gccMatchTactics h3 {
+  margin:0 0 12px; font-size:18px; line-height:1.25; letter-spacing:.02em;
+}
+.gccTacticsGrid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
+}
+.gccTacticsGrid>label { display:grid; gap:10px; min-width:0; align-content:start; }
+.gccTacticsPhase { display:grid; align-content:center; gap:2px; min-width:0; line-height:1.2; }
+.gccTacticsPhase>b { font-size:14px; }
+.gccTacticsPhase>small { color:#b9c9be; font-size:12px; font-weight:500; }
+#g8dialog .gccPreviewSection { margin:0 0 8px; border-bottom:0; }
+@media(max-width:620px) {
+  .gccTacticsGrid { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .gccTacticsGrid>label { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:center; gap:8px; }
+  #g8dialog .gccMatchTactics { padding:11px; }
+  #g8dialog .gccTacticsGrid select { padding-inline:8px 28px; background-position:right 7px center; }
+}
+
+@media(max-width:360px) {
+  #g8dialog[data-prompt=prepare] .g8preflightactions>.g8primary svg { display:none; }
+  #g8dialog[data-prompt=prepare] .g8preflightactions>.g8primary span { white-space:nowrap; }
+}
+
+
+@media(max-width:520px){
+  .gccuiOffseasonActions{--offseason-action-columns:minmax(0,1fr)}
+}
+@media(min-width:561px) and (max-width:1099px){
+  .g8hero .gccBrandTitle{
+    --home-title-columns:minmax(0,1fr);
+    --home-title-justify:center;
+    --home-title-badge:84px;
+    --home-title-wrap:normal;
+  }
+}
+#g8dialog#g8dialog[data-prompt=player]{width:min(calc(100% - 24px),760px)!important}
+#g8dialog#g8dialog[data-prompt=player] .gccuiDossierIdentity{background:transparent!important;border:0!important;box-shadow:none!important;padding-inline:0!important}
+.gccSkillMeters{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;container-type:inline-size}
+@container (min-width: 340px) {
+  :is(#g8app,#g8dialog) .gccSkillMeters .gccAbilityMeter {
+    grid-template-columns:minmax(0, 1.2fr) minmax(72px, 1fr) 3ch;
+    gap:14px; min-height:36px;
+  }
+  .gccSkillMeters .gccAbilityTrack {grid-area:1 / 2;}
+}
+#g8dialog .gccuiProfileOverview>.gccGuideDisclosure{margin-block:4px 0}
+
+#g8dialog .gccuiProfileViews:not(:has(.g8button + .g8button)){display:none}
+
+/* Warm text on the light career cards. */
+#g8stage#g8stage#g8stage :is(.g8finals>.g8sheet,.g8seasonstars,.g8seasonstars .g8contributors>section,.g8annualdevelopment>.g8development,.g8resultread,.g8manageworkspace .g8seasonplan)>.g8eyebrow{color:#99481f!important}
+/* League match averages, shared by Matchday and Season Review. */
+.gccSeasonAnalysis{container-type:inline-size;color:#edf3ed;background:transparent;border:0;padding:0;margin-block:12px;min-width:0}
+#g8app .gccSeasonAnalysis>.gccSeasonSample{color:#b9cbbd!important;margin:0 0 10px;font-size:.875rem;font-weight:650}
+.gccSeasonMetrics{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+.gccSeasonMetric{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.7fr));align-items:center;gap:8px 12px;padding:12px 14px;background:#263a2e;border:0;border-radius:6px;min-width:0}
+.gccSeasonMetric h3{font-size:1rem;font-weight:750;color:#edf3ed;line-height:1.3;margin:0;min-width:0;overflow-wrap:break-word}
+.gccSeasonMetric dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;min-width:0;grid-column:2/-1}
+.gccSeasonMetric dl>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:4px;min-width:0}
+.gccSeasonMetric dt{color:#c0d1c2;font-size:.8rem;line-height:1.3;overflow-wrap:break-word}
+.gccSeasonMetric dd{color:#fff;font-size:1.375rem;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;margin:0}
+@container (max-width:25rem){
+ .gccSeasonMetric{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gccSeasonMetric h3,.gccSeasonMetric dl{grid-column:1/-1}
+}
+@container (min-width:42rem){
+ .gccSeasonMetrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .gccSeasonMetric{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:12px 10px;padding:14px}
+ .gccSeasonMetric h3,.gccSeasonMetric dl{grid-column:1/-1}
+}
+
+
+/* Returning-player development: single presentation, shared by offseason and team analysis. */
+.gccDevPanel{container-type:inline-size;display:grid;gap:14px;min-width:0;color:#edf3ed;background:#1d2b23;border:0;border-radius:8px;padding:var(--gcc-v9-panel-inset,14px);margin:12px 0}
+.g8annualdevelopment .gccDevPanel{margin:0;background:transparent}
+.gccDevHeading{display:grid;gap:6px;min-width:0}
+:is(#g8app,#g8dialog) .gccDevHeading>span{font-size:.75rem;font-weight:750;letter-spacing:.07em;color:#b9cbbd}
+:is(#g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog) .gccDevHeading h3{font:750 1.25rem/1.25 var(--vx-body,Arial,sans-serif)!important;color:#edf3ed!important;margin:0;text-transform:none!important;letter-spacing:normal!important;overflow-wrap:break-word}
+:is(#g8app,#g8dialog) .gccDevHeading p,:is(#g8app,#g8dialog) .gccDevNote{font-size:.85rem;line-height:1.45;color:#b9cbbd!important;margin:0}
+.gccDevSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.gccDevSummary>div{min-width:0;background:#263a2e;border-radius:6px;padding:10px 6px;text-align:center;display:grid;gap:4px}
+.gccDevSummary dt{font-size:.8rem;line-height:1.3;overflow-wrap:break-word;color:#c0d1c2}
+.gccDevSummary dd{font-size:1.5rem;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;margin:0}
+:is(#g8app,#g8dialog) .gccDevPanel .gccDevUp{color:#a8dfa9!important}:is(#g8app,#g8dialog) .gccDevPanel .gccDevDown{color:#ffb5a5!important}:is(#g8app,#g8dialog) .gccDevPanel .gccDevSteady{color:#e4eae4!important}
+.gccDevGroup{display:grid;gap:8px;min-width:0}
+:is(#g8app,#g8dialog) .gccDevGroup h4{font-size:.95rem;color:#edf3ed!important;line-height:1.3;margin:0}
+.gccDevGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-items:start}
+.gccDevRow{display:grid;gap:4px;min-width:0;background:#263a2e;border-radius:6px;padding:10px 12px}
+.gccDevRow>header{display:grid;grid-template-columns:minmax(0,1fr) max-content 3ch;align-items:center;gap:8px;min-width:0}
+.gccDevName{font-size:.95rem;line-height:1.3;overflow-wrap:break-word;min-width:0;color:#edf3ed}
+.gccDevOverall{white-space:nowrap;font-size:.95rem;color:#edf3ed;font-variant-numeric:tabular-nums}
+.gccDevOverall strong{font-size:1.125rem;color:#fff}
+.gccDevTransition{color:#b9cbbd;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gccDevDelta{text-align:right;font-size:1rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+:is(#g8app,#g8dialog) :is(.gccDevDetail,.gccDevAll){--gcc-disclosure-min-height:44px;--gcc-disclosure-summary-padding:10px 8px;--gcc-disclosure-body-padding:0;background:transparent!important;border:0!important;padding:0!important;margin:0!important;min-width:0;box-shadow:none!important}
+:is(#g8app,#g8dialog) :is(.gccDevDetail,.gccDevAll)>summary{cursor:pointer;color:#dbe8d9!important;min-height:44px;padding:10px 0!important;line-height:1.4;font-size:.85rem;font-weight:650;box-sizing:border-box}
+.gccDevAll>.gccDevGrid{margin-top:8px}.gccDevSkills{list-style:none;display:grid;gap:6px;margin:0;padding:4px 0;min-width:0}
+.gccDevSkills li{display:grid;grid-template-columns:minmax(0,1fr) max-content 3ch;gap:8px;align-items:center;font-size:.85rem;min-width:0}
+.gccDevSkills li>span:first-child{overflow-wrap:break-word;color:#edf3ed}.gccDevSkills li>b{text-align:right;font-variant-numeric:tabular-nums}
+@container (min-width:42rem){.gccDevGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:15rem){.gccDevRow{padding:8px}.gccDevRow>header{grid-template-columns:minmax(0,1fr) 3ch}.gccDevName{grid-column:1/-1}.gccDevSummary dt{font-size:.7rem}.gccDevSummary>div{padding-inline:3px}}
+
+/* Age is draft-specific: the shared player-card renderer must not add it to other screens. */
+#g8app .gccuiPlayerAge { display:none!important; }
+
+/* GCC v117 draft finish: age context, quieter squad grouping and stronger rating hierarchy. */
+/* Keep the main player-table dividers: they define real columns. Remove the decorative
+   green boxes between batting/keeping/all-rounder/bowling groups in the squad rail. */
+#g8app#g8app#g8app .gccuiDraft .gccuiDraftGroup {
+  margin:14px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiDraftGroup>h3 {
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  margin:0 0 4px!important;
+  padding:6px 2px 7px!important;
+  border:0!important;
+  background:transparent!important;
+  color:#e3e9df!important;
+  font-size:12px!important;
+  line-height:1.3!important;
+  font-weight:800!important;
+  letter-spacing:.075em!important;
+  text-transform:uppercase!important;
+}
+#g8app .gccuiDraft .gccuiDraftGroup>h3 small {
+  margin-left:auto!important;
+  padding:2px 7px!important;
+  border:0!important;
+  border-radius:3px!important;
+  background:#26352b!important;
+  color:#cbd8ca!important;
+  font-size:11px!important;
+  line-height:1.3!important;
+  font-variant-numeric:tabular-nums;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPickedPlayer {
+  min-height:46px!important;
+  grid-template-columns:minmax(0,1fr) 42px!important;
+  border:0!important;
+  border-radius:3px!important;
+  background:transparent!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPickedPlayer+.gccuiPickedPlayer {
+  border-top:1px solid rgba(205,220,205,.10)!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPickedPlayer>span {
+  padding:7px 8px!important;
+  gap:3px!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPickedPlayer b {
+  display:flex!important;
+  align-items:baseline!important;
+  flex-wrap:wrap!important;
+  gap:7px!important;
+  min-width:0;
+}
+#g8app .gccuiDraft .gccuiPickedPlayer .gccuiPlayerAge,
+#g8app .gccuiDraft .gccuiPlayerIdentity .gccuiPlayerAge {
+  display:inline-block!important;
+  flex:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#aebfae!important;
+  font:700 11px/1.2 var(--vx-body,Arial,sans-serif)!important;
+  letter-spacing:.035em!important;
+  text-transform:uppercase!important;
+  white-space:nowrap!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPickedPlayer>.gccRatingValue {
+  border:0!important;
+  border-radius:3px!important;
+  margin:4px 0!important;
+  background:rgba(255,255,255,.035)!important;
+  color:var(--rating-color,var(--gcc-text))!important;
+  font-size:19px!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPickedPlayer:is(:hover,:focus-visible) {
+  background:#25392c!important;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerName {
+  display:inline!important;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerAge {
+  display:inline-block!important;
+  flex:none!important;
+}
+/* Rating values inherit the game's established ability palette instead of appearing uniform. */
+#g8app#g8app#g8app .gccuiDraft .gccuiPlayers .gccuiPlayerOverall .gccRatingValue {
+  color:var(--rating-color,var(--gcc-text))!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+
+/* The generic picked-player compact rule hides its first small label. Re-enable age only
+   when it is nested in the name line, keeping the country/role detail compact below. */
+#g8app#g8app#g8app .gccuiDraft .gccuiPickedPlayer b>.gccuiPlayerAge { display:inline-block!important; }
+
+
+/* Selected roster context stays visible beneath the name and age line. */
+#g8app#g8app#g8app .gccuiDraft .gccuiPickedPlayer .gccuiSelectedMeta {
+  display:block!important;
+  min-width:0;
+  color:#aebfae!important;
+  font:500 11px/1.3 var(--vx-body,Arial,sans-serif)!important;
+  overflow-wrap:anywhere;
+}
+
+/* Career archive: achievement-first, factual history, no predictive metrics. */
+.gccHistory{display:grid;gap:16px;min-width:0}
+.gccHistoryHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:var(--gcc-v9-panel-inset,14px);background:#151e19;border:1px solid var(--gcc-line);border-left:3px solid var(--accent,#ed7547);border-radius:6px;min-width:0}
+.gccHistoryHeader>div{min-width:0}
+#g8app .gccHistoryHeader h1{font-size:clamp(1.65rem,4vw,3.25rem)!important;line-height:1.1!important;margin:4px 0 0!important;overflow-wrap:break-word}
+.gccHistoryHeader .g8actions{margin:0!important}
+#g8app .gccHistoryHeader .g8button{min-height:44px!important}
+.gccHistorySummary{background:#24382c;border:0;border-radius:8px;padding:clamp(16px,2.5vw,28px);display:grid;gap:16px;min-width:0}
+#g8app .gccHistorySummary h2,#g8app .gccHistorySeasons>h2,#g8app .gccHistoryRecords h2{font-size:1.25rem!important;line-height:1.25!important;margin:0!important;color:#edf3ed!important;letter-spacing:normal!important;text-transform:none!important;overflow-wrap:break-word}
+#g8app .gccHistorySummary>p{color:#c0d1c2!important;font-size:.875rem!important;line-height:1.35;margin:0!important}
+.gccHistoryMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;min-width:0;background:#17271e;border-radius:6px;padding:8px}
+.gccHistoryMetrics>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;justify-items:center;align-items:start;gap:6px;min-width:0;background:transparent;border-radius:0;padding:12px 6px;text-align:center}
+.gccHistoryMetrics dt{color:#c0d1c2;font-size:.8125rem;line-height:1.25;overflow-wrap:break-word}
+.gccHistoryMetrics dd{color:#fff;font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(1.15rem,3vw,2.25rem);line-height:1.15;margin:0;overflow-wrap:break-word;max-width:100%}
+.gccHistorySeasons{display:grid;gap:10px;min-width:0}
+.gccHistorySeasonGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:10px;min-width:0}
+.gccHistorySeason{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;min-width:0;padding:18px;background:#203128;border:0;border-radius:6px;box-shadow:inset 3px 0 #466151}
+.gccHistorySeason.is-champion{background:#383728;box-shadow:inset 3px 0 #e6c17b}
+.gccHistorySeason>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
+.gccHistorySeason>header>strong{color:#e0c58a;font-size:1.65rem;line-height:1.2;font-variant-numeric:tabular-nums}
+#g8app .gccHistorySeason h3{font-size:1rem!important;line-height:1.3!important;margin:0!important;color:#edf3ed!important;overflow-wrap:break-word;letter-spacing:normal!important;text-transform:none!important}
+#g8app .gccHistorySeason>p{font-size:.875rem!important;line-height:1.4!important;color:#edf3ed!important;margin:0!important;overflow-wrap:break-word}
+#g8app .gccHistorySeason>p.gccHistoryChampion{color:#c0d1c2!important;font-size:.8125rem!important}
+#g8app .gccHistorySeason>.g8button{grid-row:4;justify-self:start;min-height:44px!important;margin:4px 0 0!important}
+.gccHistoryRecords,.gccHistoryRecords>section{display:grid;gap:12px;min-width:0}
+.gccHistoryRecordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:8px;min-width:0}
+.gccHistoryRecord{background:#263a2e;border-radius:6px;padding:12px;display:grid;gap:5px;align-content:start;min-width:0}
+.gccHistoryRecord>span,.gccHistoryList li>span{font-size:.8125rem;color:#c0d1c2;line-height:1.35;overflow-wrap:break-word}
+.gccHistoryRecord>strong{color:#fff;font-weight:800;font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.gccHistoryRecord>b,.gccHistoryList li>b{color:#edf3ed;font-size:.9rem;line-height:1.35;overflow-wrap:break-word}
+.gccHistoryDisclosure{margin:0!important;min-width:0}
+.gccHistoryList{list-style:none;display:grid;gap:8px;padding:0;margin:0;min-width:0}
+.gccHistoryList li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;background:#263a2e;border-radius:6px;padding:10px;min-width:0}
+.gccHistoryList li>span{text-align:right}
+#g8app .gccHistoryEmpty{margin:0!important;color:#c0d1c2!important;font-size:.875rem!important;line-height:1.4}
+.gccHistoryLegacyBody{display:grid;gap:16px;min-width:0}
+.gccHistoryLegacyBody>.gccHistorySummary{padding:0;border:0;background:transparent}
+#g8app .gccHistoryLegacyBody>h1,#g8app .gccHistoryLegacyBody>p{margin:0!important}
+.gccLegacyRating{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#dce8dc;padding:16px 0 4px}
+.gccLegacyRating>strong{color:#e0c58a;font-size:clamp(1.5rem,3vw,2.5rem);font-variant-numeric:tabular-nums}
+.gccLegacyRating small{font-size:.875rem;font-weight:500;color:#c0d1c2}
+@media(max-width:420px){.gccHistoryMetrics{gap:5px}.gccHistoryMetrics>div{padding-inline:4px}.gccHistoryMetrics dt{font-size:.75rem}.gccHistorySeason{padding:12px}.gccHistoryList li{grid-template-columns:1fr;gap:3px}.gccHistoryList li>span{text-align:left}}

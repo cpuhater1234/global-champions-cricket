@@ -19,7 +19,7 @@
 
 #g8app .gccV9Desk {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
   margin-block-end: 16px;
   border: 1px solid #8a977b;
   border-radius: 12px;
@@ -32,7 +32,7 @@
   margin: 0;
   border: 0;
   border-radius: 0;
-  padding: clamp(16px, 2.6vw, 34px);
+  padding: clamp(16px, 2vw, 28px);
   background: var(--draft-paper);
 }
 #g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading :is(h1, p) {
@@ -156,7 +156,7 @@
 /* XI selection shares the draft's compact paper-and-turf desk. */
 #g8app#g8app#g8app .gccV9SelectionDesk {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
   align-items: stretch;
   gap: 0;
   border: 1px solid #8a977b;
@@ -166,7 +166,7 @@
 #g8app .gccV9SelectionTitle {
   background: #f1e8d4;
   color: #26382c;
-  padding: clamp(16px, 2.4vw, 30px);
+  padding: clamp(16px, 2vw, 28px);
   align-content: center;
 }
 #g8app .gccV9SelectionTitle > span {
@@ -471,3 +471,4 @@
     width: 42px;
   }
 }
+
