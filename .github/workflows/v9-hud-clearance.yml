@@ -1,0 +1,50 @@
+name: GCC v9 HUD clearance regression
+on:
+  push:
+    branches: [qa/v9-hud-clearance]
+permissions:
+  contents: read
+jobs:
+  hud:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile integrated candidate with coalesced HUD observer
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/repeat.html"
+          cmp "$RUNNER_TEMP/GCC_v9.html" "$RUNNER_TEMP/repeat.html"
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Require live match HUD clearance and zero runtime errors
+        run: python v9/check_match_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(sha256sum "$RUNNER_TEMP/GCC_v9.html" | cut -d ' ' -f1)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/match"
+      - name: Regress dynamic viewport transitions
+        if: always() && !cancelled()
+        run: python v9/check_viewport_diagnostics.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/viewport"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hud-clearance-${{ matrix.browser }}
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/match/
+            ${{ runner.temp }}/viewport/

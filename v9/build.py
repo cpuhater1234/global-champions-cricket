@@ -40,6 +40,10 @@ for name in style_names:
 
 view = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '065-mounted-controls.js')
 script = ordered[view].decode()
+# Migrate the inherited HUD observer to a frame-coalesced, change-only update.
+old_hud_measure = " const hud=document.getElementById('g8hud');\n if(hud){\n  const measureHeader=()=>document.documentElement.style.setProperty('--gcc-hud-height',Math.ceil(hud.getBoundingClientRect().height)+'px');\n  measureHeader();\n  if(typeof ResizeObserver!=='undefined')new ResizeObserver(measureHeader).observe(hud);\n  else window.addEventListener('resize',measureHeader,{passive:true});\n }"
+assert script.count(old_hud_measure) == 1, 'Unexpected inherited HUD observer'
+script = script.replace(old_hud_measure, (root / 'runtime' / 'hud-clearance.js').read_text().rstrip('\n'), 1)
 script=script.replace(' X.arrivalCard=p=>card(p,true,true);', """ X.arrivalCard=p=>card(p,true,true);
  X.arrivalData=p=>{const attrs=R.isKeeper(p)?[['Batting',p.bat],['Keeping',p.keeping]]:p.role==='BOWL'?[['Bowling',p.bowl],['Accuracy',p.bowlControl],['Fielding',p.fielding]]:p.role==='AR'?[['Batting',p.bat],['Bowling',p.bowl],['Fielding',p.fielding]]:[['Batting',p.bat],['Power',p.power],['Fielding',p.fielding]];return {id:p.id,name:p.name,age:s.year-p.birthYear,role:p.role,roleLabel:roleName(p),roleIcon:icon(roleGlyph(p)),searchIcon:icon('search'),country:p.country,code:countryCodes[p.country]||p.country,monogram:p.name.split(/\\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join(''),rating:pilotRating(p.overall),skills:attrs.map(([label,value])=>({label,rating:pilotRating(value)}))};};""",1)
 anchor = ' X.poolBoard=(annual=false)=>{'

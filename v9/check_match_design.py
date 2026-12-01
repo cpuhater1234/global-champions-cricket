@@ -12,9 +12,15 @@ with sync_playwright() as w:
  def go(a,*args):assert p.evaluate('([a,args])=>GCC8.dispatch(a,args)',[a,list(args)]),a
  def resize(width):
   p.set_viewport_size({'width':width,'height':900});p.wait_for_function('(w)=>innerWidth===w&&matchMedia(`(width: ${w}px)`).matches',arg=width);p.evaluate('async()=>{for(let i=0;i<4;i++)await new Promise(requestAnimationFrame)}')
+ def check_hud(label,width):
+  p.wait_for_function("""()=>{const h=document.getElementById('g8hud');return h&&document.documentElement.style.getPropertyValue('--gcc-hud-height')===Math.ceil(h.getBoundingClientRect().height)+'px'}""",timeout=5000)
+  p.evaluate('async()=>{for(let i=0;i<4;i++)await new Promise(requestAnimationFrame)}')
+  assert p.evaluate("""()=>document.documentElement.style.getPropertyValue('--gcc-hud-height')===Math.ceil(document.getElementById('g8hud').getBoundingClientRect().height)+'px'"""),(label,width,'stale HUD clearance')
+  assert not errors,(label,width,errors)
  def audit(label,root):
   for width in (320,390,768,1440):
    resize(width)
+   check_hud(label,width)
    data=root.evaluate('''e=>{const r=n=>n.getBoundingClientRect(),visible=n=>r(n).width>0&&r(n).height>0&&!n.closest('details:not([open])'),badges=[...e.querySelectorAll('.g8previewside,.gccuiLiveSide')].map(n=>{const mark=n.querySelector('.gccV9PreviewBadge'),name=n.querySelector('h2,h3');return {name:name.textContent,visible:visible(mark),gap:r(name).left-r(mark).right,overflow:name.scrollWidth-name.clientWidth}}),controls=[...e.querySelectorAll('button,select')].filter(visible).map(n=>({label:n.textContent,height:r(n).height,overflow:n.scrollWidth-n.clientWidth}));return {overflow:e.scrollWidth-e.clientWidth,pageOverflow:document.documentElement.scrollWidth-innerWidth,badges,controls,scoreSides:[...e.querySelectorAll('.gccuiLiveSide>div>strong')].map(n=>({score:n.textContent,overflow:n.scrollWidth-n.clientWidth})),tactics:[...e.querySelectorAll('.gccTacticsGrid select')].map(n=>({height:r(n).height,width:r(n).width,y:r(n).top}))}}''')
    assert data['overflow']<=1 and data['pageOverflow']<=1,(label,width,data)
    assert all(n['overflow']<=1 and (not n['visible'] or n['gap']>=4) for n in data['badges']),(label,width,data)
