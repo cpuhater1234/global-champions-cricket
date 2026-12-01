@@ -1,0 +1,54 @@
+name: GCC v9 dialog focus candidate
+on:
+  push:
+    branches: [qa/v9-dialog-focus]
+permissions:
+  contents: read
+jobs:
+  focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build verified baseline and candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/candidate"
+          python v9/build.py "$RUNNER_TEMP/base/GCC_v9.html"
+          (cd "$RUNNER_TEMP/base" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          python v9/build.py "$RUNNER_TEMP/candidate/GCC_v9.html"
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Baseline focus evidence
+        id: baseline
+        continue-on-error: true
+        run: |
+          python v9/check_dialog_focus.py "$RUNNER_TEMP/base/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/base/evidence"
+      - name: Require candidate pointer and keyboard focus restoration
+        run: |
+          python v9/check_dialog_focus.py "$RUNNER_TEMP/candidate/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/candidate/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dialog-focus-${{ matrix.browser }}
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/base/evidence/
+            ${{ runner.temp }}/candidate/evidence/
