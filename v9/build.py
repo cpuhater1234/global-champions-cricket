@@ -1387,6 +1387,8 @@ from selection_design import refine_selection_design
 ordered[surface], ordered[css] = refine_selection_design(ordered[surface], ordered[css])
 from match_design import refine_match_design
 refine_match_design(ordered)
+from career_design import refine_career_design
+refine_career_design(ordered)
 
 output = Path(sys.argv[1])
 data = b''.join(ordered)
