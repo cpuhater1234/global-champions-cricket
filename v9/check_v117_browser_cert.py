@@ -135,6 +135,10 @@ with sync_playwright() as w:
             assert disclosures.count() == 3
             for item in disclosures.all():
                 item.locator('summary').click()
+                # Native details activation can settle on the next browser frame.
+                # Require both the actual open state and visible content.
+                item.locator('.g8guidecard').first.wait_for(state='visible', timeout=5000)
+                assert item.get_attribute('open') is not None, (label, item.locator('summary').text_content())
                 assert item.locator('.g8guidecard').first.is_visible()
         p.keyboard.press('Escape')
     print('PASS React profile and all four game guides, including rule disclosures')
