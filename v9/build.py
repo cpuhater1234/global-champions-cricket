@@ -1383,6 +1383,8 @@ from control_design import refine_controls
 ordered[surface], ordered[disclosure] = refine_controls(ordered[surface], ordered[disclosure])
 from player_design import refine_player_design
 ordered[surface], ordered[disclosure] = refine_player_design(ordered[surface], ordered[disclosure])
+from selection_design import refine_selection_design
+ordered[surface], ordered[css] = refine_selection_design(ordered[surface], ordered[css])
 
 output = Path(sys.argv[1])
 data = b''.join(ordered)
