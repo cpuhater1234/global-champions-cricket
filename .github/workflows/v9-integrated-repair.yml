@@ -1,0 +1,86 @@
+name: GCC v9 integrated repair certification
+on:
+  push:
+    branches: [qa/v9-integrated-repair]
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile and verify repeatable integrated candidate
+        id: build
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/repeat.html"
+          cmp "$RUNNER_TEMP/GCC_v9.html" "$RUNNER_TEMP/repeat.html"
+          sha256sum "$RUNNER_TEMP/GCC_v9.html" | tee "$RUNNER_TEMP/fingerprint.txt"
+      - name: Install browser
+        id: browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Require real offline and injected viewport transitions
+        run: python v9/check_viewport_diagnostics.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/viewport"
+      - name: Require native dialog focus restoration
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_dialog_focus.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/focus"
+      - name: Require draft controls and scorebook layouts
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          python v9/check_unified_controls.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/controls"
+          python v9/check_scorebook_design.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/scorebook"
+      - name: Scorebook and guide resize regression
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_browser_edges.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/edges"
+      - name: Premium controls and selection
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          python v9/check_premium_controls.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/premium"
+          python v9/check_selection_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/selection"
+      - name: Live match and tactics regression
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_match_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/match"
+      - name: Full career and native storage
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          set -o pipefail
+          python v9/check_v117_browser_cert.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --full-career --require-annual-draft --native-storage --layout-report "$RUNNER_TEMP/layout.json" | tee "$RUNNER_TEMP/career.log"
+      - name: Native save recovery
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_native_save.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-${{ matrix.browser }}
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/fingerprint.txt
+            ${{ runner.temp }}/viewport/
+            ${{ runner.temp }}/focus/
+            ${{ runner.temp }}/controls/
+            ${{ runner.temp }}/scorebook/
+            ${{ runner.temp }}/edges/
+            ${{ runner.temp }}/premium/
+            ${{ runner.temp }}/selection/
+            ${{ runner.temp }}/match/
+            ${{ runner.temp }}/layout.json
+            ${{ runner.temp }}/career.log

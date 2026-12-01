@@ -253,7 +253,7 @@
   .gccTacticsGrid { grid-template-columns:minmax(0,1fr); gap:8px; }
   .gccTacticsGrid>label { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:center; gap:8px; }
   #g8dialog .gccMatchTactics { padding:11px; }
-  #g8dialog .gccTacticsGrid select { padding-inline:8px 28px; background-position:right 7px center; }
+  #g8dialog .gccTacticsGrid select { padding-inline:12px 32px; background-position:right 9px center; }
 }
 
 @media(max-width:360px) {

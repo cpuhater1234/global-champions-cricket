@@ -71,7 +71,8 @@ function DraftRoom({year,annual,keeperWarning,turn,selected,club,speed,filters,p
           <p>{turn ? mine ? '' : 'Watch the room or skip to your next selection.' : 'Review your players and name the opening XI.'}</p>
         </div>
         <div className="gccuiTurnActions" aria-label="Draft controls">
-          <button type="button" className="g8button g8ghost gccuiMobileSquad" data-action="draftSquad" data-args="[]" aria-haspopup="dialog">
+          <button type="button" className="g8button g8ghost gccuiMobileSquad" data-action="draftSquad" data-args="[]" aria-haspopup="dialog"
+            onClick={event => event.currentTarget.focus({preventScroll:true})}>
             <span>Squad · {selected}/15</span></button>
           {turn ? <>
             <LineupAction action="draftSpeed" args={[]} icon={icons.speed}>{`Speed ${speed}×`}</LineupAction>

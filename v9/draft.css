@@ -396,24 +396,6 @@
   text-align: end;
 }
 
-/* Scorecard links align across both innings, even when one club name wraps. */
-#g8dialog .gccScorebookJump > div {
-  grid-template-rows: 1fr auto;
-  align-items: center;
-}
-#g8dialog .gccScorebookJump > div > strong {
-  min-width: 0;
-  line-height: 1.25;
-  overflow-wrap: break-word;
-}
-#g8app #g8dialog#g8dialog .gccScorebookJump .g8button.g8small {
-  min-height: 44px !important;
-  padding-inline: 6px !important;
-  min-width: 0;
-  justify-content: center;
-  white-space: nowrap;
-}
-
 /* Wrap between dismissals and keep each score and over together. */
 #g8dialog .gcc-fow > p:has(> span) {
   display: flex;

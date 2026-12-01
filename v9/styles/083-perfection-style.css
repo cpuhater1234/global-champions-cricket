@@ -106,7 +106,7 @@
 #g8app .gccuiDraft #g8pool{container-type:inline-size;--draft-role:clamp(10rem,28cqw,14.5rem);--draft-rating:5rem;--draft-action:5.75rem;--draft-header:#26362c}
 #g8app#g8app#g8app .gccuiDraft :is(.gccuiDraftHint,.gccuiPlayers,.gccuiFilters){width:calc(100% - 24px);max-width:none;margin-inline:auto;box-sizing:border-box}
 #g8app#g8app#g8app .gccuiDraft .gccuiFilters{padding:12px 0 0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.35fr);gap:10px;border:0;background:transparent}
-#g8app#g8app#g8app#g8app .gccuiDraft .gccuiFilters :is(#g8search,select){background-color:#243128!important;color:var(--gcc-text)!important;border:1px solid #53655a!important;min-width:0;width:100%;min-height:44px;border-radius:5px!important;font-size:14px!important}
+#g8app#g8app#g8app#g8app .gccuiDraft .gccuiFilters :is(#g8search,select){background-color:#243229!important;color:var(--gcc-text)!important;border:1px solid #708276!important;min-width:0;width:100%;min-height:48px;border-radius:6px!important;font:600 15px/1.4 var(--vx-body,Arial,sans-serif)!important}
 #g8app .gccuiDraft .gccuiFilters input::placeholder{color:var(--gcc-muted);opacity:1}
 #g8app#g8app#g8app .gccuiDraft .gccuiDraftHint{padding:10px 0 9px;line-height:1.45}
 #g8app#g8app#g8app .gccuiDraft .gccuiPlayers{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:0!important;align-content:start}

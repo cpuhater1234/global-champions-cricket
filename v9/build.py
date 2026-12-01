@@ -1124,6 +1124,10 @@ ordered[view] = script.encode()
 
 behavior = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '085-perfection-behaviour.js')
 ordered[behavior] = ordered[behavior].replace(b"if(wire.dataset.gccV116==='quiet')", b"if(wire.closest('[data-v9-signing]')||wire.dataset.gccV116==='quiet')", 1)
+# Scoped browser compatibility code, not an additional visual override layer.
+viewport_compat = (root / 'runtime' / 'webkit-viewport.js').read_bytes()
+assert b'</script' not in viewport_compat.lower()
+ordered[behavior] += b'\n;\n' + viewport_compat + b'\n'
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)

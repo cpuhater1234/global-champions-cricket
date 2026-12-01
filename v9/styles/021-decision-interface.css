@@ -58,8 +58,8 @@
  #g8app .gccuiDraftGrid>.gccuiCompanion{position:sticky;top:calc(var(--gcc-hud-height,170px) + 16px);align-self:start;max-height:calc(100dvh - var(--gcc-hud-height,170px) - 32px);display:flex;flex-direction:column;overflow:hidden} #g8app .gccuiDraftGrid .gccuiCompanionBody{min-height:0;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--gcc-muted) var(--gcc-inset);overscroll-behavior:contain}
 }
 #g8app .gccui .gccuiFilters{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:16px 20px;border-bottom:1px solid var(--ui-rule);background:var(--gcc-raised)}
-#g8app .gccui .gccuiFilters label{display:flex;flex-direction:column;gap:7px;font-size:12px;line-height:1.4;font-weight:700;color:var(--ui-muted);min-width:0}
-#g8app .gccui .gccuiFilters input{width:100%;min-width:0;min-height:44px;margin:0;padding:10px 12px!important;background:var(--gcc-inset)!important;border:1px solid var(--gcc-line)!important;border-radius:4px!important;color:var(--ui-text)!important;font-size:14px}
+#g8app .gccui .gccuiFilters label{display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4;font-weight:700;color:var(--ui-muted);min-width:0}
+#g8app .gccui .gccuiFilters input{width:100%;min-width:0;min-height:48px;margin:0;padding:10px 14px!important;background:var(--gcc-inset)!important;border:1px solid var(--gcc-line)!important;border-radius:6px!important;color:var(--ui-text)!important;font:600 15px/1.4 var(--vx-body,Arial,sans-serif)}
 #g8app .gccui .gccuiPlayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:14px;min-width:0}
 #g8app .gccui .gccuiPlayer{--role-edge:#e2b368;min-width:0;background:var(--ui-inset);border:2px solid var(--gcc-line);border-top:4px solid var(--role-edge);border-radius:7px;overflow:hidden;display:flex;flex-direction:column}
 #g8app .gccui .gccuiPlayer.g8role-BOWL{--role-edge:#ad9ad5}
@@ -871,7 +871,7 @@
  #g8app .gccuiDraft>.gccuiTurn{margin:0 0 12px;min-width:0}
  #g8app .gccuiDraft>.gccuiDraftGrid,#g8app .gccuiDraft>.gccuiHelp{grid-column:1/-1}
  #g8app .gccuiDraft .gccuiPanelHead{min-height:48px;padding:10px 16px}
- #g8app .gccuiDraft .gccuiFilters{padding:12px 14px;gap:12px;align-items:end}
+ #g8app .gccuiDraft .gccuiFilters{align-items:end}
  #g8app .gccuiDraft .gccuiFilters label{gap:8px}
  #g8app:has(.gccuiDraft) #g8hud{padding:6px 16px!important}
  #g8app:has(.gccuiDraft) #g8stage{padding-top:10px!important}
