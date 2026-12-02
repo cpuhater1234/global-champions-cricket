@@ -1,0 +1,55 @@
+name: GCC v9 simulation research pilot
+on:
+  push:
+    branches: [qa/v9-simulation-research]
+    paths:
+      - 'v9/**'
+      - '.github/workflows/v9-simulation-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cohort:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify certified playable bytes
+        run: |
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
+      - name: Install pinned browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Collect opening-season cohort and repeat one seed
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          fingerprint=$(cut -d ' ' -f1 v9/playable.sha256)
+          mkdir -p "$RUNNER_TEMP/research"
+          for offset in 0 1 2 3; do
+            index=$(( SHARD + offset * 4 ))
+            seed=$(( 101 * (index + 1) ))
+            club=$(( index % 8 ))
+            python v9/check_simulation_pilot.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$fingerprint" --seed "$seed" --club-index "$club" --output "$RUNNER_TEMP/research/seed-$seed.json"
+          done
+          seed=$(( 101 * (SHARD + 1) ))
+          python v9/check_simulation_pilot.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$fingerprint" --seed "$seed" --club-index "$SHARD" --output "$RUNNER_TEMP/research/repeat-$seed.json"
+          cmp "$RUNNER_TEMP/research/seed-$seed.json" "$RUNNER_TEMP/research/repeat-$seed.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v9-simulation-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/research/
+          retention-days: 30
