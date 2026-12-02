@@ -45,6 +45,7 @@ with sync_playwright() as w:
         idx=available.evaluate_all('bs=>bs.findIndex(b=>GCC8.R.isKeeper(GCC8.G.byId(JSON.parse(b.dataset.args)[0])))') if i==0 else 0
         assert idx>=0
         go('select',available.nth(idx).evaluate('b=>JSON.parse(b.dataset.args)[0]'))
+    starting=page.evaluate("""()=>{const X=GCC8,s=X.G.state;return {seed:s.seed,weatherSeed:s.weatherSeed,club:s.userClub.abbr,teams:Object.fromEntries(Object.entries(s.teams).map(([k,ids])=>[k,ids.slice()])),preInterventionXI:s.xi.slice()}}""")
     if a.recommended:
         page.evaluate('GCC8.G.selectRecommendedXI()')
     assert not page.evaluate('GCC8.read.xiProblem()')
@@ -86,7 +87,7 @@ with sync_playwright() as w:
     for m in result['games']:
         assert m['winner'] in (m['home'],m['away'])
         assert all(0<=i['wickets']<=10 and 0<i['balls']<=120 and i['runs']>=0 for i in m['innings']),m
-    result.update(seed=a.seed,sha256=a.sha256,policy=('recommended initial XI; same first-fit injury repair' if a.recommended else 'first available draft after one specialist keeper; first available XI; first fit replacement as required'),errors=errors)
+    result.update(seed=a.seed,sha256=a.sha256,club_index=a.club_index,starting=starting,recommended=a.recommended,policy=('recommended initial XI; same first-fit injury repair' if a.recommended else 'first available draft after one specialist keeper; first available XI; first fit replacement as required'),errors=errors)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,indent=2))
     print('PASS',a.seed,result['club'],len(result['games']),sum(t['played'] for t in result['table'])//2,flush=True)
