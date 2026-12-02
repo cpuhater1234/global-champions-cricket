@@ -725,11 +725,11 @@ function PanelHeading({ title, icon, meta }) {
             React.createElement("span", null, title)),
         meta && React.createElement("span", null, meta));
 }
-function ResultTop({ year, nextAction, nextLabel }) {
+function ResultTop({ year, nextAction, nextLabel, noScorebook }) {
     return React.createElement("div", { className: "gccuiResultTop", "data-v9-result": "react" },
         React.createElement(ScreenHeading, { kicker: year, title: "Match result" }),
         React.createElement("div", { className: "gccuiResultActions" },
-            React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }),
+            !noScorebook && React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }),
             React.createElement(MatchAction, { action: nextAction, label: nextLabel, primary: true })));
 }
 function NextMatch({ kicker, headline, deed, advice }) {
@@ -753,7 +753,29 @@ function KnockoutFixture({ home, away }) {
         React.createElement("span", { className: "gccuiVersus" }, "v"),
         React.createElement(KnockoutSide, { club: away }));
 }
-function ResultScoreCard({ outcome, status, glyph, context, winner, margin, sides, tieBreak, decision }) {
+function AbandonedMatchCard({ context, sides }) {
+    return React.createElement("section", { className: "gccui gccuiScorecard gccAbandonedCard", "data-v9-result-score": "react", "data-v9-abandoned": "react" },
+        React.createElement("div", { className: "gccuiScoreContext" },
+            React.createElement("strong", null,
+                React.createElement(WeatherIcon, { kind: "rain" }),
+                "No result"),
+            React.createElement("span", null, context)),
+        React.createElement("h2", { className: "gccuiResultHeadline" }, "Match abandoned"),
+        React.createElement("p", { className: "gccAbandonedReason" }, "Rain prevented play. No toss was held."),
+        React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge }, index) => React.createElement(React.Fragment, { key: name },
+            index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
+            React.createElement("article", { className: "gccuiScoreSide" },
+                React.createElement("header", { style: { '--side': colour, '--side-ink': ink } },
+                    React.createElement(ClubMark, { markup: badge }),
+                    React.createElement("h3", null, name)),
+                React.createElement("div", { className: "gccAbandonedPoints" },
+                    React.createElement("strong", null, "+1"),
+                    React.createElement("span", null, "League point")))))),
+        React.createElement("p", { className: "gccAbandonedFoot" }, "No play was possible. Net run rate and player statistics are unchanged."));
+}
+function ResultScoreCard({ outcome, status, glyph, context, winner, margin, sides, tieBreak, decision, noResult }) {
+    if (noResult)
+        return React.createElement(AbandonedMatchCard, { context: context, sides: sides });
     return React.createElement("section", { className: `gccui gccuiScorecard${outcome ? ' ' + outcome : ''}`, "data-v9-result-score": "react" },
         React.createElement("div", { className: "gccuiScoreContext" },
             React.createElement("strong", null,
@@ -2345,7 +2367,7 @@ function SeasonAnalysisDisclosure({ analysis }) {
         React.createElement("div", { className: "gccGuideDisclosureBody" },
             React.createElement(SeasonAnalysis, { ...analysis })));
 }
-function CampaignOverview({ played, position, race, wins, losses, nrr, recent }) {
+function CampaignOverview({ played, position, race, wins, losses, noResults = 0, nrr, recent }) {
     return React.createElement("section", { className: "gccuiCampaignRibbon", "aria-label": "Campaign overview", "data-v9-campaign": "react" },
         React.createElement("div", null,
             React.createElement("span", null, "League position"),
@@ -2359,14 +2381,15 @@ function CampaignOverview({ played, position, race, wins, losses, nrr, recent })
                 losses),
             React.createElement("small", null,
                 played,
-                " of 14 played")),
+                " of 14 fixtures",
+                noResults > 0 && ` · ${noResults} NR`)),
         React.createElement("div", null,
             React.createElement("span", null, "Net run rate"),
             React.createElement("strong", null, nrr),
             React.createElement("small", null, "Runs per over difference")),
         React.createElement("div", null,
             React.createElement("span", null, "Recent form"),
-            React.createElement("div", { className: "gccuiCampaignForm", "aria-label": "Recent form, oldest to newest" }, recent.length ? recent.map(({ round, won, margin }) => React.createElement("span", { key: round, className: won ? 'is-won' : 'is-lost', "aria-label": `Round ${round}: ${won ? 'won' : 'lost'}`, title: `Round ${round} · ${won ? 'Won' : 'Lost'} ${margin}` }, won ? 'W' : 'L')) : React.createElement("small", null, "First match ahead")),
+            React.createElement("div", { className: "gccuiCampaignForm", "aria-label": "Recent form, oldest to newest" }, recent.length ? recent.map(({ round, won, margin, noResult }) => React.createElement("span", { key: round, className: noResult ? 'is-no-result' : won ? 'is-won' : 'is-lost', "aria-label": `Round ${round}: ${noResult ? 'no result' : won ? 'won' : 'lost'}`, title: noResult ? `Round ${round} · No result` : `Round ${round} · ${won ? 'Won' : 'Lost'} ${margin}` }, noResult ? 'NR' : won ? 'W' : 'L')) : React.createElement("small", null, "First match ahead")),
             React.createElement("small", null,
                 "Last ",
                 recent.length || 'five',
@@ -2501,11 +2524,8 @@ function MatchdayHub({ overview, trade, fixture, last, information, analysis, ic
             last && React.createElement("section", { className: "gccuiPanel gccuiLatestMatch", "aria-label": "Latest match" },
                 React.createElement(PanelHeading, { title: "Last match", icon: icons.last, meta: "Round " + last.round }),
                 React.createElement("div", null,
-                    React.createElement("strong", { className: last.won ? 'is-won' : 'is-lost' },
-                        last.won ? 'Won' : 'Lost',
-                        " ",
-                        last.margin),
-                    React.createElement("dl", { className: "gccuiLatestScores" }, last.scores.map(({ name, score }) => React.createElement("div", { key: name },
+                    React.createElement("strong", { className: last.noResult ? 'is-no-result' : last.won ? 'is-won' : 'is-lost' }, last.noResult ? 'No result · Rain' : `${last.won ? 'Won' : 'Lost'} ${last.margin}`),
+                    !last.noResult && React.createElement("dl", { className: "gccuiLatestScores" }, last.scores.map(({ name, score }) => React.createElement("div", { key: name },
                         React.createElement("dt", null, name),
                         React.createElement("dd", null, score)))),
                     React.createElement(LineupAction, { action: "result", args: [last.round] }, "View result"))),
@@ -2529,38 +2549,45 @@ function FixturesScreen({ club, year, round, fixtures, icon }) {
                 React.createElement("span", null,
                     React.createElement("b", null, name),
                     React.createElement("small", null, site)),
-                React.createElement("span", { className: "gccFixtureScore" },
+                !fixture.noResult && React.createElement("span", { className: "gccFixtureScore" },
                     React.createElement("strong", null, score),
                     overs && React.createElement("small", null, overs)))),
             React.createElement("footer", null,
-                React.createElement("span", { className: fixture.result ? fixture.won ? 'won' : 'lost' : undefined }, fixture.status),
-                fixture.result ? React.createElement("button", { className: "g8button g8ghost g8small", type: "button", "data-action": "scorecard", "data-args": JSON.stringify([fixture.round]) },
-                    React.createElement("span", null, "Scorebook")) :
+                React.createElement("span", { className: fixture.noResult ? 'is-no-result' : fixture.result ? fixture.won ? 'won' : 'lost' : undefined }, fixture.status),
+                fixture.result ? React.createElement("button", { className: "g8button g8ghost g8small", type: "button", "data-action": fixture.noResult ? "result" : "scorecard", "data-args": JSON.stringify([fixture.round]) },
+                    React.createElement("span", null, fixture.noResult ? "View result" : "Scorebook")) :
                     fixture.next && React.createElement("button", { className: "g8button g8primary", type: "button", "data-action": "seasonTab", "data-args": '["matchday"]' },
                         React.createElement("span", null, "Prepare match")))))));
 }
 function LeagueLadder({ rows }) {
+    const showTies = rows.some(row => row.ties > 0);
+    const recordLabel = showTies ? 'W-L-T-NR' : 'W-L-NR';
+    const columns = [
+        ['Pos', 'Position'], ['Team', 'Team'], ['P', 'Played'],
+        ['W', 'Won', 'full'], ['L', 'Lost', 'full'],
+        ...(showTies ? [['T', 'Tied', 'full']] : []), ['NR', 'No result', 'full'],
+        [recordLabel, showTies ? 'Won, lost, tied and no result' : 'Won, lost and no result', 'compact'],
+        ['Pts', 'Points'], ['NRR', 'Net run rate']
+    ];
     return React.createElement("section", { className: "g8sheet g8tablewrap gccuiLadderTable" },
         React.createElement("table", { className: "g8table g8ladder" },
             React.createElement("caption", null, "The ladder"),
             React.createElement("thead", null,
-                React.createElement("tr", null, ['Pos', 'Club', 'P', 'W', 'L', 'Pts', 'NRR'].map(label => React.createElement("th", { key: label, scope: "col" }, label)))),
-            React.createElement("tbody", null, rows.map(({ club, colour, ink, position, own, played, wins, losses, points, rate }) => React.createElement("tr", { key: club, className: own ? 'mine' : undefined },
-                React.createElement("td", null, position),
-                React.createElement("th", { scope: "row" },
-                    React.createElement("span", { className: "g8teamlabel", style: { '--team-color': colour, '--team-ink': ink } }, club),
-                    React.createElement("span", { className: "gccuiLadderRecord", "aria-label": `Played ${played}, won ${wins}, lost ${losses}` },
-                        played,
-                        " P \u00B7 ",
-                        wins,
-                        " W \u00B7 ",
-                        losses,
-                        " L")),
-                React.createElement("td", null, played),
-                React.createElement("td", null, wins),
-                React.createElement("td", null, losses),
-                React.createElement("td", null, points),
-                React.createElement("td", null, rate))))));
+                React.createElement("tr", null, columns.map(([label, title, layout]) => React.createElement("th", { key: label, scope: "col", "aria-label": title, "data-ladder-column": layout === 'compact' ? 'Record' : label, "data-ladder-layout": layout }, label)))),
+            React.createElement("tbody", null, rows.map(({ club, code, colour, ink, position, own, played, wins, losses, ties = 0, noResults = 0, points, rate }) => React.createElement("tr", { key: club, className: own ? 'mine' : undefined },
+                React.createElement("td", { "data-ladder-column": "Pos" }, position),
+                React.createElement("th", { scope: "row", "data-ladder-column": "Team" },
+                    React.createElement("span", { className: "g8teamlabel", style: { '--team-color': colour, '--team-ink': ink }, title: club },
+                        React.createElement("span", { className: "gccLadderTeamName" }, club),
+                        code && React.createElement("abbr", { className: "gccLadderTeamCode", title: club, "aria-label": club }, code))),
+                React.createElement("td", { "data-ladder-column": "P" }, played),
+                React.createElement("td", { "data-ladder-layout": "full" }, wins),
+                React.createElement("td", { "data-ladder-layout": "full" }, losses),
+                showTies && React.createElement("td", { "data-ladder-layout": "full" }, ties),
+                React.createElement("td", { "data-ladder-layout": "full" }, noResults),
+                React.createElement("td", { "data-ladder-column": "Record", "data-ladder-layout": "compact" }, [wins, losses, ...(showTies ? [ties] : []), noResults].join('-')),
+                React.createElement("td", { "data-ladder-column": "Pts" }, points),
+                React.createElement("td", { "data-ladder-column": "NRR" }, rate))))));
 }
 function PlayerStatTables({ tables, league }) {
     const content = tables.map(({ caption, columns, rows, detail }) => React.createElement("section", { key: caption, className: `g8sheet g8tablewrap${league ? '' : ' gccuiPlayerStatsTable'}${detail ? ' g8seasonread' : ''}` },
@@ -2620,8 +2647,9 @@ function SeasonScreen(props) {
 function ResultBody({ score, worm, awards, continuation, ladder, analysis }) {
     return React.createElement(React.Fragment, null,
         React.createElement(ResultScoreCard, { ...score }),
-        React.createElement(MatchWorm, { ...worm }),
-        React.createElement(MatchAwards, { ...awards }),
+        !score?.noResult && React.createElement(React.Fragment, null,
+            React.createElement(MatchWorm, { ...worm }),
+            React.createElement(MatchAwards, { ...awards })),
         continuation && React.createElement(React.Fragment, null,
             React.createElement(NextMatch, { ...continuation }),
             React.createElement("div", { className: "g8resulttools" }, ladder && React.createElement("span", null,

@@ -12,12 +12,12 @@ function SeasonAnalysisDisclosure({analysis}) {
     <div className="gccGuideDisclosureBody"><SeasonAnalysis {...analysis}/></div></details>;
 }
 
-function CampaignOverview({played,position,race,wins,losses,nrr,recent}) {
+function CampaignOverview({played,position,race,wins,losses,noResults=0,nrr,recent}) {
   return <section className="gccuiCampaignRibbon" aria-label="Campaign overview" data-v9-campaign="react">
     <div><span>League position</span><strong>{position}</strong><small>{race}</small></div>
-    <div><span>Season record</span><strong>{wins}-{losses}</strong><small>{played} of 14 played</small></div>
+    <div><span>Season record</span><strong>{wins}-{losses}</strong><small>{played} of 14 fixtures{noResults>0&&` · ${noResults} NR`}</small></div>
     <div><span>Net run rate</span><strong>{nrr}</strong><small>Runs per over difference</small></div>
-    <div><span>Recent form</span><div className="gccuiCampaignForm" aria-label="Recent form, oldest to newest">{recent.length?recent.map(({round,won,margin})=><span key={round} className={won?'is-won':'is-lost'} aria-label={`Round ${round}: ${won?'won':'lost'}`} title={`Round ${round} · ${won?'Won':'Lost'} ${margin}`}>{won?'W':'L'}</span>):<small>First match ahead</small>}</div><small>Last {recent.length||'five'} league {recent.length===1?'match':'matches'}</small></div>
+    <div><span>Recent form</span><div className="gccuiCampaignForm" aria-label="Recent form, oldest to newest">{recent.length?recent.map(({round,won,margin,noResult})=><span key={round} className={noResult?'is-no-result':won?'is-won':'is-lost'} aria-label={`Round ${round}: ${noResult?'no result':won?'won':'lost'}`} title={noResult?`Round ${round} · No result`:`Round ${round} · ${won?'Won':'Lost'} ${margin}`}>{noResult?'NR':won?'W':'L'}</span>):<small>First match ahead</small>}</div><small>Last {recent.length||'five'} league {recent.length===1?'match':'matches'}</small></div>
   </section>;
 }
 function FixtureClub({name,site,own,colour,ink,badge}) {
@@ -72,9 +72,9 @@ function MatchdayHub({overview,trade,fixture,last,information,analysis,icons}) {
     <div className="gccuiMatchdayLower">
       {last && <section className="gccuiPanel gccuiLatestMatch" aria-label="Latest match">
         <PanelHeading title="Last match" icon={icons.last} meta={"Round " + last.round}/>
-        <div><strong className={last.won ? 'is-won' : 'is-lost'}>{last.won ? 'Won' : 'Lost'} {last.margin}</strong>
-          <dl className="gccuiLatestScores">{last.scores.map(({name,score}) =>
-            <div key={name}><dt>{name}</dt><dd>{score}</dd></div>)}</dl>
+        <div><strong className={last.noResult?'is-no-result':last.won?'is-won':'is-lost'}>{last.noResult?'No result · Rain':`${last.won?'Won':'Lost'} ${last.margin}`}</strong>
+          {!last.noResult&&<dl className="gccuiLatestScores">{last.scores.map(({name,score}) =>
+            <div key={name}><dt>{name}</dt><dd>{score}</dd></div>)}</dl>}
           <LineupAction action="result" args={[last.round]}>View result</LineupAction>
         </div>
       </section>}
@@ -100,11 +100,11 @@ function FixturesScreen({club,year,round,fixtures,icon}) {
         {fixture.sides.map(({name, site, colour, score, overs}) =>
           <div key={site} className="gccuiScheduleSide" style={{'--schedule-club':colour}}>
             <span><b>{name}</b><small>{site}</small></span>
-            <span className="gccFixtureScore"><strong>{score}</strong>{overs && <small>{overs}</small>}</span>
+            {!fixture.noResult&&<span className="gccFixtureScore"><strong>{score}</strong>{overs && <small>{overs}</small>}</span>}
           </div>)}
-        <footer><span className={fixture.result ? fixture.won ? 'won' : 'lost' : undefined}>{fixture.status}</span>
+        <footer><span className={fixture.noResult?'is-no-result':fixture.result ? fixture.won ? 'won' : 'lost' : undefined}>{fixture.status}</span>
           {fixture.result ? <button className="g8button g8ghost g8small" type="button"
-            data-action="scorecard" data-args={JSON.stringify([fixture.round])}><span>Scorebook</span></button> :
+            data-action={fixture.noResult?"result":"scorecard"} data-args={JSON.stringify([fixture.round])}><span>{fixture.noResult?"View result":"Scorebook"}</span></button> :
             fixture.next && <button className="g8button g8primary" type="button" data-action="seasonTab"
               data-args='["matchday"]'><span>Prepare match</span></button>}
         </footer>
@@ -113,15 +113,32 @@ function FixturesScreen({club,year,round,fixtures,icon}) {
 }
 
 function LeagueLadder({rows}) {
+  const showTies=rows.some(row=>row.ties>0);
+  const recordLabel=showTies?'W-L-T-NR':'W-L-NR';
+  const columns=[
+    ['Pos','Position'],['Team','Team'],['P','Played'],
+    ['W','Won','full'],['L','Lost','full'],
+    ...(showTies?[['T','Tied','full']]:[]),['NR','No result','full'],
+    [recordLabel,showTies?'Won, lost, tied and no result':'Won, lost and no result','compact'],
+    ['Pts','Points'],['NRR','Net run rate']
+  ];
   return <section className="g8sheet g8tablewrap gccuiLadderTable">
     <table className="g8table g8ladder"><caption>The ladder</caption>
-      <thead><tr>{['Pos','Club','P','W','L','Pts','NRR'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-      <tbody>{rows.map(({club,colour,ink,position,own,played,wins,losses,points,rate}) =>
-        <tr key={club} className={own ? 'mine' : undefined}>
-          <td>{position}</td><th scope="row">
-            <span className="g8teamlabel" style={{'--team-color':colour,'--team-ink':ink}}>{club}</span>
-            <span className="gccuiLadderRecord" aria-label={`Played ${played}, won ${wins}, lost ${losses}`}>{played} P · {wins} W · {losses} L</span>
-          </th><td>{played}</td><td>{wins}</td><td>{losses}</td><td>{points}</td><td>{rate}</td>
+      <thead><tr>{columns.map(([label,title,layout])=>
+        <th key={label} scope="col" aria-label={title} data-ladder-column={layout==='compact'?'Record':label} data-ladder-layout={layout}>{label}</th>
+      )}</tr></thead>
+      <tbody>{rows.map(({club,code,colour,ink,position,own,played,wins,losses,ties=0,noResults=0,points,rate}) =>
+        <tr key={club} className={own?'mine':undefined}>
+          <td data-ladder-column="Pos">{position}</td>
+          <th scope="row" data-ladder-column="Team"><span className="g8teamlabel" style={{'--team-color':colour,'--team-ink':ink}} title={club}><span className="gccLadderTeamName">{club}</span>{code&&<abbr className="gccLadderTeamCode" title={club} aria-label={club}>{code}</abbr>}</span></th>
+          <td data-ladder-column="P">{played}</td>
+          <td data-ladder-layout="full">{wins}</td>
+          <td data-ladder-layout="full">{losses}</td>
+          {showTies&&<td data-ladder-layout="full">{ties}</td>}
+          <td data-ladder-layout="full">{noResults}</td>
+          <td data-ladder-column="Record" data-ladder-layout="compact">{[wins,losses,...(showTies?[ties]:[]),noResults].join('-')}</td>
+          <td data-ladder-column="Pts">{points}</td>
+          <td data-ladder-column="NRR">{rate}</td>
         </tr>)}</tbody>
     </table>
   </section>;

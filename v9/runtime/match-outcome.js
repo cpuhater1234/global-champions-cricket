@@ -64,5 +64,10 @@ window.GCC8_MATCH_OUTCOME=(()=>{
   // Validate both rows before committing either one.
   for(let i=0;i<2;i++){Object.assign(table[codes[i]],rows[i]);teamGames[codes[i]]++;}
  }
- return {decide,update};
+ function validLadderRow(t){
+  if(!t||typeof t!=='object'||Array.isArray(t)||!Number.isFinite(t.nrr))return false;
+  const ties=t.t===undefined?0:t.t,noResults=t.nr===undefined?0:t.nr;
+  return ['p','w','l','pts','runsFor','runsAgainst','ballsFor','ballsAgainst'].every(k=>Number.isSafeInteger(t[k])&&t[k]>=0)&&Number.isInteger(ties)&&ties>=0&&Number.isInteger(noResults)&&noResults>=0&&t.p<=14&&t.w<=14&&t.l<=14&&t.pts<=28&&t.p===t.w+t.l+ties+noResults&&t.pts===2*t.w+ties+noResults;
+ }
+ return {decide,update,validLadderRow};
 })();

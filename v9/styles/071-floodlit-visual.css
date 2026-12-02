@@ -259,7 +259,6 @@
 #g8app#g8app#g8app .g8button.gccuiStatPlayer{display:flex!important;justify-content:flex-start!important}
 #g8dialog#g8dialog#g8dialog .g8button.g8swapchoice:hover:enabled{background:color-mix(in srgb,var(--vx-signal) 8%,var(--gcc-raised))!important;border-color:var(--vx-signal)!important}
 #g8app#g8app#g8app .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]):hover:enabled,#g8hud#g8hud#g8hud .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]):hover:enabled,#g8dialog#g8dialog#g8dialog .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]):hover:enabled{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--vx-signal)!important;box-shadow:inset 0 -3px 0 var(--vx-signal)!important}
-@media(max-width:600px){#g8app#g8app#g8app .gccuiLadderTable .g8ladder tr>:first-child{width:36px!important}}
 #g8app#g8app#g8app .g8button.g8danger:hover:enabled,#g8dialog#g8dialog#g8dialog .g8button.g8danger:hover:enabled{background:linear-gradient(180deg,#a32635,#791c29)!important;color:#fff!important;border-color:#e98690!important}
 
 /* Shared secondary surfaces complete the Floodlit palette without changing status colours. */
@@ -493,6 +492,18 @@
 #g8dialog .gccReducedConditions.is-compact,#g8app .gccReducedConditions.is-compact {margin:8px 0;}
 @media(max-width:480px){#g8dialog .gccReducedConditions dl,#g8app .gccReducedConditions dl{grid-template-columns:repeat(2,minmax(0,1fr));}#g8dialog .gccReducedConditions dl>div:last-child,#g8app .gccReducedConditions dl>div:last-child{grid-column:1/-1;}}
 @media(forced-colors:active){#g8dialog .gccReducedConditions,#g8app .gccReducedConditions{border-color:CanvasText;}}
+/* Abandoned before the toss: neutral outcome, no fictional scorecard. */
+#g8app .gccui .gccAbandonedCard .gccuiScoreContext svg {width:24px;height:24px;color:#b9dff1;flex:none;}
+#g8app .gccui .gccAbandonedCard .gccuiResultHeadline {margin:0 0 8px;font-size:clamp(24px,4vw,38px);line-height:1.15;}
+#g8app .gccui .gccAbandonedReason {margin:0 0 16px;color:var(--ui-text);font-size:15px;line-height:1.45;}
+#g8app .gccui .gccAbandonedPoints {display:flex;align-items:center;gap:12px;padding:14px 16px;background:#192b36;color:#f0f6fb;min-width:0;}
+#g8app .gccui .gccAbandonedPoints strong {font-size:32px;line-height:1;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#g8app .gccui .gccAbandonedPoints span {font-size:13px;line-height:1.3;color:#c5deec;font-weight:700;}
+#g8app .gccui .gccAbandonedFoot {margin:16px 0 0;padding-top:12px;border-top:1px solid #737d82;color:var(--ui-muted);font-size:13px;line-height:1.45;}
+@media(max-width:600px){#g8app .gccui .gccAbandonedPoints{padding:10px;gap:8px;}#g8app .gccui .gccAbandonedPoints strong{font-size:26px;}#g8app .gccui .gccAbandonedCard .gccuiScoreContext{flex-wrap:wrap;gap:6px 10px;}}
+/* Neutral form and fixture outcomes: no result is not a win or loss. */
+#g8app .gccuiCampaignForm .is-no-result {background:#192b36!important;color:#d9edf7!important;border:1px solid #7b9db3!important;font-size:11px!important;letter-spacing:0!important;}
+#g8app .gccuiLatestMatch .is-no-result,#g8app .gccuiScheduleCard .is-no-result {color:#c5deec!important;}
 #g8app .gcc-currentover { margin-top:12px; padding:12px; background:#26382d; border:1px solid #526458; border-radius:5px; }
 #g8app .gcc-currentover h3 {
   font:700 .95rem/1.35 var(--vx-display, Arial, sans-serif);
@@ -577,6 +588,8 @@
 #g8app#g8app#g8app .gccuiScoreContext strong{font-family:var(--vx-display)!important;font-size:1.15rem;font-weight:800;
   letter-spacing:.08em;text-transform:uppercase;color:#a7ce90}
 #g8app#g8app#g8app .gccuiLost .gccuiScoreContext strong{color:#ff8da1}
+#g8app#g8app#g8app .gccuiScorecard.gccAbandonedCard{border-top-color:#9dc7dd!important;box-shadow:none}
+#g8app#g8app#g8app .gccAbandonedCard .gccuiScoreContext strong{color:#c5deec}
 #g8app#g8app#g8app .gccuiScoreContext span{color:var(--gcc-muted)}
 #g8app#g8app#g8app .gccuiScorecard>h2{font-size:clamp(1.7rem,3vw,2.7rem)!important;font-weight:800!important;line-height:1.05;text-transform:uppercase}
 #g8app#g8app#g8app .gccuiScoreSide{border-radius:6px!important;overflow:hidden;border:2px solid #65776a!important;

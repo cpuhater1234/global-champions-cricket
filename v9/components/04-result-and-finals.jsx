@@ -16,11 +16,11 @@ function PanelHeading({title, icon, meta}) {
   </header>;
 }
 
-function ResultTop({year, nextAction, nextLabel}) {
+function ResultTop({year, nextAction, nextLabel, noScorebook}) {
   return <div className="gccuiResultTop" data-v9-result="react">
     <ScreenHeading kicker={year} title="Match result"/>
     <div className="gccuiResultActions">
-      <MatchAction action="resultScorecard" label="Scorebook"/>
+      {!noScorebook&&<MatchAction action="resultScorecard" label="Scorebook"/>}
       <MatchAction action={nextAction} label={nextLabel} primary/>
     </div>
   </div>;
@@ -47,7 +47,22 @@ function KnockoutFixture({home, away}) {
   </div>;
 }
 
-function ResultScoreCard({outcome, status, glyph, context, winner, margin, sides, tieBreak, decision}) {
+function AbandonedMatchCard({context, sides}) {
+  return <section className="gccui gccuiScorecard gccAbandonedCard" data-v9-result-score="react" data-v9-abandoned="react">
+    <div className="gccuiScoreContext"><strong><WeatherIcon kind="rain"/>No result</strong><span>{context}</span></div>
+    <h2 className="gccuiResultHeadline">Match abandoned</h2>
+    <p className="gccAbandonedReason">Rain prevented play. No toss was held.</p>
+    <div className="gccuiScoreTeams">{sides.map(({name, colour, ink, badge}, index)=><React.Fragment key={name}>
+      {index===1&&<span className="gccuiVersus">v</span>}
+      <article className="gccuiScoreSide"><header style={{'--side':colour,'--side-ink':ink}}><ClubMark markup={badge}/><h3>{name}</h3></header>
+        <div className="gccAbandonedPoints"><strong>+1</strong><span>League point</span></div>
+      </article>
+    </React.Fragment>)}</div>
+    <p className="gccAbandonedFoot">No play was possible. Net run rate and player statistics are unchanged.</p>
+  </section>;
+}
+function ResultScoreCard({outcome, status, glyph, context, winner, margin, sides, tieBreak, decision, noResult}) {
+  if(noResult)return <AbandonedMatchCard context={context} sides={sides}/>;
   return <section className={`gccui gccuiScorecard${outcome ? ' ' + outcome : ''}`} data-v9-result-score="react">
     <div className="gccuiScoreContext">
       <strong><span className="gccV9RoleIcon" dangerouslySetInnerHTML={{__html:glyph}}/>{status}</strong>

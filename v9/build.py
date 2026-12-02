@@ -855,7 +855,7 @@ career_js = career_js[:start] + """ v.review=()=>{
   return {
    year:s.year,title:won?'Champions.':s.regularSeasonPosition<=4?'A finals campaign.':'The season closes.',
    champion:champ?.name||'The league winners',club:{name:s.userClub.name,badge:badge(s.userClub)},won,
-   finish:X.ordinal(s.regularSeasonPosition),record:`${t.w||0}-${t.l||0}`,progress:X.seasonProgressData(),
+   finish:X.ordinal(s.regularSeasonPosition),record:X.leagueRecord(t.w||0,t.l||0,t.t??0,t.nr??0),progress:X.seasonProgressData(),
    finals:(f?.semis||[]).map(r=>({winner:r.winner.name,margin:r.marginText})),
    grandFinal:f?.gf?X.designResultCardData(f.gf):null,contributors:X.seasonContributorsData(),analysis:X.seasonAnalysisData(),planning:X.seasonPlanData(),
   };
@@ -898,7 +898,7 @@ career_js = career_js[:start] + """ v.archive=()=>{
    seasons:history.slice().reverse().map(h=>{
     const finish=X.ordinal(h.userPosition)+' in the league';
     return {year:h.year,title:h.title?'Champions':h.grandFinal?'Runners-up':h.finals?'Semi-finalists':finish,
-     record:`${h.wins}-${h.losses}`+(h.finals?' · '+finish:''),champion:h.title?null:(club(h.champion)?.name||h.champion)};
+     record:X.leagueRecord(h.wins,h.losses,h.ties??0,h.noResults??0)+(h.finals?' · '+finish:''),champion:h.title?null:(club(h.champion)?.name||h.champion)};
    }),records:X.historyData(),
   };
  };
@@ -1122,7 +1122,8 @@ script=script.replace("{title:'Ground & conditions',markup:X.groundDetail(c)}","
 script=script.replace("{title:'Season format',markup:X.ruleNote('Fourteen matches, then finals','Each club plays every opponent home and away. The top four reach two semi-finals and a Grand Final. Ladder position does not determine next year’s draft draw.')}","{title:'Season format',format:true}",1)
 script=script.replace("format:X.ruleNote('Fourteen matches, then finals','Each club plays every opponent home and away. The top four reach two semi-finals and a Grand Final. Ladder position does not determine next year’s draft draw.'),","format:true,",1)
 a=script.index(' X.archiveSeasonBody=h=>{');b=script.index('\n };',a)+len('\n };')
-script=script[:a]+""" X.archiveSeasonData=h=>({year:h.year,summary:`${h.wins}-${h.losses} · ${X.ordinal(h.userPosition)} in the league`,stats:Object.entries(h.userPlayerStats||{}).sort((a,b)=>Number(b[1].runs||0)-Number(a[1].runs||0)).map(([id,t])=>({id,name:X.G.byId(Number(id))?.name||id,matches:Number(t.matches||0),runs:Number(t.runs||0),wickets:Number(t.wickets||0)}))});
+script=script[:a]+""" X.leagueRecord=(wins,losses,ties=0,noResults=0)=>`${wins}-${losses}`+(ties?` · ${ties} T`:'')+(noResults?` · ${noResults} NR`:'');
+ X.archiveSeasonData=h=>({year:h.year,summary:`${X.leagueRecord(h.wins,h.losses,h.ties??0,h.noResults??0)} · ${X.ordinal(h.userPosition)} in the league`,stats:Object.entries(h.userPlayerStats||{}).sort((a,b)=>Number(b[1].runs||0)-Number(a[1].runs||0)).map(([id,t])=>({id,name:X.G.byId(Number(id))?.name||id,matches:Number(t.matches||0),runs:Number(t.runs||0),wickets:Number(t.wickets||0)}))});
  X.archiveSeasonBody=h=>window.GCCV9.archiveSeason(X.archiveSeasonData(h));"""+script[b:]
 ordered[view] = script.encode()
 
@@ -1259,6 +1260,76 @@ if '--without-live-rain' not in sys.argv and '--without-equal-short' not in sys.
         for i in js_owners:
             if a in ordered[i]:
                 ordered[i] = ordered[i].replace(a,b)
+
+# Outcome-aware ladder adapter; retain legacy validator on ablation builds.
+for before, after, expected in json.loads((root / 'runtime' / 'outcome-ladder-patches.json').read_text()):
+    if '--without-rain-accounting' in sys.argv and 'validLadderRow' in after:
+        continue
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Outcome ladder anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
+# The strict pre-toss record and neutral result presentation are not yet enabled by a normal career caller.
+for before, after, expected in json.loads((root / 'runtime' / 'washout-result-patches.json').read_text()):
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Washout result anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
+# No-result aware React fixture/form adapter and played-innings analytics.
+for before, after, expected in json.loads((root / 'runtime' / 'washout-consumer-patches.json').read_text()):
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Washout consumer anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
+# Persist exceptional league outcomes in the native season archive.
+engine = style_indices['049-dynasty-engine.js']
+source = ordered[engine].decode()
+history_patches = (
+    (
+        'losses:userRow.l||0,played:userRow.p||0,finals:finalsApp',
+        'losses:userRow.l||0,played:userRow.p||0,'
+        '...(userRow.t?{ties:userRow.t}:{}),...(userRow.nr?{noResults:userRow.nr}:{}),finals:finalsApp',
+    ),
+    (
+        ' if(!Array.isArray(s.results)||s.results.some(r=>!match(r)||!club(r.winner)',
+        """ const validSavedWashout=r=>{
+  if(!match(r)||!Number.isInteger(r.round)||r.round<1||r.round>s.round)return false;
+  const own=s.userClub?.abbr;
+  const fixture=(s.fullSchedule[r.round-1]||[]).find(f=>f.home.abbr===own||f.away.abbr===own);
+  return !!fixture&&window.GCC8_WASHOUT.valid(r,fixture);
+ };
+ if(!Array.isArray(s.results)||s.results.some(r=>r?.status==='noResult'
+  ? !validSavedWashout(r)
+  : !match(r)||!club(r.winner)""",
+    ),
+    (
+        ' if(s.finals&&[...(s.finals.semis||[]),s.finals.gf]',
+        """ const washouts=s.results.filter(r=>r.status==='noResult');
+ if(!unique(washouts.map(r=>r.round))||washouts.some(r=>s.results.some(other=>other!==r&&other.round===r.round)))return false;
+ if(washouts.length!==(s.table[s.userClub?.abbr]?.nr??0))return false;
+ if(s.finals&&[...(s.finals.semis||[]),s.finals.gf]""",
+    ),
+    (
+        '  if(d.developmentByYear!=null)',
+        """  for(const h of d.history){
+   if(!record(h))return false;
+   if(!Object.hasOwn(h,'ties')&&!Object.hasOwn(h,'noResults'))continue;
+   const counts=[h.wins,h.losses,h.played,Object.hasOwn(h,'ties')?h.ties:0,Object.hasOwn(h,'noResults')?h.noResults:0];
+   if(counts.some(n=>!Number.isInteger(n)||n<0||n>14)||h.played!==counts[0]+counts[1]+counts[3]+counts[4])return false;
+  }
+  if(d.developmentByYear!=null)""",
+    ),
+)
+for before, after in history_patches:
+    assert source.count(before) == 1, ('Washout history anchor changed', before)
+    source = source.replace(before, after)
+ordered[engine] = source.encode()
 
 output = Path(sys.argv[1])
 data = b''.join(ordered)

@@ -15,7 +15,7 @@ with sync_playwright() as w:
   go('team')
   for i in range(11):
    available=page.locator('#g8stage [data-action=select]:enabled');idx=available.evaluate_all('bs=>bs.findIndex(b=>GCC8.R.isKeeper(GCC8.G.byId(JSON.parse(b.dataset.args)[0])))') if i==0 else 0;go('select',json.loads(available.nth(max(0,idx)).get_attribute('data-args'))[0])
-  go('lodge');fixture=page.evaluate("""overs=>{const G=GCC8.G,s=G.state,f=G.nextUserFixture();for(let seed=1;seed<100000;seed++){s.weatherSeed=seed;const w=G.matchWeather(f.home,f.round,s.year);if(GCC8_LIVE_RAIN.allocationFor(seed,s.year,f.round,f.home,f.away,w)===overs)return {seed,weather:w.code,home:f.home.abbr,away:f.away.abbr};}throw Error('No suitable fixture seed');}""",dry);print('production allocation',dry,fixture,flush=True)
+  go('lodge');fixture=page.evaluate("""overs=>{const G=GCC8.G,s=G.state,f=G.nextUserFixture();for(let seed=1;seed<100000;seed++){s.weatherSeed=seed;const w=G.matchWeather(f.home,f.round,s.year);if(!window.GCC8_WASHOUT?.scheduled?.(seed,s.year,f,w)&&GCC8_LIVE_RAIN.allocationFor(seed,s.year,f.round,f.home,f.away,w)===overs)return {seed,weather:w.code,home:f.home.abbr,away:f.away.abbr};}throw Error('No suitable fixture seed');}""",dry);print('production allocation',dry,fixture,flush=True)
   go('prepare')
   conditions=page.locator('#g8dialog [data-v9-short-conditions]')
   expected=page.evaluate('n=>GCC8_LIVE_RAIN.describe(n)',dry)

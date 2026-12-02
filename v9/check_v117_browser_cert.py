@@ -542,7 +542,16 @@ with sync_playwright() as w:
                 long_name=p.locator(".gccuiLadderTable .g8teamlabel").filter(has_text="Royal Challengers Bengaluru")
                 if long_name.count():
                     assert long_name.evaluate("""e=>{
-                        const n=e.firstChild, text=n.textContent, start=text.indexOf("Challengers");
+                        const code=e.querySelector('.gccLadderTeamCode');
+                        const name=e.querySelector('.gccLadderTeamName');
+                        if (code && getComputedStyle(code).display !== 'none') {
+                            return code.textContent.trim() === 'RCB' &&
+                                code.getAttribute('aria-label') === name?.textContent &&
+                                getComputedStyle(name).display === 'none' &&
+                                e.scrollWidth <= e.clientWidth + 1;
+                        }
+                        const n=name?.firstChild || e.firstChild;
+                        const text=n.textContent, start=text.indexOf("Challengers");
                         if(n.nodeType!==Node.TEXT_NODE||start<0)return false;
                         const r=document.createRange();r.setStart(n,start);r.setEnd(n,start+"Challengers".length);
                         return r.getClientRects().length===1;
@@ -608,6 +617,19 @@ with sync_playwright() as w:
     fixtures.get_by_role('button',name='Prepare match').click()
     assert p.locator('[data-v9-matchday=react]').is_visible()
     print('PASS React fixtures navigation, next-match jump and focus', flush=True)
+    # The opening fixture exercises live play. Later rounds use the same weather
+    # seed and can still be washed out.
+    p.evaluate("""seed => {
+        const scheduled = window.GCC8_WASHOUT?.scheduled;
+        if (!scheduled) return;
+        const {G} = GCC8, s = G.state, fixture = G.nextUserFixture();
+        for (let offset = 0; offset < 1000; offset++) {
+            s.weatherSeed = seed + offset;
+            if (!scheduled(s.weatherSeed, s.year, fixture,
+                           G.matchWeather(fixture.home, fixture.round, s.year))) return;
+        }
+        throw Error('Could not select an opening fixture with play');
+    }""", options.seed)
     go('prepare')
     assert p.locator('.gccPreviewSection, #g8dialog [data-action=playMatch]').count()
     trigger = p.locator("#g8dialog .gccPreviewSection summary").filter(has_text="Ground & conditions")
@@ -837,9 +859,16 @@ with sync_playwright() as w:
     complete = p.locator('[data-v9-league-complete=react]')
     assert complete.is_visible()
     assert complete.locator('[data-v9-season-analysis=react]').evaluate("e => Object.keys(e).some(k=>k.startsWith('__reactFiber$'))")
-    assert complete.locator('.gccSeasonSample').text_content() == '14 league matches played' 
+    played = p.evaluate("GCC8.G.state.results.filter(result => result.status !== 'noResult').length")
+    assert complete.locator('.gccSeasonSample').text_content() == f'{played} league match{"es" if played != 1 else ""} played'
     assert p.locator('#g8stage').get_attribute('data-v9-owner') == 'react'
     complete.get_by_role('button',name='View result').click()
+    if p.evaluate("GCC8.G.state.results.at(-1).status === 'noResult'"):
+        assert p.locator('[data-v9-abandoned]').is_visible()
+        assert p.locator('[data-action=resultScorecard]').count() == 0
+        completed_round = p.evaluate("GCC8.G.state.results.findLast(result => result.status !== 'noResult').round")
+        go('matchday')
+        go('result', completed_round)
     assert p.evaluate("""() => {
         const match=GCC8.G.state.results.find(r=>[r.home.abbr,r.away.abbr].includes(GCC8.G.state.userClub.abbr));
         const parse=html=>new DOMParser().parseFromString(html,'text/html');
