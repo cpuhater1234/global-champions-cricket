@@ -27,6 +27,13 @@ with sync_playwright() as w:
     assert surfaces['overflow']<=1 and surfaces['align']=='start' and surfaces['gap']=='12px',(width,surfaces)
     assert len(surfaces['panels'])==2 and all(x['overflow']<=1 and x['border']=='2px' and x['bg']=='rgb(32, 43, 36)' for x in surfaces['panels']),(width,surfaces)
     print('PASS independent broadcast panels',width,flush=True)
+   if label=='result':
+    result=p.locator('[data-v9-result-score=react]')
+    surfaces=result.evaluate("""e=>({overflow:e.scrollWidth-e.clientWidth,page:document.documentElement.scrollWidth-innerWidth,bg:getComputedStyle(e).backgroundColor,border:getComputedStyle(e).borderLeftWidth,sides:[...e.querySelectorAll('.gccuiScoreSide')].map(n=>({overflow:n.scrollWidth-n.clientWidth,bg:getComputedStyle(n).backgroundColor,h:n.getBoundingClientRect().height,header:n.querySelector('header').getBoundingClientRect().height})),worm:getComputedStyle(document.querySelector('.gcc-worm')).backgroundColor})""")
+    assert surfaces['overflow']<=1 and surfaces['page']<=1 and surfaces['bg']=='rgb(32, 43, 36)' and surfaces['border']=='2px' and surfaces['worm']=='rgb(32, 43, 36)',(width,surfaces)
+    assert len(surfaces['sides'])==2 and all(x['overflow']<=1 and x['bg']=='rgb(24, 35, 28)' for x in surfaces['sides']),(width,surfaces)
+    if width<=760:assert all(x['header']<=100 for x in surfaces['sides']),(width,surfaces)
+    print('PASS result surface and mobile geometry',width,flush=True)
    data=root.evaluate('''e=>{const r=n=>n.getBoundingClientRect(),visible=n=>r(n).width>0&&r(n).height>0&&!n.closest('details:not([open])'),badges=[...e.querySelectorAll('.g8previewside,.gccuiLiveSide')].map(n=>{const mark=n.querySelector('.gccV9PreviewBadge'),name=n.querySelector('h2,h3');return {name:name.textContent,visible:visible(mark),gap:r(name).left-r(mark).right,overflow:name.scrollWidth-name.clientWidth}}),controls=[...e.querySelectorAll('button,select')].filter(visible).map(n=>({label:n.textContent,height:r(n).height,overflow:n.scrollWidth-n.clientWidth}));return {overflow:e.scrollWidth-e.clientWidth,pageOverflow:document.documentElement.scrollWidth-innerWidth,badges,controls,scoreSides:[...e.querySelectorAll('.gccuiLiveSide>div>strong')].map(n=>({score:n.textContent,overflow:n.scrollWidth-n.clientWidth})),tactics:[...e.querySelectorAll('.gccTacticsGrid select')].map(n=>({height:r(n).height,width:r(n).width,y:r(n).top}))}}''')
    assert data['overflow']<=1 and data['pageOverflow']<=1,(label,width,data)
    assert all(n['overflow']<=1 and (not n['visible'] or n['gap']>=4) for n in data['badges']),(label,width,data)
