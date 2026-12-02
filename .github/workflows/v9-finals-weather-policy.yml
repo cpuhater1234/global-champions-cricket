@@ -1,0 +1,20 @@
+name: GCC v9 finals weather policy
+on:
+  push:
+    branches: [qa/v9-finals-weather-policy]
+    paths: ['v9/research/**', 'v9/FINALS_WEATHER_POLICY.md', '.github/workflows/v9-finals-weather-policy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node v9/research/check-finals-weather-policy.cjs
