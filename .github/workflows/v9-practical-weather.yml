@@ -1,0 +1,20 @@
+name: GCC v9 practical weather planner
+on:
+  push:
+    branches: [qa/v9-practical-weather]
+    paths: ['v9/research/**', 'v9/PRACTICAL_WEATHER.md', '.github/workflows/v9-practical-weather.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  planner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node v9/research/check-weather-gameplay-planner.cjs
