@@ -1,0 +1,26 @@
+name: GCC v9 international climate reference
+on:
+  push:
+    branches: [qa/v9-international-climate]
+    paths: ['v9/research/**', 'v9/VENUE_CLIMATOLOGY.md', '.github/workflows/v9-international-climate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  climate-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
+          node v9/research/check-venue-climate-reference.cjs "$RUNNER_TEMP/GCC_v9.html" "$(cut -d ' ' -f1 v9/playable.sha256)"

@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "sourceType": "Historical monthly station averages, not match forecasts",
+  "version": 2,
+  "sourceType": "Historical monthly climate references, not match forecasts",
   "retrieved": "2026-12-02",
   "months": [
     "Jan",
@@ -471,6 +471,491 @@
         8.3,
         7.2
       ]
+    },
+    "GB-heathrow": {
+      "provider": "Met Office",
+      "name": "Heathrow",
+      "source": "https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpsfhrgk",
+      "period": {
+        "dailyExtremes": "1991–2020",
+        "rain": "1991–2020",
+        "wind": "1991–2020"
+      },
+      "dailyMax": [
+        8.42,
+        8.98,
+        11.73,
+        15,
+        18.37,
+        21.57,
+        23.89,
+        23.4,
+        20.22,
+        15.81,
+        11.47,
+        8.79
+      ],
+      "dailyMin": [
+        2.68,
+        2.65,
+        4.14,
+        6.03,
+        9.08,
+        12.03,
+        14.18,
+        14.06,
+        11.62,
+        8.78,
+        5.26,
+        3.08
+      ],
+      "rainMm": [
+        58.83,
+        44.96,
+        38.78,
+        42.31,
+        45.91,
+        47.25,
+        45.8,
+        52.78,
+        49.61,
+        65.07,
+        66.63,
+        57.05
+      ],
+      "wetDays": [
+        11.53,
+        9.5,
+        8.47,
+        8.8,
+        8,
+        8.33,
+        7.9,
+        8.43,
+        7.9,
+        10.8,
+        11.23,
+        10.77
+      ],
+      "windKnots": [
+        8.15,
+        7.81,
+        7.67,
+        7.05,
+        7.26,
+        7.08,
+        7.19,
+        6.91,
+        6.73,
+        7.13,
+        7.01,
+        7.77
+      ]
+    },
+    "GB-nottingham": {
+      "provider": "Met Office",
+      "name": "Nottingham, Watnall",
+      "source": "https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcrjjzf7k",
+      "period": {
+        "dailyExtremes": "1991–2020",
+        "rain": "1991–2020",
+        "wind": "1991–2020"
+      },
+      "dailyMax": [
+        6.91,
+        7.66,
+        10.06,
+        13.19,
+        16.38,
+        19.18,
+        21.49,
+        21.09,
+        18.12,
+        13.9,
+        9.78,
+        7.17
+      ],
+      "dailyMin": [
+        1.65,
+        1.67,
+        2.96,
+        4.75,
+        7.45,
+        10.38,
+        12.39,
+        12.3,
+        10.22,
+        7.43,
+        4.24,
+        1.99
+      ],
+      "rainMm": [
+        59.06,
+        49.82,
+        45.51,
+        47.63,
+        49.84,
+        66.68,
+        65.2,
+        63.65,
+        57.35,
+        71.73,
+        69.49,
+        69.61
+      ],
+      "wetDays": [
+        11.63,
+        10.93,
+        10.1,
+        9.4,
+        9.03,
+        9.8,
+        9.44,
+        9.53,
+        9.8,
+        11.23,
+        12.7,
+        12.33
+      ],
+      "windKnots": [
+        7.99,
+        8.08,
+        7.89,
+        7.23,
+        6.89,
+        6.29,
+        6.03,
+        5.99,
+        6.21,
+        6.9,
+        7.15,
+        7.53
+      ]
+    },
+    "GB-cardiff": {
+      "provider": "Met Office",
+      "name": "Cardiff, Bute Park",
+      "source": "https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcjszmp44",
+      "period": {
+        "dailyExtremes": "1991–2020",
+        "rain": "1991–2020"
+      },
+      "dailyMax": [
+        8.58,
+        9.15,
+        11.31,
+        14.35,
+        17.38,
+        20.07,
+        21.79,
+        21.43,
+        19.1,
+        15.25,
+        11.61,
+        9.06
+      ],
+      "dailyMin": [
+        2.5,
+        2.47,
+        3.91,
+        5.73,
+        8.48,
+        11.27,
+        13.12,
+        12.92,
+        10.7,
+        7.99,
+        4.87,
+        2.84
+      ],
+      "rainMm": [
+        126.97,
+        92.97,
+        85.29,
+        72.07,
+        78.45,
+        73.54,
+        83.58,
+        104.82,
+        86.31,
+        129.05,
+        130.65,
+        139.58
+      ],
+      "wetDays": [
+        15.6,
+        12,
+        12.29,
+        10.73,
+        11.17,
+        10.37,
+        11.23,
+        12.4,
+        11.8,
+        15.03,
+        15.6,
+        15.17
+      ]
+    },
+    "GB-southampton": {
+      "provider": "Met Office",
+      "name": "Southampton, Mayflower Park",
+      "source": "https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcncxcwwr",
+      "period": {
+        "dailyExtremes": "1991–2020",
+        "rain": "1991–2020"
+      },
+      "dailyMax": [
+        8.78,
+        9.11,
+        11.51,
+        14.69,
+        18.02,
+        20.57,
+        22.63,
+        22.51,
+        20.12,
+        15.9,
+        12.02,
+        9.29
+      ],
+      "dailyMin": [
+        3.16,
+        2.96,
+        4.26,
+        6.11,
+        9.23,
+        11.96,
+        13.91,
+        13.97,
+        11.56,
+        9.15,
+        5.73,
+        3.5
+      ],
+      "rainMm": [
+        89.37,
+        63.86,
+        56.01,
+        52.27,
+        47.37,
+        56.9,
+        44.01,
+        58.9,
+        60.45,
+        92.55,
+        99.93,
+        96.94
+      ],
+      "wetDays": [
+        12.47,
+        10.08,
+        9.66,
+        9.48,
+        7.7,
+        7.78,
+        7.73,
+        8.45,
+        8.89,
+        11.82,
+        12.8,
+        12.71
+      ]
+    },
+    "IN-chennai": {
+      "provider": "IMD",
+      "name": "Chennai (Nungambakkam)",
+      "source": "https://mausam.imd.gov.in/chennai/mcdata/extreme_chennai.pdf",
+      "period": {
+        "dailyExtremes": "1991–2020",
+        "rain": "1991–2020"
+      },
+      "dailyMax": [
+        29.7,
+        31.2,
+        33.1,
+        34.7,
+        37.3,
+        37.2,
+        35.7,
+        34.9,
+        34.3,
+        32.6,
+        30.3,
+        29.4
+      ],
+      "dailyMin": [
+        21.5,
+        22.4,
+        24.5,
+        26.9,
+        28.2,
+        27.9,
+        26.8,
+        26.2,
+        25.8,
+        25,
+        23.5,
+        22.2
+      ],
+      "rainMm": [
+        16.2,
+        5.5,
+        2.2,
+        14.1,
+        43,
+        58.8,
+        101.7,
+        132.8,
+        146.2,
+        300.3,
+        373.6,
+        182.4
+      ],
+      "wetDays": [
+        0.9,
+        0.5,
+        0.2,
+        0.9,
+        1.6,
+        4.2,
+        6.6,
+        8.1,
+        7,
+        10.5,
+        11.3,
+        5.5
+      ]
+    },
+    "IN-bengaluru": {
+      "provider": "IMD",
+      "name": "Bengaluru",
+      "source": "https://mausam.imd.gov.in/bengaluru/mcdata/Extremes.pdf",
+      "period": {
+        "dailyExtremes": "1991–2020",
+        "rain": "1991–2020"
+      },
+      "dailyMax": [
+        28.4,
+        30.9,
+        33.4,
+        34.1,
+        33.1,
+        29.7,
+        28.3,
+        28.1,
+        28.6,
+        28.5,
+        27.4,
+        26.9
+      ],
+      "dailyMin": [
+        16.1,
+        17.6,
+        20.2,
+        22.1,
+        21.8,
+        20.6,
+        20.1,
+        20,
+        20,
+        19.8,
+        18.3,
+        16.4
+      ],
+      "rainMm": [
+        1.6,
+        7.1,
+        14.7,
+        61.7,
+        128.7,
+        110.3,
+        116.4,
+        162.7,
+        208.3,
+        186.4,
+        64.5,
+        15.4
+      ],
+      "wetDays": [
+        0.2,
+        0.3,
+        1.1,
+        4,
+        7.5,
+        6.8,
+        8,
+        10.2,
+        9.5,
+        9.6,
+        4.2,
+        1.3
+      ]
+    },
+    "IN-mumbai": {
+      "provider": "IMD",
+      "name": "Mumbai (IMD city table; station not specified)",
+      "source": "https://city.imd.gov.in/citywx/extreme/MAR/mumbai2.htm",
+      "period": {
+        "dailyExtremes": "1981–2010",
+        "rain": "1981–2010"
+      },
+      "dailyMax": [
+        31.1,
+        31.3,
+        32.8,
+        33.2,
+        33.6,
+        32.4,
+        30.4,
+        30,
+        30.7,
+        33.4,
+        33.7,
+        32.4
+      ],
+      "dailyMin": [
+        17.3,
+        18.2,
+        21.4,
+        24.2,
+        27,
+        26.6,
+        25.5,
+        25.1,
+        24.8,
+        23.8,
+        21.3,
+        18.5
+      ],
+      "rainMm": [
+        0.3,
+        0.4,
+        0,
+        0.1,
+        11.3,
+        493.1,
+        840.7,
+        585.2,
+        341.4,
+        89.3,
+        9.9,
+        1.6
+      ],
+      "wetDays": [
+        0,
+        0.1,
+        0,
+        0,
+        0.8,
+        13.6,
+        22.9,
+        21.5,
+        13.9,
+        3.4,
+        0.6,
+        0.2
+      ]
     }
   },
   "venues": [
@@ -480,7 +965,7 @@
       "city": "Chennai",
       "timeZone": "Asia/Kolkata",
       "country": "IN",
-      "station": null,
+      "station": "IN-chennai",
       "roofProtected": false
     },
     {
@@ -489,7 +974,7 @@
       "city": "Mumbai",
       "timeZone": "Asia/Kolkata",
       "country": "IN",
-      "station": null,
+      "station": "IN-mumbai",
       "roofProtected": false
     },
     {
@@ -516,7 +1001,7 @@
       "city": "Bengaluru",
       "timeZone": "Asia/Kolkata",
       "country": "IN",
-      "station": null,
+      "station": "IN-bengaluru",
       "roofProtected": false
     },
     {
@@ -642,7 +1127,7 @@
       "city": "London",
       "timeZone": "Europe/London",
       "country": "GB",
-      "station": null,
+      "station": "GB-heathrow",
       "roofProtected": false
     },
     {
@@ -669,7 +1154,7 @@
       "city": "Nottingham",
       "timeZone": "Europe/London",
       "country": "GB",
-      "station": null,
+      "station": "GB-nottingham",
       "roofProtected": false
     },
     {
@@ -687,7 +1172,7 @@
       "city": "Southampton",
       "timeZone": "Europe/London",
       "country": "GB",
-      "station": null,
+      "station": "GB-southampton",
       "roofProtected": false
     },
     {
@@ -723,7 +1208,7 @@
       "city": "Cardiff",
       "timeZone": "Europe/London",
       "country": "GB",
-      "station": null,
+      "station": "GB-cardiff",
       "roofProtected": false
     },
     {
@@ -759,7 +1244,7 @@
       "city": "London",
       "timeZone": "Europe/London",
       "country": "GB",
-      "station": null,
+      "station": "GB-heathrow",
       "roofProtected": false
     },
     {
