@@ -2,6 +2,7 @@
 // Research-only bridge to the compiled GCC delivery engine. Deterministic
 // prefix replay computes the target from actual deliveries; not a live career caller.
 const {run}=require('./reserve-day-checkpoint.cjs');
+const {prepare}=require('./innings-preparation.cjs');
 const {adjudicateDL}=require('./standard-dl-adjudication.cjs');
 function createChaseAdapter(run, adjudicateDL) {
   const ensure=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -14,7 +15,7 @@ function createChaseAdapter(run, adjudicateDL) {
         balls:e.atBall,wickets:e.wickets,runs:e.total,newLimit:e.newOvers*6
       }))};
   }
-  function simulate({engine,R,provider,first,inputs,seed,schedule=[]}){
+  function simulate({engine,R,provider,first,inputs,seed,schedule=[],prepareInnings}){
     ensure(integer(seed,0,0xffffffff),'Invalid replay seed');
     ensure(inputs&&typeof inputs==='object'&&!('random' in inputs)&&!('R' in inputs)&&!inputs.context?.rainEvents,'Invalid chase inputs');
     const initialLimit=(inputs.context?.inningsOvers??20)*6;
@@ -33,7 +34,9 @@ function createChaseAdapter(run, adjudicateDL) {
     const start=adjudicateDL(provider,{first,second:empty});
     if(start.status==='noResult')return {outcome:start,innings:null,boundaries:[],termination:'beforeChase'};
     ensure(start.status==='inProgress','Unexpected initial chase status');
-    const args={...inputs,context:{...inputs.context,chasing:true,target:start.target}};
+    const prepared=prepare({inputs:{...inputs,context:{...inputs.context,chasing:true,target:start.target}},seed,inningsNumber:2,first,prepareInnings});
+    const args=prepared.inputs;
+    seed=prepared.seed;
     const events=[],boundaries=[];
     function verifyReplay(result){
       for(const b of boundaries){
@@ -47,7 +50,7 @@ function createChaseAdapter(run, adjudicateDL) {
     function finish(result){
       verifyReplay(result);
       const outcome=adjudicateDL(provider,{first,second:record(result.innings,initialLimit)});
-      return {...result,outcome,boundaries:publicBoundaries(),termination:result.innings.rain?.stopped?'rainStop':'engineCompletion'};
+      return {...result,draws:result.draws+prepared.draws,outcome,boundaries:publicBoundaries(),termination:result.innings.rain?.stopped?'rainStop':'engineCompletion'};
     }
     for(const e of schedule){
       // Reconstruct the exact actual score at this legal-ball boundary.
@@ -71,7 +74,7 @@ function createChaseAdapter(run, adjudicateDL) {
       if(revised.status==='win'){
         // No replay past a target already reached. Preserve the raw stopped
         // scorebook; the match-level consumer must commit the revised outcome.
-        return {...probe,outcome:revised,boundaries:publicBoundaries(),termination:'targetReachedAtReduction',requiresMatchLevelCommit:true};
+        return {...probe,draws:probe.draws+prepared.draws,outcome:revised,boundaries:publicBoundaries(),termination:'targetReachedAtReduction',requiresMatchLevelCommit:true};
       }
       ensure(revised.status==='inProgress','Unexpected result at reduction');
       events.push({...e,target:revised.target});

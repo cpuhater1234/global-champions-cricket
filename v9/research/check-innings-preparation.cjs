@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {prepare}=require('./innings-preparation.cjs');
+const inputs={batClub:{abbr:'A'},bowlClub:{abbr:'B'},order:[{id:1}],bowlers:[{id:2}],context:{inningsOvers:15,chasing:true,target:123},estimate:{pp:40},batProfile:{},bowlProfile:{}};
+const base=JSON.stringify(inputs),seed=0xffffffff;
+let leaked;
+const request={inputs,seed,inningsNumber:2,first:{runs:122},prepareInnings:({inputs,first,random,inningsNumber})=>{assert.equal(inningsNumber,2);assert.equal(first.runs,122);first.runs=0;leaked=random;inputs.estimate.pp+=random()+random();return inputs;}};
+const x=prepare(request);let expected=seed;for(let i=0;i<2;i++)expected=(expected*1664525+1013904223)>>>0;
+assert.equal(x.seed,expected);assert.equal(x.draws,2);assert.equal(JSON.stringify(inputs),base);assert.equal(request.first.runs,122);assert.deepEqual(prepare(request),x);assert.throws(()=>leaked(),/expired/);
+assert.deepEqual(prepare({inputs,seed,inningsNumber:2}),{inputs,seed,draws:0});
+assert.throws(()=>prepare({...request,prepareInnings:({inputs,random})=>{random();inputs.context.target++;return inputs;}}),/context/);
+assert.throws(()=>prepare({...request,prepareInnings:({inputs})=>{inputs.order[0].id=9;return inputs;}}),/XIs/);
+assert.throws(()=>prepare({...request,prepareInnings:({random})=>{leaked=random;random();throw Error('native failure');}}),/native failure/);assert.throws(()=>leaked(),/expired/);
+assert.equal(JSON.stringify(inputs),base);
+console.log('Transactional preparation contract passed');
