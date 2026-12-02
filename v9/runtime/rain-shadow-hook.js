@@ -1,5 +1,5 @@
 // Experimental read-only shadow path; never replace a live result.
-  function probeMidMatchRain(fixture,captaincy,tossPlan){
+  function probeMidMatchRain(fixture,captaincy,tossPlan,cpuPilot=false){
     const api=window.GCC8_RAIN_SHADOW;
     if(!api)return;
     const {home,away,round}=fixture,ground=effectiveMatchGround(home,round,state.year);
@@ -11,6 +11,7 @@
     const native=api.bind({state,R,window,byId,bestXI,userProfileXI,selectedBattingOrder,WEATHER_TYPES});
     const context={inningsOvers:20,weather,captaincy:normalizeCaptaincyPlan(captaincy)};
     const makeInputs=(batClub,bowlClub)=>({batClub,bowlClub,ground,context,order:native.matchBattingOrder(batClub),bowlers:native.clubXI(bowlClub)});
-    return api.probe({state,fixture,weatherRequest,tossPlan,makeInputs,prepareInnings:native.prepareInnings,
-      deps:api.dependencies(window,R),recordStats:api.recordStats,stageForm:api.createFormStager({state,clubXI:native.clubXI})});
+    const args={state,fixture,weatherRequest,tossPlan,makeInputs,prepareInnings:native.prepareInnings,
+      deps:api.dependencies(window,R),recordStats:api.recordStats,stageForm:api.createFormStager({state,clubXI:native.clubXI})};
+    return cpuPilot?api.playCPU(args,byId):api.probe(args);
   }

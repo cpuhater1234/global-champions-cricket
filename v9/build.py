@@ -1334,7 +1334,9 @@ for before, after in history_patches:
     source = source.replace(before, after)
 ordered[engine] = source.encode()
 
-# Explicit opt-in shadow mode; no match or save replacement. Default build unchanged.
+# Explicit CPU-only pilot. Normal and shadow-only builds retain existing gameplay.
+if '--rain-cpu-pilot' in sys.argv and '--rain-shadow' not in sys.argv:
+    raise SystemExit('--rain-cpu-pilot requires --rain-shadow')
 if '--rain-shadow' in sys.argv:
     from rain_shadow_build import install
     native_idx = style_indices['047-cricket-engine.js']
@@ -1345,8 +1347,13 @@ if '--rain-shadow' in sys.argv:
     hook = (root / 'runtime' / 'rain-shadow-hook.js').read_text()
     anchor = '    return simulateMatch(home,away,round,captaincy,tossPlan);'
     assert resolved_native.count(anchor) == 1, 'League fixture boundary changed'
-    # The wrapper is diagnostic-only. Errors cannot interrupt the existing caller.
-    resolved_native = resolved_native.replace(anchor, '''    let rainPreview=null;
+    pilot = 'true' if '--rain-cpu-pilot' in sys.argv else 'false'
+    resolved_native = resolved_native.replace(anchor, '''    if('''+pilot+'''&&![home.abbr,away.abbr].includes(state.userClub?.abbr)){
+      const committed=probeMidMatchRain(fixture,captaincy,tossPlan,true);
+      if(committed)return committed;
+      return simulateMatch(home,away,round,captaincy,tossPlan);
+    }
+    let rainPreview=null;
     try{rainPreview=probeMidMatchRain(fixture,captaincy,tossPlan);}catch(e){console.warn("Rain shadow:",e);}
     const result=simulateMatch(home,away,round,captaincy,tossPlan);
     if(rainPreview&&[home.abbr,away.abbr].includes(state.userClub?.abbr))window.GCC8_RAIN_SHADOW.rememberUserResult(result,rainPreview);

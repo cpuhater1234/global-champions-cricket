@@ -9,7 +9,8 @@ function require(name){
 }
 const {extractNativePreparation}=require('./native-innings-preparation.cjs');
 const {createFormStager}=require('./native-rain-form.cjs');
-const {stageLeagueFixture}=require('./league-rain-career.cjs');
+const {stageLeagueFixture,commitLeagueFixture}=require('./league-rain-career.cjs');
+const {validNativeRainResult}=require('./native-rain-save-bridge.cjs');
 const {planMidMatch}=require('./midmatch-weather.cjs');
 const {adjudicateDL}=require('./standard-dl-adjudication.cjs');
 const {rainPresentation}=require('./rain-presentation.cjs');
@@ -24,7 +25,7 @@ const replace=(x,a,b)=>{if(x.split(a).length!==2)throw Error('Native statistics 
 stats=replace(stats,'function recordMatchStats(club, battingRows, bowlingRows) {','function recordMatchStats(club, battingRows, bowlingRows, participation=null) {\n    const participants=participation===null?clubXI(club):window.GCC8_PARTICIPATION.participants(participation,battingRows,bowlingRows);');
 stats=replace(stats,'clubXI(club).forEach(p => {','participants.forEach(p => {');
 const record=new Function('state','window','club','bat','bowl','context',stats+'\nrecordMatchStats(club,bat,bowl,context);');
-const summary={probed:0,exceptional:0,legacy:0,failures:0,lastError:null,lastOutcome:null};
+const summary={probed:0,exceptional:0,legacy:0,failures:0,lastError:null,lastOutcome:null,cpuCommitted:0,cpuLegacy:0};
 window.GCC8_RAIN_SHADOW=Object.freeze({
  bind,planMidMatch,createFormStager:args=>createFormStager(archivedNative,args),
  dependencies:(w,R)=>({engine:w.GCC8_DELIVERY,R,ladder:w.GCC8_MATCH_OUTCOME,participation:w.GCC8_PARTICIPATION,adjudicateDL,resourceId:'icc-standard-2013-14-candidate-v1',provider:{g50:245,lookup:(b,w)=>w===10?0:rows[b][w]}}),
@@ -41,6 +42,20 @@ window.GCC8_RAIN_SHADOW=Object.freeze({
     return JSON.parse(JSON.stringify(lastPreview));
    }
   }catch(e){summary.failures++;summary.lastError=String(e?.message||e);}
+ },
+ // Only non-user league fixtures can commit in the explicit pilot build.
+ playCPU(args,byId){
+  const {state,fixture,deps}=args;
+  if(!state.userClub?.abbr||[fixture.home.abbr,fixture.away.abbr].includes(state.userClub.abbr))throw Error('CPU pilot cannot commit user fixtures');
+  const x=stageLeagueFixture(args);
+  if(x.mode==='legacy'){summary.cpuLegacy++;return null;}
+  const ids=new Set(Object.values(x.record.rainRecord.namedXI).flat().map(p=>p.id));
+  if(!validNativeRainResult({...x.record,toss:x.toss},fixture,state.year,ids,deps))throw Error('CPU pilot invalid staged result');
+  // No legacy fallback after this point: an already committed fixture must
+  // never be simulated a second time.
+  const r=commitLeagueFixture(state,x,byId);
+  summary.cpuCommitted++;
+  return r;
  },
  diagnostics:()=>({...summary}),
  rememberUserResult(result,preview){if(result&&preview)resultPreviews.set(result,JSON.parse(JSON.stringify(preview)));},
