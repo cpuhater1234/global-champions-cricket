@@ -1173,6 +1173,21 @@ if '--without-shortened-research' not in sys.argv:
     assert b'</script' not in helper.lower()
     ordered[idx] = ordered[idx][:start] + helper + delivery + ordered[idx][stop:]
 
+# Opt-in result accounting. Do not change the legacy career caller.
+if not any(flag in sys.argv for flag in ('--without-shortened-research','--without-rain-interruptions','--without-rain-reduction','--without-rain-accounting')):
+    marker = b'window.GCC8_DELIVERY=(()=>'
+    owners = [i for i in js_owners if marker in ordered[i]]
+    assert len(owners) == 1 and ordered[owners[0]].count(marker) == 1
+    helper = (root / 'runtime' / 'match-outcome.js').read_bytes()
+    assert b'</script' not in helper.lower()
+    ordered[owners[0]] = ordered[owners[0]].replace(marker, helper + marker)
+    before = b'function updateTableNumbers(home,away,hi,ai,winner){'
+    after = b'function updateTableNumbers(home,away,hi,ai,winner,outcome=null){\n    if(outcome!==null)return window.GCC8_MATCH_OUTCOME.update(state.table,state.teamGames,home.abbr,away.abbr,outcome);'
+    assert sum(ordered[i].count(before) for i in js_owners) == 1
+    for i in js_owners:
+        if before in ordered[i]:
+            ordered[i] = ordered[i].replace(before,after)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)
