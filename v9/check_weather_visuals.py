@@ -25,7 +25,7 @@ with sync_playwright() as w:
  for key,types in {'SETTLED':['normal'],'HOT_DRY':['sun','temperature'],'OVERCAST':['cloud'],'COOL_DAMP':['humidity','temperature'],'roof':['roof']}.items():assert icons[key]['icons']==types and icons[key]['label']==icons[key]['source'],icons
  print('weather icon coverage',json.dumps(icons),flush=True)
  # The existing scripted research fixture is independent of ordinary rain.
- p.evaluate('()=>{GCC8_LIVE_RAIN.plan=()=>null}')
+ p.evaluate('()=>{GCC8_LIVE_RAIN.plan=()=>null;GCC8_LIVE_RAIN.equalAllocation=()=>20}')
  # Capture real match inputs, independently simulate an interrupted chase; only
  # the test playback result is replaced, never the persisted career result.
  p.evaluate('''()=>{window.__inningsArgs=[];const orig=GCC8_DELIVERY.play;GCC8_DELIVERY.play=function(args){window.__inningsArgs.push(args);return orig(args)};window.__restoreDelivery=()=>GCC8_DELIVERY.play=orig;}''')

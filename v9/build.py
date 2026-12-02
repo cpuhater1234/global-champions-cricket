@@ -1251,6 +1251,15 @@ if '--without-live-rain' not in sys.argv and '--without-equal-short' not in sys.
             if a in ordered[i]:
                 ordered[i] = ordered[i].replace(a,b)
 
+# Activate deterministic, known pre-toss league allocations only.
+if '--without-live-rain' not in sys.argv and '--without-equal-short' not in sys.argv and '--without-automatic-short' not in sys.argv:
+    for before, after, expected in json.loads((root / 'runtime' / 'automatic-short-patches.json').read_text()):
+        a,b = before.encode(),after.encode()
+        assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Automatic short anchor changed',before)
+        for i in js_owners:
+            if a in ordered[i]:
+                ordered[i] = ordered[i].replace(a,b)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)
