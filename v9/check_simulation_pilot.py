@@ -10,6 +10,7 @@ p.add_argument('--seed',type=int,required=True)
 p.add_argument('--club-index',type=int,default=0)
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--executable')
+p.add_argument('--recommended',action='store_true')
 a=p.parse_args()
 assert 0<a.seed<=0xffffffff and 0<=a.club_index<8
 assert hashlib.sha256(a.playable.read_bytes()).hexdigest()==a.sha256
@@ -44,10 +45,12 @@ with sync_playwright() as w:
         idx=available.evaluate_all('bs=>bs.findIndex(b=>GCC8.R.isKeeper(GCC8.G.byId(JSON.parse(b.dataset.args)[0])))') if i==0 else 0
         assert idx>=0
         go('select',available.nth(idx).evaluate('b=>JSON.parse(b.dataset.args)[0]'))
+    if a.recommended:
+        page.evaluate('GCC8.G.selectRecommendedXI()')
     assert not page.evaluate('GCC8.read.xiProblem()')
     go('lodge')
     result=page.evaluate('''()=>{
-        const X=GCC8,G=X.G,s=G.state,initialSeed=s.seed,club=s.userClub.abbr,games=[];
+        const X=GCC8,G=X.G,s=G.state,initialSeed=s.seed,club=s.userClub.abbr,initialXI=s.xi.slice(),games=[];
         for(let round=1;round<=14;round++){
             if(X.read.xiProblem()){
                 const fit=p=>s.dynasty.injuries[p.id]?.status!=='OUT';
@@ -73,7 +76,7 @@ with sync_playwright() as w:
         }
         const table=Object.values(s.table).map(t=>({club:t.club.abbr,played:t.p,wins:t.w,losses:t.l,points:t.pts,runsFor:t.runsFor,runsAgainst:t.runsAgainst,nrrBallsFor:t.ballsFor,nrrBallsAgainst:t.ballsAgainst,nrr:t.nrr}));
         const playerStats=Object.entries(s.playerSeasonStats).map(([id,stat])=>{const p=G.byId(Number(id));return {id:Number(id),role:p?.role,overall:p?.overall,...stat}});
-        return {year:s.year,club,initialSeed,finalSeed:s.seed,games,table,playerStats};
+        return {year:s.year,club,initialSeed,initialXI,finalSeed:s.seed,games,table,playerStats};
     }''')
     assert not errors,errors
     assert len(result['games'])==14 and len(result['table'])==8
@@ -83,7 +86,7 @@ with sync_playwright() as w:
     for m in result['games']:
         assert m['winner'] in (m['home'],m['away'])
         assert all(0<=i['wickets']<=10 and 0<i['balls']<=120 and i['runs']>=0 for i in m['innings']),m
-    result.update(seed=a.seed,sha256=a.sha256,policy='first available draft after one specialist keeper; first available XI; first fit replacement as required',errors=errors)
+    result.update(seed=a.seed,sha256=a.sha256,policy=('recommended initial XI; same first-fit injury repair' if a.recommended else 'first available draft after one specialist keeper; first available XI; first fit replacement as required'),errors=errors)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,indent=2))
     print('PASS',a.seed,result['club'],len(result['games']),sum(t['played'] for t in result['table'])//2,flush=True)
