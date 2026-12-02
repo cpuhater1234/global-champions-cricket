@@ -43,4 +43,52 @@ function patchNativeValidator(source){
  if(source.split(count).length!==2)throw Error('Native ladder anchor changed');
  return source.replace(count,count+"\n const ties=s.results.filter(r=>r.status==='tie');\n if(ties.length!==(s.table[s.userClub?.abbr]?.t??0))return false;\n const exceptional=s.results.filter(r=>window.GCC8_NATIVE_RAIN.isRain(r));\n if(exceptional.some(r=>s.results.some(other=>other!==r&&other.round===r.round)))return false;");
 }
-module.exports={isRain,createNativeRainResult,validNativeRainResult,validCurrentRainResult,readNativeRainResult,patchNativeValidator};
+
+// Historical records retain their own fixture identity and resource version.
+// Only exceptional user fixtures are copied; ordinary historical scorebooks
+// were not persisted by the legacy archive.
+function archiveRainResults(state,deps){
+ const records=state.results.filter(isRain);
+ if(!records.length)return null;
+ const ids=new Set(state.pool.map(p=>p.id)),seen=new Set();
+ for(const r of records){
+  if(seen.has(r.round)||!validCurrentRainResult(r,state,ids,deps))throw Error('Invalid rain archive source');
+  seen.add(r.round);
+ }
+ return copy({schema:'gcc-rain-archive-v1',club:state.userClub.abbr,records});
+}
+function validRainArchive(h,clubCodes,ids,deps){
+ try{
+  const a=h.rainArchive;
+  if(a===undefined)return true;
+  if(!a||Object.keys(a).sort().join('|')!=='club|records|schema'||a.schema!=='gcc-rain-archive-v1'||!clubCodes.includes(a.club)||!Array.isArray(a.records)||a.records.length<1||a.records.length>14||!Number.isInteger(h.year)||h.year<2008||h.year>2026)return false;
+  if(!Number.isInteger(h.played)||h.played<0||h.played>14)return false;
+  const seen=new Set(),counts={wins:0,losses:0,ties:0,noResults:0};
+  for(const r of a.records){
+   if(!Number.isInteger(r.round)||r.round<1||r.round>h.played||seen.has(r.round)||![r.home?.abbr,r.away?.abbr].includes(a.club)||![r.home?.abbr,r.away?.abbr].every(c=>clubCodes.includes(c)))return false;
+   if(!validNativeRainResult(r,{home:r.home,away:r.away,round:r.round},h.year,ids,deps))return false;
+   seen.add(r.round);
+   const key=r.status==='tie'?'ties':r.status==='noResult'?'noResults':r.winner?.abbr===a.club?'wins':'losses';
+   counts[key]++;
+  }
+  return Object.entries(counts).every(([k,n])=>Number.isInteger(h[k]??0)&&(h[k]??0)>=n);
+ }catch{return false;}
+}
+function readArchivedRainResult(history,year,round,clubCodes,ids,deps){
+ const h=history.find(x=>x.year===year);
+ if(!h||!validRainArchive(h,clubCodes,ids,deps))return null;
+ const r=h.rainArchive?.records.find(x=>x.round===round);
+ return r?readNativeRainResult(r,{home:r.home,away:r.away,round:r.round},year,ids,deps):null;
+}
+function patchRainArchive(source){
+ const a='d.history.push(record);d.archivedYears[y]=true;';
+ if(source.split(a).length!==2)throw Error('Native archive anchor changed');
+ return source.replace(a,"const rainArchive=window.GCC8_NATIVE_RAIN.archiveRainResults(state);if(rainArchive)record.rainArchive=rainArchive;"+a);
+}
+function patchRainArchiveValidator(source){
+ const a="  for(const h of d.history){";
+ if(source.split(a).length!==2)throw Error('Native archive validation anchor changed');
+ return source.replace(a,a+"\n   if(!window.GCC8_NATIVE_RAIN.validRainArchive(h,clubs,ids))return false;");
+}
+
+module.exports={archiveRainResults,validRainArchive,readArchivedRainResult,patchRainArchive,patchRainArchiveValidator,isRain,createNativeRainResult,validNativeRainResult,validCurrentRainResult,readNativeRainResult,patchNativeValidator};
