@@ -1287,6 +1287,50 @@ for before, after, expected in json.loads((root / 'runtime' / 'washout-consumer-
         if a in ordered[i]:
             ordered[i] = ordered[i].replace(a,b)
 
+# Persist exceptional league outcomes in the native season archive.
+engine = style_indices['049-dynasty-engine.js']
+source = ordered[engine].decode()
+history_patches = (
+    (
+        'losses:userRow.l||0,played:userRow.p||0,finals:finalsApp',
+        'losses:userRow.l||0,played:userRow.p||0,'
+        '...(userRow.t?{ties:userRow.t}:{}),...(userRow.nr?{noResults:userRow.nr}:{}),finals:finalsApp',
+    ),
+    (
+        ' if(!Array.isArray(s.results)||s.results.some(r=>!match(r)||!club(r.winner)',
+        """ const validSavedWashout=r=>{
+  if(!match(r)||!Number.isInteger(r.round)||r.round<1||r.round>s.round)return false;
+  const own=s.userClub?.abbr;
+  const fixture=(s.fullSchedule[r.round-1]||[]).find(f=>f.home.abbr===own||f.away.abbr===own);
+  return !!fixture&&window.GCC8_WASHOUT.valid(r,fixture);
+ };
+ if(!Array.isArray(s.results)||s.results.some(r=>r?.status==='noResult'
+  ? !validSavedWashout(r)
+  : !match(r)||!club(r.winner)""",
+    ),
+    (
+        ' if(s.finals&&[...(s.finals.semis||[]),s.finals.gf]',
+        """ const washouts=s.results.filter(r=>r.status==='noResult');
+ if(!unique(washouts.map(r=>r.round))||washouts.some(r=>s.results.some(other=>other!==r&&other.round===r.round)))return false;
+ if(washouts.length!==(s.table[s.userClub?.abbr]?.nr??0))return false;
+ if(s.finals&&[...(s.finals.semis||[]),s.finals.gf]""",
+    ),
+    (
+        '  if(d.developmentByYear!=null)',
+        """  for(const h of d.history){
+   if(!record(h))return false;
+   if(!Object.hasOwn(h,'ties')&&!Object.hasOwn(h,'noResults'))continue;
+   const counts=[h.wins,h.losses,h.played,Object.hasOwn(h,'ties')?h.ties:0,Object.hasOwn(h,'noResults')?h.noResults:0];
+   if(counts.some(n=>!Number.isInteger(n)||n<0||n>14)||h.played!==counts[0]+counts[1]+counts[3]+counts[4])return false;
+  }
+  if(d.developmentByYear!=null)""",
+    ),
+)
+for before, after in history_patches:
+    assert source.count(before) == 1, ('Washout history anchor changed', before)
+    source = source.replace(before, after)
+ordered[engine] = source.encode()
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)
