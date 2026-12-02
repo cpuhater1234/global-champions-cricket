@@ -1,5 +1,10 @@
 [
   [
+    "club:entry.club.name,colour:entry.club.c,ink:X.clubInk(entry.club),position:i+1,own:entry.club.abbr===s.userClub.abbr,",
+    "club:entry.club.name,code:entry.club.abbr,colour:entry.club.c,ink:X.clubInk(entry.club),position:i+1,own:entry.club.abbr===s.userClub.abbr,",
+    1
+  ],
+  [
     "played:entry.p,wins:entry.w,losses:entry.l,points:entry.pts,rate:entry.nrr.toFixed(2),",
     "played:entry.p,wins:entry.w,losses:entry.l,ties:entry.t??0,noResults:entry.nr??0,points:entry.pts,rate:entry.nrr.toFixed(3),",
     1

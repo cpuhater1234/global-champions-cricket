@@ -127,10 +127,10 @@ function LeagueLadder({rows}) {
       <thead><tr>{columns.map(([label,title,layout])=>
         <th key={label} scope="col" aria-label={title} data-ladder-column={layout==='compact'?'Record':label} data-ladder-layout={layout}>{label}</th>
       )}</tr></thead>
-      <tbody>{rows.map(({club,colour,ink,position,own,played,wins,losses,ties=0,noResults=0,points,rate}) =>
+      <tbody>{rows.map(({club,code,colour,ink,position,own,played,wins,losses,ties=0,noResults=0,points,rate}) =>
         <tr key={club} className={own?'mine':undefined}>
           <td data-ladder-column="Pos">{position}</td>
-          <th scope="row" data-ladder-column="Team"><span className="g8teamlabel" style={{'--team-color':colour,'--team-ink':ink}}>{club}</span></th>
+          <th scope="row" data-ladder-column="Team"><span className="g8teamlabel" style={{'--team-color':colour,'--team-ink':ink}} title={club}><span className="gccLadderTeamName">{club}</span>{code&&<abbr className="gccLadderTeamCode" title={club} aria-label={club}>{code}</abbr>}</span></th>
           <td data-ladder-column="P">{played}</td>
           <td data-ladder-layout="full">{wins}</td>
           <td data-ladder-layout="full">{losses}</td>
