@@ -1271,6 +1271,29 @@ with sync_playwright() as w:
                 assert stage.get_attribute("data-view") == ("legacy" if year == 2026 else "team")
                 print(f"PASS native career reload after {year}", flush=True)
         audit("Legacy")
+        legacy=stage.locator('[data-v9-legacy=react]')
+        for width in (320,390,600,768,1024,1440):
+            resize_viewport(p,{'width':width,'height':850})
+            geometry=legacy.evaluate("""e=>({overflow:e.scrollWidth-e.clientWidth,page:document.documentElement.scrollWidth-innerWidth,panels:[...e.querySelectorAll('.gccHistoryLegacyBody,.gccHistorySummary,.gccHistoryMetrics>div,.gccLegacyRating')].map(n=>({overflow:n.scrollWidth-n.clientWidth,border:getComputedStyle(n).borderBottomWidth})),buttons:[...e.querySelectorAll('button')].map(n=>({height:n.getBoundingClientRect().height,overflow:n.scrollWidth-n.clientWidth}))})""")
+            assert geometry['overflow']<=1 and geometry['page']<=1 and all(n['overflow']<=1 and n['border']=='2px' for n in geometry['panels']) and all(n['height']>=48 and n['overflow']<=1 for n in geometry['buttons']),(width,geometry)
+            print('PASS live completed career presentation',width,flush=True)
+        legacy.get_by_role('button',name='Read your history').click()
+        history=stage.locator('[data-v9-history=react]')
+        assert history.locator('.gccHistorySeason').count()==19
+        assert sorted(history.locator('.gccHistorySeason>header>strong').all_text_contents())==[str(year) for year in range(2008,2027)]
+        for width in (320,390,600,768,1024,1440):
+            resize_viewport(p,{'width':width,'height':850})
+            assert history.evaluate("e=>e.scrollWidth<=e.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth"),width
+            print('PASS populated nineteen-season archive',width,flush=True)
+        history.get_by_role('button',name='Open 2026 season').click()
+        season=p.locator('#g8dialog [data-v9-archive-season=react]')
+        assert season.locator('tbody th').all_text_contents()==p.evaluate("GCC8.archiveSeasonData(GCC8.G.state.dynasty.history.find(row=>row.year===2026)).stats.map(r=>r.name)")
+        assert season.locator('tbody td').all_text_contents()==p.evaluate("GCC8.archiveSeasonData(GCC8.G.state.dynasty.history.find(row=>row.year===2026)).stats.flatMap(r=>[r.matches,r.runs,r.wickets].map(String))")
+        p.keyboard.press('Escape')
+        history.get_by_role('button',name='Return to career').click()
+        assert legacy.is_visible()
+        assert not errors,errors
+        print('PASS completed career archive, last season scorebook and return navigation',flush=True)
         if options.layout_report:
             write_report(options.layout_report, layout_rows)
         b.close()
