@@ -1188,6 +1188,26 @@ if not any(flag in sys.argv for flag in ('--without-shortened-research','--witho
         if before in ordered[i]:
             ordered[i] = ordered[i].replace(before,after)
 
+# Opt-in player-stat accounting: keep previous research fingerprints reproducible.
+if not any(flag in sys.argv for flag in ('--without-shortened-research','--without-rain-interruptions','--without-rain-reduction','--without-rain-accounting','--without-rain-participation')):
+    marker = b'window.GCC8_DELIVERY=(()=>'
+    owners = [i for i in js_owners if marker in ordered[i]]
+    assert len(owners) == 1 and ordered[owners[0]].count(marker) == 1
+    helper = (root / 'runtime' / 'participation.js').read_bytes()
+    assert b'</script' not in helper.lower()
+    ordered[owners[0]] = ordered[owners[0]].replace(marker, helper + marker)
+    before = b'function recordMatchStats(club, battingRows, bowlingRows) {\n    const batById'
+    after = b'function recordMatchStats(club, battingRows, bowlingRows, participation=null) {\n    const participants=participation===null?clubXI(club):window.GCC8_PARTICIPATION.participants(participation,battingRows,bowlingRows);\n    const batById'
+    owners = [i for i in js_owners if before in ordered[i]]
+    assert len(owners) == 1 and ordered[owners[0]].count(before) == 1
+    idx = owners[0]
+    start = ordered[idx].index(before)
+    stop = ordered[idx].index(b'function playerImpact',start)
+    section = ordered[idx][start:stop].replace(before,after)
+    assert section.count(b'clubXI(club).forEach(p => {') == 1
+    section = section.replace(b'clubXI(club).forEach(p => {', b'participants.forEach(p => {')
+    ordered[idx] = ordered[idx][:start] + section + ordered[idx][stop:]
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)
