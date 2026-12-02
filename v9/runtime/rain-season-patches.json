@@ -1,0 +1,32 @@
+[
+  [
+    "const recent=s.results.slice(-5).map(r=>({round:r.round,noResult:r.status==='noResult',won:r.winner?.abbr===s.userClub.abbr,margin:r.marginText||''}));",
+    "const recent=s.results.slice(-5).map(r=>window.GCC8_RAIN_SEASON.describe(r,s.userClub.abbr));",
+    1
+  ],
+  [
+    "race,wins:t.w||0,losses:t.l||0,noResults:t.nr||0,nrr:played?",
+    "race,wins:t.w||0,losses:t.l||0,ties:t.t||0,noResults:t.nr||0,nrr:played?",
+    1
+  ],
+  [
+    "const latest=s.results.at(-1),won=latest?.winner?.abbr===s.userClub.abbr;\n  const last=latest?{round:latest.round,noResult:latest.status==='noResult',won,margin:latest.marginText||'',\n   scores:latest.status==='noResult'?[]:[[latest.home,latest.homeInnings],[latest.away,latest.awayInnings]].map(([club,inning])=>({\n    name:club.name,score:X.inningsDisplay(latest,{...inning,club}).score,\n   }))}:null;",
+    "const latest=s.results.at(-1),read=window.GCC8_RAIN_SEASON.describe(latest,s.userClub.abbr);\n  const last=latest?{...read,scores:read.sides??(read.noResult?[]:[[latest.home,latest.homeInnings],[latest.away,latest.awayInnings]].map(([club,inning])=>({name:club.name,score:X.inningsDisplay(latest,{...inning,club}).score})))}:null;",
+    1
+  ],
+  [
+    "return {round:f.round,ground:f.home.ground,next,won,noResult,result:!!r,\n    status:noResult?'No result · Rain':r?(won?'Won':'Lost')+' '+r.marginText:next?'Up next':'Still to play',\n    sides:[side(f.home,r?.homeInnings,'Home'),side(f.away,r?.awayInnings,'Away')]};",
+    "const read=window.GCC8_RAIN_SEASON.describe(r,s.userClub.abbr);\n   return {round:f.round,ground:f.home.ground,next,won,noResult,result:!!r,tied:read?.tied,hasPlayed:read?.hasPlayed,\n    status:read?.status??(next?'Up next':'Still to play'),\n    sides:read?.sides??[side(f.home,r?.homeInnings,'Home'),side(f.away,r?.awayInnings,'Away')]};",
+    1
+  ],
+  [
+    "latest:latest?{round:latest.round,result:latest.status==='noResult'?'No result · Rain':(latest.winner.abbr===s.userClub.abbr?'Won':'Lost')+' '+latest.marginText}:null,",
+    "latest:latest?{round:latest.round,result:window.GCC8_RAIN_SEASON.describe(latest,s.userClub.abbr).status}:null,",
+    1
+  ],
+  [
+    "return res.map(r=>r.status==='noResult'?'NR':r.winner.abbr===abbr?'W':'L')",
+    "return res.map(r=>r.status==='noResult'?'NR':r.status==='tie'?'T':r.winner?.abbr===abbr?'W':'L')",
+    1
+  ]
+]

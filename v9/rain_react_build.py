@@ -18,5 +18,8 @@ def install(root, bundle):
     text = one(text, '!noScorebook && React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }),', '!noScorebook && React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }), rainPreview && React.createElement(MatchAction, { action: "rainPreview", label: "Experimental rain preview" }),')
     text = one(text, "if (body.kind === 'scorebook')", "if (body.kind === 'rainPreview') return React.createElement(RainPreviewDialog, { preview: body.preview });\n    if (body.kind === 'scorebook')")
     text = one(text, "'profile', 'scorebook', 'guide'].includes(body.kind)", "'profile', 'scorebook', 'guide', 'rainPreview'].includes(body.kind)")
+    import json
+    for before, after in json.loads((root / 'runtime' / 'rain-season-react-patches.json').read_text()):
+        text = one(text, before, after)
     assert '</script' not in text.lower()
     return text.encode()
