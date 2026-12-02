@@ -32,6 +32,22 @@ with sync_playwright() as w:
  for i in range(11):
   available=p.locator('#g8stage [data-action=select]:enabled');idx=available.evaluate_all('bs=>bs.findIndex(b=>GCC8.R.isKeeper(GCC8.G.byId(JSON.parse(b.dataset.args)[0])))') if i==0 else 0;go('select',json.loads(available.nth(max(0,idx)).get_attribute('data-args'))[0])
  audit('xi',p.locator('[data-v9-team]'))
+ # Icon-only controls still need a visible, comprehensible affordance.
+ go('teamPane','xi')
+ for width in (320,360,390,480,600,760,768,900,1024,1440):
+  resize(width)
+  controls=p.locator('#g8stage .gccuiOrderRow [data-action=swapSelected]:visible')
+  assert controls.count()==11,(width,controls.count())
+  geometry=controls.evaluate_all("""es=>es.map(e=>{const s=e.querySelector('span'),r=e.getBoundingClientRect(),q=s.getBoundingClientRect(),c=getComputedStyle(s);return {text:s.textContent,width:r.width,height:r.height,textWidth:q.width,textHeight:q.height,display:c.display,overflow:e.scrollWidth-e.clientWidth,contained:q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1}})""")
+  assert all(x['text']=='Swap' and x['height']>=44 and x['width']>=44 and x['textWidth']>0 and x['textHeight']>0 and x['display']!='none' and x['overflow']<=1 and x['contained'] for x in geometry),(width,geometry)
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
+  rows.append({'screen':'xi-swap-labels','width':width,'controls':geometry})
+  print('PASS visible XI replacement labels',width,len(geometry),flush=True)
+  if width in (320,390,1440):p.evaluate('scrollTo(0,0)');p.screenshot(path=str(args.evidence/f'xi-actions-{width}.png'),animations='disabled')
+ p.locator('#g8stage .gccuiOrderRow [data-action=swapSelected]:enabled').first.click()
+ assert p.locator('[data-v9-xi-swap=react]').is_visible()
+ p.keyboard.press('Escape')
+ assert p.locator('#g8stage .gccuiOrderRow').count()==11
  go('teamAnalysis');d=p.locator('#g8dialog .gccTeamAnalysis details').first;d.locator('summary').click();audit('analysis',p.locator('#g8dialog'))
  for width in (320,390,768,1440):
   resize(width);tracks=p.locator('#g8dialog .gccTeamAnalysis .gccAbilityTrack:visible');a=tracks.first.bounding_box();z=tracks.last.bounding_box();assert abs(a['x']-z['x'])<1 and abs(a['width']-z['width'])<1,(width,a,z)

@@ -1123,7 +1123,8 @@ html:has(#g8dialog[open]){overflow:hidden}
  #g8app .gccuiSelection .gccuiRosterActions{grid-column:2/-1;justify-content:flex-start;gap:8px;padding-top:2px}
  #g8app .gccuiSelection .gccuiArrows{gap:4px}
  #g8app .gccuiSelection .gccuiRosterActions .g8button{width:44px!important;min-width:44px!important;height:44px;padding:0!important}
- #g8app .gccuiSelection .gccuiRosterActions [data-action=swapSelected]>span{display:none}
+ #g8app .gccuiSelection .gccuiRosterActions [data-action=swapSelected]{width:auto!important;min-width:72px!important;padding:0 12px!important}
+ #g8app .gccuiSelection .gccuiRosterActions [data-action=swapSelected]>span{display:inline!important;font-size:13px!important;line-height:1.2;color:inherit}
  #g8app .gccuiSelection .gccuiRosterName b{font-size:15px;line-height:1.25}
  #g8app .gccuiSelection .gccuiRosterName small{font-size:12px;line-height:1.3}
 }
