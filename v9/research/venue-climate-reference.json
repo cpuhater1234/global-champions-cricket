@@ -1,0 +1,802 @@
+{
+  "version": 1,
+  "sourceType": "Historical monthly station averages, not match forecasts",
+  "retrieved": "2026-12-02",
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "stations": {
+    "040913": {
+      "name": "Brisbane",
+      "source": "https://www.bom.gov.au/climate/averages/tables/cw_040913.shtml",
+      "period": {
+        "afternoon": "1999–2010",
+        "wind": "1999–2010",
+        "rain": "1999–2026"
+      },
+      "temperature": [
+        28.5,
+        28.2,
+        27.2,
+        25.5,
+        23.1,
+        20.8,
+        20.8,
+        21.7,
+        23.8,
+        25,
+        25.8,
+        27.4
+      ],
+      "humidity": [
+        57,
+        59,
+        57,
+        54,
+        49,
+        52,
+        44,
+        43,
+        48,
+        51,
+        56,
+        57
+      ],
+      "wind": [
+        15.8,
+        15,
+        14.8,
+        13.2,
+        11.3,
+        10.9,
+        11.3,
+        13.2,
+        14.5,
+        15.7,
+        15.1,
+        15.3
+      ],
+      "wetDays": [
+        8.5,
+        9.6,
+        10.1,
+        7.1,
+        6.6,
+        6.1,
+        4,
+        3.9,
+        3.6,
+        7.4,
+        8.4,
+        8.8
+      ]
+    },
+    "009225": {
+      "name": "Perth Metro",
+      "source": "https://www.bom.gov.au/climate/averages/tables/cw_009225.shtml",
+      "period": {
+        "afternoon": "1994–2011",
+        "wind": "1994–2011",
+        "rain": "1993–2026"
+      },
+      "temperature": [
+        29,
+        29.5,
+        27.9,
+        24.3,
+        21.4,
+        18.2,
+        17.2,
+        17.7,
+        18.7,
+        21.3,
+        24.2,
+        26.8
+      ],
+      "humidity": [
+        39,
+        38,
+        40,
+        46,
+        50,
+        56,
+        57,
+        54,
+        53,
+        47,
+        44,
+        41
+      ],
+      "wind": [
+        19,
+        17.9,
+        15.9,
+        14.3,
+        12.5,
+        13,
+        13.3,
+        14.3,
+        16.6,
+        18.1,
+        18.7,
+        19.5
+      ],
+      "wetDays": [
+        1.6,
+        1.2,
+        2.6,
+        4.6,
+        8.6,
+        11.6,
+        14.7,
+        13.1,
+        10.7,
+        5.8,
+        3.8,
+        1.8
+      ]
+    },
+    "023090": {
+      "name": "Adelaide (Kent Town)",
+      "source": "https://www.bom.gov.au/climate/averages/tables/cw_023090.shtml",
+      "period": {
+        "afternoon": "1977–2010",
+        "wind": "1977–2010",
+        "rain": "1977–2020"
+      },
+      "temperature": [
+        27.6,
+        27.9,
+        25.2,
+        21.5,
+        18,
+        15.1,
+        14.4,
+        15.6,
+        17.7,
+        20.4,
+        23.6,
+        25.3
+      ],
+      "humidity": [
+        36,
+        36,
+        41,
+        47,
+        55,
+        61,
+        60,
+        55,
+        51,
+        45,
+        40,
+        39
+      ],
+      "wind": [
+        16.6,
+        16.2,
+        15.6,
+        14.5,
+        13.5,
+        14.2,
+        15.5,
+        16.9,
+        17.4,
+        17.2,
+        16.6,
+        17
+      ],
+      "wetDays": [
+        2.9,
+        2.2,
+        3.6,
+        5.4,
+        9.1,
+        10.5,
+        12.1,
+        11.7,
+        9.2,
+        6.3,
+        4.6,
+        4.4
+      ]
+    },
+    "094029": {
+      "name": "Hobart (Ellerslie Road)",
+      "source": "https://www.bom.gov.au/climate/averages/tables/cw_094029.shtml",
+      "period": {
+        "afternoon": "1893–2010",
+        "wind": "1893–2010",
+        "rain": "1893–2026"
+      },
+      "temperature": [
+        19.5,
+        19.7,
+        18.3,
+        15.8,
+        13.2,
+        10.8,
+        10.6,
+        11.9,
+        13.5,
+        15.1,
+        16.5,
+        18.1
+      ],
+      "humidity": [
+        54,
+        55,
+        56,
+        59,
+        63,
+        67,
+        65,
+        60,
+        56,
+        56,
+        56,
+        56
+      ],
+      "wind": [
+        19,
+        17.7,
+        16.2,
+        14.5,
+        12.6,
+        12.2,
+        13.2,
+        14.5,
+        17,
+        18,
+        18.9,
+        19.1
+      ],
+      "wetDays": [
+        5.6,
+        4.9,
+        6.1,
+        6.8,
+        7,
+        7.2,
+        7.8,
+        8.4,
+        8.6,
+        9.4,
+        7.8,
+        7.2
+      ]
+    },
+    "066062": {
+      "name": "Sydney (Observatory Hill)",
+      "source": "https://www.bom.gov.au/climate/averages/tables/cw_066062.shtml",
+      "period": {
+        "afternoon": "1955–2010",
+        "wind": "1955–1991",
+        "rain": "1858–2020"
+      },
+      "temperature": [
+        24.8,
+        24.9,
+        24,
+        22,
+        19.4,
+        16.9,
+        16.4,
+        17.5,
+        19.2,
+        20.7,
+        22.1,
+        23.8
+      ],
+      "humidity": [
+        62,
+        64,
+        62,
+        59,
+        57,
+        57,
+        51,
+        49,
+        51,
+        56,
+        58,
+        59
+      ],
+      "wind": [
+        17.9,
+        16.8,
+        15.2,
+        13.8,
+        12.7,
+        13.6,
+        15.3,
+        17.6,
+        18.3,
+        19.1,
+        19.4,
+        19.5
+      ],
+      "wetDays": [
+        8.6,
+        9,
+        9.9,
+        8.9,
+        8.6,
+        8.8,
+        7.4,
+        7.1,
+        7.1,
+        7.9,
+        8.3,
+        7.9
+      ]
+    },
+    "066195": {
+      "name": "Sydney Olympic Park (VIS meter)",
+      "source": "https://www.bom.gov.au/climate/averages/tables/cw_066195_All.shtml",
+      "period": {
+        "afternoon": "1996–2010",
+        "wind": "1996–2010",
+        "rain": "1995–2011"
+      },
+      "temperature": [
+        26.3,
+        26.1,
+        24.9,
+        22.4,
+        19.5,
+        17.3,
+        16.6,
+        18.1,
+        20.6,
+        22.1,
+        23.2,
+        25.3
+      ],
+      "humidity": [
+        53,
+        55,
+        53,
+        51,
+        51,
+        52,
+        48,
+        41,
+        43,
+        45,
+        51,
+        50
+      ],
+      "wind": [
+        19,
+        17.3,
+        16,
+        14.2,
+        12.6,
+        12.5,
+        13.5,
+        15.8,
+        17.6,
+        18.6,
+        19.3,
+        19.4
+      ],
+      "wetDays": [
+        7.6,
+        7.7,
+        7.6,
+        6.9,
+        7.7,
+        6.9,
+        6.3,
+        4.4,
+        5.5,
+        7.1,
+        7.8,
+        6.8
+      ]
+    },
+    "086071": {
+      "name": "Melbourne Regional Office",
+      "source": "https://www.bom.gov.au/climate/averages/tables/cw_086071_All.shtml",
+      "period": {
+        "afternoon": "1955–2010",
+        "wind": "1955–2009",
+        "rain": "1855–2015"
+      },
+      "temperature": [
+        24.2,
+        24.7,
+        22.8,
+        19.6,
+        16.3,
+        13.7,
+        13,
+        14.3,
+        16.1,
+        18.3,
+        20.4,
+        22.4
+      ],
+      "humidity": [
+        47,
+        48,
+        49,
+        52,
+        59,
+        63,
+        61,
+        56,
+        53,
+        50,
+        49,
+        47
+      ],
+      "wind": [
+        14.8,
+        14.3,
+        13.1,
+        12.9,
+        12.5,
+        12.6,
+        14.1,
+        15.2,
+        15.8,
+        15.5,
+        14.9,
+        15.3
+      ],
+      "wetDays": [
+        5.6,
+        5.1,
+        6.1,
+        7.9,
+        9.7,
+        9.4,
+        9.7,
+        10.4,
+        10.4,
+        10.2,
+        8.3,
+        7.2
+      ]
+    }
+  },
+  "venues": [
+    {
+      "club": "CSK",
+      "ground": "MA Chidambaram Stadium",
+      "city": "Chennai",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "MI",
+      "ground": "Wankhede Stadium",
+      "city": "Mumbai",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "RR",
+      "ground": "Sawai Mansingh Stadium",
+      "city": "Jaipur",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "KKR",
+      "ground": "Eden Gardens",
+      "city": "Kolkata",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "RCB",
+      "ground": "M Chinnaswamy Stadium",
+      "city": "Bengaluru",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "DC",
+      "ground": "Arun Jaitley Stadium",
+      "city": "Delhi",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "PBKS",
+      "ground": "Maharaja Yadavindra Singh International Cricket Stadium",
+      "city": "New Chandigarh",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "SRH",
+      "ground": "Rajiv Gandhi International Cricket Stadium",
+      "city": "Hyderabad",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "GT",
+      "ground": "Narendra Modi Stadium",
+      "city": "Ahmedabad",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "LSG",
+      "ground": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium",
+      "city": "Lucknow",
+      "timeZone": "Asia/Kolkata",
+      "country": "IN",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "SIX",
+      "ground": "SCG",
+      "city": "Sydney",
+      "timeZone": "Australia/Sydney",
+      "country": "AU",
+      "station": "066062",
+      "roofProtected": false
+    },
+    {
+      "club": "THU",
+      "ground": "Sydney Showground Stadium",
+      "city": "Sydney Olympic Park",
+      "timeZone": "Australia/Sydney",
+      "country": "AU",
+      "station": "066195",
+      "roofProtected": false
+    },
+    {
+      "club": "STA",
+      "ground": "MCG",
+      "city": "Melbourne",
+      "timeZone": "Australia/Melbourne",
+      "country": "AU",
+      "station": "086071",
+      "roofProtected": false
+    },
+    {
+      "club": "REN",
+      "ground": "Docklands Stadium",
+      "city": "Melbourne",
+      "timeZone": "Australia/Melbourne",
+      "country": "AU",
+      "station": "086071",
+      "roofProtected": true
+    },
+    {
+      "club": "SCO",
+      "ground": "WACA Ground",
+      "city": "Perth",
+      "timeZone": "Australia/Perth",
+      "country": "AU",
+      "station": "009225",
+      "roofProtected": false
+    },
+    {
+      "club": "STR",
+      "ground": "Adelaide Oval",
+      "city": "Adelaide",
+      "timeZone": "Australia/Adelaide",
+      "country": "AU",
+      "station": "023090",
+      "roofProtected": false
+    },
+    {
+      "club": "HEA",
+      "ground": "The Gabba",
+      "city": "Brisbane",
+      "timeZone": "Australia/Brisbane",
+      "country": "AU",
+      "station": "040913",
+      "roofProtected": false
+    },
+    {
+      "club": "HUR",
+      "ground": "Bellerive Oval",
+      "city": "Hobart",
+      "timeZone": "Australia/Hobart",
+      "country": "AU",
+      "station": "094029",
+      "roofProtected": false
+    },
+    {
+      "club": "SUR",
+      "ground": "The Oval",
+      "city": "London",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "LAN",
+      "ground": "Old Trafford",
+      "city": "Manchester",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "YOR",
+      "ground": "Headingley",
+      "city": "Leeds",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "NOT",
+      "ground": "Trent Bridge",
+      "city": "Nottingham",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "SOM",
+      "ground": "Taunton",
+      "city": "Taunton",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "HAM",
+      "ground": "The Rose Bowl",
+      "city": "Southampton",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "DER",
+      "ground": "County Ground, Derby",
+      "city": "Derby",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "DUR",
+      "ground": "Riverside Ground",
+      "city": "Chester-le-Street",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "ESS",
+      "ground": "County Ground, Chelmsford",
+      "city": "Chelmsford",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "GLA",
+      "ground": "Sophia Gardens",
+      "city": "Cardiff",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "GLO",
+      "ground": "Bristol County Ground",
+      "city": "Bristol",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "KEN",
+      "ground": "St Lawrence Ground",
+      "city": "Canterbury",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "LEI",
+      "ground": "Grace Road",
+      "city": "Leicester",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "MID",
+      "ground": "Lord's",
+      "city": "London",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "NOR",
+      "ground": "County Ground, Northampton",
+      "city": "Northampton",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "SUS",
+      "ground": "County Ground, Hove",
+      "city": "Hove",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "WAR",
+      "ground": "Edgbaston",
+      "city": "Birmingham",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    },
+    {
+      "club": "WOR",
+      "ground": "New Road",
+      "city": "Worcester",
+      "timeZone": "Europe/London",
+      "country": "GB",
+      "station": null,
+      "roofProtected": false
+    }
+  ]
+}
