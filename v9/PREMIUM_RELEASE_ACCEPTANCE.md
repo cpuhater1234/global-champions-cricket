@@ -37,3 +37,7 @@ The keeper clarity playable at 28c56020567e666c93259abe970ed20b6e22c046 passed a
 ## Trade warning checkpoint
 
 Actual drafted squads and trade controls exercised in a deliberately isolated year-2009 fixture on local Chromium. Trading Matt Prior (sole specialist) for Lasith Malinga is blocked; replacing him with Tatenda Taibu passes package-shape checks. The previous duplicate warning in the builder and review is suppressed only if the engine's reason already mentions the recognised wicketkeeper. The new candidate shows one actionable warning and preserves the disabled confirmation. The test does not execute a trade or prove the AI will accept an offer. A full live 2009 season journey and browser certification remain outstanding.
+
+## Tactical clarity checkpoint
+
+The 64-match study (Actions 46820697047) passed all matched starting-state checks. Match-ups, Control, Attack and powerplay-only Attack won 12, 13, 12 and 12 of 16 matches respectively; user scoring rates were 8.56, 8.35, 9.15 and 8.60. Attack also increased opposition scoring rates. Wicket-taking advantage remains unproven. The revised preview preserves native selectors and engine values, explains both batting and bowling, and provides per-phase selected descriptions and border accents. Local Chromium mixed-policy selections at 320,390,768,1440px passed and the match result recorded the selected plan. This candidate derives from the trade-warning QA build; independent reproducible build and cross-browser certification still required. Older tactics-presentation branch is preserved.

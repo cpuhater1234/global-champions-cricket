@@ -86,9 +86,24 @@ with sync_playwright() as w:
   print('PASS live two-panel matchday containment',width,flush=True)
  go('prepare');audit('preview',p.locator('#g8dialog'))
  controls=p.locator('.gccTacticsGrid select');assert controls.count()==3
- for control in controls.all():control.select_option('attack');assert control.input_value()=='attack';control.select_option('matchup')
+ plans={'powerplay':'attack','middle':'control','death':'matchup'}
+ hints={'attack':'Push for runs and wickets; accept risk.','control':'Limit risk and contain runs.','matchup':'Balance scoring and wicket pressure.'}
+ for phase,plan in plans.items():
+  control=p.locator('#gccCaptaincy-'+phase);control.select_option(plan)
+  assert control.input_value()==plan
+  assert p.locator('#gccTacticsHint-'+phase).inner_text()==hints[plan]
+  assert control.evaluate('e=>e.closest("label").dataset.approach')==plan
+ for width in (320,390,768,1440):
+  resize(width)
+  assert {k:p.locator('#gccCaptaincy-'+k).input_value() for k in plans}==plans
+  assert p.locator('.gccTacticsHint').evaluate_all('ns=>ns.every(n=>n.scrollWidth<=n.clientWidth+1)')
+  p.locator('#g8dialog').evaluate('e=>e.scrollTop=0')
+  p.screenshot(path=str(args.evidence/f'tactics-selected-{width}.png'),animations='disabled')
+  print('PASS tactical descriptions, selections and containment',width,flush=True)
  p.get_by_role('button',name='Play match',exact=True).click()
  if p.locator('#g8dialog [data-action=tossBat]:visible').count():go('tossBat')
+ assert p.evaluate('GCC8.G.state.results[0].captaincy')==plans
+ print('PASS selected tactics passed to simulation',flush=True)
  audit('prematch',p.locator('[data-v9-prematch=react]'))
  p.get_by_role('button',name='Start match',exact=True).click();p.locator('[data-v9-scoreboard=react]').wait_for();audit('live',p.locator('[data-v9-scoreboard=react]'))
  go('matchSkip');assert p.locator('.gccuiScorecard').is_visible();audit('result',p.locator('#g8stage'))

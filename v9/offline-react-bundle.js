@@ -287,6 +287,8 @@ function PreviewClub({ club }) {
         React.createElement("span", null, club.label));
 }
 function MatchPreview({ year, round, home, away, ground, trait, weather, lineup, pitch, comparison, playIcon, editIcon }) {
+    const [plans, setPlans] = React.useState({ powerplay: 'matchup', middle: 'matchup', death: 'matchup' });
+    const tacticalHints = { matchup: 'Balance scoring and wicket pressure.', control: 'Limit risk and contain runs.', attack: 'Push for runs and wickets; accept risk.' };
     return React.createElement(React.Fragment, null,
         React.createElement("div", { className: "g8preflight", "data-v9-preview": "react" },
             React.createElement("span", { className: "g8previewround" },
@@ -303,17 +305,19 @@ function MatchPreview({ year, round, home, away, ground, trait, weather, lineup,
                 weather && React.createElement("span", null, weather)),
             React.createElement("section", { className: "gccMatchTactics", "aria-labelledby": "gccMatchTacticsHeading" },
                 React.createElement("header", null,
-                    React.createElement("h3", { id: "gccMatchTacticsHeading" }, "Match tactics")),
-                React.createElement("div", { className: "gccTacticsGrid" }, matchPhases.map(([key, label, overs]) => React.createElement("label", { key: key },
+                    React.createElement("h3", { id: "gccMatchTacticsHeading" }, "Match tactics"),
+                    React.createElement("p", { className: "gccTacticsIntro" }, "Set your batting and bowling approach for each phase.")),
+                React.createElement("div", { className: "gccTacticsGrid" }, matchPhases.map(([key, label, overs]) => React.createElement("label", { key: key, "data-approach": plans[key] },
                     React.createElement("span", { className: "gccTacticsPhase" },
                         React.createElement("b", null, label),
                         React.createElement("small", null,
                             "Overs ",
                             overs)),
-                    React.createElement("select", { id: `gccCaptaincy-${key}`, "data-captaincy-plan": key },
+                    React.createElement("select", { id: `gccCaptaincy-${key}`, "data-captaincy-plan": key, value: plans[key], "aria-label": `${label} tactics`, "aria-describedby": `gccTacticsHint-${key}`, onChange: event => setPlans(previous => ({ ...previous, [key]: event.target.value })) },
                         React.createElement("option", { value: "matchup" }, "Match-ups"),
-                        React.createElement("option", { value: "control" }, "Hold the rate"),
-                        React.createElement("option", { value: "attack" }, "Hunt wickets")))))),
+                        React.createElement("option", { value: "control" }, "Control"),
+                        React.createElement("option", { value: "attack" }, "Attack")),
+                    React.createElement("span", { className: "gccTacticsHint", id: `gccTacticsHint-${key}` }, tacticalHints[plans[key]]))))),
             React.createElement("div", { className: "g8actions g8preflightactions" },
                 React.createElement("button", { className: "g8button g8primary", type: "button", "data-action": "playMatch", "data-args": JSON.stringify([round]) },
                     React.createElement("span", { className: "gccV9RoleIcon", dangerouslySetInnerHTML: { __html: playIcon } }),

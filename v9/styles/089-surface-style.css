@@ -239,23 +239,30 @@
   background:#202b24; color:#f2efe4;
 }
 #g8dialog .gccMatchTactics h3 {
-  margin:0 0 12px; font-size:18px; line-height:1.25; letter-spacing:.02em;
+  margin:0 0 6px; font-size:18px; line-height:1.25; letter-spacing:.02em;
 }
+#g8dialog .gccMatchTactics .gccTacticsIntro { margin:0 0 12px; color:#d4ddd2; font-size:14px; line-height:1.4; }
 .gccTacticsGrid {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;
 }
 .gccTacticsGrid>label {
   display:grid; gap:10px; min-width:0; align-content:start; padding:12px;
-  border:1px solid #65776a; border-top:3px solid #e1bb76; border-radius:5px;
-  background:#26382d;
+  border:2px solid #65776a; border-top:4px solid #e1bb76; border-radius:5px;
+  background:#192720;
 }
+.gccTacticsGrid>label[data-approach="control"] { border-top-color:#95bdce; }
+.gccTacticsGrid>label[data-approach="attack"] { border-top-color:#f2a26f; }
+.gccTacticsHint { display:block; min-width:0; color:#d4ddd2; font-size:12px; line-height:1.35; }
 .gccTacticsPhase { display:grid; align-content:center; gap:3px; min-width:0; line-height:1.25; }
 .gccTacticsPhase>b { font-size:15px; }
 .gccTacticsPhase>small { color:#c6d1c8; font-size:12px; font-weight:500; }
 #g8dialog .gccPreviewSection { margin:0 0 8px; border-bottom:0; }
 @media(max-width:620px) {
   .gccTacticsGrid { grid-template-columns:minmax(0,1fr); gap:8px; }
-  .gccTacticsGrid>label { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:center; gap:8px; padding:8px; border-top:1px solid #65776a; border-left:3px solid #e1bb76; }
+  .gccTacticsGrid>label { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); align-items:center; gap:8px; padding:8px; border-top:2px solid #65776a; border-left:4px solid #e1bb76; }
+  .gccTacticsGrid>label[data-approach="control"] { border-top-color:#65776a; border-left-color:#95bdce; }
+  .gccTacticsGrid>label[data-approach="attack"] { border-top-color:#65776a; border-left-color:#f2a26f; }
+  .gccTacticsHint { grid-column:1/-1; }
   #g8dialog .gccMatchTactics { padding:10px; }
   #g8dialog .gccTacticsGrid select { padding-inline:10px 28px; background-position:right 8px center; }
 }

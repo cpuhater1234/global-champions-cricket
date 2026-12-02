@@ -35,6 +35,8 @@ function PreviewClub({club}) {
 }
 
 function MatchPreview({year, round, home, away, ground, trait, weather, lineup, pitch, comparison, playIcon, editIcon}) {
+  const [plans, setPlans] = React.useState({ powerplay: 'matchup', middle: 'matchup', death: 'matchup' });
+    const tacticalHints = { matchup: 'Balance scoring and wicket pressure.', control: 'Limit risk and contain runs.', attack: 'Push for runs and wickets; accept risk.' };
   return <>
     <div className="g8preflight" data-v9-preview="react">
       <span className="g8previewround">{year} · Round {round}</span>
@@ -43,13 +45,13 @@ function MatchPreview({year, round, home, away, ground, trait, weather, lineup, 
       </div>
       <section className="g8previewvenue"><h3>{ground}</h3><p>{trait}</p>{weather && <span>{weather}</span>}</section>
       <section className="gccMatchTactics" aria-labelledby="gccMatchTacticsHeading">
-        <header><h3 id="gccMatchTacticsHeading">Match tactics</h3></header>
+        <header><h3 id="gccMatchTacticsHeading">Match tactics</h3><p className="gccTacticsIntro">Set your batting and bowling approach for each phase.</p></header>
         <div className="gccTacticsGrid">{matchPhases.map(([key, label, overs]) =>
-          <label key={key}><span className="gccTacticsPhase"><b>{label}</b><small>Overs {overs}</small></span>
-            <select id={`gccCaptaincy-${key}`} data-captaincy-plan={key}>
-              <option value="matchup">Match-ups</option><option value="control">Hold the rate</option>
-              <option value="attack">Hunt wickets</option>
-            </select>
+          <label key={key} data-approach={plans[key]}><span className="gccTacticsPhase"><b>{label}</b><small>Overs {overs}</small></span>
+            <select id={`gccCaptaincy-${key}`} data-captaincy-plan={key} value={plans[key]} aria-label={`${label} tactics`} aria-describedby={`gccTacticsHint-${key}`} onChange={event=>setPlans(previous=>({...previous,[key]:event.target.value}))}>
+              <option value="matchup">Match-ups</option><option value="control">Control</option>
+              <option value="attack">Attack</option>
+            </select><span className="gccTacticsHint" id={`gccTacticsHint-${key}`}>{tacticalHints[plans[key]]}</span>
           </label>)}
         </div>
       </section>
