@@ -1272,9 +1272,9 @@ with sync_playwright() as w:
                 print(f"PASS native career reload after {year}", flush=True)
         audit("Legacy")
         legacy=stage.locator('[data-v9-legacy=react]')
-        for width in (320,390,600,768,1024,1440):
+        for width in (320,390,420,480,600,620,621,700,768,850,960,1024,1280,1440):
             resize_viewport(p,{'width':width,'height':850})
-            geometry=legacy.evaluate("""e=>({overflow:e.scrollWidth-e.clientWidth,page:document.documentElement.scrollWidth-innerWidth,panels:[...e.querySelectorAll('.gccHistoryLegacyBody,.gccHistorySummary,.gccHistoryMetrics>div,.gccLegacyRating')].map(n=>({overflow:n.scrollWidth-n.clientWidth,border:getComputedStyle(n).borderBottomWidth})),buttons:[...e.querySelectorAll('button')].map(n=>({height:n.getBoundingClientRect().height,overflow:n.scrollWidth-n.clientWidth}))})""")
+            geometry=legacy.evaluate("""e=>({overflow:e.scrollWidth-e.clientWidth,page:document.documentElement.scrollWidth-innerWidth,panels:[...e.querySelectorAll('.gccHistoryLegacyBody,.gccHistorySummary,.gccHistoryMetrics>div,.gccLegacyRating')].map(n=>({class:n.className,text:n.textContent.trim().slice(0,100),width:n.clientWidth,overflow:n.scrollWidth-n.clientWidth,border:getComputedStyle(n).borderBottomWidth})),buttons:[...e.querySelectorAll('button')].map(n=>({height:n.getBoundingClientRect().height,overflow:n.scrollWidth-n.clientWidth}))})""")
             assert geometry['overflow']<=1 and geometry['page']<=1 and all(n['overflow']<=1 and n['border']=='2px' for n in geometry['panels']) and all(n['height']>=48 and n['overflow']<=1 for n in geometry['buttons']),(width,geometry)
             print('PASS live completed career presentation',width,flush=True)
         legacy.get_by_role('button',name='Read your history').click()
