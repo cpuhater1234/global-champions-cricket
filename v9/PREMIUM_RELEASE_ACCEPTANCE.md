@@ -29,3 +29,11 @@ The mobile XI replacement control was blank: the stylesheet hid the visible Swap
 ## Matchday and keeper clarity checkpoint
 
 Two-panel matchday containment passed ten repeated viewport transitions in Chromium, Firefox and WebKit. The reviewed Chromium 320px and 390px screenshots showed no right-edge artifact; broader screenshot review remains open. Selection rules distinguish a squad without a recognised keeper (emergency replacement permitted) from an XI that omits an available specialist (blocked). The matchday copy now states that distinction; no engine mechanics or trade rules have changed. The keeper regression exercises both actual draft and selection paths. A full squad trade still must retain a recognised keeper; a live trade-rule regression remains outstanding.
+
+## Certified keeper and selection study
+
+The keeper clarity playable at 28c56020567e666c93259abe970ed20b6e22c046 passed all five jobs in Actions run 46809465710 and was promoted to work/v9-react. The fresh 16-pair selection study passed in Actions run 46810595471: 32 seasons, 1,792 league matches, identical pre-intervention squads and seeds in every pair; 6.625 versus 8.3125 mean wins; user/CPU score gap 17.724 versus 3.282 runs per innings. Ten improved, two unchanged, four declined. This supports consequential team selection but does not establish simulation realism. The study tested the preceding certified playable; no engine code changed in the keeper clarity correction.
+
+## Trade warning checkpoint
+
+Actual drafted squads and trade controls exercised in a deliberately isolated year-2009 fixture on local Chromium. Trading Matt Prior (sole specialist) for Lasith Malinga is blocked; replacing him with Tatenda Taibu passes package-shape checks. The previous duplicate warning in the builder and review is suppressed only if the engine's reason already mentions the recognised wicketkeeper. The new candidate shows one actionable warning and preserves the disabled confirmation. The test does not execute a trade or prove the AI will accept an offer. A full live 2009 season journey and browser certification remain outstanding.

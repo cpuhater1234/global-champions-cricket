@@ -120,6 +120,9 @@ jobs:
       - name: Specialist and emergency keeper selection
         if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: python v9/check_keeper_clarity.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/keeper"
+      - name: Keeper trade restriction clarity
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_trade_keeper_clarity.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/trade-keeper"
       - name: Archive and offseason management at six widths
         if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: |
@@ -150,6 +153,7 @@ jobs:
             ${{ runner.temp }}/selection/
             ${{ runner.temp }}/match/
             ${{ runner.temp }}/keeper/
+            ${{ runner.temp }}/trade-keeper/
             ${{ runner.temp }}/history/
             ${{ runner.temp }}/offseason/
             ${{ runner.temp }}/layout.json

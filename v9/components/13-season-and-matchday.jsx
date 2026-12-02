@@ -44,7 +44,7 @@ function TradeRestrictions({guide,problem,keeper,after,departures}) {
   if(after==null)return null;
   return <section className="gccTradeRestrictions" aria-label="Trade restrictions">
     {problem&&<p className="g8decisionwarning">{problem}</p>}
-    {keeper&&<p className="g8decisionwarning">You would lose your last recognised wicketkeeper.</p>}
+    {keeper&&!problem?.includes('recognised wicketkeeper')&&<p className="g8decisionwarning">You would lose your last recognised wicketkeeper.</p>}
     <p>Squad after trade: <strong>{after} players</strong> · Uses <strong>1 trade</strong>{departures>0&&<> and <strong>{departures} voluntary {departures===1?'departure':'departures'}</strong></>}</p>
   </section>;
 }

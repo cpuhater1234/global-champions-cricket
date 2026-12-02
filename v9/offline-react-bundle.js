@@ -2373,7 +2373,7 @@ function TradeRestrictions({ guide, problem, keeper, after, departures }) {
         return null;
     return React.createElement("section", { className: "gccTradeRestrictions", "aria-label": "Trade restrictions" },
         problem && React.createElement("p", { className: "g8decisionwarning" }, problem),
-        keeper && React.createElement("p", { className: "g8decisionwarning" }, "You would lose your last recognised wicketkeeper."),
+        keeper && !problem?.includes('recognised wicketkeeper') && React.createElement("p", { className: "g8decisionwarning" }, "You would lose your last recognised wicketkeeper."),
         React.createElement("p", null,
             "Squad after trade: ",
             React.createElement("strong", null,
