@@ -108,7 +108,7 @@ function Matchup({rows}) {
   </section>;
 }
 
-function LiveScoreboard({phase, sides, context}) {
+function LiveScoreboard({phase, sides, context, reduced}) {
   return <header className="gccui gccuiLiveScoreboard" data-v9-scoreboard="react">
     <h1 className="gccuiLivePhase">{phase}</h1>
     <div className="gccuiLiveSides">{sides.map(({site, name, active, waiting, score, detail, colour, ink, badge}) =>
@@ -117,7 +117,10 @@ function LiveScoreboard({phase, sides, context}) {
         <header><ClubMark markup={badge}/><div><span>{site} · {active ? 'Batting' : 'Bowling'}</span><h2>{name}</h2></div></header>
         <div><strong className={waiting ? 'gccuiWaitingScore' : undefined}>{score}</strong> <span>{detail}</span></div>
       </section>)}</div>
-    <p className="gccuiLiveEquation">{context}</p>
+    {reduced ? <div className="gccRainScoreRail" data-v9-reduced-score="react">
+      <dl><div><dt>Overs allocated</dt><dd>{reduced.allocation}</dd></div>{reduced.target!==null&&<div><dt>{reduced.revised?'Revised target':'Target'}</dt><dd>{reduced.target}</dd></div>}</dl>
+      <p className="gccuiLiveEquation">{context}</p>
+    </div> : <p className="gccuiLiveEquation">{context}</p>}
   </header>;
 }
 

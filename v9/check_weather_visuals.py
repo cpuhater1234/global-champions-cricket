@@ -40,5 +40,30 @@ with sync_playwright() as w:
   for width in [320,390,600,768,1024,1440]:
    resize(width);assert loc.evaluate('e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().right<=innerWidth+1');assert p.locator('[data-v9-match-stage]').evaluate('e=>e.scrollWidth<=e.clientWidth+1');p.evaluate('window.scrollTo(0,0)');
    if width in [390,1440] and r['kind'] in ['delay','reduce','stop']:p.screenshot(path=str(a.evidence/f"rain-{r['kind']}-{r['index']}-{width}.png"),animations='disabled',full_page=True)
+ # Check before the reduction, on the exact frame, and on actual subsequent balls.
+ reduction=data['indexes'][1]['index'];stop=data['indexes'][-1]['index']
+ checks=0
+ for index in [reduction-1,reduction,reduction+1,reduction+3,stop]:
+  props=p.evaluate("""index=>{const X=GCC8;X.ui.match.count=index+1;const props=X.ballReveal();GCCV9.renderStage(document.querySelector('#g8stage'),'matchReveal',props);return props;}""",index)
+  rail=p.locator('[data-v9-reduced-score]')
+  if index<reduction:
+   assert rail.count()==0 and 'reduced' not in props['scoreboard']
+  else:
+   assert rail.is_visible() and props['scoreboard']['reduced']=={'allocation':12,'target':data['target'],'revised':True}
+   assert rail.locator('dd').all_inner_texts()==['12',str(data['target'])]
+   assert rail.get_by_text('Revised target',exact=True).is_visible()
+  for width in (320,390,600,768,1024,1440):
+   resize(width)
+   if index>=reduction:
+    assert rail.evaluate('e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().right<=innerWidth+1')
+   assert p.locator('[data-v9-scoreboard]').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+   checks+=1
+   if index in [reduction-1,reduction+1] and width in [390,1440]:
+    p.evaluate('window.scrollTo(0,0)');p.screenshot(path=str(a.evidence/f'continuity-{index}-{width}.png'),animations='disabled',full_page=True)
+ for r in data['indexes']:
+  delays=p.evaluate("""index=>{const X=GCC8;return [0,1,2,3].map(speedIndex=>X.matchDelay({...X.ui.match,count:index,speedIndex,presentationVersion:3},X.ui.result))}""",r['index'])
+  expectedWeight=4 if r['kind']=='reduce' else 3.4
+  assert delays==[int(n*expectedWeight+0.5) for n in [700,350,175,88]],(r,delays)
+ print('PASS',checks,'persistent scoreboard checks; six notice timing checks at four speeds',flush=True)
  print('PASS',len(data['indexes'])*6,'rain frame viewport checks',flush=True);assert not errors,errors
  (a.evidence/'weather-visuals.json').write_text(json.dumps(dict(icons=icons,previewWidths=6,rainFrames=data,geometryChecks=len(data['indexes'])*6,errors=errors),indent=2));b.close()

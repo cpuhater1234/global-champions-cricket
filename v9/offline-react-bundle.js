@@ -377,7 +377,7 @@ function Matchup({ rows }) {
                 React.createElement("b", null, rating)))))),
         React.createElement("p", { className: "g8fine" }, "Ratings reflect the selected XI and player fitness. Pitch conditions affect the matchup."));
 }
-function LiveScoreboard({ phase, sides, context }) {
+function LiveScoreboard({ phase, sides, context, reduced }) {
     return React.createElement("header", { className: "gccui gccuiLiveScoreboard", "data-v9-scoreboard": "react" },
         React.createElement("h1", { className: "gccuiLivePhase" }, phase),
         React.createElement("div", { className: "gccuiLiveSides" }, sides.map(({ site, name, active, waiting, score, detail, colour, ink, badge }) => React.createElement("section", { key: site, className: `gccuiLiveSide${active ? ' is-batting' : ''}`, style: { '--side': colour, '--side-ink': ink }, "aria-label": `${site} · ${name}` },
@@ -393,7 +393,15 @@ function LiveScoreboard({ phase, sides, context }) {
                 React.createElement("strong", { className: waiting ? 'gccuiWaitingScore' : undefined }, score),
                 " ",
                 React.createElement("span", null, detail))))),
-        React.createElement("p", { className: "gccuiLiveEquation" }, context));
+        reduced ? React.createElement("div", { className: "gccRainScoreRail", "data-v9-reduced-score": "react" },
+            React.createElement("dl", null,
+                React.createElement("div", null,
+                    React.createElement("dt", null, "Overs allocated"),
+                    React.createElement("dd", null, reduced.allocation)),
+                reduced.target !== null && React.createElement("div", null,
+                    React.createElement("dt", null, reduced.revised ? 'Revised target' : 'Target'),
+                    React.createElement("dd", null, reduced.target))),
+            React.createElement("p", { className: "gccuiLiveEquation" }, context)) : React.createElement("p", { className: "gccuiLiveEquation" }, context));
 }
 function MatchAction({ action, label, primary = false }) {
     return React.createElement("button", { type: "button", className: `g8button ${primary ? 'g8primary' : 'g8ghost'}`, "data-action": action, "data-args": "[]" },

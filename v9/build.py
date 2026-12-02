@@ -1216,6 +1216,14 @@ for before, after, expected in json.loads((root / 'runtime' / 'rain-broadcast-pa
         if a in ordered[i]:
             ordered[i] = ordered[i].replace(a,b)
 
+# Keep the revised allocation and target visible until the innings finishes.
+for before, after, expected in json.loads((root / 'runtime' / 'broadcast-continuity-patches.json').read_text()):
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Broadcast continuity anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)

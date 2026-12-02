@@ -470,6 +470,15 @@
 #g8app .gccRainMoment dt {font-size:12px;line-height:1.3;color:#c5deec;}
 #g8app .gccRainMoment dd {margin:3px 0 0;font-size:22px;font-weight:800;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;}
 @media(forced-colors:active){#g8app .gccRainMoment{border-color:CanvasText;}}
+/* Persistent reduced-overs score rail. The rain glyph belongs to the stoppage notice, not dry play. */
+#g8app .gccRainScoreRail {display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:8px;padding:9px 12px;background:#192b36;border:1px solid #739db8;border-left:4px solid #9dc7dd;border-radius:3px;color:#f0f6fb;min-width:0;}
+#g8app .gccRainScoreRail dl {display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;min-width:0;}
+#g8app .gccRainScoreRail dl>div {display:flex;align-items:baseline;gap:7px;min-width:0;}
+#g8app .gccRainScoreRail dt {color:#c5deec;font-size:12px;font-weight:700;line-height:1.3;}
+#g8app .gccRainScoreRail dd {margin:0;color:#fff;font-size:21px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;}
+#g8app#g8app .gccRainScoreRail .gccuiLiveEquation {margin:0!important;padding:0!important;border:0;font-size:14px;line-height:1.4;min-width:0;flex:1 1 230px;}
+@media(max-width:600px){#g8app .gccRainScoreRail{padding:9px;gap:9px;}#g8app .gccRainScoreRail dl{width:100%;justify-content:space-between;}#g8app .gccRainScoreRail dl>div{gap:5px;}}
+@media(forced-colors:active){#g8app .gccRainScoreRail{border-color:CanvasText;}}
 #g8app .gcc-currentover { margin-top:12px; padding:12px; background:#26382d; border:1px solid #526458; border-radius:5px; }
 #g8app .gcc-currentover h3 {
   font:700 .95rem/1.35 var(--vx-display, Arial, sans-serif);
