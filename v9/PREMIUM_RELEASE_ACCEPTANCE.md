@@ -25,3 +25,7 @@ The mobile XI replacement control was blank: the stylesheet hid the visible Swap
 - Review emergency wicketkeeping messaging and trade eligibility against actual game rules.
 - Distinguish screen-specific visual identities without weakening readability or introducing a competing stylesheet layer.
 - Population simulation, human playtesting and physical Safari remain outstanding.
+
+## Matchday and keeper clarity checkpoint
+
+Two-panel matchday containment passed ten repeated viewport transitions in Chromium, Firefox and WebKit. The reviewed Chromium 320px and 390px screenshots showed no right-edge artifact; broader screenshot review remains open. Selection rules distinguish a squad without a recognised keeper (emergency replacement permitted) from an XI that omits an available specialist (blocked). The matchday copy now states that distinction; no engine mechanics or trade rules have changed. The keeper regression exercises both actual draft and selection paths. A full squad trade still must retain a recognised keeper; a live trade-rule regression remains outstanding.

@@ -117,6 +117,9 @@ jobs:
       - name: Live match and tactics regression
         if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: python v9/check_match_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/match"
+      - name: Specialist and emergency keeper selection
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_keeper_clarity.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/keeper"
       - name: Archive and offseason management at six widths
         if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: |
@@ -146,6 +149,7 @@ jobs:
             ${{ runner.temp }}/premium/
             ${{ runner.temp }}/selection/
             ${{ runner.temp }}/match/
+            ${{ runner.temp }}/keeper/
             ${{ runner.temp }}/history/
             ${{ runner.temp }}/offseason/
             ${{ runner.temp }}/layout.json
