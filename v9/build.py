@@ -855,7 +855,7 @@ career_js = career_js[:start] + """ v.review=()=>{
   return {
    year:s.year,title:won?'Champions.':s.regularSeasonPosition<=4?'A finals campaign.':'The season closes.',
    champion:champ?.name||'The league winners',club:{name:s.userClub.name,badge:badge(s.userClub)},won,
-   finish:X.ordinal(s.regularSeasonPosition),record:`${t.w||0}-${t.l||0}`,progress:X.seasonProgressData(),
+   finish:X.ordinal(s.regularSeasonPosition),record:X.leagueRecord(t.w||0,t.l||0,t.t??0,t.nr??0),progress:X.seasonProgressData(),
    finals:(f?.semis||[]).map(r=>({winner:r.winner.name,margin:r.marginText})),
    grandFinal:f?.gf?X.designResultCardData(f.gf):null,contributors:X.seasonContributorsData(),analysis:X.seasonAnalysisData(),planning:X.seasonPlanData(),
   };
@@ -898,7 +898,7 @@ career_js = career_js[:start] + """ v.archive=()=>{
    seasons:history.slice().reverse().map(h=>{
     const finish=X.ordinal(h.userPosition)+' in the league';
     return {year:h.year,title:h.title?'Champions':h.grandFinal?'Runners-up':h.finals?'Semi-finalists':finish,
-     record:`${h.wins}-${h.losses}`+(h.finals?' · '+finish:''),champion:h.title?null:(club(h.champion)?.name||h.champion)};
+     record:X.leagueRecord(h.wins,h.losses,h.ties??0,h.noResults??0)+(h.finals?' · '+finish:''),champion:h.title?null:(club(h.champion)?.name||h.champion)};
    }),records:X.historyData(),
   };
  };
@@ -1122,7 +1122,8 @@ script=script.replace("{title:'Ground & conditions',markup:X.groundDetail(c)}","
 script=script.replace("{title:'Season format',markup:X.ruleNote('Fourteen matches, then finals','Each club plays every opponent home and away. The top four reach two semi-finals and a Grand Final. Ladder position does not determine next year’s draft draw.')}","{title:'Season format',format:true}",1)
 script=script.replace("format:X.ruleNote('Fourteen matches, then finals','Each club plays every opponent home and away. The top four reach two semi-finals and a Grand Final. Ladder position does not determine next year’s draft draw.'),","format:true,",1)
 a=script.index(' X.archiveSeasonBody=h=>{');b=script.index('\n };',a)+len('\n };')
-script=script[:a]+""" X.archiveSeasonData=h=>({year:h.year,summary:`${h.wins}-${h.losses} · ${X.ordinal(h.userPosition)} in the league`,stats:Object.entries(h.userPlayerStats||{}).sort((a,b)=>Number(b[1].runs||0)-Number(a[1].runs||0)).map(([id,t])=>({id,name:X.G.byId(Number(id))?.name||id,matches:Number(t.matches||0),runs:Number(t.runs||0),wickets:Number(t.wickets||0)}))});
+script=script[:a]+""" X.leagueRecord=(wins,losses,ties=0,noResults=0)=>`${wins}-${losses}`+(ties?` · ${ties} T`:'')+(noResults?` · ${noResults} NR`:'');
+ X.archiveSeasonData=h=>({year:h.year,summary:`${X.leagueRecord(h.wins,h.losses,h.ties??0,h.noResults??0)} · ${X.ordinal(h.userPosition)} in the league`,stats:Object.entries(h.userPlayerStats||{}).sort((a,b)=>Number(b[1].runs||0)-Number(a[1].runs||0)).map(([id,t])=>({id,name:X.G.byId(Number(id))?.name||id,matches:Number(t.matches||0),runs:Number(t.runs||0),wickets:Number(t.wickets||0)}))});
  X.archiveSeasonBody=h=>window.GCCV9.archiveSeason(X.archiveSeasonData(h));"""+script[b:]
 ordered[view] = script.encode()
 
