@@ -2560,38 +2560,32 @@ function FixturesScreen({ club, year, round, fixtures, icon }) {
                         React.createElement("span", null, "Prepare match")))))));
 }
 function LeagueLadder({ rows }) {
-    const showNR = rows.some(r => r.noResults > 0), showTies = rows.some(r => r.ties > 0);
-    const columns = ['Pos', 'Club', 'P', 'W', 'L', ...(showTies ? ['T'] : []), ...(showNR ? ['NR'] : []), 'Pts', 'NRR'];
-    const labels = { T: 'Tied matches', NR: 'No results' };
-    return React.createElement("section", { className: "g8sheet g8tablewrap gccuiLadderTable", "data-v9-outcome-ladder": showNR || showTies ? 'true' : undefined },
+    const showTies = rows.some(row => row.ties > 0);
+    const recordLabel = showTies ? 'W-L-T-NR' : 'W-L-NR';
+    const columns = [
+        ['Pos', 'Position'], ['Team', 'Team'], ['P', 'Played'],
+        ['W', 'Won', 'full'], ['L', 'Lost', 'full'],
+        ...(showTies ? [['T', 'Tied', 'full']] : []), ['NR', 'No result', 'full'],
+        [recordLabel, showTies ? 'Won, lost, tied and no result' : 'Won, lost and no result', 'compact'],
+        ['Pts', 'Points'], ['NRR', 'Net run rate']
+    ];
+    return React.createElement("section", { className: "g8sheet g8tablewrap gccuiLadderTable" },
         React.createElement("table", { className: "g8table g8ladder" },
             React.createElement("caption", null, "The ladder"),
             React.createElement("thead", null,
-                React.createElement("tr", null, columns.map(label => React.createElement("th", { key: label, scope: "col", "data-ladder-column": label, "aria-label": labels[label] }, label)))),
+                React.createElement("tr", null, columns.map(([label, title, layout]) => React.createElement("th", { key: label, scope: "col", "aria-label": title, "data-ladder-column": layout === 'compact' ? 'Record' : label, "data-ladder-layout": layout }, label)))),
             React.createElement("tbody", null, rows.map(({ club, colour, ink, position, own, played, wins, losses, ties = 0, noResults = 0, points, rate }) => React.createElement("tr", { key: club, className: own ? 'mine' : undefined },
-                React.createElement("td", null, position),
-                React.createElement("th", { scope: "row" },
-                    React.createElement("span", { className: "g8teamlabel", style: { '--team-color': colour, '--team-ink': ink } }, club),
-                    React.createElement("span", { className: "gccuiLadderRecord", "aria-label": `Played ${played}, won ${wins}, lost ${losses}${showTies ? `, tied ${ties}` : ''}${showNR ? `, no result ${noResults}` : ''}` },
-                        played,
-                        " P \u00B7 ",
-                        wins,
-                        " W \u00B7 ",
-                        losses,
-                        " L",
-                        showTies && ` · ${ties} T`,
-                        showNR && ` · ${noResults} NR`)),
-                React.createElement("td", null, played),
-                React.createElement("td", null, wins),
-                React.createElement("td", null, losses),
-                showTies && React.createElement("td", { "data-ladder-column": "T" }, ties),
-                showNR && React.createElement("td", { "data-ladder-column": "NR" }, noResults),
+                React.createElement("td", { "data-ladder-column": "Pos" }, position),
+                React.createElement("th", { scope: "row", "data-ladder-column": "Team" },
+                    React.createElement("span", { className: "g8teamlabel", style: { '--team-color': colour, '--team-ink': ink } }, club)),
+                React.createElement("td", { "data-ladder-column": "P" }, played),
+                React.createElement("td", { "data-ladder-layout": "full" }, wins),
+                React.createElement("td", { "data-ladder-layout": "full" }, losses),
+                showTies && React.createElement("td", { "data-ladder-layout": "full" }, ties),
+                React.createElement("td", { "data-ladder-layout": "full" }, noResults),
+                React.createElement("td", { "data-ladder-column": "Record", "data-ladder-layout": "compact" }, [wins, losses, ...(showTies ? [ties] : []), noResults].join('-')),
                 React.createElement("td", { "data-ladder-column": "Pts" }, points),
-                React.createElement("td", { "data-ladder-column": "NRR" }, rate))))),
-        (showNR || showTies) && React.createElement("p", { className: "gccLadderOutcomeKey" },
-            showNR ? 'NR: No result. ' : '',
-            showTies ? 'T: Tie. ' : '',
-            "One point per club."));
+                React.createElement("td", { "data-ladder-column": "NRR" }, rate))))));
 }
 function PlayerStatTables({ tables, league }) {
     const content = tables.map(({ caption, columns, rows, detail }) => React.createElement("section", { key: caption, className: `g8sheet g8tablewrap${league ? '' : ' gccuiPlayerStatsTable'}${detail ? ' g8seasonread' : ''}` },
