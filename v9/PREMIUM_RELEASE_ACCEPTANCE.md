@@ -2,6 +2,8 @@
 
 The aim is a demonstrably excellent commercial cricket management game. Numerical review scores are provisional editorial judgments, not claims of independent human approval. No area receives 10/10 because another area's automated tests pass.
 
+Every feature must also meet the standing [product experience contract](PRODUCT_EXPERIENCE_CONTRACT.md): cricket correctness, decision quality, language, visual hierarchy and complete player journeys are evaluated together.
+
 ## Release gates
 
 | Discipline | Acceptance evidence |
