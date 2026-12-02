@@ -46,3 +46,6 @@ The 64-match study (Actions 46820697047) passed all matched starting-state check
 
 ## Weather foundation
 See WEATHER_AUTHENTICITY.md. Rain not live: integration, resource data, climate calibration and competition policy remain release gates. The terminology change preserves numerical behavior; continue evidence-led visual and cricket-language review.
+
+## Dialog focus checkpoint
+See DIALOG_FOCUS_CHECKPOINT.md. The activating control is captured in the shared dialog controller and Escape uses the existing close command synchronously. Previous build failed the deliberately unfocused activation regression; corrected local Chromium passes 24 cycles. Native WebKit matrix and the separate premium-controls failure remain open. Do not weaken career assertions or promote based on synthetic reproduction alone.

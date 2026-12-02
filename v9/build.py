@@ -1224,6 +1224,14 @@ for before, after, expected in json.loads((root / 'runtime' / 'broadcast-continu
         if a in ordered[i]:
             ordered[i] = ordered[i].replace(a,b)
 
+# Capture the activating control, rather than relying on pointer-induced focus.
+for before, after, expected in json.loads((root / 'runtime' / 'dialog-focus-patches.json').read_text()):
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Dialog focus anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)

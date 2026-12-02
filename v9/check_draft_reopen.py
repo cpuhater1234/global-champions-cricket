@@ -1,4 +1,4 @@
-"""Reproduce draft-report closing and reopening without modifying game code."""
+"""Exercise the actual mobile draft report, including activation without focus."""
 import argparse, hashlib, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -17,33 +17,38 @@ with sync_playwright() as w:
  go('play');assert page.evaluate('(seed)=>{const clock=Date.now;try{Date.now=()=>seed;return GCC8.dispatch("world",[])}finally{Date.now=clock}}',a.seed)
  go('revealAll');go('clubs');page.locator('#g8stage [data-action=club]').first.click();go('confirmClub');go('signingSkip');go('draftDraw');go('revealAll');go('beginDraft')
  page.evaluate('''()=>{window.__dialogEvents=[];const d=document.querySelector('#g8dialog');for(const type of ['cancel','close','keydown'])d.addEventListener(type,e=>{if(type==='keydown'&&e.key!=='Escape')return;window.__dialogEvents.push({type,open:d.open,modal:GCC8.ui.modal,key:e.key,when:performance.now()})});}''')
- def capture():
-  return dict(rows=rows,events=page.evaluate('window.__dialogEvents'),errors=errors,sha256=a.sha256,browser=a.browser,seed=a.seed)
  try:
   for i in range(11):
    go('skipPick');page.locator('#g8stage [data-action=draftPlayer]:enabled').first.click()
    if page.locator('#g8dialog[open]').count():page.keyboard.press('Escape');page.wait_for_function('!document.querySelector("#g8dialog").open&&!GCC8.ui.modal')
    if i not in (0,10):continue
    for j in range(12):
-    width=[320,390,600,768][j%4]
-    page.set_viewport_size({'width':width,'height':850});page.wait_for_function('(w)=>innerWidth===w',arg=width)
-    go('draftSquad');page.locator('#g8dialog').get_by_role('button',name='League picks',exact=True).click()
+    width=[320,390,480,600][j%4];page.set_viewport_size({'width':width,'height':850});page.wait_for_function('(w)=>innerWidth===w',arg=width)
+    opener=page.locator('#g8stage [data-action=draftSquad]:visible').first
+    opener.wait_for(state='visible')
+    mode=['pointer','unfocused','keyboard'][j%3]
+    if mode=='unfocused':
+     # Deliberate test perturbation: keep focus elsewhere even if the
+     # component's onClick would normally focus its own button.
+     other=page.locator('#g8stage input:visible').first;other.focus();assert other.evaluate('e=>document.activeElement===e')
+     opener.evaluate("""e=>{const focus=e.focus;try{e.focus=()=>{};e.click();}finally{e.focus=focus;}}""")
+    elif mode=='keyboard':opener.focus();page.keyboard.press('Enter')
+    else:opener.click()
+    page.locator('#g8dialog').get_by_role('button',name='League picks',exact=True).click()
     assert page.locator('#g8dialog [data-v9-recent-picks] article').count()>0
     page.keyboard.press('Escape')
-    immediate=page.evaluate('()=>({open:document.querySelector("#g8dialog").open,modal:GCC8.ui.modal})')
-    rows.append(dict(picks=i+1,cycle=j+1,width=width,immediate=immediate))
-    print('Escape immediate state',rows[-1],flush=True)
-    page.wait_for_function('!document.querySelector("#g8dialog").open&&!GCC8.ui.modal')
-    go('draftSquad');page.locator('#g8dialog').get_by_role('button',name='Analysis',exact=True).click()
+    immediate=page.evaluate('()=>({open:document.querySelector("#g8dialog").open,modal:GCC8.ui.modal,focus:document.activeElement.dataset.action??null})')
+    rows.append(dict(picks=i+1,cycle=j+1,width=width,mode=mode,immediate=immediate))
+    assert immediate=={'open':False,'modal':None,'focus':'draftSquad'},(mode,width,immediate)
+    opener.click();page.locator('#g8dialog').get_by_role('button',name='Analysis',exact=True).click()
     assert page.locator('#g8dialog .gccTeamAnalysis').is_visible()
-    page.keyboard.press('Escape');page.wait_for_function('!document.querySelector("#g8dialog").open&&!GCC8.ui.modal')
-    rows[-1]['reopened']=True
-    print('PASS',i+1,j+1,immediate,flush=True)
+    page.keyboard.press('Escape');assert page.evaluate('!document.querySelector("#g8dialog").open&&!GCC8.ui.modal&&document.activeElement.dataset.action==="draftSquad"')
+    print('PASS',i+1,j+1,mode,immediate,flush=True)
   assert not errors,errors
  except Exception:
   page.screenshot(path=str(a.output.with_suffix('.png')))
   raise
  finally:
-  a.output.write_text(json.dumps(capture(),indent=2))
+  a.output.write_text(json.dumps(dict(rows=rows,events=page.evaluate('window.__dialogEvents'),errors=errors,sha256=a.sha256,browser=a.browser,seed=a.seed),indent=2))
   b.close()
 print('PASS',len(rows),'draft reopen cycles')

@@ -1,0 +1,22 @@
+[
+  [
+    "dialogOpener=null,pendingFocus=null,pendingScrollTop=false;",
+    "dialogOpener=null,actionOpener=null,pendingFocus=null,pendingScrollTop=false;",
+    1
+  ],
+  [
+    "if(!replacing)dialogOpener=document.activeElement?.closest?.('.gccUtilityMenu')?.querySelector('summary')||document.activeElement;",
+    "if(!replacing){const opener=actionOpener||document.activeElement;dialogOpener=opener?.closest?.('.gccUtilityMenu')?.querySelector('summary')||opener;}",
+    1
+  ],
+  [
+    "if(b.matches('.g8candidate'))b.focus({preventScroll:true});X.dispatch(b.dataset.action,JSON.parse(b.dataset.args||'[]'));",
+    "if(b.matches('.g8candidate'))b.focus({preventScroll:true});const previousOpener=actionOpener;actionOpener=b.closest('.gccUtilityMenu')?.querySelector('summary')||b;try{X.dispatch(b.dataset.action,JSON.parse(b.dataset.args||'[]'));}finally{actionOpener=previousOpener;}",
+    1
+  ],
+  [
+    "if (event.key !== 'Tab' || !dialog.open || ui.modal !== 'archiveSeason') return;",
+    "if(event.key==='Escape'&&dialog.open&&!event.defaultPrevented){event.preventDefault();event.stopPropagation();X.dispatch('close');return;}\n  if (event.key !== 'Tab' || !dialog.open || ui.modal !== 'archiveSeason') return;",
+    1
+  ]
+]
