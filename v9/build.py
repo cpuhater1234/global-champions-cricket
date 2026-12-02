@@ -1208,6 +1208,14 @@ if not any(flag in sys.argv for flag in ('--without-shortened-research','--witho
     section = section.replace(b'clubXI(club).forEach(p => {', b'participants.forEach(p => {')
     ordered[idx] = ordered[idx][:start] + section + ordered[idx][stop:]
 
+# Presentation bridge: expose only the rain event known at the current playback frame.
+for before, after, expected in json.loads((root / 'runtime' / 'rain-broadcast-patches.json').read_text()):
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Rain broadcast anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)

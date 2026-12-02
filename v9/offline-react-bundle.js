@@ -258,6 +258,34 @@ function VenueSummary({ next, name, description, icon }) {
             React.createElement("strong", null, name),
             React.createElement("p", null, description)));
 }
+function WeatherIcon({ kind }) {
+    return React.createElement("svg", { className: "gccWeatherIcon", "data-weather-icon": kind, viewBox: "0 0 32 32", "aria-hidden": "true", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, kind === 'sun' ? React.createElement(React.Fragment, null,
+        React.createElement("circle", { cx: "16", cy: "16", r: "6" }),
+        React.createElement("path", { d: "M16 3v4m0 18v4M3 16h4m18 0h4M7 7l3 3m12 12 3 3M7 25l3-3m12-12 3-3" })) : kind === 'cloud' ? React.createElement("path", { d: "M8 24a6 6 0 0 1-1-12 8 8 0 0 1 15-2 7 7 0 1 1 2 14H8Z" }) : kind === 'rain' ? React.createElement(React.Fragment, null,
+        React.createElement("path", { d: "M7 18a5 5 0 0 1 0-10 7 7 0 0 1 13-2 6 6 0 1 1 4 12H7Z" }),
+        React.createElement("path", { d: "m10 22-2 5m9-5-2 7m9-7-2 5" })) : kind === 'temperature' ? React.createElement(React.Fragment, null,
+        React.createElement("path", { d: "M13 19V7a3 3 0 0 1 6 0v12a6 6 0 1 1-6 0Z" }),
+        React.createElement("path", { d: "M16 11v11m5-12h4m-4 5h3" }),
+        React.createElement("circle", { cx: "16", cy: "24", r: "2", fill: "currentColor" })) : kind === 'humidity' ? React.createElement(React.Fragment, null,
+        React.createElement("path", { d: "M16 3C13 9 7 14 7 20a9 9 0 0 0 18 0c0-6-6-11-9-17Z" }),
+        React.createElement("path", { d: "M12 21c0 2 1 4 4 4" })) : kind === 'roof' ? React.createElement(React.Fragment, null,
+        React.createElement("path", { d: "m3 12 13-8 13 8M6 14v14h20V14M11 18h10m-10 5h10" })) : React.createElement(React.Fragment, null,
+        React.createElement("circle", { cx: "11", cy: "10", r: "5" }),
+        React.createElement("path", { d: "M11 2v2M3 10h2m0-6 2 2m10-2-2 2M8 25a5 5 0 0 1 0-10 7 7 0 0 1 13-2 6 6 0 1 1 3 12H8Z" })));
+}
+function WeatherCondition({ weather, fallback, caption = false }) {
+    const label = weather?.label || fallback;
+    if (!label)
+        return null;
+    const kind = weather?.roofProtected ? 'roof' : weather?.code === 'HOT_DRY' ? 'sun' : weather?.code === 'OVERCAST' ? 'cloud' : weather?.code === 'COOL_DAMP' ? 'humidity' : 'normal';
+    return React.createElement("div", { className: "gccWeatherCondition", "data-weather-kind": kind },
+        React.createElement("span", { className: "gccWeatherSymbol" },
+            React.createElement(WeatherIcon, { kind: kind }),
+            ['HOT_DRY', 'COOL_DAMP'].includes(weather?.code) && !weather?.roofProtected && React.createElement(WeatherIcon, { kind: "temperature" })),
+        React.createElement("div", null,
+            caption && React.createElement("span", { className: "gccWeatherCaption" }, "Weather"),
+            React.createElement("strong", null, label)));
+}
 function PitchBrief({ description, signals, weather }) {
     return React.createElement("div", { className: "gccPitchBrief", "data-v9-pitch": "react" },
         React.createElement("div", null,
@@ -267,7 +295,7 @@ function PitchBrief({ description, signals, weather }) {
             React.createElement("dt", null, label),
             React.createElement("dd", null, value)))),
         weather && React.createElement("footer", null,
-            React.createElement("h3", null, weather.label),
+            React.createElement(WeatherCondition, { weather: weather }),
             React.createElement("p", null, weather.read)));
 }
 const matchPhases = [
@@ -302,7 +330,7 @@ function MatchPreview({ year, round, home, away, ground, trait, weather, lineup,
             React.createElement("section", { className: "g8previewvenue" },
                 React.createElement("h3", null, ground),
                 React.createElement("p", null, trait),
-                weather && React.createElement("span", null, weather)),
+                weather && React.createElement(WeatherCondition, { weather: pitch?.weather, fallback: weather, caption: true })),
             React.createElement("section", { className: "gccMatchTactics", "aria-labelledby": "gccMatchTacticsHeading" },
                 React.createElement("header", null,
                     React.createElement("h3", { id: "gccMatchTacticsHeading" }, "Match tactics"),
@@ -396,11 +424,30 @@ function PlaybackControls({ running, speed }) {
             React.createElement(MatchAction, { label: `Speed ${speed}×`, action: "matchSpeed" }),
             React.createElement(MatchAction, { label: "Skip to result", action: "matchSkip" })));
 }
-function LiveDelivery({ announcement, deliveryKey, tone, tag, ball, commentary, over, events }) {
+function RainMoment({ kind, minutes, allocation, target }) {
+    const heading = kind === 'delay' ? 'Rain stops play' : kind === 'stop' ? 'No further play' : 'Play resumes';
+    return React.createElement("div", { className: "gccRainMoment", "data-v9-rain": kind },
+        React.createElement("header", null,
+            React.createElement(WeatherIcon, { kind: "rain" }),
+            React.createElement("div", null,
+                React.createElement("span", null, "Weather interruption"),
+                React.createElement("h2", null, heading))),
+        React.createElement("p", null, kind === 'delay' ? 'Play is suspended.' : kind === 'stop' ? 'The innings has been stopped.' : `Delay: ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`),
+        (kind === 'resume' || kind === 'reduce') && React.createElement("dl", null,
+            React.createElement("div", null,
+                React.createElement("dt", null, kind === 'reduce' ? 'Revised allocation' : 'Overs allocated'),
+                React.createElement("dd", null,
+                    allocation,
+                    " overs")),
+            target !== null && React.createElement("div", null,
+                React.createElement("dt", null, "Revised target"),
+                React.createElement("dd", null, target))));
+}
+function LiveDelivery({ announcement, deliveryKey, tone, tag, ball, commentary, over, events, rain }) {
     return React.createElement("section", { className: "gcc-delivery", "data-v9-delivery": "react" },
         React.createElement("div", { className: "gcc-sr", "data-key": "live-score-status", role: "status", "aria-atomic": "true" },
             React.createElement("span", { className: "g8liveread" }, announcement)),
-        React.createElement("div", { className: `gcc-moment gcc-${tone}`, "data-key": deliveryKey },
+        rain ? React.createElement(RainMoment, { ...rain }) : React.createElement("div", { className: `gcc-moment gcc-${tone}`, "data-key": deliveryKey },
             tag && React.createElement("strong", { className: `gcc-event${tag.length > 2 ? ' gcc-word' : ''}`, "aria-hidden": "true" }, tag),
             React.createElement("div", null,
                 React.createElement("span", { className: "g8eyebrow" }, ball),

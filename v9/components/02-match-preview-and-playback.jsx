@@ -7,13 +7,29 @@ function VenueSummary({next, name, description, icon}) {
   </section>;
 }
 
+function WeatherIcon({kind}) {
+  return <svg className="gccWeatherIcon" data-weather-icon={kind} viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    {kind==='sun' ? <><circle cx="16" cy="16" r="6"/><path d="M16 3v4m0 18v4M3 16h4m18 0h4M7 7l3 3m12 12 3 3M7 25l3-3m12-12 3-3"/></> : kind==='cloud' ? <path d="M8 24a6 6 0 0 1-1-12 8 8 0 0 1 15-2 7 7 0 1 1 2 14H8Z"/> : kind==='rain' ? <><path d="M7 18a5 5 0 0 1 0-10 7 7 0 0 1 13-2 6 6 0 1 1 4 12H7Z"/><path d="m10 22-2 5m9-5-2 7m9-7-2 5"/></> : kind==='temperature' ? <><path d="M13 19V7a3 3 0 0 1 6 0v12a6 6 0 1 1-6 0Z"/><path d="M16 11v11m5-12h4m-4 5h3"/><circle cx="16" cy="24" r="2" fill="currentColor"/></> : kind==='humidity' ? <><path d="M16 3C13 9 7 14 7 20a9 9 0 0 0 18 0c0-6-6-11-9-17Z"/><path d="M12 21c0 2 1 4 4 4"/></> : kind==='roof' ? <><path d="m3 12 13-8 13 8M6 14v14h20V14M11 18h10m-10 5h10"/></> : <><circle cx="11" cy="10" r="5"/><path d="M11 2v2M3 10h2m0-6 2 2m10-2-2 2M8 25a5 5 0 0 1 0-10 7 7 0 0 1 13-2 6 6 0 1 1 3 12H8Z"/></>}
+  </svg>;
+}
+
+function WeatherCondition({weather, fallback, caption=false}) {
+  const label=weather?.label||fallback;
+  if(!label)return null;
+  const kind=weather?.roofProtected?'roof':weather?.code==='HOT_DRY'?'sun':weather?.code==='OVERCAST'?'cloud':weather?.code==='COOL_DAMP'?'humidity':'normal';
+  return <div className="gccWeatherCondition" data-weather-kind={kind}>
+    <span className="gccWeatherSymbol"><WeatherIcon kind={kind}/>{['HOT_DRY','COOL_DAMP'].includes(weather?.code)&&!weather?.roofProtected&&<WeatherIcon kind="temperature"/>}</span>
+    <div>{caption&&<span className="gccWeatherCaption">Weather</span>}<strong>{label}</strong></div>
+  </div>;
+}
+
 function PitchBrief({description, signals, weather}) {
   return <div className="gccPitchBrief" data-v9-pitch="react">
     <div><h3>How the ground plays</h3><p>{description}</p></div>
     <dl className="gccPitchSignals">
       {signals.map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
-    {weather && <footer><h3>{weather.label}</h3><p>{weather.read}</p></footer>}
+    {weather && <footer><WeatherCondition weather={weather}/><p>{weather.read}</p></footer>}
   </div>;
 }
 
@@ -43,7 +59,7 @@ function MatchPreview({year, round, home, away, ground, trait, weather, lineup, 
       <div className="g8previewteams">
         <PreviewClub club={home}/><span className="g8previewversus">v</span><PreviewClub club={away}/>
       </div>
-      <section className="g8previewvenue"><h3>{ground}</h3><p>{trait}</p>{weather && <span>{weather}</span>}</section>
+      <section className="g8previewvenue"><h3>{ground}</h3><p>{trait}</p>{weather && <WeatherCondition weather={pitch?.weather} fallback={weather} caption={true}/>}</section>
       <section className="gccMatchTactics" aria-labelledby="gccMatchTacticsHeading">
         <header><h3 id="gccMatchTacticsHeading">Match tactics</h3><p className="gccTacticsIntro">Set your batting and bowling approach for each phase.</p></header>
         <div className="gccTacticsGrid">{matchPhases.map(([key, label, overs]) =>
@@ -145,16 +161,25 @@ function PlaybackControls({running, speed}) {
   </div>;
 }
 
-function LiveDelivery({announcement, deliveryKey, tone, tag, ball, commentary, over, events}) {
+function RainMoment({kind, minutes, allocation, target}) {
+  const heading=kind==='delay'?'Rain stops play':kind==='stop'?'No further play':'Play resumes';
+  return <div className="gccRainMoment" data-v9-rain={kind}>
+    <header><WeatherIcon kind="rain"/><div><span>Weather interruption</span><h2>{heading}</h2></div></header>
+    <p>{kind==='delay'?'Play is suspended.':kind==='stop'?'The innings has been stopped.':`Delay: ${minutes} ${minutes===1?'minute':'minutes'}.`}</p>
+    {(kind==='resume'||kind==='reduce')&&<dl><div><dt>{kind==='reduce'?'Revised allocation':'Overs allocated'}</dt><dd>{allocation} overs</dd></div>{target!==null&&<div><dt>Revised target</dt><dd>{target}</dd></div>}</dl>}
+  </div>;
+}
+
+function LiveDelivery({announcement, deliveryKey, tone, tag, ball, commentary, over, events, rain}) {
   return <section className="gcc-delivery" data-v9-delivery="react">
     <div className="gcc-sr" data-key="live-score-status" role="status" aria-atomic="true">
       <span className="g8liveread">{announcement}</span>
     </div>
-    <div className={`gcc-moment gcc-${tone}`} data-key={deliveryKey}>
+    {rain ? <RainMoment {...rain}/> : <div className={`gcc-moment gcc-${tone}`} data-key={deliveryKey}>
       {tag && <strong className={`gcc-event${tag.length > 2 ? ' gcc-word' : ''}`}
         aria-hidden="true">{tag}</strong>}
       <div><span className="g8eyebrow">{ball}</span><h2>{commentary}</h2></div>
-    </div>
+    </div>}
     <div className="gcc-currentover">
       <h3>This over{over != null && ` · ${over}`}</h3>
       <div>{events.length

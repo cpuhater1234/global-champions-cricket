@@ -437,6 +437,39 @@
   min-height:44px; padding-inline:10px; align-self:stretch; justify-content:center;
 }
 #g8app#g8app#g8app .gcc-broadcast :is(.gcc-delivery,.gcc-crease) { padding:16px; }
+/* Match conditions: semantic icons with labels; pitch and weather remain distinct. */
+.gccWeatherCondition {display:flex;align-items:center;gap:9px;min-width:0;text-align:left;line-height:1.3;}
+.gccWeatherCondition .gccWeatherSymbol {display:flex;align-items:center;flex:0 0 auto;gap:2px;color:#bcd9e9;}
+.gccWeatherIcon {display:block;width:29px;height:29px;flex-shrink:0;}
+.gccWeatherSymbol .gccWeatherIcon+.gccWeatherIcon {width:23px;height:23px;}
+.gccWeatherCondition[data-weather-kind=sun] .gccWeatherSymbol {color:#f4cb78;}
+.gccWeatherCondition[data-weather-kind=roof] .gccWeatherSymbol {color:#dce9df;}
+.gccWeatherCondition>div {min-width:0;}
+.gccWeatherCondition strong {display:block;font-size:14px;font-weight:750;color:#f2f5f0;overflow-wrap:anywhere;}
+.gccWeatherCondition .gccWeatherCaption {display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#c2d0c7;}
+#g8dialog[data-prompt=prepare] .g8previewvenue>.gccWeatherCondition {grid-column:2;grid-row:1/3;align-self:stretch;padding:5px 10px;border-left:2px solid #7d98a6;border-radius:3px;background:#192b36;}
+#g8dialog[data-prompt=prepare] .g8previewvenue>.gccWeatherCondition .gccWeatherSymbol {color:#bcd9e9!important;}
+#g8dialog[data-prompt=prepare] .g8previewvenue>.gccWeatherCondition[data-weather-kind=sun] .gccWeatherSymbol {color:#f4cb78!important;}
+#g8dialog .gccPitchBrief>footer .gccWeatherCondition {margin-bottom:5px;}
+@media(max-width:620px){#g8dialog[data-prompt=prepare] .g8previewvenue>.gccWeatherCondition {grid-column:1;grid-row:auto;justify-self:stretch;}}
+@media(forced-colors:active){.gccWeatherCondition{border-color:CanvasText;}.gccWeatherIcon{color:CanvasText;}}
+/* Weather broadcast: preserve the scoreboard and make the stoppage distinct. */
+#g8app .gccRainMoment {
+  background:linear-gradient(150deg,#19364a,#182936); border:2px solid #739db8;
+  border-left:5px solid #a7d3ea; border-radius:5px; color:#f0f6fb;
+  padding:14px; min-width:0; box-sizing:border-box;
+}
+#g8app .gccRainMoment>header {display:flex;align-items:center;gap:12px;min-width:0;}
+#g8app .gccRainMoment>header>svg {width:32px;height:32px;flex:0 0 32px;color:#b9dff1;}
+#g8app .gccRainMoment>header>div {min-width:0;}
+#g8app .gccRainMoment>header span {font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#b9dff1;}
+#g8app#g8app .gccRainMoment h2 {margin:2px 0 0!important;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.12;color:#fff;}
+#g8app .gccRainMoment>p {margin:9px 0 0;color:#e0eaf0;font-size:14px;line-height:1.4;}
+#g8app .gccRainMoment dl {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;}
+#g8app .gccRainMoment dl>div {flex:1 1 100px;min-width:0;background:#112532;border:1px solid #739db8;padding:8px 10px;border-radius:3px;}
+#g8app .gccRainMoment dt {font-size:12px;line-height:1.3;color:#c5deec;}
+#g8app .gccRainMoment dd {margin:3px 0 0;font-size:22px;font-weight:800;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;}
+@media(forced-colors:active){#g8app .gccRainMoment{border-color:CanvasText;}}
 #g8app .gcc-currentover { margin-top:12px; padding:12px; background:#26382d; border:1px solid #526458; border-radius:5px; }
 #g8app .gcc-currentover h3 {
   font:700 .95rem/1.35 var(--vx-display, Arial, sans-serif);

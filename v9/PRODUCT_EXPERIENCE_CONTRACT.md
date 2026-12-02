@@ -38,6 +38,9 @@ Use conventional cricket terms where they convey a precise meaning (XI, innings,
 
 Show only real states supported by the engine. No fake radar, invented forecasts or DLS values. The existing tactical and scorebook architecture must remain the source of truth for normal play. When adding weather components, derive their props from typed or validated match state; do not infer adjudication from label strings.
 
+## Anticipate the complete visual vocabulary before implementing a mechanic
+For each new domain, identify the full set of meaningful states and controls before writing the first component. Map what the user needs to recognise, compare, understand and act on, including unusual and incomplete states. Design shared semantic icons with labels, unit conventions, component variants and real fixture coverage so later additions do not become visually inconsistent patches. Weather requires sun, cloud, active rain, temperature (degrees Celsius), moisture/relative humidity (percentage only when modelled), wind (direction and km/h), dew risk, forecast uncertainty and roof protection. Differentiate conditions, forecast risk and actual stoppage; never present categorical humidity or temperature as a measured value. Keep weather and pitch separate. When data is unavailable, omit the metric instead of inventing it. Use responsive and accessible icons as part of a purposeful visual hierarchy, not decoration. Review other game areas with the same anticipation of edge cases, user decisions and end-to-end consequences.
+
 ## Feature acceptance evidence
 For each implementation checkpoint record:
 - Engine/rule evidence and a verified fixture for each relevant state.
