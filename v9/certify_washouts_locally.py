@@ -25,6 +25,7 @@ def main():
     parser.add_argument('output', type=Path, help='New directory for the playable, reports and logs')
     parser.add_argument('--chromium-executable', type=Path)
     parser.add_argument('--jobs', type=int, default=2, choices=range(1, 5))
+    parser.add_argument('--remaining-only', action='store_true', help='Run only the six ladder/result checks missing from the committed 16-check report; validate that report against the rebuilt playable first.')
     args = parser.parse_args()
     root = V9.parent
     def git(*argv):
@@ -102,13 +103,35 @@ def main():
             label = f'{name}-{browser}'
             checks.append((browser, label, script, ['--evidence', str(output / label)]))
 
+    inherited = {}
+    if args.remaining_only:
+        previous = json.loads((V9 / 'certification.json').read_text())
+        expected = {name for _, name, _, _ in checks
+                    if not name.startswith(('outcome-ladder-', 'washout-result-'))}
+        if (previous.get('playable_sha256') != sha
+                or previous.get('repeat_sha256') != sha
+                or previous.get('reproducible') is not True
+                or not report['committed_pin_matches']
+                or set(previous.get('exit_codes', {})) != expected
+                or any(previous['exit_codes'].values())):
+            raise SystemExit('Prior 16-check evidence does not match this exact playable.')
+        inherited = previous['exit_codes']
+        report['inherited_evidence_sha256'] = digest(V9 / 'certification.json')
+        report['inherited_source_commit'] = previous['source_commit']
+        report['inherited_exit_codes'] = inherited
+        checks = [check for check in checks
+                  if check[1].startswith(('outcome-ladder-', 'washout-result-'))]
+        assert len(checks) == 6
+        save_report()
+
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = dict(pool.map(lambda check: run(*check), checks))
-    report['exit_codes'] = results
+    report['executed_exit_codes'] = results
+    report['exit_codes'] = {**inherited, **results}
     report['source_unchanged'] = git('rev-parse', 'HEAD') == commit and not git('status', '--porcelain', '--untracked-files=no')
-    report['local_certification_passed'] = report['committed_pin_matches'] and report['source_unchanged'] and not any(results.values())
+    report['local_certification_passed'] = report['committed_pin_matches'] and report['source_unchanged'] and len(report['exit_codes']) == 22 and not any(report['exit_codes'].values())
     save_report()
-    print(f'{sum(code == 0 for code in results.values())}/{len(results)} checks passed. Reports in {output}')
+    print(f'{sum(code == 0 for code in results.values())}/{len(results)} newly executed checks passed; {len(inherited)} inherited. Reports in {output}')
     return int(not report['local_certification_passed'])
 
 
