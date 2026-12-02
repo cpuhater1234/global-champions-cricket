@@ -1,0 +1,15 @@
+name: GCC v9 runner availability probe
+on:
+  push:
+    branches:
+      - qa/v9-runner-smoke
+    paths:
+      - .github/workflows/v9-runner-smoke.yml
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify runner starts
+        run: echo runner-ready
