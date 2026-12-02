@@ -725,11 +725,11 @@ function PanelHeading({ title, icon, meta }) {
             React.createElement("span", null, title)),
         meta && React.createElement("span", null, meta));
 }
-function ResultTop({ year, nextAction, nextLabel }) {
+function ResultTop({ year, nextAction, nextLabel, noScorebook }) {
     return React.createElement("div", { className: "gccuiResultTop", "data-v9-result": "react" },
         React.createElement(ScreenHeading, { kicker: year, title: "Match result" }),
         React.createElement("div", { className: "gccuiResultActions" },
-            React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }),
+            !noScorebook && React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }),
             React.createElement(MatchAction, { action: nextAction, label: nextLabel, primary: true })));
 }
 function NextMatch({ kicker, headline, deed, advice }) {
@@ -753,7 +753,29 @@ function KnockoutFixture({ home, away }) {
         React.createElement("span", { className: "gccuiVersus" }, "v"),
         React.createElement(KnockoutSide, { club: away }));
 }
-function ResultScoreCard({ outcome, status, glyph, context, winner, margin, sides, tieBreak, decision }) {
+function AbandonedMatchCard({ context, sides }) {
+    return React.createElement("section", { className: "gccui gccuiScorecard gccAbandonedCard", "data-v9-result-score": "react", "data-v9-abandoned": "react" },
+        React.createElement("div", { className: "gccuiScoreContext" },
+            React.createElement("strong", null,
+                React.createElement(WeatherIcon, { kind: "rain" }),
+                "No result"),
+            React.createElement("span", null, context)),
+        React.createElement("h2", { className: "gccuiResultHeadline" }, "Match abandoned"),
+        React.createElement("p", { className: "gccAbandonedReason" }, "Rain prevented play. No toss was held."),
+        React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge }, index) => React.createElement(React.Fragment, { key: name },
+            index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
+            React.createElement("article", { className: "gccuiScoreSide" },
+                React.createElement("header", { style: { '--side': colour, '--side-ink': ink } },
+                    React.createElement(ClubMark, { markup: badge }),
+                    React.createElement("h3", null, name)),
+                React.createElement("div", { className: "gccAbandonedPoints" },
+                    React.createElement("strong", null, "+1"),
+                    React.createElement("span", null, "League point")))))),
+        React.createElement("p", { className: "gccAbandonedFoot" }, "No play was possible. Net run rate and player statistics are unchanged."));
+}
+function ResultScoreCard({ outcome, status, glyph, context, winner, margin, sides, tieBreak, decision, noResult }) {
+    if (noResult)
+        return React.createElement(AbandonedMatchCard, { context: context, sides: sides });
     return React.createElement("section", { className: `gccui gccuiScorecard${outcome ? ' ' + outcome : ''}`, "data-v9-result-score": "react" },
         React.createElement("div", { className: "gccuiScoreContext" },
             React.createElement("strong", null,
@@ -2631,8 +2653,9 @@ function SeasonScreen(props) {
 function ResultBody({ score, worm, awards, continuation, ladder, analysis }) {
     return React.createElement(React.Fragment, null,
         React.createElement(ResultScoreCard, { ...score }),
-        React.createElement(MatchWorm, { ...worm }),
-        React.createElement(MatchAwards, { ...awards }),
+        !score?.noResult && React.createElement(React.Fragment, null,
+            React.createElement(MatchWorm, { ...worm }),
+            React.createElement(MatchAwards, { ...awards })),
         continuation && React.createElement(React.Fragment, null,
             React.createElement(NextMatch, { ...continuation }),
             React.createElement("div", { className: "g8resulttools" }, ladder && React.createElement("span", null,

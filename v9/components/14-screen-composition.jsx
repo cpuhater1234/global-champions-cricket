@@ -1,5 +1,5 @@
 function ResultBody({score,worm,awards,continuation,ladder,analysis}) {
-  return <><ResultScoreCard {...score}/><MatchWorm {...worm}/><MatchAwards {...awards}/>
+  return <><ResultScoreCard {...score}/>{!score?.noResult&&<><MatchWorm {...worm}/><MatchAwards {...awards}/></>}
     {continuation && <><NextMatch {...continuation}/><div className="g8resulttools">{ladder && <span>Ladder position {ladder}</span>}</div></>}
     {analysis && <NativeDisclosure title="Match analysis" kind="gccuiResultDetails"><ResultAnalysis {...analysis}/></NativeDisclosure>}</>;
 }

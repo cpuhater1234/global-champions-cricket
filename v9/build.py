@@ -1270,6 +1270,14 @@ for before, after, expected in json.loads((root / 'runtime' / 'outcome-ladder-pa
         if a in ordered[i]:
             ordered[i] = ordered[i].replace(a,b)
 
+# The strict pre-toss record and neutral result presentation are not yet enabled by a normal career caller.
+for before, after, expected in json.loads((root / 'runtime' / 'washout-result-patches.json').read_text()):
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Washout result anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)
