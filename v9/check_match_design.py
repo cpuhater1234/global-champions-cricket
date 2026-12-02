@@ -84,7 +84,13 @@ with sync_playwright() as w:
   assert not data['overlap'] and all(n['left']>=root['left']-1 and n['right']<=root['right']+1 and n['overflow']<=1 for n in data['panels']),(width,data)
   assert all(n['left']>=root['left']-1 and n['right']<=root['right']+1 for n in data['controls']),(width,data)
   print('PASS live two-panel matchday containment',width,flush=True)
+ weather=p.evaluate("""()=>GCC_DATA.clubs.flatMap(c=>Array.from({length:19},(_,i)=>2008+i).flatMap(year=>Array.from({length:16},(_,i)=>({club:c.abbr,...GCC8.G.matchWeather(c,i+1,year)}))))""")
+ assert len(weather)==36*19*16
+ assert all(x['label']!='Settled' for x in weather)
+ assert all(x['label']=='Under the roof' and x['newBallPace']==x['middleSpin']==x['boundary']==0 for x in weather if x['club']=='REN')
+ print('PASS weather wording over',len(weather),'club/year/round combinations',flush=True)
  go('prepare');audit('preview',p.locator('#g8dialog'))
+ assert 'Settled' not in p.locator('[data-v9-preview=react]').inner_text()
  controls=p.locator('.gccTacticsGrid select');assert controls.count()==3
  plans={'powerplay':'attack','middle':'control','death':'matchup'}
  hints={'attack':'Push for runs and wickets; accept risk.','control':'Limit risk and contain runs.','matchup':'Balance scoring and wicket pressure.'}

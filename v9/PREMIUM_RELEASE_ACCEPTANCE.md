@@ -41,3 +41,6 @@ Actual drafted squads and trade controls exercised in a deliberately isolated ye
 ## Tactical clarity checkpoint
 
 The 64-match study (Actions 46820697047) passed all matched starting-state checks. Match-ups, Control, Attack and powerplay-only Attack won 12, 13, 12 and 12 of 16 matches respectively; user scoring rates were 8.56, 8.35, 9.15 and 8.60. Attack also increased opposition scoring rates. Wicket-taking advantage remains unproven. The revised preview preserves native selectors and engine values, explains both batting and bowling, and provides per-phase selected descriptions and border accents. Local Chromium mixed-policy selections at 320,390,768,1440px passed and the match result recorded the selected plan. This candidate derives from the trade-warning QA build; independent reproducible build and cross-browser certification still required. Older tactics-presentation branch is preserved.
+
+## Weather foundation
+See WEATHER_AUTHENTICITY.md. Rain not live: integration, resource data, climate calibration and competition policy remain release gates. The terminology change preserves numerical behavior; continue evidence-led visual and cricket-language review.

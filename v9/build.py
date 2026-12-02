@@ -1132,6 +1132,17 @@ ordered[behavior] = ordered[behavior].replace(b"if(wire.dataset.gccV116==='quiet
 viewport_compat = (root / 'runtime' / 'webkit-viewport.js').read_bytes()
 assert b'</script' not in viewport_compat.lower()
 ordered[behavior] += b'\n;\n' + viewport_compat + b'\n'
+# Player-facing terminology only; preserve internal codes and numerical behavior.
+# Each replacement is verified against the pinned JS owners before applying.
+terminology = json.loads((root / 'runtime' / 'terminology.json').read_text())
+js_owners = [i for i,row in enumerate(manifest['segments']) if row['file'].endswith('.js')]
+for before, after, expected in terminology:
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Terminology anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)

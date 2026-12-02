@@ -1,0 +1,92 @@
+[
+  [
+    "label:'Settled',newBallPace",
+    "label:'Normal conditions',newBallPace",
+    1
+  ],
+  [
+    "Ground should play close to its usual character.",
+    "No additional weather influence on play.",
+    1
+  ],
+  [
+    "return {...WEATHER_TYPES[code]};",
+    "return home.ground==='Docklands Stadium'?{...WEATHER_TYPES[code],label:'Under the roof',read:'Play is protected from the weather.'}:{...WEATHER_TYPES[code]};",
+    1
+  ],
+  [
+    "if (n >= 88) return 'Settled';",
+    "if (n >= 88) return 'Strong chemistry';",
+    1
+  ],
+  [
+    "if (n >= 78) return 'Building';",
+    "if (n >= 78) return 'Developing chemistry';",
+    1
+  ],
+  [
+    "if (n >= 68) return 'New side';",
+    "if (n >= 68) return 'Limited chemistry';",
+    1
+  ],
+  [
+    "return 'Unsettled';",
+    "return 'Poor chemistry';",
+    1
+  ],
+  [
+    "The XI looks settled. Most players are in the right jobs and the group has played enough cricket together.",
+    "A familiar XI, with players in roles that suit them.",
+    1
+  ],
+  [
+    "Most of the XI are doing jobs that suit them.",
+    "Most players are in suitable batting and bowling roles.",
+    1
+  ],
+  [
+    "The group is still settling and a few players are being stretched.",
+    "The XI is still building familiarity, and some players are out of position.",
+    1
+  ],
+  [
+    "Too many jobs are awkward and the XI has not settled yet.",
+    "Several players are out of position and the XI lacks familiarity.",
+    1
+  ],
+  [
+    "The top order is the least settled part of the batting at the moment.",
+    "Powerplay batting is your weakest batting phase.",
+    1
+  ],
+  [
+    "The new-ball attack is the least settled part of the squad.",
+    "New-ball bowling is your weakest bowling phase.",
+    1
+  ],
+  [
+    "The death overs are the least settled part of the attack.",
+    "Death bowling is your weakest bowling phase.",
+    1
+  ],
+  [
+    "The more this group plays together, the more settled it becomes.",
+    "Playing together builds familiarity within the XI.",
+    1
+  ],
+  [
+    "Settled in the squad",
+    "No current concerns",
+    2
+  ],
+  [
+    "is settled again and has withdrawn the transfer request.",
+    "has withdrawn the transfer request.",
+    1
+  ],
+  [
+    "Scores were level after the two innings. The Super Over settled the match.",
+    "The scores were tied. The match was decided in a Super Over.",
+    1
+  ]
+]
