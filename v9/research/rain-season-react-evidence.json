@@ -1,0 +1,17 @@
+{
+  "source": "5c9c1d149405036af43089be2775b8432fa30e28",
+  "checks": [
+    "Season tie and no-result counts",
+    "Neutral form labels",
+    "Normal win label",
+    "Partial innings actually rendered",
+    "Abandoned played match has scorebook route",
+    "Pre-toss washout has result route only",
+    "Tie fixture label",
+    "Normal result preserved"
+  ],
+  "passed": 8,
+  "reactSSR": true,
+  "compiledPlayable": false,
+  "scope": "Pinned React static rendering with synthetic fixture records; native build anchors not executed."
+}
