@@ -509,6 +509,9 @@
 #g8app .gccui .gccAbandonedPoints span {font-size:13px;line-height:1.3;color:#c5deec;font-weight:700;}
 #g8app .gccui .gccAbandonedFoot {margin:16px 0 0;padding-top:12px;border-top:1px solid #737d82;color:var(--ui-muted);font-size:13px;line-height:1.45;}
 @media(max-width:600px){#g8app .gccui .gccAbandonedPoints{padding:10px;gap:8px;}#g8app .gccui .gccAbandonedPoints strong{font-size:26px;}#g8app .gccui .gccAbandonedCard .gccuiScoreContext{flex-wrap:wrap;gap:6px 10px;}}
+/* Neutral form and fixture outcomes: no result is not a win or loss. */
+#g8app .gccuiCampaignForm .is-no-result {background:#192b36!important;color:#d9edf7!important;border:1px solid #7b9db3!important;font-size:11px!important;letter-spacing:0!important;}
+#g8app .gccuiLatestMatch .is-no-result,#g8app .gccuiScheduleCard .is-no-result {color:#c5deec!important;}
 #g8app .gcc-currentover { margin-top:12px; padding:12px; background:#26382d; border:1px solid #526458; border-radius:5px; }
 #g8app .gcc-currentover h3 {
   font:700 .95rem/1.35 var(--vx-display, Arial, sans-serif);

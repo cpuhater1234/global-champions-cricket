@@ -1278,6 +1278,14 @@ for before, after, expected in json.loads((root / 'runtime' / 'washout-result-pa
         if a in ordered[i]:
             ordered[i] = ordered[i].replace(a,b)
 
+# No-result aware React fixture/form adapter and played-innings analytics.
+for before, after, expected in json.loads((root / 'runtime' / 'washout-consumer-patches.json').read_text()):
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Washout consumer anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)
