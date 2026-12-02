@@ -1371,6 +1371,15 @@ if '--rain-shadow' in sys.argv:
     assert dispatch.count(anchor) == 1
     dispatch = dispatch.replace(anchor, anchor + "\n bind('rainPreview',['result'],()=>{const preview=window.GCC8_RAIN_SHADOW.previewFor(ui.result);assert(preview,'No rain preview for this match.');modal('Experimental rain preview',{kind:'rainPreview',preview},'rainPreview');});")
     ordered[dispatch_idx] = dispatch.encode()
+    # Rain-aware management and comparative analysis are experimental only.
+    ordered[delivery_idx] += (root / 'runtime' / 'rain-evidence.js').read_bytes()
+    for before, after, expected in json.loads((root / 'runtime' / 'rain-evidence-patches.json').read_text()):
+        a,b = before.encode(),after.encode()
+        assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Rain evidence anchor changed',before)
+        for i in js_owners:
+            if a in ordered[i]:
+                ordered[i] = ordered[i].replace(a,b)
+
     # Read-only season display migration. No consequential user matches yet.
     ordered[delivery_idx] += (root / 'runtime' / 'rain-season.js').read_bytes()
     for before, after, expected in json.loads((root / 'runtime' / 'rain-season-patches.json').read_text()):
