@@ -24,6 +24,8 @@ with sync_playwright() as w:
  icons=p.evaluate('''()=>{const seen={};for(const home of GCC_DATA.clubs)for(let round=1;round<=16;round++){const weather=GCC8.G.matchWeather(home,round,2008);const key=home.ground==='Docklands Stadium'?'roof':weather.code;if(seen[key])continue;const props=GCC8.groundDetailData({...home,weather});const div=document.createElement('div');div.innerHTML=GCCV9.pitch(props);const c=div.querySelector('.gccWeatherCondition');seen[key]={label:c.querySelector('strong').textContent,icons:[...c.querySelectorAll('svg')].map(s=>s.dataset.weatherIcon),source:weather.label};}return seen;}''');assert len(icons)==5,icons
  for key,types in {'SETTLED':['normal'],'HOT_DRY':['sun','temperature'],'OVERCAST':['cloud'],'COOL_DAMP':['humidity','temperature'],'roof':['roof']}.items():assert icons[key]['icons']==types and icons[key]['label']==icons[key]['source'],icons
  print('weather icon coverage',json.dumps(icons),flush=True)
+ # The existing scripted research fixture is independent of ordinary rain.
+ p.evaluate('()=>{GCC8_LIVE_RAIN.plan=()=>null}')
  # Capture real match inputs, independently simulate an interrupted chase; only
  # the test playback result is replaced, never the persisted career result.
  p.evaluate('''()=>{window.__inningsArgs=[];const orig=GCC8_DELIVERY.play;GCC8_DELIVERY.play=function(args){window.__inningsArgs.push(args);return orig(args)};window.__restoreDelivery=()=>GCC8_DELIVERY.play=orig;}''')
