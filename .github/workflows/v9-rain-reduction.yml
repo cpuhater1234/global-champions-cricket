@@ -1,0 +1,170 @@
+name: GCC v9 rain reduction certification
+on:
+  push:
+    branches: [qa/v9-rain-reduction]
+    paths:
+      - 'v9/**'
+      - '.github/workflows/v9-rain-reduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gcc-v9-certification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  canonical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      commit: ${{ steps.verify.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify committed source, bundle and playable fingerprint
+        id: verify
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          git diff --exit-code -- v9/offline-react-bundle.js
+          node v9/research/check-rain-rules.cjs
+          python v9/build.py "$RUNNER_TEMP/baseline.html" --without-shortened-research
+          echo 'f6c972d299b28fff6e5d414940fd101a3e81a1144e4ce6fab2669acb12c9ecc2  baseline.html' | (cd "$RUNNER_TEMP" && sha256sum --check)
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          node v9/research/check-shortened-innings.cjs "$RUNNER_TEMP/baseline.html" "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/shortened-baseline.html" --without-rain-interruptions
+          echo '5af130aea7633c4e654efb623d88055d11d3b329e965db4dcc20fb559395baf3  shortened-baseline.html' | (cd "$RUNNER_TEMP" && sha256sum --check)
+          node v9/research/check-rain-interruption.cjs "$RUNNER_TEMP/shortened-baseline.html" "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/interruption-baseline.html" --without-rain-reduction
+          echo 'e594485316d15885b7603bb7cfc06c03488c7a2ed1c4035fdc48bad8fbc5dc40  interruption-baseline.html' | (cd "$RUNNER_TEMP" && sha256sum --check)
+          node v9/research/check-rain-reduction.cjs "$RUNNER_TEMP/interruption-baseline.html" "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/repeat.html"
+          cmp "$RUNNER_TEMP/GCC_v9.html" "$RUNNER_TEMP/repeat.html"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          cp v9/playable.sha256 "$RUNNER_TEMP/playable.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-v9-elite-playable
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/GCC_v9.html
+            ${{ runner.temp }}/playable.sha256
+  certify:
+    needs: canonical
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            seed: 101
+          - browser: firefox
+            seed: 101
+          - browser: webkit
+            seed: 101
+          - browser: webkit
+            seed: 202
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+          ref: ${{ needs.canonical.outputs.commit }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile and verify repeatable integrated candidate
+        id: build
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          git diff --exit-code -- v9/offline-react-bundle.js
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/repeat.html"
+          cmp "$RUNNER_TEMP/GCC_v9.html" "$RUNNER_TEMP/repeat.html"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
+          sha256sum "$RUNNER_TEMP/GCC_v9.html" | tee "$RUNNER_TEMP/fingerprint.txt"
+      - name: Install browser
+        id: browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Require real offline and injected viewport transitions
+        run: python v9/check_viewport_diagnostics.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/viewport"
+      - name: Require native dialog focus restoration
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_dialog_focus.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/focus"
+      - name: Require draft controls and scorebook layouts
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          python v9/check_unified_controls.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/controls"
+          python v9/check_scorebook_design.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/scorebook"
+      - name: Require club identity and keyboard navigation
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_club_identity.py "$RUNNER_TEMP/GCC_v9.html" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/clubs"
+      - name: Scorebook and guide resize regression
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_browser_edges.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/edges"
+      - name: Premium controls and selection
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          python v9/check_premium_controls.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/premium"
+          python v9/check_selection_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/selection"
+      - name: Live match and tactics regression
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_match_design.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/match"
+      - name: Specialist and emergency keeper selection
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_keeper_clarity.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/keeper"
+      - name: Keeper trade restriction clarity
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_trade_keeper_clarity.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/trade-keeper"
+      - name: Archive and offseason management at six widths
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          python v9/check_history_presentation.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/history"
+          python v9/check_offseason_presentation.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/offseason"
+      - name: Full career and native storage
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: |
+          set -o pipefail
+          python v9/check_v117_browser_cert.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --seed ${{ matrix.seed }} --full-career --require-annual-draft --native-storage --layout-report "$RUNNER_TEMP/layout.json" | tee "$RUNNER_TEMP/career.log"
+      - name: Native save recovery
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_native_save.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v9-elite-${{ matrix.browser }}-${{ matrix.seed }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/fingerprint.txt
+            ${{ runner.temp }}/viewport/
+            ${{ runner.temp }}/focus/
+            ${{ runner.temp }}/controls/
+            ${{ runner.temp }}/scorebook/
+            ${{ runner.temp }}/clubs/
+            ${{ runner.temp }}/edges/
+            ${{ runner.temp }}/premium/
+            ${{ runner.temp }}/selection/
+            ${{ runner.temp }}/match/
+            ${{ runner.temp }}/keeper/
+            ${{ runner.temp }}/trade-keeper/
+            ${{ runner.temp }}/history/
+            ${{ runner.temp }}/offseason/
+            ${{ runner.temp }}/layout.json
+            ${{ runner.temp }}/career.log

@@ -1164,6 +1164,11 @@ if '--without-shortened-research' not in sys.argv:
             a,b = before.encode(),after.encode()
             assert delivery.count(a) == expected, ('Rain interruption anchor changed',before)
             delivery = delivery.replace(a,b)
+    if '--without-rain-interruptions' not in sys.argv and '--without-rain-reduction' not in sys.argv:
+        for before, after, expected in json.loads((root / 'runtime' / 'rain-reduction-patches.json').read_text()):
+            a,b = before.encode(),after.encode()
+            assert delivery.count(a) == expected, ('Rain reduction anchor changed',before)
+            delivery = delivery.replace(a,b)
     helper = (root / 'runtime' / 'shortened-innings.js').read_bytes()
     assert b'</script' not in helper.lower()
     ordered[idx] = ordered[idx][:start] + helper + delivery + ordered[idx][stop:]
