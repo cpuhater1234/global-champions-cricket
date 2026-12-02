@@ -1,7 +1,12 @@
-name: GCC v9 washout consumer certification
+name: GCC v9 integrated washout certification
 on:
   push:
-    branches: [qa/v9-washout-consumers]
+    branches: [qa/v9-washout-consumers, qa/v9-washout-history-presentation]
+    paths:
+      - 'v9/**'
+      - '.github/workflows/v9-washout-consumers.yml'
+  pull_request:
+    branches: [work/v9-react]
     paths:
       - 'v9/**'
       - '.github/workflows/v9-washout-consumers.yml'
@@ -163,6 +168,9 @@ jobs:
       - name: Mixed played and abandoned fixture navigation and averages
         if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: python v9/check_washout_consumers.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/washout-consumers"
+      - name: Automatic pre-toss washouts and historical save recovery
+        if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
+        run: python v9/check_auto_washout.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/auto-washout"
       - name: Specialist and emergency keeper selection
         if: always() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' && !cancelled()
         run: python v9/check_keeper_clarity.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/keeper"
@@ -207,6 +215,7 @@ jobs:
             ${{ runner.temp }}/outcome-ladder/
             ${{ runner.temp }}/washout-result/
             ${{ runner.temp }}/washout-consumers/
+            ${{ runner.temp }}/auto-washout/
             ${{ runner.temp }}/short-scoring/
             ${{ runner.temp }}/keeper/
             ${{ runner.temp }}/trade-keeper/
