@@ -1,0 +1,72 @@
+name: GCC v9 controlled tactical research
+on:
+  push:
+    branches: [qa/v9-tactical-research]
+    paths: ['v9/**', '.github/workflows/v9-tactical-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cohort:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact certified playable
+        run: |
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Run matched tactical scenarios
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          fingerprint=$(cut -d ' ' -f1 v9/playable.sha256)
+          mkdir -p "$RUNNER_TEMP/research"
+          for offset in 0 1 2 3; do
+            index=$(( SHARD + offset * 4 ))
+            seed=$(( 7101 + index * 101 ))
+            decision=bat
+            if [ "$index" -ge 8 ]; then decision=bowl; fi
+            python v9/check_tactical_pilot.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$fingerprint" --seed "$seed" --club-index "$((index % 8))" --decision "$decision" --output "$RUNNER_TEMP/research/tactics-$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v9-tactics-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/research/
+          retention-days: 30
+  analyze:
+    needs: cohort
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: GCC-v9-tactics-shard-*
+          path: research
+      - name: Analyze every paired match
+        run: python v9/analyze_tactical_pilot.py research --output research/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-v9-tactics-summary
+          path: research/summary.json
+          retention-days: 30
