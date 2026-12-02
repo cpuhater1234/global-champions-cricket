@@ -479,6 +479,20 @@
 #g8app#g8app .gccRainScoreRail .gccuiLiveEquation {margin:0!important;padding:0!important;border:0;font-size:14px;line-height:1.4;min-width:0;flex:1 1 230px;}
 @media(max-width:600px){#g8app .gccRainScoreRail{padding:9px;gap:9px;}#g8app .gccRainScoreRail dl{width:100%;justify-content:space-between;}#g8app .gccRainScoreRail dl>div{gap:5px;}}
 @media(forced-colors:active){#g8app .gccRainScoreRail{border-color:CanvasText;}}
+/* Shared reduced-match information, before the toss and before playback. */
+#g8dialog .gccReducedConditions,#g8app .gccReducedConditions {box-sizing:border-box;min-width:0;padding:12px;background:#192b36;border:1px solid #739db8;border-left:4px solid #9dc7dd;border-radius:4px;color:#f0f6fb;text-align:left;}
+#g8dialog .gccReducedConditions>header,#g8app .gccReducedConditions>header {display:flex;align-items:center;gap:11px;min-width:0;}
+#g8dialog .gccReducedConditions>header>svg,#g8app .gccReducedConditions>header>svg {width:32px;height:32px;color:#b9dff1;flex:0 0 32px;}
+#g8dialog .gccReducedConditions>header>div,#g8app .gccReducedConditions>header>div {min-width:0;}
+#g8dialog .gccReducedConditions>header span,#g8app .gccReducedConditions>header span {display:block;color:#c5deec;font-size:12px;line-height:1.3;letter-spacing:.07em;font-weight:750;text-transform:uppercase;}
+#g8dialog#g8dialog .gccReducedConditions h3,#g8app#g8app .gccReducedConditions h3 {color:#fff;margin:3px 0 0!important;font-size:20px;line-height:1.15;font-weight:800;}
+#g8dialog .gccReducedConditions dl,#g8app .gccReducedConditions dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0;padding:0;}
+#g8dialog .gccReducedConditions dl>div,#g8app .gccReducedConditions dl>div {min-width:0;padding:8px;background:#112532;border:1px solid #547587;border-radius:3px;}
+#g8dialog .gccReducedConditions dt,#g8app .gccReducedConditions dt {color:#c5deec;font-size:12px;line-height:1.3;font-weight:600;overflow-wrap:anywhere;}
+#g8dialog .gccReducedConditions dd,#g8app .gccReducedConditions dd {margin:4px 0 0;color:#fff;font-size:14px;line-height:1.35;font-weight:800;overflow-wrap:anywhere;}
+#g8dialog .gccReducedConditions.is-compact,#g8app .gccReducedConditions.is-compact {margin:8px 0;}
+@media(max-width:480px){#g8dialog .gccReducedConditions dl,#g8app .gccReducedConditions dl{grid-template-columns:repeat(2,minmax(0,1fr));}#g8dialog .gccReducedConditions dl>div:last-child,#g8app .gccReducedConditions dl>div:last-child{grid-column:1/-1;}}
+@media(forced-colors:active){#g8dialog .gccReducedConditions,#g8app .gccReducedConditions{border-color:CanvasText;}}
 #g8app .gcc-currentover { margin-top:12px; padding:12px; background:#26382d; border:1px solid #526458; border-radius:5px; }
 #g8app .gcc-currentover h3 {
   font:700 .95rem/1.35 var(--vx-display, Arial, sans-serif);

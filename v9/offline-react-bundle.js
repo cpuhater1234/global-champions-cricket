@@ -314,7 +314,31 @@ function PreviewClub({ club }) {
         React.createElement("h3", null, club.name),
         React.createElement("span", null, club.label));
 }
-function MatchPreview({ year, round, home, away, ground, trait, weather, lineup, pitch, comparison, playIcon, editIcon }) {
+function ReducedMatchConditions({ conditions, compact = false }) {
+    if (!conditions)
+        return null;
+    return React.createElement("section", { className: `gccReducedConditions${compact ? ' is-compact' : ''}`, "data-v9-short-conditions": conditions.overs, "aria-label": "Reduced match playing conditions" },
+        React.createElement("header", null,
+            React.createElement(WeatherIcon, { kind: "rain" }),
+            React.createElement("div", null,
+                React.createElement("span", null, "Rain before play"),
+                React.createElement("h3", null,
+                    conditions.overs,
+                    " overs per side"))),
+        !compact && React.createElement("dl", null,
+            React.createElement("div", null,
+                React.createElement("dt", null, "Opening powerplay"),
+                React.createElement("dd", null,
+                    conditions.opening,
+                    " overs")),
+            React.createElement("div", null,
+                React.createElement("dt", null, "Power Surge"),
+                React.createElement("dd", null, conditions.surge ? `${conditions.surge} ${conditions.surge === 1 ? 'over' : 'overs'}` : 'None')),
+            React.createElement("div", null,
+                React.createElement("dt", null, "Bowling limit"),
+                React.createElement("dd", null, conditions.bowling))));
+}
+function MatchPreview({ year, round, home, away, ground, trait, weather, lineup, pitch, comparison, playIcon, editIcon, conditions }) {
     const [plans, setPlans] = React.useState({ powerplay: 'matchup', middle: 'matchup', death: 'matchup' });
     const tacticalHints = { matchup: 'Balance scoring and wicket pressure.', control: 'Limit risk and contain runs.', attack: 'Push for runs and wickets; accept risk.' };
     return React.createElement(React.Fragment, null,
@@ -331,11 +355,12 @@ function MatchPreview({ year, round, home, away, ground, trait, weather, lineup,
                 React.createElement("h3", null, ground),
                 React.createElement("p", null, trait),
                 weather && React.createElement(WeatherCondition, { weather: pitch?.weather, fallback: weather, caption: true })),
+            React.createElement(ReducedMatchConditions, { conditions: conditions }),
             React.createElement("section", { className: "gccMatchTactics", "aria-labelledby": "gccMatchTacticsHeading" },
                 React.createElement("header", null,
                     React.createElement("h3", { id: "gccMatchTacticsHeading" }, "Match tactics"),
                     React.createElement("p", { className: "gccTacticsIntro" }, "Set your batting and bowling approach for each phase.")),
-                React.createElement("div", { className: "gccTacticsGrid" }, matchPhases.map(([key, label, overs]) => React.createElement("label", { key: key, "data-approach": plans[key] },
+                React.createElement("div", { className: "gccTacticsGrid" }, (conditions?.phases || matchPhases).map(([key, label, overs]) => React.createElement("label", { key: key, "data-approach": plans[key] },
                     React.createElement("span", { className: "gccTacticsPhase" },
                         React.createElement("b", null, label),
                         React.createElement("small", null,
@@ -407,19 +432,21 @@ function MatchAction({ action, label, primary = false }) {
     return React.createElement("button", { type: "button", className: `g8button ${primary ? 'g8primary' : 'g8ghost'}`, "data-action": action, "data-args": "[]" },
         React.createElement("span", null, label));
 }
-function TossChoice({ pitch }) {
+function TossChoice({ pitch, conditions }) {
     return React.createElement("div", { "data-v9-toss": "react" },
+        React.createElement(ReducedMatchConditions, { conditions: conditions, compact: true }),
         React.createElement("p", { className: "gccuiOpenQuestion" }, pitch),
         React.createElement("div", { className: "g8actions" },
             React.createElement(MatchAction, { label: "Bat", action: "tossBat", primary: true }),
             React.createElement(MatchAction, { label: "Field", action: "tossField" })));
 }
-function PreMatch({ round, toss, headline, venue, selection }) {
+function PreMatch({ round, toss, headline, venue, selection, conditions }) {
     return React.createElement("div", { className: "gccui gccuiPreMatch", "data-v9-prematch": "react" },
         React.createElement("section", { className: "gccuiPanel gccuiPreMatchPanel", "aria-label": toss ? 'Toss result' : 'Batting order' },
             React.createElement("p", { className: "gccuiTossRound" }, round),
             React.createElement("h1", null, headline),
             React.createElement("p", { className: "gccuiTossVenue" }, venue),
+            React.createElement(ReducedMatchConditions, { conditions: conditions, compact: true }),
             selection && React.createElement("p", { className: "gccuiOpenQuestion", role: "status" }, selection),
             React.createElement("footer", { className: "gccuiPreMatchActions" },
                 React.createElement(MatchAction, { label: "Start match", action: "startPlayback", primary: true }),

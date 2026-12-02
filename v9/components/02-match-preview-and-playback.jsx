@@ -50,7 +50,15 @@ function PreviewClub({club}) {
   </section>;
 }
 
-function MatchPreview({year, round, home, away, ground, trait, weather, lineup, pitch, comparison, playIcon, editIcon}) {
+function ReducedMatchConditions({conditions, compact=false}) {
+  if(!conditions)return null;
+  return <section className={`gccReducedConditions${compact?' is-compact':''}`} data-v9-short-conditions={conditions.overs} aria-label="Reduced match playing conditions">
+    <header><WeatherIcon kind="rain"/><div><span>Rain before play</span><h3>{conditions.overs} overs per side</h3></div></header>
+    {!compact&&<dl><div><dt>Opening powerplay</dt><dd>{conditions.opening} overs</dd></div><div><dt>Power Surge</dt><dd>{conditions.surge?`${conditions.surge} ${conditions.surge===1?'over':'overs'}`:'None'}</dd></div><div><dt>Bowling limit</dt><dd>{conditions.bowling}</dd></div></dl>}
+  </section>;
+}
+
+function MatchPreview({year, round, home, away, ground, trait, weather, lineup, pitch, comparison, playIcon, editIcon, conditions}) {
   const [plans, setPlans] = React.useState({ powerplay: 'matchup', middle: 'matchup', death: 'matchup' });
     const tacticalHints = { matchup: 'Balance scoring and wicket pressure.', control: 'Limit risk and contain runs.', attack: 'Push for runs and wickets; accept risk.' };
   return <>
@@ -60,9 +68,10 @@ function MatchPreview({year, round, home, away, ground, trait, weather, lineup, 
         <PreviewClub club={home}/><span className="g8previewversus">v</span><PreviewClub club={away}/>
       </div>
       <section className="g8previewvenue"><h3>{ground}</h3><p>{trait}</p>{weather && <WeatherCondition weather={pitch?.weather} fallback={weather} caption={true}/>}</section>
+      <ReducedMatchConditions conditions={conditions}/>
       <section className="gccMatchTactics" aria-labelledby="gccMatchTacticsHeading">
         <header><h3 id="gccMatchTacticsHeading">Match tactics</h3><p className="gccTacticsIntro">Set your batting and bowling approach for each phase.</p></header>
-        <div className="gccTacticsGrid">{matchPhases.map(([key, label, overs]) =>
+        <div className="gccTacticsGrid">{(conditions?.phases || matchPhases).map(([key, label, overs]) =>
           <label key={key} data-approach={plans[key]}><span className="gccTacticsPhase"><b>{label}</b><small>Overs {overs}</small></span>
             <select id={`gccCaptaincy-${key}`} data-captaincy-plan={key} value={plans[key]} aria-label={`${label} tactics`} aria-describedby={`gccTacticsHint-${key}`} onChange={event=>setPlans(previous=>({...previous,[key]:event.target.value}))}>
               <option value="matchup">Match-ups</option><option value="control">Control</option>
@@ -129,8 +138,9 @@ function MatchAction({action, label, primary = false}) {
     data-action={action} data-args="[]"><span>{label}</span></button>;
 }
 
-function TossChoice({pitch}) {
+function TossChoice({pitch, conditions}) {
   return <div data-v9-toss="react">
+    <ReducedMatchConditions conditions={conditions} compact={true}/>
     <p className="gccuiOpenQuestion">{pitch}</p>
     <div className="g8actions">
       <MatchAction label="Bat" action="tossBat" primary/>
@@ -139,12 +149,13 @@ function TossChoice({pitch}) {
   </div>;
 }
 
-function PreMatch({round, toss, headline, venue, selection}) {
+function PreMatch({round, toss, headline, venue, selection, conditions}) {
   return <div className="gccui gccuiPreMatch" data-v9-prematch="react">
     <section className="gccuiPanel gccuiPreMatchPanel" aria-label={toss ? 'Toss result' : 'Batting order'}>
       <p className="gccuiTossRound">{round}</p>
       <h1>{headline}</h1>
       <p className="gccuiTossVenue">{venue}</p>
+      <ReducedMatchConditions conditions={conditions} compact={true}/>
       {selection && <p className="gccuiOpenQuestion" role="status">{selection}</p>}
       <footer className="gccuiPreMatchActions">
         <MatchAction label="Start match" action="startPlayback" primary/>
