@@ -12,6 +12,9 @@ const {createFormStager}=require('./native-rain-form.cjs');
 const {stageLeagueFixture}=require('./league-rain-career.cjs');
 const {planMidMatch}=require('./midmatch-weather.cjs');
 const {adjudicateDL}=require('./standard-dl-adjudication.cjs');
+const {rainPresentation}=require('./rain-presentation.cjs');
+const {rainFrames,broadcastData}=require('./rain-broadcast.cjs');
+let lastPreview=null;
 const bind=extractNativePreparation(resolvedNative);
 const slice=(a,b)=>{const i=archivedNative.indexOf(a),j=archivedNative.indexOf(b,i+1);if(i<0||j<=i)throw Error('Missing native statistics anchor');return archivedNative.slice(i,j);};
 let stats=slice('function emptyPlayerStat()','function matchBattingOrder(')+slice('function recordMatchStats(','function playerImpact(');
@@ -30,7 +33,13 @@ window.GCC8_RAIN_SHADOW=Object.freeze({
    const x=stageLeagueFixture(args);
    summary[x.mode]++;
    summary.lastOutcome=x.mode==='exceptional'?x.record.status:null;
+   if(x.mode==='exceptional'){
+    const ids=new Set(Object.values(x.record.rainRecord.namedXI).flat().map(p=>p.id));
+    lastPreview={result:rainPresentation(x.record,args.fixture,args.state.year,ids,args.deps),frames:rainFrames(x.record,args.fixture,args.state.year,ids,args.deps).map(broadcastData)};
+   }
   }catch(e){summary.failures++;summary.lastError=String(e?.message||e);}
  },
- diagnostics:()=>({...summary})
+ diagnostics:()=>({...summary}),
+ // Explicit developer-only preview of the last hypothetical result. Never read by live playback.
+ preview:()=>lastPreview===null?null:JSON.parse(JSON.stringify(lastPreview))
 });

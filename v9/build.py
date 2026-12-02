@@ -16,6 +16,9 @@ pin = 'c58f506d48e30aca86c41755dee049838fe52b3e0ced5b72437ff79bf64afdb2'
 if '--compile-react' in sys.argv:
     subprocess.run(['node', 'compile_offline.cjs'], cwd=root, check=True)
 bundle = (root / 'offline-react-bundle.js').read_bytes()
+if '--rain-shadow' in sys.argv:
+    from rain_react_build import install as install_rain_react
+    bundle = install_rain_react(root, bundle)
 assert b'</script' not in bundle.lower()
 with zipfile.ZipFile(archive) as source:
     manifest = json.loads(source.read(prefix + 'manifest.json'))

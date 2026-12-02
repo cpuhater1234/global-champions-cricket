@@ -20,7 +20,7 @@ function rainPresentation(r,fixture,year,ids,deps){
    batting:i.card.batting.filter(b=>!b.dnb).map(b=>({id:b.player.id,name:name(b.player),dismissal:b.dismissal,runs:b.runs,balls:b.balls,fours:b.fours,sixes:b.sixes,strike:b.balls?(100*b.runs/b.balls).toFixed(1):'–'})),
    dnb:i.card.batting.filter(b=>b.dnb).map(b=>name(b.player)),extras:i.card.extras,fall,
    bowling:i.card.bowling.map(b=>({id:b.player.id,name:name(b.player),overs:overs(b.balls),runs:b.runs,wickets:b.wickets,economy:b.balls?(6*b.runs/b.balls).toFixed(2):'–'})),
-   interruptions:(i.rain?.events||[]).filter(e=>['stop','reduce'].includes(e.action)).map(e=>({at:overs(e.atBall),text:e.action==='stop'?'Play stopped':'Allocation reduced to '+e.newOvers+' overs'}))
+   interruptions:(i.rain?.events||[]).filter(e=>['stop','reduce','resume'].includes(e.action)).map(e=>({at:overs(e.atBall),text:e.action==='stop'?(finalReduction?'Allocation reduced to '+finalReduction.newLimit/6+' overs; revised target reached':'Play stopped'):e.action==='resume'?'Play resumed':'Allocation reduced to '+e.newOvers+' overs'}))
   };
  });
  const winner=d.winner?clubs[d.winner].name:null;
