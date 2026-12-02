@@ -18,6 +18,7 @@ const {rainFrames,broadcastData}=require('./rain-broadcast.cjs');
 let lastPreview=null;
 // Preview ownership is tied to the real completed user result, never round number alone.
 const resultPreviews=new WeakMap();
+const committedViews=new WeakMap();
 const bind=extractNativePreparation(resolvedNative);
 const slice=(a,b)=>{const i=archivedNative.indexOf(a),j=archivedNative.indexOf(b,i+1);if(i<0||j<=i)throw Error('Missing native statistics anchor');return archivedNative.slice(i,j);};
 let stats=slice('function emptyPlayerStat()','function matchBattingOrder(')+slice('function recordMatchStats(','function playerImpact(');
@@ -56,6 +57,19 @@ window.GCC8_RAIN_SHADOW=Object.freeze({
   const r=commitLeagueFixture(state,x,byId);
   summary.cpuCommitted++;
   return r;
+ },
+ // This reader is for committed records only, not hypothetical previews.
+ committedView(r,state,R){
+  if(r?.kind!=='rainMatchV1'||!state.results.includes(r))throw Error('Not a committed rain result');
+  const fixture=state.fullSchedule[r.round-1]?.find(f=>[f.home.abbr,f.away.abbr].includes(state.userClub?.abbr));
+  const deps=this.dependencies(window,R),ids=new Set(state.pool.map(p=>p.id));
+  const cached=committedViews.get(r);
+  if(cached?.year===state.year&&cached.state===state)return cached.view;
+  if(!validNativeRainResult(r,fixture,state.year,ids,deps))throw Error('Invalid committed rain result');
+  const view={result:rainPresentation(r,fixture,state.year,ids,deps),frames:rainFrames(r,fixture,state.year,ids,deps).map(broadcastData)};
+  // Views are never written into the career or save.
+  committedViews.set(r,{year:state.year,state,view});
+  return view;
  },
  diagnostics:()=>({...summary}),
  rememberUserResult(result,preview){if(result&&preview)resultPreviews.set(result,JSON.parse(JSON.stringify(preview)));},

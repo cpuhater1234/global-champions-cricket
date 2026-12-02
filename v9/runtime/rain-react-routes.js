@@ -1,13 +1,22 @@
 const {RainResult,RainScorebook}=makeRainViews(React,InningsCard);
 const RainBroadcast=makeRainBroadcast(React);
-function RainResultScreen({data,continuation,ladder}){
- return React.createElement('div',{className:'gccui gccuiResult'},React.createElement(ScreenHeading,{kicker:'Rain-affected fixture',title:'Match result'}),React.createElement(RainResult,{data}),continuation?React.createElement(NextMatch,continuation):null,ladder?React.createElement('p',{className:'g8fine'},'Ladder position '+ladder):null);
+function RainResultScreen({data,continuation,ladder,top}){
+ return React.createElement('div',{className:'gccui gccuiResult'},top?React.createElement(ResultTop,top):React.createElement(ScreenHeading,{kicker:'Rain-affected fixture',title:'Match result'}),React.createElement(RainResult,{data}),continuation?React.createElement(NextMatch,continuation):null,ladder?React.createElement('p',{className:'g8fine'},'Ladder position '+ladder):null);
 }
 function RainScorebookScreen({data}){
  return React.createElement('div',{className:'gccui'},React.createElement(ScreenHeading,{kicker:'Rain-affected fixture',title:'Scorebook'}),React.createElement(RainScorebook,{data}));
 }
-function RainBroadcastScreen({data}){
- return React.createElement('div',{className:'gccui'},React.createElement(ScreenHeading,{kicker:'Match broadcast',title:'Rain interruption'}),React.createElement(RainBroadcast,{data}));
+function RainBroadcastScreen({data,playback}){
+ const h=React.createElement;
+ return h('div',{className:'gccui'},
+  h(ScreenHeading,{kicker:'Match broadcast',title:'Rain-affected fixture'}),
+  playback?h('div',{className:'g8decisionbar g8revealbar g8matchcontrols'},
+   h('div',null,h('span',{className:'g8eyebrow'},'Delivery and weather events'),h('p',{role:'status'},'Frame '+(playback.index+1)+' of '+playback.length)),
+   h('div',{className:'g8actions'},
+    h(MatchAction,{action:'matchRun',label:playback.running?'Pause playback':'Resume playback',primary:true}),
+    h(MatchAction,{action:'matchSpeed',label:'Speed '+playback.speed+'×'}),
+    h(MatchAction,{action:'matchSkip',label:'Show result now'}))):null,
+  h(RainBroadcast,{data}));
 }
 
 function rainPreviewTransition(state,action,length){

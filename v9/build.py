@@ -1370,6 +1370,14 @@ if '--rain-shadow' in sys.argv:
     anchor = " bind('resultScorecard',['result'],()=>scorecard(ui.result));"
     assert dispatch.count(anchor) == 1
     dispatch = dispatch.replace(anchor, anchor + "\n bind('rainPreview',['result'],()=>{const preview=window.GCC8_RAIN_SHADOW.previewFor(ui.result);assert(preview,'No rain preview for this match.');modal('Experimental rain preview',{kind:'rainPreview',preview},'rainPreview');});")
+    # Committed-record routes are installed before enabling user fixture commits.
+    dispatch_hook = (root / 'runtime' / 'rain-committed-dispatch.js').read_text()
+    marker = ' function beginMatch('
+    assert dispatch.count(marker) == 1
+    dispatch = dispatch.replace(marker, dispatch_hook+'\n'+marker)
+    for before, after in json.loads((root / 'runtime' / 'rain-committed-dispatch-patches.json').read_text()):
+        assert dispatch.count(before) == 1, ('Rain committed dispatch anchor changed',before)
+        dispatch = dispatch.replace(before,after)
     ordered[dispatch_idx] = dispatch.encode()
     # Rain-aware management and comparative analysis are experimental only.
     ordered[delivery_idx] += (root / 'runtime' / 'rain-evidence.js').read_bytes()
