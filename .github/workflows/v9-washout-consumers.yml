@@ -36,6 +36,10 @@ jobs:
         id: verify
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/canonical-diagnostics"
+          exec > >(tee -a "$RUNNER_TEMP/canonical-diagnostics/canonical.log") 2>&1
+          trap 'code=$?; printf "Canonical exit: %s at line %s\n" "$code" "$LINENO"' EXIT
+          set -x
           npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
           export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
           (cd v9 && node compile_offline.cjs)
@@ -43,6 +47,9 @@ jobs:
           node v9/research/check-rain-rules.cjs
           python v9/build.py "$RUNNER_TEMP/baseline.html" --without-shortened-research
           python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          sha256sum "$RUNNER_TEMP/GCC_v9.html" | tee "$RUNNER_TEMP/canonical-diagnostics/observed.sha256"
+          cp v9/playable.sha256 "$RUNNER_TEMP/canonical-diagnostics/expected.sha256"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
           node v9/research/check-shortened-innings.cjs "$RUNNER_TEMP/baseline.html" "$RUNNER_TEMP/GCC_v9.html"
           python v9/build.py "$RUNNER_TEMP/shortened-baseline.html" --without-rain-interruptions
           node v9/research/check-rain-interruption.cjs "$RUNNER_TEMP/shortened-baseline.html" "$RUNNER_TEMP/GCC_v9.html"
@@ -69,6 +76,14 @@ jobs:
           path: |
             ${{ runner.temp }}/GCC_v9.html
             ${{ runner.temp }}/playable.sha256
+      - name: Preserve canonical failure diagnostics
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GCC-v9-canonical-diagnostics
+          retention-days: 14
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/canonical-diagnostics/
   certify:
     needs: canonical
     runs-on: ubuntu-24.04
