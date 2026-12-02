@@ -53,5 +53,15 @@
     "const games = Math.max(1, state.results.length);\n    const sample = seasonEvidenceStage(state.results.length);",
     "const games = Math.max(1, played.length);\n    const sample = seasonEvidenceStage(played.length);",
     1
+  ],
+  [
+    "    const won = res ? res.winner.abbr === state.userClub.abbr : null;",
+    "    if (res?.status === 'noResult') {\n      const label = `R${f.round} · ${home ? 'vs' : '@'} ${opp.name}`;\n      const result = 'No result · Rain';\n      if (mode === 'overview') return `<div class=\"season-run-row\"><span class=\"season-run-round\">R${f.round}</span><div class=\"season-run-opponent\"><b>${home ? 'vs' : '@'} ${opp.name}</b><span>${result}</span></div><strong class=\"season-run-status\">NR</strong></div>`;\n      return `<div class=\"fixture\"><div><b>${label}</b><small>${f.home.ground}</small></div><div class=\"fixture-result\"><div class=\"result\">${result}</div></div></div>`;\n    }\n    const won = res ? res.winner.abbr === state.userClub.abbr : null;",
+    1
+  ],
+  [
+    "const matches=completedUserMatches(true);",
+    "const matches=completedUserMatches(true).filter(res=>res.status!=='noResult');",
+    2
   ]
 ]
