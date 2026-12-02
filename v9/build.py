@@ -1346,11 +1346,25 @@ if '--rain-shadow' in sys.argv:
     anchor = '    return simulateMatch(home,away,round,captaincy,tossPlan);'
     assert resolved_native.count(anchor) == 1, 'League fixture boundary changed'
     # The wrapper is diagnostic-only. Errors cannot interrupt the existing caller.
-    resolved_native = resolved_native.replace(anchor, '    try{probeMidMatchRain(fixture,captaincy,tossPlan);}catch(e){console.warn("Rain shadow:",e);}\n' + anchor)
+    resolved_native = resolved_native.replace(anchor, '''    let rainPreview=null;
+    try{rainPreview=probeMidMatchRain(fixture,captaincy,tossPlan);}catch(e){console.warn("Rain shadow:",e);}
+    const result=simulateMatch(home,away,round,captaincy,tossPlan);
+    if(rainPreview&&[home.abbr,away.abbr].includes(state.userClub?.abbr))window.GCC8_RAIN_SHADOW.rememberUserResult(result,rainPreview);
+    return result;''')
     seam = '  function playLeagueFixture(fixture, captaincy = null, tossPlan = null) {'
     assert resolved_native.count(seam) == 1
     ordered[native_idx] = resolved_native.replace(seam,hook+'\n'+seam).encode()
     ordered[delivery_idx] += install(root, resolved_native, archived_native).encode()
+    dispatch_idx = style_indices['067-career-dispatch.js']
+    dispatch = ordered[dispatch_idx].decode()
+    anchor = 'const body=views[ui.view]();'
+    assert dispatch.count(anchor) == 1
+    dispatch = dispatch.replace(anchor, anchor + "\n  if(ui.view==='result'&&body?.top&&window.GCC8_RAIN_SHADOW.hasPreview(ui.result))body.top={...body.top,rainPreview:true};")
+    anchor = " bind('resultScorecard',['result'],()=>scorecard(ui.result));"
+    assert dispatch.count(anchor) == 1
+    dispatch = dispatch.replace(anchor, anchor + "\n bind('rainPreview',['result'],()=>{const preview=window.GCC8_RAIN_SHADOW.previewFor(ui.result);assert(preview,'No rain preview for this match.');modal('Experimental rain preview',{kind:'rainPreview',preview},'rainPreview');});")
+    ordered[dispatch_idx] = dispatch.encode()
+
 
 output = Path(sys.argv[1])
 data = b''.join(ordered)

@@ -11,6 +11,6 @@
     const native=api.bind({state,R,window,byId,bestXI,userProfileXI,selectedBattingOrder,WEATHER_TYPES});
     const context={inningsOvers:20,weather,captaincy:normalizeCaptaincyPlan(captaincy)};
     const makeInputs=(batClub,bowlClub)=>({batClub,bowlClub,ground,context,order:native.matchBattingOrder(batClub),bowlers:native.clubXI(bowlClub)});
-    api.probe({state,fixture,weatherRequest,tossPlan,makeInputs,prepareInnings:native.prepareInnings,
+    return api.probe({state,fixture,weatherRequest,tossPlan,makeInputs,prepareInnings:native.prepareInnings,
       deps:api.dependencies(window,R),recordStats:api.recordStats,stageForm:api.createFormStager({state,clubXI:native.clubXI})});
   }

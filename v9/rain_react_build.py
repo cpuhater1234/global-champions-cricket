@@ -14,5 +14,9 @@ def install(root, bundle):
     text = one(text, anchor, '\n'.join(views) + '\n' + wiring + '\n' + anchor + '\n    rainResult: RainResultScreen,\n    rainScorebook: RainScorebookScreen,\n    rainBroadcast: RainBroadcastScreen,')
     anchor = 'window.GCCV9 = Object.freeze({'
     text = one(text, anchor, anchor + '\n    rainResult: props => renderToStaticMarkup(React.createElement(RainResultScreen, props)),\n    rainScorebook: props => renderToStaticMarkup(React.createElement(RainScorebookScreen, props)),\n    rainBroadcast: props => renderToStaticMarkup(React.createElement(RainBroadcastScreen, props)),')
+    text = one(text, 'function ResultTop({ year, nextAction, nextLabel, noScorebook }) {', 'function ResultTop({ year, nextAction, nextLabel, noScorebook, rainPreview }) {')
+    text = one(text, '!noScorebook && React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }),', '!noScorebook && React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }), rainPreview && React.createElement(MatchAction, { action: "rainPreview", label: "Experimental rain preview" }),')
+    text = one(text, "if (body.kind === 'scorebook')", "if (body.kind === 'rainPreview') return React.createElement(RainPreviewDialog, { preview: body.preview });\n    if (body.kind === 'scorebook')")
+    text = one(text, "'profile', 'scorebook', 'guide'].includes(body.kind)", "'profile', 'scorebook', 'guide', 'rainPreview'].includes(body.kind)")
     assert '</script' not in text.lower()
     return text.encode()
