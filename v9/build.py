@@ -1143,6 +1143,25 @@ for before, after, expected in terminology:
         if a in ordered[i]:
             ordered[i] = ordered[i].replace(a,b)
 
+# Opt-in shortened-innings research. Normal career calls still allocate 20 overs.
+# The baseline flag is for exact A/B replay certification, not a player option.
+if '--without-shortened-research' not in sys.argv:
+    marker = b'window.GCC8_DELIVERY=(()=>'
+    owners = [i for i in js_owners if marker in ordered[i]]
+    assert len(owners) == 1
+    idx = owners[0]
+    assert ordered[idx].count(marker) == 1
+    start = ordered[idx].index(marker)
+    stop = ordered[idx].index(b' function scorecard(', start)
+    delivery = ordered[idx][start:stop]
+    for before, after, expected in json.loads((root / 'runtime' / 'shortened-delivery.json').read_text()):
+        a,b = before.encode(),after.encode()
+        assert delivery.count(a) == expected, ('Shortened delivery anchor changed',before)
+        delivery = delivery.replace(a,b)
+    helper = (root / 'runtime' / 'shortened-innings.js').read_bytes()
+    assert b'</script' not in helper.lower()
+    ordered[idx] = ordered[idx][:start] + helper + delivery + ordered[idx][stop:]
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)
