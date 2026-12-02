@@ -1260,6 +1260,16 @@ if '--without-live-rain' not in sys.argv and '--without-equal-short' not in sys.
             if a in ordered[i]:
                 ordered[i] = ordered[i].replace(a,b)
 
+# Outcome-aware ladder adapter; retain legacy validator on ablation builds.
+for before, after, expected in json.loads((root / 'runtime' / 'outcome-ladder-patches.json').read_text()):
+    if '--without-rain-accounting' in sys.argv and 'validLadderRow' in after:
+        continue
+    a,b = before.encode(),after.encode()
+    assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Outcome ladder anchor changed',before)
+    for i in js_owners:
+        if a in ordered[i]:
+            ordered[i] = ordered[i].replace(a,b)
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)

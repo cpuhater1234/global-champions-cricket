@@ -1,0 +1,12 @@
+[
+  [
+    "played:entry.p,wins:entry.w,losses:entry.l,points:entry.pts,rate:entry.nrr.toFixed(2),",
+    "played:entry.p,wins:entry.w,losses:entry.l,ties:entry.t??0,noResults:entry.nr??0,points:entry.pts,rate:entry.nrr.toFixed(2),",
+    1
+  ],
+  [
+    "if(s.fullSchedule.length&&clubs.some(c=>{const t=s.table[c];return !record(t)||!Number.isFinite(t.nrr)||['p','w','l','pts','runsFor','runsAgainst','ballsFor','ballsAgainst'].some(k=>!Number.isInteger(t[k])||t[k]<0)||t.p>14||t.w>14||t.l>14||t.pts>28||t.p!==t.w+t.l||t.pts!==2*t.w;}))return false;",
+    "if(s.fullSchedule.length&&clubs.some(c=>!window.GCC8_MATCH_OUTCOME.validLadderRow(s.table[c])))return false;",
+    1
+  ]
+]

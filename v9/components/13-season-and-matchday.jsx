@@ -113,17 +113,21 @@ function FixturesScreen({club,year,round,fixtures,icon}) {
 }
 
 function LeagueLadder({rows}) {
-  return <section className="g8sheet g8tablewrap gccuiLadderTable">
+  const showNR=rows.some(r=>r.noResults>0),showTies=rows.some(r=>r.ties>0);
+  const columns=['Pos','Club','P','W','L',...(showTies?['T']:[]),...(showNR?['NR']:[]),'Pts','NRR'];
+  const labels={T:'Tied matches',NR:'No results'};
+  return <section className="g8sheet g8tablewrap gccuiLadderTable" data-v9-outcome-ladder={showNR||showTies?'true':undefined}>
     <table className="g8table g8ladder"><caption>The ladder</caption>
-      <thead><tr>{['Pos','Club','P','W','L','Pts','NRR'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-      <tbody>{rows.map(({club,colour,ink,position,own,played,wins,losses,points,rate}) =>
+      <thead><tr>{columns.map(label => <th key={label} scope="col" data-ladder-column={label} aria-label={labels[label]}>{label}</th>)}</tr></thead>
+      <tbody>{rows.map(({club,colour,ink,position,own,played,wins,losses,ties=0,noResults=0,points,rate}) =>
         <tr key={club} className={own ? 'mine' : undefined}>
           <td>{position}</td><th scope="row">
             <span className="g8teamlabel" style={{'--team-color':colour,'--team-ink':ink}}>{club}</span>
-            <span className="gccuiLadderRecord" aria-label={`Played ${played}, won ${wins}, lost ${losses}`}>{played} P · {wins} W · {losses} L</span>
-          </th><td>{played}</td><td>{wins}</td><td>{losses}</td><td>{points}</td><td>{rate}</td>
+            <span className="gccuiLadderRecord" aria-label={`Played ${played}, won ${wins}, lost ${losses}${showTies?`, tied ${ties}`:''}${showNR?`, no result ${noResults}`:''}`}>{played} P · {wins} W · {losses} L{showTies&&` · ${ties} T`}{showNR&&` · ${noResults} NR`}</span>
+          </th><td>{played}</td><td>{wins}</td><td>{losses}</td>{showTies&&<td data-ladder-column="T">{ties}</td>}{showNR&&<td data-ladder-column="NR">{noResults}</td>}<td data-ladder-column="Pts">{points}</td><td data-ladder-column="NRR">{rate}</td>
         </tr>)}</tbody>
     </table>
+    {(showNR||showTies)&&<p className="gccLadderOutcomeKey">{showNR?'NR: No result. ':''}{showTies?'T: Tie. ':''}One point per club.</p>}
   </section>;
 }
 

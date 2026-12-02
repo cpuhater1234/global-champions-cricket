@@ -493,6 +493,13 @@
 #g8dialog .gccReducedConditions.is-compact,#g8app .gccReducedConditions.is-compact {margin:8px 0;}
 @media(max-width:480px){#g8dialog .gccReducedConditions dl,#g8app .gccReducedConditions dl{grid-template-columns:repeat(2,minmax(0,1fr));}#g8dialog .gccReducedConditions dl>div:last-child,#g8app .gccReducedConditions dl>div:last-child{grid-column:1/-1;}}
 @media(forced-colors:active){#g8dialog .gccReducedConditions,#g8app .gccReducedConditions{border-color:CanvasText;}}
+/* Outcome-aware ladder: preserve compact phone record without horizontal scrolling. */
+#g8app .gccuiLadderTable .gccLadderOutcomeKey {margin:10px 0 0;padding:0 4px;color:var(--gcc-muted);font-size:12px;line-height:1.4;}
+@media(max-width:600px){
+ #g8app .gccuiTableView .gccuiLadderTable[data-v9-outcome-ladder] .g8ladder [data-ladder-column="T"],#g8app .gccuiTableView .gccuiLadderTable[data-v9-outcome-ladder] .g8ladder [data-ladder-column="NR"]{display:none!important}
+ #g8app .gccuiTableView .gccuiLadderTable[data-v9-outcome-ladder] .g8ladder [data-ladder-column="Pts"]{width:34px!important;min-width:0!important;padding:10px 4px!important;font-size:13px!important;white-space:nowrap!important}
+ #g8app .gccuiTableView .gccuiLadderTable[data-v9-outcome-ladder] .g8ladder [data-ladder-column="NRR"]{width:58px!important;min-width:0!important;padding:10px 4px!important;font-size:13px!important;white-space:nowrap!important}
+}
 #g8app .gcc-currentover { margin-top:12px; padding:12px; background:#26382d; border:1px solid #526458; border-radius:5px; }
 #g8app .gcc-currentover h3 {
   font:700 .95rem/1.35 var(--vx-display, Arial, sans-serif);
