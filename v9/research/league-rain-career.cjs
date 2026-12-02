@@ -56,7 +56,7 @@ function commitLeagueFixture(state,staged,byId){
  ok(round===state.round+1&&[home.abbr,away.abbr].every(c=>staged.patch.table[c].p===state.round+1&&staged.patch.teamGames[c]===state.round+1),'Invalid staged round increment');
  const targets=staged.forms.map(f=>({p:byId(f.id),f}));
  ok(targets.every(({p,f})=>p&&p.id===f.id&&(p.form??0)===f.before),'Player form changed since staging');
- const patch=copy(staged.patch),record=copy(staged.record);
+ const patch=copy(staged.patch),record=copy({...staged.record,toss:staged.toss});
  // Plain native mutable state: all validation/copying before assignments.
  Object.assign(state,patch);
  for(const {p,f} of targets)p.form=f.form;

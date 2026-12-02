@@ -23,7 +23,7 @@ function verify(){
   const stale=create(seed);stale.seed=(seed+1)>>>0;throws(()=>commitLeagueFixture(stale,x,byId),'Career changed');
   actualPlayers[0].form=2;throws(()=>commitLeagueFixture(state,x,byId),'Player form changed');actualPlayers[0].form=0;
   eq(JSON.stringify(state),before);
-  eq(commitLeagueFixture(state,x,byId),x.record);eq(state.seed,cursor);eq(state.table.LAN.p,1);eq(actualPlayers[0].form,1);eq(state.results,[]);eq(state.round,0);
+  eq(commitLeagueFixture(state,x,byId),{...x.record,toss:x.toss});eq(state.seed,cursor);eq(state.table.LAN.p,1);eq(actualPlayers[0].form,1);eq(state.results,[]);eq(state.round,0);
   throws(()=>commitLeagueFixture(state,x,byId),'Career changed');throws(()=>stageLeagueFixture(req),'already played');
   const fallback=create(seed);const no=stageLeagueFixture({...req,state:fallback,planOverride:null});eq(no.mode,'legacy');eq(fallback,create(seed));
   throws(()=>stageLeagueFixture({...req,state:fallback,stageForm:undefined}),'form staging required');

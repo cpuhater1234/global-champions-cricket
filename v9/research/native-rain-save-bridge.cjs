@@ -11,9 +11,15 @@ function createNativeRainResult(input,f,deps){
 }
 function validNativeRainResult(r,f,year,ids,deps){
  try{
-  if(!isRain(r)||Object.keys(r).sort().join('|')!=='away|home|kind|rainRecord|round|status|winner'||!f||r.round!==f.round||!sameClub(r.home,f.home)||!sameClub(r.away,f.away))return false;
+  const required=['away','home','kind','rainRecord','round','status','winner'],optional=['toss','ladderBefore','ladderAfter'];
+  if(!isRain(r)||required.some(k=>!Object.hasOwn(r,k))||Object.keys(r).some(k=>!required.includes(k)&&!optional.includes(k))||!f||r.round!==f.round||!sameClub(r.home,f.home)||!sameClub(r.away,f.away))return false;
   const rr=r.rainRecord,expected={year,fixture:{round:r.round,home:f.home.abbr,away:f.away.abbr,firstClub:rr.fixture.firstClub}};
   if(!validateRainRecord(rr,expected,deps)||r.status!==rr.outcome.status||Object.values(rr.namedXI).flat().some(p=>!ids.has(p.id)))return false;
+  if(['ladderBefore','ladderAfter'].some(k=>Object.hasOwn(r,k)&&(!Number.isInteger(r[k])||r[k]<1||r[k]>8)))return false;
+  if(Object.hasOwn(r,'toss')){
+   const t=r.toss;
+   if(!t||Object.keys(t).sort().join('|')!=='decision|winner'||![r.home.abbr,r.away.abbr].includes(t.winner)||!['bat','bowl'].includes(t.decision)||(t.winner===rr.fixture.firstClub)!==(t.decision==='bat'))return false;
+  }
   const w=rr.outcome.winner;
   return w===null?r.winner===null:sameClub(r.winner,w===f.home.abbr?f.home:f.away);
  }catch{return false;}
