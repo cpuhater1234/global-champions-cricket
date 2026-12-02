@@ -1388,6 +1388,14 @@ if '--rain-shadow' in sys.argv:
             if a in ordered[i]:
                 ordered[i] = ordered[i].replace(a,b)
 
+    # Explicit shadow builds validate and archive exceptional records.
+    # User fixture activation remains gated pending browser certification.
+    dynasty_source = ordered[engine].decode()
+    for before, after in json.loads((root / 'runtime' / 'rain-save-patches.json').read_text()):
+        assert dynasty_source.count(before) == 1, ('Rain save anchor changed',before)
+        dynasty_source = dynasty_source.replace(before,after)
+    ordered[engine] = dynasty_source.encode()
+
     # Read-only season display migration. No consequential user matches yet.
     ordered[delivery_idx] += (root / 'runtime' / 'rain-season.js').read_bytes()
     for before, after, expected in json.loads((root / 'runtime' / 'rain-season-patches.json').read_text()):

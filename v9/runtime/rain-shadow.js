@@ -10,7 +10,8 @@ function require(name){
 const {extractNativePreparation}=require('./native-innings-preparation.cjs');
 const {createFormStager}=require('./native-rain-form.cjs');
 const {stageLeagueFixture,commitLeagueFixture}=require('./league-rain-career.cjs');
-const {validNativeRainResult}=require('./native-rain-save-bridge.cjs');
+const nativeSave=require('./native-rain-save-bridge.cjs');
+const {validNativeRainResult}=nativeSave;
 const {planMidMatch}=require('./midmatch-weather.cjs');
 const {adjudicateDL}=require('./standard-dl-adjudication.cjs');
 const {rainPresentation}=require('./rain-presentation.cjs');
@@ -77,4 +78,12 @@ window.GCC8_RAIN_SHADOW=Object.freeze({
  previewFor:result=>result&&resultPreviews.has(result)?JSON.parse(JSON.stringify(resultPreviews.get(result))):null,
  // Explicit developer-only preview of the last hypothetical result. Never read by live playback.
  preview:()=>lastPreview===null?null:JSON.parse(JSON.stringify(lastPreview))
+});
+
+window.GCC8_NATIVE_RAIN=Object.freeze({
+ isRain:nativeSave.isRain,
+ validCurrentRainResult:(r,s,ids)=>nativeSave.validCurrentRainResult(r,s,ids,window.GCC8_RAIN_SHADOW.dependencies(window,null)),
+ validRainPlayback:(m,s,ids)=>nativeSave.validRainPlayback(m,s,ids,window.GCC8_RAIN_SHADOW.dependencies(window,null)),
+ validRainArchive:(h,clubs,ids)=>nativeSave.validRainArchive(h,clubs,ids,window.GCC8_RAIN_SHADOW.dependencies(window,null)),
+ archiveRainResults:s=>nativeSave.archiveRainResults(s,window.GCC8_RAIN_SHADOW.dependencies(window,null))
 });

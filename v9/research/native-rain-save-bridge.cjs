@@ -91,4 +91,24 @@ function patchRainArchiveValidator(source){
  return source.replace(a,a+"\n   if(!window.GCC8_NATIVE_RAIN.validRainArchive(h,clubs,ids))return false;");
 }
 
-module.exports={archiveRainResults,validRainArchive,readArchivedRainResult,patchRainArchive,patchRainArchiveValidator,isRain,createNativeRainResult,validNativeRainResult,validCurrentRainResult,readNativeRainResult,patchNativeValidator};
+
+function validRainPlayback(m,s,ids,deps){
+ try{
+  if(!m||Object.keys(m).sort().join('|')!=='count|preMatch|presentationVersion|reference|returnView|running|speedIndex|year'||m.presentationVersion!==4||m.year!==s.year||m.preMatch!==false||m.returnView!=='result'||typeof m.running!=='boolean'||!Number.isInteger(m.speedIndex)||m.speedIndex<0||m.speedIndex>2||!Number.isInteger(m.count)||m.count<0||!m.reference||Object.keys(m.reference).sort().join('|')!=='round|type'||m.reference.type!=='regular'||!Number.isInteger(m.reference.round))return false;
+  const matches=s.results.filter(r=>r.round===m.reference.round);
+  if(matches.length!==1||!validCurrentRainResult(matches[0],s,ids,deps))return false;
+  const r=matches[0],fixture=s.fullSchedule[r.round-1].find(f=>[f.home.abbr,f.away.abbr].includes(s.userClub.abbr));
+  const {rainFrames}=require('./rain-broadcast.cjs');
+  return m.count<rainFrames(r,fixture,s.year,ids,deps).length;
+ }catch{return false;}
+}
+function patchRainPlaybackValidator(source){
+ const a='const m=d.v8Match;if(m&&(';
+ if(source.split(a).length!==2)throw Error('Native playback anchor changed');
+ source=source.replace(a,"const m=d.v8Match;if(m?.presentationVersion===4){if(!window.GCC8_NATIVE_RAIN.validRainPlayback(m,s,ids))return false;}else if(m&&(");
+ const b="if(m?.presentationVersion!=null&&![2,3].includes(m.presentationVersion))return false;";
+ if(source.split(b).length!==2)throw Error('Native playback version anchor changed');
+ return source.replace(b,"if(m?.presentationVersion!=null&&![2,3,4].includes(m.presentationVersion))return false;");
+}
+
+module.exports={validRainPlayback,patchRainPlaybackValidator,archiveRainResults,validRainArchive,readArchivedRainResult,patchRainArchive,patchRainArchiveValidator,isRain,createNativeRainResult,validNativeRainResult,validCurrentRainResult,readNativeRainResult,patchNativeValidator};
