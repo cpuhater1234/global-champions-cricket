@@ -1331,6 +1331,24 @@ for before, after in history_patches:
     source = source.replace(before, after)
 ordered[engine] = source.encode()
 
+# Explicit opt-in shadow mode; no match or save replacement. Default build unchanged.
+if '--rain-shadow' in sys.argv:
+    from rain_shadow_build import install
+    native_idx = style_indices['047-cricket-engine.js']
+    delivery_idx = style_indices['033-compression-and-player-data.js']
+    with zipfile.ZipFile(archive) as src:
+        archived_native = src.read(prefix + '047-cricket-engine.js').decode()
+    resolved_native = ordered[native_idx].decode()
+    hook = (root / 'runtime' / 'rain-shadow-hook.js').read_text()
+    anchor = '    return simulateMatch(home,away,round,captaincy,tossPlan);'
+    assert resolved_native.count(anchor) == 1, 'League fixture boundary changed'
+    # The wrapper is diagnostic-only. Errors cannot interrupt the existing caller.
+    resolved_native = resolved_native.replace(anchor, '    try{probeMidMatchRain(fixture,captaincy,tossPlan);}catch(e){console.warn("Rain shadow:",e);}\n' + anchor)
+    seam = '  function playLeagueFixture(fixture, captaincy = null, tossPlan = null) {'
+    assert resolved_native.count(seam) == 1
+    ordered[native_idx] = resolved_native.replace(seam,hook+'\n'+seam).encode()
+    ordered[delivery_idx] += install(root, resolved_native, archived_native).encode()
+
 output = Path(sys.argv[1])
 data = b''.join(ordered)
 output.write_bytes(data)

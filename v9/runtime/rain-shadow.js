@@ -1,0 +1,36 @@
+// Closed CommonJS module registry. Reserve-day hashing is deliberately
+// unavailable in this shadow-only path; normal deterministic replay needs no crypto.
+const cache=Object.create(null);
+function require(name){
+ if(name==='node:crypto')return {createHash(){throw Error('Reserve-day hashing unavailable in shadow mode');}};
+ if(cache[name])return cache[name].exports;
+ if(!Object.hasOwn(factories,name))throw Error('Unknown rain module '+name);
+ const m=cache[name]={exports:{}};factories[name](m,m.exports,require);return m.exports;
+}
+const {extractNativePreparation}=require('./native-innings-preparation.cjs');
+const {createFormStager}=require('./native-rain-form.cjs');
+const {stageLeagueFixture}=require('./league-rain-career.cjs');
+const {planMidMatch}=require('./midmatch-weather.cjs');
+const {adjudicateDL}=require('./standard-dl-adjudication.cjs');
+const bind=extractNativePreparation(resolvedNative);
+const slice=(a,b)=>{const i=archivedNative.indexOf(a),j=archivedNative.indexOf(b,i+1);if(i<0||j<=i)throw Error('Missing native statistics anchor');return archivedNative.slice(i,j);};
+let stats=slice('function emptyPlayerStat()','function matchBattingOrder(')+slice('function recordMatchStats(','function playerImpact(');
+const replace=(x,a,b)=>{if(x.split(a).length!==2)throw Error('Native statistics anchor changed');return x.replace(a,b);};
+stats=replace(stats,'function recordMatchStats(club, battingRows, bowlingRows) {','function recordMatchStats(club, battingRows, bowlingRows, participation=null) {\n    const participants=participation===null?clubXI(club):window.GCC8_PARTICIPATION.participants(participation,battingRows,bowlingRows);');
+stats=replace(stats,'clubXI(club).forEach(p => {','participants.forEach(p => {');
+const record=new Function('state','window','club','bat','bowl','context',stats+'\nrecordMatchStats(club,bat,bowl,context);');
+const summary={probed:0,exceptional:0,legacy:0,failures:0,lastError:null,lastOutcome:null};
+window.GCC8_RAIN_SHADOW=Object.freeze({
+ bind,planMidMatch,createFormStager:args=>createFormStager(archivedNative,args),
+ dependencies:(w,R)=>({engine:w.GCC8_DELIVERY,R,ladder:w.GCC8_MATCH_OUTCOME,participation:w.GCC8_PARTICIPATION,adjudicateDL,resourceId:'icc-standard-2013-14-candidate-v1',provider:{g50:245,lookup:(b,w)=>w===10?0:rows[b][w]}}),
+ recordStats:(stats,c,bat,bowl,x)=>record({playerSeasonStats:stats},window,c,bat,bowl,x),
+ probe(args){
+  summary.probed++;
+  try{
+   const x=stageLeagueFixture(args);
+   summary[x.mode]++;
+   summary.lastOutcome=x.mode==='exceptional'?x.record.status:null;
+  }catch(e){summary.failures++;summary.lastError=String(e?.message||e);}
+ },
+ diagnostics:()=>({...summary})
+});
