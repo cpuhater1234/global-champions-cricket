@@ -49,7 +49,42 @@ with sync_playwright() as w:
  go('team')
  for i in range(11):
   available=p.locator('#g8stage [data-action=select]:enabled');idx=available.evaluate_all('bs=>bs.findIndex(b=>GCC8.R.isKeeper(GCC8.G.byId(JSON.parse(b.dataset.args)[0])))') if i==0 else 0;go('select',json.loads(available.nth(max(0,idx)).get_attribute('data-args'))[0])
- go('lodge');audit('matchday',p.locator('[data-v9-matchday=react]'));go('prepare');audit('preview',p.locator('#g8dialog'))
+ go('lodge');audit('matchday',p.locator('[data-v9-matchday=react]'))
+ # Exercise the real two-panel matchday state, rather than a fabricated DOM fixture.
+ go('editXI')
+ pid=p.evaluate('GCC8.roster().find(p=>GCC8.managementPlayerData(p)?.choices)?.id')
+ assert pid is not None,'No eligible player for match preparation regression'
+ go('manageInspect',pid)
+ management=p.locator('#g8dialog [data-v9-player-management]')
+ management.locator('.g8commitmentoptions summary').click()
+ management.get_by_role('button',name='Commit to a three-match run').click()
+ assert p.evaluate('(id)=>GCC8.managementState().players[id].promise?.status',pid)=='active'
+ p.keyboard.press('Escape')
+ go('lodge')
+ matchday=p.locator('[data-v9-matchday=react]')
+ decisions=matchday.locator('.gccuiMatchDecisions')
+ assert decisions.is_visible(),'Expected live squad decision panel'
+ grid=matchday.locator('.gccuiMatchGrid')
+ assert grid.locator(':scope > *').count()==2
+ for index,width in enumerate((1440,390,320,480,600,768,1024,1440,390,320)):
+  resize(width);check_hud('matchday-decisions',width)
+  p.evaluate('window.scrollTo(0,0)')
+  data=grid.evaluate("""e=>{
+   const bounds=n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,overflow:n.scrollWidth-n.clientWidth}};
+   const root=bounds(e),panels=[...e.children].map(bounds);
+   const controls=[...e.querySelectorAll('button,summary')].filter(n=>n.getClientRects().length&&n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0).map(n=>({label:n.textContent.trim(),...bounds(n)}));
+   const a=panels[0],b=panels[1];
+   return {root,panels,controls,viewport:document.documentElement.clientWidth,overlap:Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1};
+  }""")
+  rows.append({'screen':'matchday-decisions','width':width,'iteration':index,**data})
+  p.screenshot(path=str(args.evidence/f'matchday-decisions-{index}-{width}.png'),animations='disabled',full_page=True)
+  print('MATCHDAY DECISIONS',width,json.dumps(data),flush=True)
+  root=data['root'];viewport=data['viewport']
+  assert root['left']>=-1 and root['right']<=viewport+1 and root['overflow']<=1,(width,data)
+  assert not data['overlap'] and all(n['left']>=root['left']-1 and n['right']<=root['right']+1 and n['overflow']<=1 for n in data['panels']),(width,data)
+  assert all(n['left']>=root['left']-1 and n['right']<=root['right']+1 for n in data['controls']),(width,data)
+  print('PASS live two-panel matchday containment',width,flush=True)
+ go('prepare');audit('preview',p.locator('#g8dialog'))
  controls=p.locator('.gccTacticsGrid select');assert controls.count()==3
  for control in controls.all():control.select_option('attack');assert control.input_value()=='attack';control.select_option('matchup')
  p.get_by_role('button',name='Play match',exact=True).click()
