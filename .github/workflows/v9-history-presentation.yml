@@ -1,0 +1,39 @@
+name: GCC v9 history presentation
+on:
+  push:
+    branches: [qa/v9-history-presentation]
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce exact locally verified playable
+        run: |
+          python v9/build.py "$RUNNER_TEMP/GCC_v9.html"
+          python v9/build.py "$RUNNER_TEMP/repeat.html"
+          cmp "$RUNNER_TEMP/GCC_v9.html" "$RUNNER_TEMP/repeat.html"
+          (cd "$RUNNER_TEMP" && sha256sum --check "$GITHUB_WORKSPACE/v9/playable.sha256")
+      - name: Install validated browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Verify archive records and season book at six widths
+        run: python v9/check_history_presentation.py "$RUNNER_TEMP/GCC_v9.html" --sha256 "$(cut -d ' ' -f1 v9/playable.sha256)" --browser ${{ matrix.browser }} --evidence "$RUNNER_TEMP/history"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-${{ matrix.browser }}
+          retention-days: 14
+          path: ${{ runner.temp }}/history/

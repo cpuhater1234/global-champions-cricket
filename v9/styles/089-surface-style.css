@@ -466,37 +466,38 @@
 
 /* Career archive: achievement-first, factual history, no predictive metrics. */
 .gccHistory{display:grid;gap:16px;min-width:0}
-.gccHistoryHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:var(--gcc-v9-panel-inset,14px);background:#151e19;border:1px solid var(--gcc-line);border-left:3px solid var(--accent,#ed7547);border-radius:6px;min-width:0}
+.gccHistoryHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:var(--gcc-v9-panel-inset,14px);background:#202b24;border:2px solid #566459;border-left:5px solid var(--accent,#ed7547);border-radius:8px;min-width:0}
 .gccHistoryHeader>div{min-width:0}
 #g8app .gccHistoryHeader h1{font-size:clamp(1.65rem,4vw,3.25rem)!important;line-height:1.1!important;margin:4px 0 0!important;overflow-wrap:break-word}
 .gccHistoryHeader .g8actions{margin:0!important}
 #g8app .gccHistoryHeader .g8button{min-height:44px!important}
-.gccHistorySummary{background:#24382c;border:0;border-radius:8px;padding:clamp(16px,2.5vw,28px);display:grid;gap:16px;min-width:0}
+.gccHistorySummary{background:#202b24;border:2px solid #566459;border-radius:8px;padding:clamp(14px,2vw,24px);display:grid;gap:12px;min-width:0}
 #g8app .gccHistorySummary h2,#g8app .gccHistorySeasons>h2,#g8app .gccHistoryRecords h2{font-size:1.25rem!important;line-height:1.25!important;margin:0!important;color:#edf3ed!important;letter-spacing:normal!important;text-transform:none!important;overflow-wrap:break-word}
 #g8app .gccHistorySummary>p{color:#c0d1c2!important;font-size:.875rem!important;line-height:1.35;margin:0!important}
-.gccHistoryMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;min-width:0;background:#17271e;border-radius:6px;padding:8px}
-.gccHistoryMetrics>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;justify-items:center;align-items:start;gap:6px;min-width:0;background:transparent;border-radius:0;padding:12px 6px;text-align:center}
+.gccHistoryMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;min-width:0;padding:0}
+.gccHistoryMetrics>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;justify-items:center;align-items:start;gap:6px;min-width:0;background:#26382d;border:2px solid #65776a;border-top-color:#e1bb76;border-radius:5px;padding:12px 6px;text-align:center}
 .gccHistoryMetrics dt{color:#c0d1c2;font-size:.8125rem;line-height:1.25;overflow-wrap:break-word}
 .gccHistoryMetrics dd{color:#fff;font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(1.15rem,3vw,2.25rem);line-height:1.15;margin:0;overflow-wrap:break-word;max-width:100%}
 .gccHistorySeasons{display:grid;gap:10px;min-width:0}
-.gccHistorySeasonGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:10px;min-width:0}
-.gccHistorySeason{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;min-width:0;padding:18px;background:#203128;border:0;border-radius:6px;box-shadow:inset 3px 0 #466151}
-.gccHistorySeason.is-champion{background:#383728;box-shadow:inset 3px 0 #e6c17b}
+.gccHistorySeasonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+.gccHistorySeason{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;min-width:0;padding:16px;background:#202b24;border:2px solid #566459;border-left:5px solid #819287;border-radius:8px}
+.gccHistorySeason.is-champion{background:#353125;border-color:#9f8556;border-left-color:#e6c17b}
 .gccHistorySeason>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
 .gccHistorySeason>header>strong{color:#e0c58a;font-size:1.65rem;line-height:1.2;font-variant-numeric:tabular-nums}
 #g8app .gccHistorySeason h3{font-size:1rem!important;line-height:1.3!important;margin:0!important;color:#edf3ed!important;overflow-wrap:break-word;letter-spacing:normal!important;text-transform:none!important}
 #g8app .gccHistorySeason>p{font-size:.875rem!important;line-height:1.4!important;color:#edf3ed!important;margin:0!important;overflow-wrap:break-word}
 #g8app .gccHistorySeason>p.gccHistoryChampion{color:#c0d1c2!important;font-size:.8125rem!important}
-#g8app .gccHistorySeason>.g8button{grid-row:4;justify-self:start;min-height:44px!important;margin:4px 0 0!important}
+#g8app .gccHistorySeason>.g8button{grid-row:4;justify-self:stretch;min-height:48px!important;margin:4px 0 0!important}
 .gccHistoryRecords,.gccHistoryRecords>section{display:grid;gap:12px;min-width:0}
-.gccHistoryRecordGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:8px;min-width:0}
-.gccHistoryRecord{background:#263a2e;border-radius:6px;padding:12px;display:grid;gap:5px;align-content:start;min-width:0}
+.gccHistoryRecordGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}
+.gccHistoryRecord{background:#26382d;border:2px solid #65776a;border-top-color:#e1bb76;border-radius:5px;padding:12px;display:grid;gap:5px;align-content:start;min-width:0}
 .gccHistoryRecord>span,.gccHistoryList li>span{font-size:.8125rem;color:#c0d1c2;line-height:1.35;overflow-wrap:break-word}
 .gccHistoryRecord>strong{color:#fff;font-weight:800;font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 .gccHistoryRecord>b,.gccHistoryList li>b{color:#edf3ed;font-size:.9rem;line-height:1.35;overflow-wrap:break-word}
 .gccHistoryDisclosure{margin:0!important;min-width:0}
+#g8app .gccHistoryDisclosure>summary{min-height:48px;padding:12px 16px;box-sizing:border-box}
 .gccHistoryList{list-style:none;display:grid;gap:8px;padding:0;margin:0;min-width:0}
-.gccHistoryList li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;background:#263a2e;border-radius:6px;padding:10px;min-width:0}
+.gccHistoryList li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;background:#26382d;border:1px solid #566459;border-radius:5px;padding:10px 12px;min-width:0}
 .gccHistoryList li>span{text-align:right}
 #g8app .gccHistoryEmpty{margin:0!important;color:#c0d1c2!important;font-size:.875rem!important;line-height:1.4}
 .gccHistoryLegacyBody{display:grid;gap:16px;min-width:0}
@@ -505,4 +506,6 @@
 .gccLegacyRating{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#dce8dc;padding:16px 0 4px}
 .gccLegacyRating>strong{color:#e0c58a;font-size:clamp(1.5rem,3vw,2.5rem);font-variant-numeric:tabular-nums}
 .gccLegacyRating small{font-size:.875rem;font-weight:500;color:#c0d1c2}
-@media(max-width:420px){.gccHistoryMetrics{gap:5px}.gccHistoryMetrics>div{padding-inline:4px}.gccHistoryMetrics dt{font-size:.75rem}.gccHistorySeason{padding:12px}.gccHistoryList li{grid-template-columns:1fr;gap:3px}.gccHistoryList li>span{text-align:left}}
+@media(max-width:960px){.gccHistorySeasonGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.gccHistorySeasonGrid{grid-template-columns:minmax(0,1fr)}.gccHistoryRecordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gccHistoryRecord{padding:10px}.gccHistoryRecord>b{font-size:.8125rem}}
+@media(max-width:420px){.gccHistoryMetrics{gap:5px}.gccHistoryMetrics>div{padding-inline:4px}.gccHistoryMetrics dt{font-size:.75rem}.gccHistorySeason{padding:12px}.gccHistoryList li{grid-template-columns:1fr;gap:3px}.gccHistoryList li>span{text-align:left}.gccHistoryRecordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gccHistoryRecord{padding:8px}}
