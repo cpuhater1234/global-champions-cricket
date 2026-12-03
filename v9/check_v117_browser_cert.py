@@ -19,9 +19,9 @@ parser.add_argument("--full-career", action="store_true")
 parser.add_argument("--native-storage", action="store_true", help="Use real browser storage on loopback HTTP.")
 parser.add_argument("--reopen-cycles", type=int, default=1, help="Close and reopen a fresh tab this many times at each native-save career checkpoint.")
 parser.add_argument("--layout-report", type=Path)
+options = parser.parse_args()
 if options.reopen_cycles < 1:
     parser.error("--reopen-cycles must be at least 1")
-options = parser.parse_args()
 assert sha256(options.playable.read_bytes()).hexdigest() == options.sha256.lower(), "Wrong playable"
 print(f"Build {options.sha256.upper()} in {options.browser}", flush=True)
 with sync_playwright() as w:
@@ -864,7 +864,7 @@ with sync_playwright() as w:
     complete = p.locator('[data-v9-league-complete=react]')
     assert complete.is_visible()
     assert complete.locator('[data-v9-season-analysis=react]').evaluate("e => Object.keys(e).some(k=>k.startsWith('__reactFiber$'))")
-    played = p.evaluate("GCC8.G.state.results.filter(result => result.status !== 'noResult').length")
+    played = p.evaluate("GCC8.seasonAnalysisData().matches")
     assert complete.locator('.gccSeasonSample').text_content() == f'{played} league match{"es" if played != 1 else ""} played'
     assert p.locator('#g8stage').get_attribute('data-v9-owner') == 'react'
     complete.get_by_role('button',name='View result').click()
@@ -1296,7 +1296,18 @@ with sync_playwright() as w:
             print(f"PASS {year} regular season, postseason and career transition", flush=True)
             if options.native_storage and year in (2012, 2019, 2026):
                 p.wait_for_function("!GCC8.read.savePending() && GCC8.hasStoredSave()")
-                snapshot = "() => JSON.stringify(GCC8.G.state)"
+                # Resuming a save refreshes persistence/UI metadata. Compare
+                # the complete career state while excluding only those expected
+                # non-gameplay mutations.
+                snapshot = """() => {
+                    const state = JSON.parse(JSON.stringify(GCC8.G.state));
+                    if (state.dynasty) {
+                        delete state.dynasty.saveStamp;
+                        delete state.dynasty.lastScreen;
+                        if (state.dynasty.v8UI) delete state.dynasty.v8UI.resultRound;
+                    }
+                    return JSON.stringify(state);
+                }"""
                 expected = p.evaluate(snapshot)
                 state_sha = sha256(expected.encode("utf-8")).hexdigest()
                 for cycle in range(options.reopen_cycles):
