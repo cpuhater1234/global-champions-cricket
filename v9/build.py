@@ -1378,6 +1378,26 @@ if '--rain-shadow' in sys.argv:
     const result=simulateMatch(home,away,round,captaincy,tossPlan);
     if(rainPreview&&[home.abbr,away.abbr].includes(state.userClub?.abbr))window.GCC8_RAIN_SHADOW.rememberUserResult(result,rainPreview);
     return result;''')
+    # A round contains multiple fixtures. Roll back earlier match commits if
+    # a later fixture fails before the round itself is committed.
+    if '--rain-user-pilot' in sys.argv or '--rain-cpu-pilot' in sys.argv:
+        transaction = (root / 'runtime' / 'rain-round-transaction.js').read_text()
+        start = resolved_native.index(round_seam)
+        stop = resolved_native.index('  function simulateSeason()', start)
+        round_source = resolved_native[start:stop]
+        round_begin = '    const userRes = playLeagueFixture(fx, captaincy, tossPlan);'
+        round_end = '    state.round = r;'
+        assert round_source.count(round_begin) == 1 and round_source.count(round_end) == 1
+        round_source = round_source.replace(round_begin, '''    const checkpoint=captureRainRound(state);
+    let userRes;
+    try {
+      userRes = playLeagueFixture(fx, captaincy, tossPlan);''')
+        round_source = round_source.replace(round_end, '''    state.round = r;
+    } catch(error) {
+      restoreRainRound(state,checkpoint);
+      throw error;
+    }''')
+        resolved_native = resolved_native[:start] + transaction + '\n' + round_source + resolved_native[stop:]
     ordered[native_idx] = resolved_native.replace(seam,hook+'\n'+seam).encode()
     # Install the registry after patching owners so embedded source strings cannot
     # accidentally satisfy or duplicate exact replacement anchors.
