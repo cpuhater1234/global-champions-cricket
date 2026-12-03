@@ -61,6 +61,6 @@ function broadcastData(frame){
  const f=frame;
  const heading={inningsStart:'Innings begins',ball:'Live play',rainDelay:'Rain stops play',rainResume:'Play resumes',rainEnd:'No further play',rainInningsEnd:'Innings closed by rain',rainReductionWin:'Target reached after reduction',inningsEnd:'Innings complete'}[f.kind];
  const context=f.closed?f.kind==='rainReductionWin'?'Revised target reached.':f.kind.startsWith('rain')?'No further deliveries.':'Innings complete.':f.paused?'Play suspended.':f.target===null?'Batting first.':f.needed===0?'Target reached.':f.needed+' needed from '+f.remaining+' balls';
- return {heading,context,score:f.total+'/'+f.wickets,overs:f.overs,allocation:f.allocation,target:f.target,revised:f.revised,remaining:f.closed?null:f.remaining,requiredRate:f.requiredRate===null?null:f.requiredRate.toFixed(2),par:f.par??null,outcome:f.outcome??null,method:f.method==='standardDL'?'D/L Standard':null};
+ return {heading,context,club:f.club,weatherEvent:f.kind.startsWith('rain'),score:f.wickets===10?f.total+' all out':f.total+'/'+f.wickets,overs:f.overs,allocation:f.allocation,target:f.target,revised:f.revised,remaining:f.closed?null:f.remaining,requiredRate:f.requiredRate===null?null:f.requiredRate.toFixed(2),par:f.par??null,outcome:f.outcome??null,method:f.method==='standardDL'?'D/L Standard':null};
 }
 module.exports={rainFrames,broadcastData};

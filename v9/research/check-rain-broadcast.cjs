@@ -28,6 +28,8 @@ const html=f=>renderer.render(renderer.React.createElement(View,{data:broadcastD
 const passed=[];function t(n,fn){try{fn();passed.push(n)}catch(e){throw Error(n+': '+e.message)}}
 const delay=chase.find(x=>x.kind==='rainDelay'),end=chase.at(-1);
 t('initial target 181 and 120 legal balls',()=>{assert.equal(chase[0].target,181);assert.equal(chase[0].remaining,120);assert.equal(chase[0].requiredRate.toFixed(2),'9.05')});
+t('live delivery identifies batting side without an interruption label',()=>{const play=html(a.find(f=>f.kind==='ball'));assert(play.includes('A batting'));assert(!play.includes('Weather interruption'));assert.equal((play.match(/aria-live="polite"/g)||[]).length,1)});
+t('weather frame identifies the side at the interruption',()=>{const interruption=html(delay);assert(interruption.includes('Weather interruption'));assert(interruption.includes('B · 90/2'))});
 t('future outcome and par never shown',()=>{assert(a.slice(0,-1).every(x=>x.outcome===undefined&&x.par===undefined));assert(!html(delay).includes('Par at stoppage'));assert(!html(delay).includes('Match decided'))});
 t('delay preserves actual score and allocation',()=>{assert.equal(delay.total,90);assert.equal(delay.wickets,2);assert.equal(delay.balls,60);assert.equal(delay.target,181);assert.equal(delay.remaining,60);assert(delay.paused)});
 t('terminal par and outcome',()=>{assert.equal(end.par,82);assert.equal(end.outcome,'win');assert(end.closed);assert(html(end).includes('Par at stoppage'));assert(!html(end).includes('Required run rate'));assert(!html(end).includes('Balls remaining'))});

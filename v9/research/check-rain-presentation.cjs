@@ -21,17 +21,21 @@ const fixture={round:1,home:{abbr:'A',name:'Adelaide',ground:'Adelaide Oval'},aw
 XI.A[0].name='A <script>';XI.B[0].name='Batter B';
 const ids=new Set([...XI.A,...XI.B].map(p=>p.id));
 const input={year:2008,fixture:{round:1,home:'A',away:'B',firstClub:'A'},namedXI:XI,first:card('A','B',180,120,6),second:card('B','A',90,60,2,true)};
-const runtime=fs.readFileSync(path.join(__dirname,'../react-runtime.js.part'),'utf8');
-const renderer=new Function('return '+runtime+'\nreturn {React:u.default,render:B.renderToStaticMarkup};})();')();
-const views=makeRainViews(renderer.React),html=(view,data)=>renderer.render(renderer.React.createElement(view,{data}));
+const bundle=fs.readFileSync(path.join(__dirname,'../offline-react-bundle.js'),'utf8');
+const anchor='window.GCCV9 = Object.freeze({';
+assert.equal(bundle.split(anchor).length,2);
+const browser={};
+new Function('window',bundle.replace(anchor,'window.rainTestRenderer={React,render:renderToStaticMarkup,InningsCard};\n'+anchor))(browser);
+const renderer=browser.rainTestRenderer;
+const views=makeRainViews(renderer.React,renderer.InningsCard),html=(view,data)=>renderer.render(renderer.React.createElement(view,{data}));
 function data(overrides={}){return rainPresentation(createNativeRainResult({...input,...overrides},fixture,deps),fixture,2008,ids,deps)}
 const passed=[];function t(n,fn){try{fn();passed.push(n)}catch(e){throw Error(n+': '+e.message)}}
 const win=data();
 t('rain-stop win uses margin and par',()=>{assert.equal(win.headline,'Brisbane won by 8 runs');assert.equal(win.par,82);const h=html(views.RainResult,win);assert(h.includes('Par score at stoppage'));assert(h.includes('180/6'));assert(h.includes('90/2'));assert(!h.includes('DLS'))});
-t('actual scorecards not adjusted NRR',()=>{const h=html(views.RainScorebook,win);assert(h.includes('180/6 (20.0)'));assert(h.includes('90/2 (10.0)'));assert(h.includes('Adelaide batting'));assert(h.includes('Brisbane bowling'))});
+t('actual scorecards not adjusted NRR',()=>{const h=html(views.RainScorebook,win);assert(h.includes('180/6 <small>(20.0 overs)</small>'));assert(h.includes('90/2 <small>(10.0 overs)</small>'));assert(h.includes('Adelaide batting'));assert(h.includes('Brisbane bowling'))});
 t('winning points',()=>assert.equal(JSON.stringify(win.sides.map(s=>s.points)),'[0,2]'));
 t('tie and points',()=>{const d=data({second:card('B','A',82,60,2,true)});assert.equal(d.headline,'Match tied');assert.equal(JSON.stringify(d.sides.map(s=>s.points)),'[1,1]');assert(html(views.RainResult,d).includes('Match tied'))});
-t('incomplete chase and no NRR',()=>{const d=data({second:card('B','A',40,29,1,true)}),h=html(views.RainResult,d);assert(h.includes('40/1'));assert(h.includes('4.5 overs'));assert(h.includes('No net run rate contribution'));assert(!h.includes('Revised target'));assert(h.includes('before five overs'))});
+t('incomplete chase and no NRR',()=>{const d=data({second:card('B','A',40,29,1,true)}),h=html(views.RainResult,d);assert(h.includes('40/1'));assert(h.includes('4.5 / 20 overs'));assert(h.includes('No net run rate contribution'));assert(!h.includes('Revised target'));assert(h.includes('before five overs'))});
 t('unplayed chase no fabricated table',()=>{const d=data({first:card('A','B',40,24,2,true),second:null}),h=html(views.RainScorebook,d);assert(h.includes('Did not bat'));assert(h.includes('Innings not started.'));assert(!h.includes('Brisbane batting'));assert(!h.includes('0/0'))});
 t('immediate target reduction',()=>{const d=data({second:card('B','A',140,60,2,true),finalReduction:{balls:60,wickets:2,runs:140,newLimit:90}}),h=html(views.RainResult,d);assert.equal(d.headline,'Brisbane won by 8 wickets');assert.equal(d.target,136);assert(h.includes('Revised target'));assert(h.includes('Target reached after reduction'));assert(!h.includes('Par score at stoppage'))});
 t('player names escaped',()=>{const h=html(views.RainScorebook,win);assert(h.includes('A &lt;script&gt;'));assert(!h.includes('<script>'));assert(h.includes('Batter B'))});

@@ -11,7 +11,7 @@ function RainBroadcastScreen({data,playback}){
  return h('div',{className:'gccui'},
   h(ScreenHeading,{kicker:'Match broadcast',title:'Rain-affected fixture'}),
   playback?h('div',{className:'g8decisionbar g8revealbar g8matchcontrols'},
-   h('div',null,h('span',{className:'g8eyebrow'},'Delivery and weather events'),h('p',{role:'status'},'Frame '+(playback.index+1)+' of '+playback.length)),
+   h('div',null,h('span',{className:'g8eyebrow'},'Delivery and weather events'),h('p',null,'Frame '+(playback.index+1)+' of '+playback.length)),
    h('div',{className:'g8actions'},
     h(MatchAction,{action:'matchRun',label:playback.running?'Pause playback':'Resume playback',primary:true}),
     h(MatchAction,{action:'matchSpeed',label:'Speed '+playback.speed+'×'}),
