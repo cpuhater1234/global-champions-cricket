@@ -27,7 +27,7 @@ const replace=(x,a,b)=>{if(x.split(a).length!==2)throw Error('Native statistics 
 stats=replace(stats,'function recordMatchStats(club, battingRows, bowlingRows) {','function recordMatchStats(club, battingRows, bowlingRows, participation=null) {\n    const participants=participation===null?clubXI(club):window.GCC8_PARTICIPATION.participants(participation,battingRows,bowlingRows);');
 stats=replace(stats,'clubXI(club).forEach(p => {','participants.forEach(p => {');
 const record=new Function('state','window','club','bat','bowl','context',stats+'\nrecordMatchStats(club,bat,bowl,context);');
-const summary={probed:0,exceptional:0,legacy:0,failures:0,lastError:null,lastOutcome:null,cpuCommitted:0,cpuLegacy:0};
+const summary={probed:0,exceptional:0,legacy:0,failures:0,lastError:null,lastOutcome:null,cpuCommitted:0,cpuLegacy:0,userCommitted:0,userLegacy:0};
 window.GCC8_RAIN_SHADOW=Object.freeze({
  bind,planMidMatch,createFormStager:args=>createFormStager(archivedNative,args),
  dependencies:(w,R)=>({engine:w.GCC8_DELIVERY,R,ladder:w.GCC8_MATCH_OUTCOME,participation:w.GCC8_PARTICIPATION,adjudicateDL,resourceId:'icc-standard-2013-14-candidate-v1',provider:{g50:245,lookup:(b,w)=>w===10?0:rows[b][w]}}),
@@ -58,6 +58,21 @@ window.GCC8_RAIN_SHADOW=Object.freeze({
   const r=commitLeagueFixture(state,x,byId);
   summary.cpuCommitted++;
   return r;
+ },
+ // Explicit user pilot; validate the result and all playback frames before writing.
+ playUser(args,byId){
+  const {state,fixture,deps}=args;
+  if(!state.userClub?.abbr||![fixture.home.abbr,fixture.away.abbr].includes(state.userClub.abbr))throw Error('User pilot requires user fixture');
+  const x=stageLeagueFixture(args);
+  if(x.mode==='legacy'){summary.userLegacy++;return null;}
+  const record={...x.record,toss:x.toss};
+  const ids=new Set(state.pool.map(p=>p.id));
+  if(!validNativeRainResult(record,fixture,state.year,ids,deps))throw Error('User pilot invalid staged result');
+  const result=rainPresentation(record,fixture,state.year,ids,deps),frames=rainFrames(record,fixture,state.year,ids,deps).map(broadcastData);
+  if(!result.sides.some(s=>s.played)||!frames.length||!frames.at(-1).outcome)throw Error('User pilot missing terminal presentation');
+  const committed=commitLeagueFixture(state,x,byId);
+  summary.userCommitted++;
+  return committed;
  },
  // This reader is for committed records only, not hypothetical previews.
  committedView(r,state,R){

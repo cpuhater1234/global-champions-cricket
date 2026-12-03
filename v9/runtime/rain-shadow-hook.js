@@ -13,5 +13,5 @@
     const makeInputs=(batClub,bowlClub)=>({batClub,bowlClub,ground,context,order:native.matchBattingOrder(batClub),bowlers:native.clubXI(bowlClub)});
     const args={state,fixture,weatherRequest,tossPlan,makeInputs,prepareInnings:native.prepareInnings,
       deps:api.dependencies(window,R),recordStats:api.recordStats,stageForm:api.createFormStager({state,clubXI:native.clubXI})};
-    return cpuPilot?api.playCPU(args,byId):api.probe(args);
+    return cpuPilot==='user'?api.playUser(args,byId):cpuPilot?api.playCPU(args,byId):api.probe(args);
   }
