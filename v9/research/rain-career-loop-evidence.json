@@ -1,0 +1,20 @@
+{
+  "source": "becbee27dfa9dc39cf6ae96631e28b7b4af353ac",
+  "careerEntryPoint": "047-cricket-engine.js::playNextRound",
+  "anchors": {
+    "userFixture": "const userRes = simulateMatch(fx.home, fx.away, fx.round, captaincy, tossPlan);",
+    "cpuFixtures": "roundFixtures.filter(f => f !== fx).forEach(f => simulateMatch(f.home, f.away, f.round));"
+  },
+  "checks": [
+    "User rain commit replaces the actual playNextRound user fixture result",
+    "CPU rain commit replaces each actual playNextRound CPU fixture simulation",
+    "Committed fixtures are not simulated a second time",
+    "Ordinary fallback simulates user and CPU fixtures exactly once",
+    "Shadow-only mode retains normal simulation and attaches preview to the actual user result",
+    "User pilot validation failures fail closed",
+    "CPU pilot validation failures fail closed",
+    "User result is inserted into career history and passed to native match story"
+  ],
+  "scope": "Source-level harness executes the extracted native playNextRound function with controlled simulation and rain-hook stubs. Existing isolated native rain staging, accounting and save tests remain separate. No compiled browser or full 19-season certification is claimed.",
+  "compiledPlayable": false
+}

@@ -1347,28 +1347,38 @@ if '--rain-shadow' in sys.argv:
         archived_native = src.read(prefix + '047-cricket-engine.js').decode()
     resolved_native = ordered[native_idx].decode()
     hook = (root / 'runtime' / 'rain-shadow-hook.js').read_text()
-    anchor = '    return simulateMatch(home,away,round,captaincy,tossPlan);'
-    assert resolved_native.count(anchor) == 1, 'League fixture boundary changed'
-    pilot = 'true' if '--rain-cpu-pilot' in sys.argv else 'false'
-    user_pilot = 'true' if '--rain-user-pilot' in sys.argv else 'false'
-    resolved_native = resolved_native.replace(anchor, '''    if('''+user_pilot+'''&&[home.abbr,away.abbr].includes(state.userClub?.abbr)){
-      const committed=probeMidMatchRain(fixture,captaincy,tossPlan,'user');
-      if(committed)return committed;
-      return simulateMatch(home,away,round,captaincy,tossPlan);
-    }
-    if('''+pilot+'''&&![home.abbr,away.abbr].includes(state.userClub?.abbr)){
-      const committed=probeMidMatchRain(fixture,captaincy,tossPlan,true);
-      if(committed)return committed;
-      return simulateMatch(home,away,round,captaincy,tossPlan);
-    }
-    let rainPreview=null;
-    try{rainPreview=probeMidMatchRain(fixture,captaincy,tossPlan);}catch(e){console.warn("Rain shadow:",e);}
-    const result=simulateMatch(home,away,round,captaincy,tossPlan);
-    if(rainPreview&&[home.abbr,away.abbr].includes(state.userClub?.abbr))window.GCC8_RAIN_SHADOW.rememberUserResult(result,rainPreview);
-    return result;''')
-    seam = '  function playLeagueFixture(fixture, captaincy = null, tossPlan = null) {'
-    assert resolved_native.count(seam) == 1
-    ordered[native_idx] = resolved_native.replace(seam,hook+'\n'+seam).encode()
+    # Route both regular-season fixture types through the real career entry point.
+    loop = '  function playNextRound(fromAuto = false, scheduleNext = true, captaincy = null, tossPlan = null) {'
+    assert resolved_native.count(loop) == 1, 'Native career loop changed'
+    user_anchor = '    const userRes = simulateMatch(fx.home, fx.away, fx.round, captaincy, tossPlan);'
+    assert resolved_native.count(user_anchor) == 1, 'User fixture boundary changed'
+    cpu_anchor = '''    roundFixtures
+      .filter(f => f !== fx)
+      .forEach(f => simulateMatch(f.home, f.away, f.round));'''
+    assert resolved_native.count(cpu_anchor) == 1, 'CPU fixture boundary changed'
+    if '--rain-user-pilot' in sys.argv:
+        user_replacement = '''    let userRes=probeMidMatchRain(fx,captaincy,tossPlan,'user');
+    if(!userRes){
+      let rainPreview=null;
+      try{rainPreview=probeMidMatchRain(fx,captaincy,tossPlan);}catch(e){console.warn("Rain shadow:",e);}
+      userRes=simulateMatch(fx.home,fx.away,fx.round,captaincy,tossPlan);
+      if(rainPreview)window.GCC8_RAIN_SHADOW.rememberUserResult(userRes,rainPreview);
+    }'''
+    else:
+        user_replacement = '''    let rainPreview=null;
+    try{rainPreview=probeMidMatchRain(fx,captaincy,tossPlan);}catch(e){console.warn("Rain shadow:",e);}
+    const userRes=simulateMatch(fx.home,fx.away,fx.round,captaincy,tossPlan);
+    if(rainPreview)window.GCC8_RAIN_SHADOW.rememberUserResult(userRes,rainPreview);'''
+    resolved_native = resolved_native.replace(user_anchor, user_replacement)
+    if '--rain-cpu-pilot' in sys.argv:
+        cpu_replacement = '''    roundFixtures
+      .filter(f => f !== fx)
+      .forEach(f => {
+        const committed=probeMidMatchRain(f,null,null,true);
+        if(!committed)simulateMatch(f.home,f.away,f.round);
+      });'''
+        resolved_native = resolved_native.replace(cpu_anchor, cpu_replacement)
+    ordered[native_idx] = resolved_native.replace(loop,hook+'\n'+loop).encode()
     # Install the registry after patching owners so embedded source strings cannot
     # accidentally satisfy or duplicate exact replacement anchors.
     dispatch_idx = style_indices['067-career-dispatch.js']
