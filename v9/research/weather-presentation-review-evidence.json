@@ -1,0 +1,834 @@
+{
+  "sourceCommit": "0c188e0b7fb4e2e933353dda90af1a1fcaef87a8",
+  "combinedSha256": "97ed7fe504b5687cda13992ac0e594ac2b0083f1008f38754ef33eb59d00935e",
+  "reproducedCombinedSha256": "97ed7fe504b5687cda13992ac0e594ac2b0083f1008f38754ef33eb59d00935e",
+  "normalSha256": "b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693",
+  "native": {
+    "checks": 1560,
+    "seasons": 16,
+    "rounds": 224,
+    "fixtures": 896,
+    "rain": 108,
+    "washouts": 60,
+    "ordinary": 728,
+    "rollbacks": 48,
+    "retries": 48,
+    "scope": "Pinned original round function + exact build wrapper and outcome ladder; controlled match/weather dependencies. No browser, delivery-engine or full-career certification."
+  },
+  "chromiumCareer": [
+    {
+      "year": 2008,
+      "played": 14,
+      "w": 1,
+      "l": 12,
+      "t": 0,
+      "nr": 1,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 1,
+        "cpuLegacy": 0,
+        "userCommitted": 1,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2009,
+      "played": 14,
+      "w": 2,
+      "l": 12,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 1,
+        "cpuLegacy": 0,
+        "userCommitted": 1,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2010,
+      "played": 14,
+      "w": 2,
+      "l": 12,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 3,
+        "cpuLegacy": 0,
+        "userCommitted": 1,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2011,
+      "played": 14,
+      "w": 3,
+      "l": 11,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 3,
+        "cpuLegacy": 0,
+        "userCommitted": 1,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2012,
+      "played": 14,
+      "w": 5,
+      "l": 9,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 3,
+        "cpuLegacy": 0,
+        "userCommitted": 1,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2013,
+      "played": 14,
+      "w": 6,
+      "l": 8,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 3,
+        "cpuLegacy": 0,
+        "userCommitted": 1,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2014,
+      "played": 14,
+      "w": 2,
+      "l": 12,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 3,
+        "cpuLegacy": 0,
+        "userCommitted": 2,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2015,
+      "played": 14,
+      "w": 5,
+      "l": 9,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 5,
+        "cpuLegacy": 0,
+        "userCommitted": 2,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2016,
+      "played": 14,
+      "w": 2,
+      "l": 12,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 6,
+        "cpuLegacy": 0,
+        "userCommitted": 3,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2017,
+      "played": 14,
+      "w": 7,
+      "l": 7,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 8,
+        "cpuLegacy": 0,
+        "userCommitted": 4,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2018,
+      "played": 14,
+      "w": 7,
+      "l": 7,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 8,
+        "cpuLegacy": 0,
+        "userCommitted": 4,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2019,
+      "played": 14,
+      "w": 4,
+      "l": 9,
+      "t": 1,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 8,
+        "cpuLegacy": 0,
+        "userCommitted": 6,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2020,
+      "played": 14,
+      "w": 7,
+      "l": 7,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 10,
+        "cpuLegacy": 0,
+        "userCommitted": 6,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2021,
+      "played": 14,
+      "w": 2,
+      "l": 12,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 12,
+        "cpuLegacy": 0,
+        "userCommitted": 7,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2022,
+      "played": 14,
+      "w": 3,
+      "l": 10,
+      "t": 0,
+      "nr": 1,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 13,
+        "cpuLegacy": 0,
+        "userCommitted": 7,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2023,
+      "played": 14,
+      "w": 5,
+      "l": 9,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 15,
+        "cpuLegacy": 0,
+        "userCommitted": 7,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2024,
+      "played": 14,
+      "w": 1,
+      "l": 12,
+      "t": 0,
+      "nr": 1,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 16,
+        "cpuLegacy": 0,
+        "userCommitted": 7,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2025,
+      "played": 14,
+      "w": 4,
+      "l": 10,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 17,
+        "cpuLegacy": 0,
+        "userCommitted": 7,
+        "userLegacy": 0
+      }
+    },
+    {
+      "year": 2026,
+      "played": 14,
+      "w": 3,
+      "l": 11,
+      "t": 0,
+      "nr": 0,
+      "diagnostics": {
+        "probed": 0,
+        "exceptional": 0,
+        "legacy": 0,
+        "failures": 0,
+        "lastError": null,
+        "lastOutcome": null,
+        "cpuCommitted": 17,
+        "cpuLegacy": 0,
+        "userCommitted": 7,
+        "userLegacy": 0
+      }
+    }
+  ],
+  "browserReview": {
+    "chromium": {
+      "mode": "both-reviewed",
+      "browser": "156.0.8078.79",
+      "layout": [
+        {
+          "screen": "rain playback",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain result",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain result",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain result",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain result",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 320,
+          "dialog": 294,
+          "content": 294
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 390,
+          "dialog": 364,
+          "content": 364
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 768,
+          "dialog": 720,
+          "content": 720
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 1440,
+          "dialog": 948,
+          "content": 948
+        }
+      ],
+      "errors": [],
+      "keyboard": {
+        "pauseEnter": true,
+        "focusRetainedOnPause": true,
+        "tabToSpeed": true,
+        "changeSpeedSpace": true,
+        "openScorebookEnter": true,
+        "closeScorebookEscape": true,
+        "scorebookFocusRestored": true
+      },
+      "historicalSaves": [
+        {
+          "browser": "156.0.8078.79",
+          "source": "baseline.html",
+          "round": 1,
+          "shadowResume": true,
+          "pilotIsolated": true,
+          "normalResume": true,
+          "sha256": "7e6f1f8c06d027a7798449d53586f4f43d0acdade9c466ec4d246d0282b6ae1d"
+        },
+        {
+          "browser": "156.0.8078.79",
+          "source": "history-fixed.html",
+          "round": 1,
+          "shadowResume": true,
+          "pilotIsolated": true,
+          "normalResume": true,
+          "sha256": "4a7d5b002926a1e9ded718b0df13d34c29da9986878d4bc4bb426513e18f5009"
+        }
+      ]
+    },
+    "firefox": {
+      "mode": "both-reviewed",
+      "browser": "153.0",
+      "layout": [
+        {
+          "screen": "rain playback",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain result",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain result",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain result",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain result",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 320,
+          "dialog": 294,
+          "content": 294
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 390,
+          "dialog": 364,
+          "content": 364
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 768,
+          "dialog": 720,
+          "content": 720
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 1440,
+          "dialog": 948,
+          "content": 948
+        }
+      ],
+      "errors": [],
+      "keyboard": {
+        "pauseEnter": true,
+        "focusRetainedOnPause": true,
+        "tabToSpeed": true,
+        "changeSpeedSpace": true,
+        "openScorebookEnter": true,
+        "closeScorebookEscape": true,
+        "scorebookFocusRestored": true
+      },
+      "historicalSaves": [
+        {
+          "browser": "153.0",
+          "source": "baseline.html",
+          "round": 1,
+          "shadowResume": true,
+          "pilotIsolated": true,
+          "normalResume": true,
+          "sha256": "7e6f1f8c06d027a7798449d53586f4f43d0acdade9c466ec4d246d0282b6ae1d"
+        },
+        {
+          "browser": "153.0",
+          "source": "history-fixed.html",
+          "round": 1,
+          "shadowResume": true,
+          "pilotIsolated": true,
+          "normalResume": true,
+          "sha256": "4a7d5b002926a1e9ded718b0df13d34c29da9986878d4bc4bb426513e18f5009"
+        }
+      ]
+    },
+    "webkit": {
+      "mode": "both-reviewed",
+      "browser": "26.5",
+      "layout": [
+        {
+          "screen": "rain playback",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain playback",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain interruption",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain result",
+          "viewport": 320,
+          "document": 320,
+          "stage": 320,
+          "stageWidth": 320
+        },
+        {
+          "screen": "rain result",
+          "viewport": 390,
+          "document": 390,
+          "stage": 390,
+          "stageWidth": 390
+        },
+        {
+          "screen": "rain result",
+          "viewport": 768,
+          "document": 768,
+          "stage": 768,
+          "stageWidth": 768
+        },
+        {
+          "screen": "rain result",
+          "viewport": 1440,
+          "document": 1440,
+          "stage": 1360,
+          "stageWidth": 1360
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 320,
+          "dialog": 294,
+          "content": 294
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 390,
+          "dialog": 364,
+          "content": 364
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 768,
+          "dialog": 720,
+          "content": 720
+        },
+        {
+          "screen": "rain scorebook",
+          "viewport": 1440,
+          "dialog": 948,
+          "content": 948
+        }
+      ],
+      "errors": [],
+      "keyboard": {
+        "pauseEnter": true,
+        "focusRetainedOnPause": true,
+        "tabToSpeed": true,
+        "changeSpeedSpace": true,
+        "openScorebookEnter": true,
+        "closeScorebookEscape": true,
+        "scorebookFocusRestored": true
+      },
+      "historicalSaves": [
+        {
+          "browser": "26.5",
+          "source": "baseline.html",
+          "round": 1,
+          "shadowResume": true,
+          "pilotIsolated": true,
+          "normalResume": true,
+          "sha256": "7e6f1f8c06d027a7798449d53586f4f43d0acdade9c466ec4d246d0282b6ae1d"
+        },
+        {
+          "browser": "26.5",
+          "source": "history-fixed.html",
+          "round": 1,
+          "shadowResume": true,
+          "pilotIsolated": true,
+          "normalResume": true,
+          "sha256": "4a7d5b002926a1e9ded718b0df13d34c29da9986878d4bc4bb426513e18f5009"
+        }
+      ]
+    }
+  }
+}
