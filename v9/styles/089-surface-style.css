@@ -672,3 +672,21 @@ html body, #g8app, #g8dialog {
     animation: none !important;
   }
 }
+
+/* 8. Remaining Screens: Hub, Offseason, Trade, Finals, History & Interactive Polish */
+#g8hud, #g8app :is(.g8clubcard, .g8annualhero, .g8seasonplan, .g8compare, .g8dressingroom, .gccDevPanel, .gccTradeSide, .g8drawcard, .g8draftsummary, .g8bracket, .g8awards, .g8history) {
+  background: var(--gcc-panel) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 8px !important;
+}
+#g8app :is(.g8offseasonsteps li, .g8pickhistory article) {
+  background: var(--gcc-inset) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 6px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#g8app :is(button, input, select, summary):focus-visible,
+#g8dialog :is(button, input, select, summary):focus-visible {
+  outline: 2px solid var(--club-accent, #f1c06b) !important;
+  outline-offset: 2px !important;
+}
