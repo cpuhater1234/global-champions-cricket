@@ -25,8 +25,8 @@ function verify(native,build,washout,evidence,ladderSource,evidenceSource,transa
   function outcome(f,kind){state.seed++;state.playerSeasonStats[f.home.abbr]={runs:state.seed};state.pool[0].form=state.seed;state.pool[1].form=1;state.cpuXIs[f.home.abbr]=[state.seed];state.pendingToss={round:f.round};const nr=kind==="washout",home=f.home.abbr,away=f.away.abbr;const o=nr?{status:"noResult",winner:null,nrr:null}:{status:"win",winner:home,nrr:{[home]:{runs:160,balls:120},[away]:{runs:140,balls:120}}};window.GCC8_MATCH_OUTCOME.update(state.table,state.teamGames,home,away,o);if(nr)washouts++;else if(kind==="rainMatchV1")rain++;else ordinary++;return {...f,kind,status:o.status,winner:nr?null:f.home};}
   window.GCC8_WASHOUT={scheduled:(s,y,f)=>wet(f),create:f=>{washouts++;return {...f,status:"noResult",winner:null};}};
   window.GCC8_RAIN_SHADOW={rememberUserResult:()=>{}};
-  const target=schedule[0][2];function injected(f){if(fail&&f.home.abbr===target.home.abbr&&f.away.abbr===target.away.abbr)throw Error("CPU fixture failure");}
-  function probe(f,c,t,m){if(m===true)injected(f);if(!m||!rainEligible(f))return null;return outcome(f,"rainMatchV1");}
+  let target=schedule[0][2];function injected(f){if(fail&&f.home.abbr===target.home.abbr&&f.away.abbr===target.away.abbr)throw Error("CPU fixture failure");}
+  function probe(f,c,t,m){if(m===true||m==="user")injected(f);if(!m||!rainEligible(f))return null;return outcome(f,"rainMatchV1");}
   function simulate(home,away,round){injected({home,away});return outcome({home,away,round},"ordinary");}
   const replacement=template.replace("'''+user_pilot+'''",String(userPilot)).replace("'''+pilot+'''",String(cpuPilot));
   let resolved=replace(source,"    return simulateMatch(home,away,round,captaincy,tossPlan);",replacement);
@@ -42,18 +42,22 @@ function verify(native,build,washout,evidence,ladderSource,evidenceSource,transa
   const runner=new Function("state","window","standings","simulateMatch","probeMidMatchRain","matchWeather","renderSeason","renderMatchStory","updateSeasonTicker","finishRegularSeason","scheduleSeasonTick","toast",resolved+"\nreturn playNextRound;")(state,window,standings,simulate,probe,()=>({}),()=>renders++,()=>stories++,()=>ticks++,()=>finished++,()=>scheduled++,m=>{throw Error(m);});
   for(let r=1;r<=14;r++){const before=rain+washouts+ordinary;runner(false,false,null,null);ok(state.round===r&&state.results.length===r,"Round result cardinality");ok(clubs.every(c=>state.table[c.abbr].p===r&&state.teamGames[c.abbr]===r&&window.GCC8_MATCH_OUTCOME.validLadderRow(state.table[c.abbr])),"Ladder/round reconciliation");ok(clubs.reduce((n,c)=>n+state.table[c.abbr].pts,0)===8*r,"League points conservation");ok(rain+washouts+ordinary===before+4,"Exactly four completed fixtures");ok(state.results.at(-1).ladderBefore>=1&&state.results.at(-1).ladderAfter<=8,"Ladder metadata");rounds++;fixtures+=4;}
   ok(renders===14&&ticks===14&&finished===1&&scheduled===0,"Season completion callbacks");runner();ok(state.results.length===14,"Completed season cannot replay");seasons++;
-  // Fail on the third fixture, after two earlier matches have mutated state.
-  if(userPilot||cpuPilot){
+  // Fail at each of the four fixture positions; all prior fixtures must roll back.
+  if(userPilot||cpuPilot)for(let failurePosition=0;failurePosition<4;failurePosition++){
+   target=schedule[0][failurePosition];
+   const renderBaseline=renders,tickBaseline=ticks,storyBaseline=stories,finishedBaseline=finished,scheduledBaseline=scheduled;
    const counters=[rain,washouts,ordinary];
    state.round=0;state.results=[];state.table=Object.fromEntries(clubs.map(c=>[c.abbr,row()]));state.teamGames=Object.fromEntries(clubs.map(c=>[c.abbr,0]));delete state.pool[1].form;fail=true;
    const snapshot=JSON.stringify(state),resultRef=state.results,playerRef=state.pool[0];let caught=false;
    try{runner(false,false);}catch(e){if(e.message!=="CPU fixture failure")throw e;caught=true;}
-   ok(caught,"Failure injection must reach the third fixture");
+   ok(caught,"Failure injection must reach fixture "+(failurePosition+1));
    ok(JSON.stringify(state)===snapshot,"Complete match-owned state rollback");
    ok(state.results===resultRef&&state.pool[0]===playerRef,"Result and player identity retained");
-   ok(renders===14&&ticks===14,"No premature presentation");
+   ok(renders===renderBaseline&&ticks===tickBaseline&&stories===storyBaseline&&finished===finishedBaseline&&scheduled===scheduledBaseline,"No premature presentation or scheduling");
    rollbacks++;fail=false;runner(false,false);
-   ok(state.round===1&&state.results.length===1&&clubs.every(c=>state.table[c.abbr].p===1),"Retry commits exactly once");
+   ok(state.round===1&&state.results.length===1&&clubs.every(c=>state.table[c.abbr].p===1&&state.teamGames[c.abbr]===1),"Retry commits exactly once");
+   ok(clubs.reduce((n,c)=>n+state.table[c.abbr].pts,0)===8,"Retry conserves league points");
+   ok(renders===renderBaseline+1&&ticks===tickBaseline+1,"Retry presents exactly once");
    retries++;[rain,washouts,ordinary]=counters;
   }
  }
