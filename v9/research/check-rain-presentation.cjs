@@ -24,8 +24,11 @@ const input={year:2008,fixture:{round:1,home:'A',away:'B',firstClub:'A'},namedXI
 const bundle=fs.readFileSync(path.join(__dirname,'../offline-react-bundle.js'),'utf8');
 const anchor='window.GCCV9 = Object.freeze({';
 assert.equal(bundle.split(anchor).length,2);
-const browser={};
-new Function('window',bundle.replace(anchor,'window.rainTestRenderer={React,render:renderToStaticMarkup,InningsCard};\n'+anchor))(browser);
+const browser={},channels=[];
+class TestMessageChannel extends MessageChannel {
+ constructor(){super();channels.push(this);}
+}
+new Function('window','MessageChannel',bundle.replace(anchor,'window.rainTestRenderer={React,render:renderToStaticMarkup,InningsCard};\n'+anchor))(browser,TestMessageChannel);
 const renderer=browser.rainTestRenderer;
 const views=makeRainViews(renderer.React,renderer.InningsCard),html=(view,data)=>renderer.render(renderer.React.createElement(view,{data}));
 function data(overrides={}){return rainPresentation(createNativeRainResult({...input,...overrides},fixture,deps),fixture,2008,ids,deps)}
@@ -44,4 +47,5 @@ t('fall of wickets reconciles',()=>{assert.equal(win.sides[0].fall.length,6);ass
 t('rain interruption',()=>{const h=html(views.RainScorebook,win);assert(h.includes('Rain interruptions'));assert(h.includes('10.0 overs · Play stopped'))});
 t('no fabricated awards or charts',()=>{const h=html(views.RainResult,win)+html(views.RainScorebook,win);assert(!h.includes('Match awards'));assert(!h.includes('Match worm'))});
 t('invalid record never renders',()=>{const r=createNativeRainResult(input,fixture,deps);r.rainRecord.outcome.winner='A';assert.throws(()=>rainPresentation(r,fixture,2008,ids,deps))});
+for(const {port1,port2} of channels){port1.close();port2.close();}
 console.log(JSON.stringify({passed:passed.length,tests:passed,reactVersion:renderer.React.version,browserLayoutVerified:false}));

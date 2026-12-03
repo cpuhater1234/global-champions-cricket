@@ -92,6 +92,17 @@ Broadcast presentation was revised at `0c188e0b7fb4e2e933353dda90af1a1fcaef87a8`
 
 Next: check an archived late-career save with season history and validate v7.2 migration from a genuine fixture if available. Extend the visual and accessibility audit to decisive revised-target results, weather history and league navigation, including screen-reader operation. The reviewed pilot remains experimental.
 
+## Decisive rain results and late-career saves
+
+The revised target or par now appears before the scorecards. Each club header uses its configured text colour and league points sit inside the padded innings panel. The combined build reproduced at SHA-256 `5ffb8d41952b936666413bf37d482ed60c558b72ec3a6f09cabf357a7d422ccc`. All 13 presentation assertions passed and the Node harness exits normally.
+
+- Chromium, Firefox and WebKit agreed on the 2014 decisive result. Brisbane Heat won by two wickets, the revised target was 87 and the scorebook retained 103 and 97 as the actual innings totals. No horizontal overflow at 320, 390, 768 or 1,440 px. Both club headers measured above 5:1 and the scorebook and archive dialogs supported keyboard opening, Escape and focus restoration.
+- Chromium also passed the 2019 rain tie. The result displays par 109, retains the actual scores of 200 and 109, and uses “Match tied”.
+- An archived v9 game was played to the start of 2026, then resumed in current shadow and normal mode in all three browsers. The test compared 18 season records, archived years, squads, XI and ladder. WebKit initially failed to complete the archived build's autosave on two runs. A subsequent run passed, as did separate WebKit reloads of the current standard and combined builds in 2026. The intermittent archived-build failure is not diagnosed.
+- The v7.2.16 checkpoint is present on GitHub, but its declared playable path returned 404. Migration from a genuine v7.2 save remains unverified. Hands-on screen-reader checks and final promotion remain open.
+
+See `weather-late-save-and-result-evidence.json` for the recorded measurements and outcomes.
+
 ## Release gates
 
 1. COMPLETE: reproduce native routing report at pinned source and record output; expanded all-position controlled failure regression passed. See evidence JSON.
