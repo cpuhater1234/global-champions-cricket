@@ -14,6 +14,7 @@ parser.add_argument("playable", type=Path)
 parser.add_argument("--sha256", required=True)
 parser.add_argument("--executable")
 parser.add_argument("--browser", choices=("chromium", "firefox", "webkit"), default="chromium")
+parser.add_argument("--save-key", default="gcc_dynasty_v8", help="Native career key for the selected build configuration.")
 args = parser.parse_args()
 assert sha256(args.playable.read_bytes()).hexdigest() == args.sha256.lower()
 
@@ -78,17 +79,17 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     assert second.evaluate("GCC8.G.state.userClub.abbr") == club
     assert second.locator('[data-v9-signing=react]').is_visible()
     second.wait_for_function("!GCC8.read.savePending()")
-    before = second.evaluate("localStorage.getItem('gcc_dynasty_v8')")
+    before = second.evaluate("(key) => localStorage.getItem(key)", args.save_key)
     dispatch(second, "signingSkip")
     second.wait_for_function("!GCC8.read.savePending() && !GCC8.read.saveConflict()", timeout=8000)
-    committed = second.evaluate("localStorage.getItem('gcc_dynasty_v8')")
+    committed = second.evaluate("(key) => localStorage.getItem(key)", args.save_key)
     assert committed and committed != before
     dispatch(page, "signingSkip")
     page.wait_for_function("!GCC8.read.savePending() && GCC8.read.saveConflict()", timeout=8000)
-    assert page.evaluate("localStorage.getItem('gcc_dynasty_v8')") == committed
+    assert page.evaluate("(key) => localStorage.getItem(key)", args.save_key) == committed
     print("PASS stale tab cannot overwrite newer progress")
 
-    page.evaluate("localStorage.setItem('gcc_dynasty_v8', 'invalid test payload')")
+    page.evaluate("(key) => localStorage.setItem(key, 'invalid test payload')", args.save_key)
     page.reload(wait_until="domcontentloaded")
     ready(page)
     assert page.evaluate("!!GCC8.read.recoveryInfo()")
@@ -96,7 +97,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     page.wait_for_function("!GCC8.read.savePending()")
     assert page.evaluate("GCC8.G.state.userClub.abbr") == club
     assert page.locator('[data-v9-signing=react]').is_visible()
-    assert page.evaluate("localStorage.getItem('gcc_dynasty_v8')") != "invalid test payload"
+    assert page.evaluate("(key) => localStorage.getItem(key)", args.save_key) != "invalid test payload"
     print("PASS recovery from a corrupt browser copy using the native checkpoint")
     assert not errors, errors
     browser.close()
