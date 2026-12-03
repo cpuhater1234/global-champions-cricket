@@ -17,7 +17,7 @@ const deps={resourceId:'icc-standard-2013-14-candidate-v1',provider:{g50:245,loo
  }
 
 
-const fixture={round:1,home:{abbr:'A',name:'Adelaide',ground:'Adelaide Oval'},away:{abbr:'B',name:'Brisbane',ground:'The Gabba'}};
+const fixture={round:1,home:{abbr:'A',name:'Adelaide',ground:'Adelaide Oval'},away:{abbr:'B',name:'Brisbane',ground:'The Gabba',c:'#00a6b2',t:'#102b34'}};
 XI.A[0].name='A <script>';XI.B[0].name='Batter B';
 const ids=new Set([...XI.A,...XI.B].map(p=>p.id));
 const input={year:2008,fixture:{round:1,home:'A',away:'B',firstClub:'A'},namedXI:XI,first:card('A','B',180,120,6),second:card('B','A',90,60,2,true)};
@@ -32,6 +32,7 @@ function data(overrides={}){return rainPresentation(createNativeRainResult({...i
 const passed=[];function t(n,fn){try{fn();passed.push(n)}catch(e){throw Error(n+': '+e.message)}}
 const win=data();
 t('rain-stop win uses margin and par',()=>{assert.equal(win.headline,'Brisbane won by 8 runs');assert.equal(win.par,82);const h=html(views.RainResult,win);assert(h.includes('Par score at stoppage'));assert(h.includes('180/6'));assert(h.includes('90/2'));assert(!h.includes('DLS'))});
+t('par appears before scores and team ink is retained',()=>{const h=html(views.RainResult,win);assert(h.indexOf('Par score at stoppage')<h.indexOf('180/6'));assert(h.includes('--side-ink:#102b34'));assert.equal(win.sides[1].ink,'#102b34')});
 t('actual scorecards not adjusted NRR',()=>{const h=html(views.RainScorebook,win);assert(h.includes('180/6 <small>(20.0 overs)</small>'));assert(h.includes('90/2 <small>(10.0 overs)</small>'));assert(h.includes('Adelaide batting'));assert(h.includes('Brisbane bowling'))});
 t('winning points',()=>assert.equal(JSON.stringify(win.sides.map(s=>s.points)),'[0,2]'));
 t('tie and points',()=>{const d=data({second:card('B','A',82,60,2,true)});assert.equal(d.headline,'Match tied');assert.equal(JSON.stringify(d.sides.map(s=>s.points)),'[1,1]');assert(html(views.RainResult,d).includes('Match tied'))});

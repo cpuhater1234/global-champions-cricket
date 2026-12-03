@@ -6,13 +6,13 @@ function makeRainViews(React, InningsCard){
   return h('section',{className:'gccui gccuiScorecard gccAbandonedCard','data-v9-rain-result':'react'},
    h('div',{className:'gccuiScoreContext'},text('strong',data.status==='noResult'?'No result':data.method||'Rain-affected result'),text('span',data.context)),
    text('h2',data.headline,{className:'gccuiResultHeadline'}),text('p',data.reason,{className:'gccAbandonedReason'}),
+   (data.rainStop?data.par:data.target)==null?null:h('div',{className:'g8statrow','data-v9-rain-target':'react'},text('b',data.rainStop?'Par score at stoppage':'Revised target'),text('strong',data.rainStop?data.par:data.target)),
    h('div',{className:'gccuiScoreTeams'},data.sides.map((s,index)=>h(React.Fragment,{key:s.club},
     index===1?h('span',{className:'gccuiVersus','aria-hidden':true},'v'):null,
     h('article',{className:'gccuiScoreSide'},
      h('header',{style:{'--side':s.colour,'--side-ink':s.ink}},text('h3',s.name)),
-     h('div',{className:'gccInningsRead'},text('strong',s.played?s.score:'Did not bat'),text('span',s.played?s.overs+' / '+s.allocation+' overs · '+s.note:'Innings not started')),
-     h('div',{className:'g8statrow'},text('span','League points'),text('b',s.points)))))),
-   (data.rainStop?data.par:data.target)==null?null:h('div',{className:'g8statrow','data-v9-rain-target':'react'},text('b',data.rainStop?'Par score at stoppage':'Revised target'),text('strong',data.rainStop?data.par:data.target)),
+     h('div',{className:'gccInningsRead'},text('strong',s.played?s.score:'Did not bat'),text('span',s.played?s.overs+' / '+s.allocation+' overs · '+s.note:'Innings not started'),
+      h('div',{className:'g8statrow'},text('span','League points'),text('b',s.points))))))),
    text('p',data.nrrNote,{className:'gccAbandonedFoot'}));
  }
  function RainScorebook({data}){

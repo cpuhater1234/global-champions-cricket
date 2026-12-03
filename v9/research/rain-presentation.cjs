@@ -7,7 +7,7 @@ function rainPresentation(r,fixture,year,ids,deps){
  const d=readNativeRainResult(r,fixture,year,ids,deps),a=r.rainRecord.adjudication;
  const clubs={[r.home.abbr]:r.home,[r.away.abbr]:r.away};
  const sides=d.innings.map(({club,scorecard:i},index)=>{
-  const c=clubs[club],base={club,name:c.name,colour:c.c||'#334155',ink:c.ink||'#fff',points:d.status==='win'?(d.winner===club?2:0):1};
+  const c=clubs[club],base={club,name:c.name,colour:c.c||'#334155',ink:c.ink||c.t||'#fff',points:d.status==='win'?(d.winner===club?2:0):1};
   if(!i)return {...base,played:false};
   let runs=0,balls=0,wickets=0;const fall=[];
   for(const delivery of i.deliveries){runs+=delivery.runs;if(delivery.legal)balls++;if(delivery.wicket)fall.push({wicket:++wickets,runs,overs:overs(balls)});}
