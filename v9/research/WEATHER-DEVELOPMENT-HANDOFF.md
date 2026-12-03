@@ -73,12 +73,20 @@ The browser runtime blocker was resolved using Debian Chromium headless shell an
 
 Next: targeted completed and curtailed chases with independent Standard D/L target, points and NRR reconciliation. Expand actual-engine fault injection across the remaining fixture positions. Finish the desktop/mobile cricket and accessibility review before promotion.
 
+## Adjudication and browser regression checkpoint
+
+- Independently recalculated resources, target, par, margin, points and net run rate from the combined pilot's browser records using `verify-browser-weather-adjudication.py` and the pinned Standard Edition resource candidate. Chromium, Firefox and WebKit produced byte-identical captures of the same 24 fixtures. Each browser had nine completed chases, six rain-stopped chases with results, nine no-results, and one tie among the 15 decided fixtures. All 144 captured ladder updates reconciled. The existing independent Node fixture suite also passed 2,567 cases. These checks use the pinned resource candidate and do not certify official DLS.
+- Real-engine rollback and retry passed at all four fixture positions in Chromium. The fourth-position test with an earlier pre-toss washout also passed.
+- Chromium resumed a standard round-one save in shadow mode, preserved it after opening combined mode at the same origin, and resumed it again in normal mode. The combined pilot could not see that standard save. Historical saves from older builds still need a compatibility pass.
+- Rain playback and no-result screens had no horizontal overflow at 320, 390, 768 and 1,440 px in Chromium, Firefox and WebKit (24 checks). The full visual, cricket terminology and accessibility review remains open.
+- See `weather-adjudication-browser-evidence.json` for fixture results, capture fingerprints and test reports.
+
 ## Release gates
 
 1. COMPLETE: reproduce native routing report at pinned source and record output; expanded all-position controlled failure regression passed. See evidence JSON.
 2. PARTIAL: build reproducibility, exact normal parity and static pilot-versus-standard save key isolation verified. Browser shadow non-interference, pilot routing isolation and durable save behaviour remain open.
 3. PARTIAL: cross-browser committed rain playback and native reload passed for a mid-match no-result. Expand targeted browser fixtures covering pre-toss washout, ordinary and shortened play, mid-match interruptions, applicable target recalculation, tie/no-result, match records, ladder and NRR, playback and native save/reload.
-4. PARTIAL: real-engine rollback/retry passed at the fourth policy call with and without a preceding washout. Extend the browser checks across the remaining fixture positions.
+4. COMPLETE for the combined Chromium pilot: real-engine rollback/retry passed at all four fixture positions, plus a fourth-position failure after a washout.
 5. Full combined-mode career runs passed across Chromium, Firefox and WebKit, including an independent Chromium seed. Legacy save compatibility remains open.
 6. Review desktop/mobile presentation, cricket terminology, accessible controls, no fabricated scorebook, correct result/points/NRR handling, and verify no regressions. Do not describe Standard D/L as official DLS.
 7. Record reproducible playable fingerprints, exact test evidence and remaining defects; only then consider promotion with the primary branch protected.
