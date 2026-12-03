@@ -30,5 +30,24 @@
     "scope": "Pinned original round function + exact build wrapper and outcome ladder; controlled match/weather dependencies. No browser, delivery-engine or full-career certification."
   },
   "compiledPlayable": false,
-  "previousReportMatched": true
+  "previousReportMatched": true,
+  "expandedRegression": {
+    "source": "7d6b9efcde1f37f005984a6adbd178cc32129103",
+    "runnerBlob": "039b3176d49e76bdb96b176c4422fb21496d6e56",
+    "execution": "Same independently extracted CRC-verified engine and pinned build inputs; expanded runner tested before commit.",
+    "report": {
+      "checks": 1560,
+      "seasons": 16,
+      "rounds": 224,
+      "fixtures": 896,
+      "rain": 108,
+      "washouts": 60,
+      "ordinary": 728,
+      "rollbacks": 48,
+      "retries": 48
+    },
+    "coverage": "Each of four fixture positions, all three enabled pilot combinations, four seeds; committed user and CPU failures injected; retry points and presentation cardinality verified.",
+    "limitations": "Controlled match/weather dependencies. Washouts disabled during failure attempts. No compiled playable, real delivery engine or browser verification.",
+    "harnessCorrection": "Initial expansion failed at user fixture because original injection only recognized CPU committed flag true, not user committed flag 'user'. Fixed regression harness only; no game code modified."
+  }
 }
