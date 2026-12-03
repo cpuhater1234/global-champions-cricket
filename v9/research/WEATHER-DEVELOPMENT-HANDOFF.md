@@ -62,13 +62,24 @@ Static storage key inspection: normal and shadow use standard keys. User, CPU an
 
 Browser execution is still open. The local Chromium launcher points to a missing executable, and Playwright's Chromium download returned HTTP 403. Resume with an available Playwright browser installation and the build commands above. First compare normal and shadow from the same seed, then exercise actual weather commits and save/reload in both pilot paths before the full career runs.
 
-## Release gates (open)
+## Browser weather checkpoint
+
+The browser runtime blocker was resolved using Debian Chromium headless shell and Playwright Firefox and WebKit. WebKit also needed GTK 4, Graphene, Cairo script interpreter and LZO extracted from Debian packages into a local library directory. See `weather-browser-evidence.json` for the exact playable hashes, browser versions, per-season archives and rollback reports.
+
+- Chromium completed a targeted 14-round season in all five modes (world seed 101, weather seed 168). Normal and shadow recorded identical per-round user results and ladder states. Shadow surfaced two previews without committing either. User-only and CPU-only each committed one fixture through their own route, and combined mode committed one through each route.
+- Chromium, Firefox and WebKit each recovered the round-five no-result during its mid-match playback and again after the result screen, using browser-native storage in isolated contexts.
+- Combined mode finished 19 seasons and reached Legacy on Chromium, Firefox and WebKit. Chromium also finished with a second world and weather seed. All 76 season records reconciled to 14 fixtures each.
+- The Chromium native round handler rolled back after the fourth fixture policy call threw, with earlier real-engine mutations observed. Retrying committed exactly one round. The same test passed with an earlier pre-toss washout.
+
+Next: targeted completed and curtailed chases with independent Standard D/L target, points and NRR reconciliation. Expand actual-engine fault injection across the remaining fixture positions. Finish the desktop/mobile cricket and accessibility review before promotion.
+
+## Release gates
 
 1. COMPLETE: reproduce native routing report at pinned source and record output; expanded all-position controlled failure regression passed. See evidence JSON.
 2. PARTIAL: build reproducibility, exact normal parity and static pilot-versus-standard save key isolation verified. Browser shadow non-interference, pilot routing isolation and durable save behaviour remain open.
-3. Run actual browser fixtures covering pre-toss washout, ordinary and shortened play, mid-match interruptions, applicable target recalculation, tie/no-result, match records, ladder and NRR, playback and native save/reload.
-4. Exercise rollback/retry with actual engine mutations and fault injection across all fixture positions; controlled regression now covers all four positions, but disables washouts in failing attempts.
-5. Complete 19-season careers with real engine across Chromium, Firefox and WebKit, including an independent additional seed. Check all annual/offseason transitions and legacy saves.
+3. PARTIAL: cross-browser committed rain playback and native reload passed for a mid-match no-result. Expand targeted browser fixtures covering pre-toss washout, ordinary and shortened play, mid-match interruptions, applicable target recalculation, tie/no-result, match records, ladder and NRR, playback and native save/reload.
+4. PARTIAL: real-engine rollback/retry passed at the fourth policy call with and without a preceding washout. Extend the browser checks across the remaining fixture positions.
+5. Full combined-mode career runs passed across Chromium, Firefox and WebKit, including an independent Chromium seed. Legacy save compatibility remains open.
 6. Review desktop/mobile presentation, cricket terminology, accessible controls, no fabricated scorebook, correct result/points/NRR handling, and verify no regressions. Do not describe Standard D/L as official DLS.
 7. Record reproducible playable fingerprints, exact test evidence and remaining defects; only then consider promotion with the primary branch protected.
 
