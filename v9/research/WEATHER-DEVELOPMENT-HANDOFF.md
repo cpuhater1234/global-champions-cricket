@@ -44,10 +44,28 @@ python3 v9/build.py /tmp/gcc-both.html --rain-shadow --rain-user-pilot --rain-cp
 
 Inspect build prerequisites and existing certification scripts before running; the commands reflect the verified build flags, not executed builds.
 
+## Compiled build checkpoint
+
+Source: `84bc4528777e08e81dee008df2f77442359428ce`. Primary comparison: `32588afba4390ce75c462044088d66258241aa6e`. Reconstructed the build inputs from a prior workspace and GitHub, checking the archive, offline React bundle, stylesheet/runtime owners and recovered build dependencies against repository Git blob IDs. Used Python 3.12.16 and Node 24.22.3. Ran the committed Node regression directly from disk: 1,560 checks, 16 seasons, 224 rounds, 896 fixtures (728 ordinary, 108 rain-adjusted, 60 washouts), 48 rollbacks and 48 retries.
+
+Two separate Python invocations per configuration produced byte-identical HTML. The primary normal build and weather normal build also compared byte-for-byte. Each output contains 22 script blocks, all parsed successfully by Node's vm.Script.
+
+| Configuration | SHA-256 |
+| --- | --- |
+| normal | `b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693` |
+| shadow | `cb6c54848f85aaa0a3bb605f304a2eef2edb547d3ced60561856b9301eb443d8` |
+| user | `f147f161a685cc92df36e51f1fef7fda7ecb19baca0d6bc43a90e366fc15411c` |
+| cpu | `91ec8fdf18ae1818a329a988a2a1d493c0c22942ec0f61c771eb97b0ed3364c1` |
+| both | `66f94ea00639041fad47e28a59b66fc3b1d7723ab96e0ab825fea5710e3cf704` |
+
+Static storage key inspection: normal and shadow use standard keys. User, CPU and combined pilots all share the `-rain-pilot` namespace, isolated from standard keys. Use separate browser contexts or profiles for each pilot configuration while testing to avoid carryover. Native save and reload are still unverified on these builds.
+
+Browser execution is still open. The local Chromium launcher points to a missing executable, and Playwright's Chromium download returned HTTP 403. Resume with an available Playwright browser installation and the build commands above. First compare normal and shadow from the same seed, then exercise actual weather commits and save/reload in both pilot paths before the full career runs.
+
 ## Release gates (open)
 
 1. COMPLETE: reproduce native routing report at pinned source and record output; expanded all-position controlled failure regression passed. See evidence JSON.
-2. Verify exact normal build parity with primary branch where expected, shadow non-interference, isolated pilot modes and distinct save namespaces.
+2. PARTIAL: build reproducibility, exact normal parity and static pilot-versus-standard save key isolation verified. Browser shadow non-interference, pilot routing isolation and durable save behaviour remain open.
 3. Run actual browser fixtures covering pre-toss washout, ordinary and shortened play, mid-match interruptions, applicable target recalculation, tie/no-result, match records, ladder and NRR, playback and native save/reload.
 4. Exercise rollback/retry with actual engine mutations and fault injection across all fixture positions; controlled regression now covers all four positions, but disables washouts in failing attempts.
 5. Complete 19-season careers with real engine across Chromium, Firefox and WebKit, including an independent additional seed. Check all annual/offseason transitions and legacy saves.
