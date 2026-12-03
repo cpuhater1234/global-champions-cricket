@@ -526,3 +526,149 @@
 @media(max-width:960px){.gccHistorySeasonGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.gccHistorySeasonGrid{grid-template-columns:minmax(0,1fr)}.gccHistoryRecordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gccHistoryRecord{padding:10px}.gccHistoryRecord>b{font-size:.8125rem}}
 @media(max-width:420px){.gccHistoryMetrics{gap:5px}.gccHistoryMetrics>div{padding-inline:4px}.gccHistoryMetrics dt{font-size:.75rem}.gccHistorySeason{padding:12px}.gccHistoryList li{grid-template-columns:1fr;gap:3px}.gccHistoryList li>span{text-align:left}.gccHistoryRecordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gccHistoryRecord{padding:8px}}
+/* 091-premium-skin.css — Unified 4-tier surface system, 1px hairlines, and broadcast typography */
+:root {
+  --gcc-ground: #0b0e14;
+  --gcc-inset: #10141d;
+  --gcc-panel: #151a24;
+  --gcc-raised: #1c2230;
+  --gcc-line: rgba(255, 255, 255, 0.08);
+  --gcc-line-strong: rgba(255, 255, 255, 0.16);
+  --gcc-text: #f3f4f6;
+  --gcc-muted: #94a3b8;
+  --gcc-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 1. Global Typography & Canvas */
+html body, #g8app, #g8dialog {
+  background-color: var(--gcc-ground) !important;
+  color: var(--gcc-text) !important;
+  font-family: var(--gcc-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+#g8app :is(h1, h2, h3, h4, b, strong, button, input, select) {
+  font-family: var(--gcc-font) !important;
+}
+
+/* 2. Replace Heavy 2px/3px Borders with 1px Hairlines */
+#g8app :is(.gccuiPanel, .g8sheet, .g8preflight, .gccScorecard, .gcc-scoreinnings, .gccuiLiveScoreboard, .gcc-delivery, .gcc-crease, .g8overrow, .g8disclosure, .gccPreviewSection, .gccDecisionRail),
+#g8dialog {
+  background: var(--gcc-panel) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Subtle 3px club accent stripe on primary screen anchors */
+#g8app :is(.g8preflight, .gccuiFixture, .gccuiScorecard, .gccuiTurn, .g8heading) {
+  border-top: 3px solid var(--club-accent, #ed7547) !important;
+}
+
+/* 3. Buttons: Crisp, Tactile, 44px Touch Target Preserved */
+#g8app .g8button, #g8dialog .g8button {
+  background: var(--gcc-raised) !important;
+  color: var(--gcc-text) !important;
+  border: 1px solid var(--gcc-line-strong) !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.01em !important;
+  min-height: 44px !important;
+  padding: 8px 14px !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+#g8app .g8button.g8small, #g8dialog .g8button.g8small {
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+}
+#g8app .g8button:hover:not(:disabled), #g8dialog .g8button:hover:not(:disabled) {
+  background: #252c3d !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  filter: none !important;
+}
+#g8app .g8button.g8primary, #g8dialog .g8button.g8primary {
+  background: var(--club-accent, #ed7547) !important;
+  color: var(--club-ink, #0b0e14) !important;
+  border-color: transparent !important;
+  font-weight: 700 !important;
+}
+
+/* 4. Roster & Playing XI Rows */
+#g8app .gccuiOrderRow, #g8app .gccuiBenchRow {
+  min-height: 54px !important;
+  padding: 8px 14px !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--gcc-line) !important;
+  transition: background-color 0.12s ease;
+}
+#g8app .gccuiOrderRow:nth-child(even), #g8app .gccuiBenchRow:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015) !important;
+}
+#g8app .gccuiOrderRow:hover, #g8app .gccuiBenchRow:hover {
+  background: var(--gcc-raised) !important;
+}
+#g8app .gccRatingValue, #g8app .gccuiRating {
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.02em;
+}
+
+/* 5. Draft Player Cards */
+#g8app .gccuiPlayer {
+  background: var(--gcc-panel) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-top: 3px solid var(--role-edge, #64748b) !important;
+  border-radius: 8px !important;
+}
+#g8app .gccuiPlayerOverall {
+  background: var(--gcc-inset) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 6px !important;
+}
+#g8app .gccuiPlayer > footer {
+  background: var(--gcc-raised) !important;
+  border-top: 1px solid var(--gcc-line) !important;
+  padding: 6px 12px !important;
+}
+
+/* 6. Live Scoreboard & Broadcast Delivery */
+#g8app .gccuiLiveScoreboard {
+  padding: 18px !important;
+  background: linear-gradient(180deg, var(--gcc-raised) 0%, var(--gcc-panel) 100%) !important;
+}
+#g8app .gccuiLiveEquation {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-left: 3px solid var(--club-accent, #ed7547) !important;
+  border-radius: 6px !important;
+  padding: 10px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+#g8app .gcc-event {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* 7. Scorebook & Analysis Tables */
+#g8app .g8table thead th, #g8dialog .g8table thead th {
+  background: var(--gcc-raised) !important;
+  color: var(--gcc-muted) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  padding: 8px 10px !important;
+  border-bottom: 1px solid var(--gcc-line-strong) !important;
+}
+#g8app .g8table tbody :is(th, td), #g8dialog .g8table tbody :is(th, td) {
+  padding: 8px 10px !important;
+  font-size: 13px !important;
+  border-bottom: 1px solid var(--gcc-line) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #g8app *, #g8dialog * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
