@@ -1,0 +1,34 @@
+{
+  "source": "8169c59218f55d82c81099e45282d1e6524a4f60",
+  "date": "2026-12-03",
+  "execution": "Independent V8 execution of unmodified verify function from committed regression runner; ZIP decoded and exact native engine extracted with size and CRC32 verification. Node filesystem/Python archive CLI wrapper replaced solely for input loading.",
+  "archive": {
+    "blob": "becbee27dfa9dc39cf6ae96631e28b7b4af353ac",
+    "entry": "GCC_v117_Draft_Visual_Refinement_Source/v117-source/047-cricket-engine.js",
+    "bytes": 240448,
+    "crc32": "e46eac47"
+  },
+  "inputBlobs": {
+    "research/check-resolved-native-round-routing.cjs": "ff199091faae94ba09ea493606ab49a5669e1341",
+    "build.py": "a744f1a33480131d6cee07611895fa0546ef222d",
+    "runtime/washout-result-patches.json": "e9dac3bd26d71c69532977d49a6b87ca9a5ab7d8",
+    "runtime/rain-evidence-patches.json": "29e45133242efe4823811eb0515a3a8e7dd35281",
+    "runtime/match-outcome.js": "f0b4009adbd62bc26156019fb02e65a35dfe025e",
+    "runtime/rain-evidence.js": "5c636cbb38a544a55f08cf2c0bb2d008fdd75859",
+    "runtime/rain-round-transaction.js": "52ac503b097739d706209c56827fee0d223e4e38"
+  },
+  "report": {
+    "checks": 1284,
+    "seasons": 16,
+    "rounds": 224,
+    "fixtures": 896,
+    "rain": 108,
+    "washouts": 60,
+    "ordinary": 728,
+    "rollbacks": 12,
+    "retries": 12,
+    "scope": "Pinned original round function + exact build wrapper and outcome ladder; controlled match/weather dependencies. No browser, delivery-engine or full-career certification."
+  },
+  "compiledPlayable": false,
+  "previousReportMatched": true
+}
