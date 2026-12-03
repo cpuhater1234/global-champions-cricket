@@ -103,6 +103,14 @@ The revised target or par now appears before the scorecards. Each club header us
 
 See `weather-late-save-and-result-evidence.json` for the recorded measurements and outcomes.
 
+## Genuine v7.2 migration and accessibility trees
+
+Recovered the authentic v7.2.0 launcher architecture playable from `work/v7.3-game-experience`. The local bytes matched Git blob `9bb6efa236b4418319549589b7e451a6fce83fbd`. This is the original game build, with no edits to its save format or state writer.
+
+- Chromium, Firefox and WebKit each created two genuine v7.2.0 saves in native storage. One save was taken after club selection and the other after completing the draft and playing round one. Current normal v9 opened them via Continue, wrote a current-key save and reopened it successfully. The club, league order, rosters, round and result were checked where applicable.
+- The three browser accessibility trees expose the decisive result heading, revised target ahead of the scores, the named scorecard dialog, all four batting and bowling tables with accurate team labels, and column headers in the club archive. Opening and dismissing the dialogs by keyboard still restored focus. Screen-reader speech output has not been tested.
+- Evidence: `weather-legacy-and-accessibility-tree-evidence.json`. The v7.2.16 artifact remains unavailable, and the intermittent archived-build WebKit autosave failure remains undiagnosed. Current-build WebKit late-career save and reload previously passed.
+
 ## Release gates
 
 1. COMPLETE: reproduce native routing report at pinned source and record output; expanded all-position controlled failure regression passed. See evidence JSON.
