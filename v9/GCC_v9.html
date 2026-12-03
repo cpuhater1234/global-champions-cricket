@@ -19465,5 +19465,25 @@ html body, #g8app, #g8dialog {
   outline: 2px solid var(--club-accent, #f1c06b) !important;
   outline-offset: 2px !important;
 }
+
+/* 9. Specificity Lock: Defeat any earlier triple-ID or hard-shadow rules */
+#g8dialog#g8dialog#g8dialog {
+  background: var(--gcc-panel) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45) !important;
+  font-family: var(--gcc-font) !important;
+}
+#g8dialog#g8dialog#g8dialog .g8button {
+  background: var(--gcc-raised) !important;
+  color: var(--gcc-text) !important;
+  border: 1px solid var(--gcc-line-strong) !important;
+  box-shadow: none !important;
+}
+#g8dialog#g8dialog#g8dialog .g8button.g8primary {
+  background: var(--club-accent, #ed7547) !important;
+  color: var(--club-ink, #0b0e14) !important;
+  border-color: transparent !important;
+}
 </style>
 </body></html>
