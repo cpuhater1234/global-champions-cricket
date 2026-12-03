@@ -94,6 +94,13 @@ function OffseasonOverview({club, year, vacancies, staying, retired, need, issue
       <p>{need}</p>
       {retired.length > 0 && <div className="g8retirementbrief"><b>Retired:</b> {retired.join(', ')}</div>}
     </div>
+    <DecisionRail
+      state={`${vacancies} ${vacancies === 1 ? 'vacancy' : 'vacancies'} · ${staying} staying`}
+      evidence={need}
+      consequence={vacancies ? 'Vacancies are filled in the draft; trading and releasing are optional.' : 'Keeping this squad closes trading and releases for this preseason.'}
+      nextAction={nextLabel}
+      tone={issues && issues.alert ? 'warn' : 'neutral'}
+    />
     <div className="gccuiOffseasonIssues">{issues&&<details className={`g8disclosure gccuiSquadDecisions${issues.alert?' has-alert':''}`}><summary>{issues.label}</summary><div className="g8disclosurebody"><ManagementBrief {...issues.brief}/></div></details>}</div>
     <div className="gccuiOffseasonActions">
       <div className="g8actions">

@@ -1,5 +1,12 @@
 function DraftCompanion({count,coverage,groups,summary}) {
   return <>
+    <DecisionRail
+      state={`${count}/15 selected`}
+      evidence={summary ? `Best XI rating ${summary.rating}` : 'Building initial squad'}
+      consequence="Balanced squads cover keeping, batting across phases, and 20 overs of bowling."
+      nextAction={count < 15 ? 'Pick a player from the pool' : 'Squad complete · proceed to XI'}
+      tone={count === 15 ? 'positive' : 'neutral'}
+    />
     {summary && <DraftSummary {...summary}/>}
     <section className="gccuiRoleCoverage" aria-label="Squad skill coverage">
       <header><h3>Roles in your squad</h3><span>A player can count in more than one role.</span></header>

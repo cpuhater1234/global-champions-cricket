@@ -69,6 +69,13 @@ function ResultScoreCard({outcome, status, glyph, context, winner, margin, sides
       <span>{context}</span>
     </div>
     <h2 className="gccuiResultHeadline"><span>{winner} won</span> <span className="gccuiResultMargin">{margin}</span></h2>
+    <DecisionRail
+      state={`${status} · ${winner} won ${margin}`}
+      evidence={context}
+      consequence={decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.'}
+      nextAction="Review scorecard or continue to the next match"
+      tone={decision && decision.urgent ? 'warn' : 'neutral'}
+    />
     {decision && <ManagementConsequences data={decision}/>}
     <div className="gccuiScoreTeams">{sides.map(({name, colour, ink, badge, score, overs, note}, index) =>
       <React.Fragment key={name}>

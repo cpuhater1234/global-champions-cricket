@@ -65,6 +65,13 @@ function TradeBuilder({context,rules,partner,status,sides,impact,blocked}) {
       </section>)}
     </div>
     <TradeRestrictions {...impact}/>
+    <DecisionRail
+      state={blocked ? 'Deal incomplete or blocked' : 'Deal ready for review'}
+      evidence={status}
+      consequence="Outgoing players use your four-departure allowance; incoming players do not restore it."
+      nextAction={blocked ? 'Adjust players or picks to form a valid deal' : 'Select Review trade to inspect the full impact'}
+      tone={blocked ? 'warn' : 'positive'}
+    />
     <div className="g8actions">
       <button className="g8button g8primary" type="button" data-action="propose" data-args="[]" disabled={blocked}>
         <span>Review trade</span></button>

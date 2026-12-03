@@ -788,6 +788,7 @@ function ResultScoreCard({ outcome, status, glyph, context, winner, margin, side
                 " won"),
             " ",
             React.createElement("span", { className: "gccuiResultMargin" }, margin)),
+        React.createElement(DecisionRail, { state: `${status} · ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
         decision && React.createElement(ManagementConsequences, { data: decision }),
         React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge, score, overs, note }, index) => React.createElement(React.Fragment, { key: name },
             index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
@@ -1000,6 +1001,7 @@ function OffseasonOverview({ club, year, vacancies, staying, retired, need, issu
                 React.createElement("b", null, "Retired:"),
                 " ",
                 retired.join(', '))),
+        React.createElement(DecisionRail, { state: `${vacancies} ${vacancies === 1 ? 'vacancy' : 'vacancies'} · ${staying} staying`, evidence: need, consequence: vacancies ? 'Vacancies are filled in the draft; trading and releasing are optional.' : 'Keeping this squad closes trading and releases for this preseason.', nextAction: nextLabel, tone: issues && issues.alert ? 'warn' : 'neutral' }),
         React.createElement("div", { className: "gccuiOffseasonIssues" }, issues && React.createElement("details", { className: `g8disclosure gccuiSquadDecisions${issues.alert ? ' has-alert' : ''}` },
             React.createElement("summary", null, issues.label),
             React.createElement("div", { className: "g8disclosurebody" },
@@ -1114,6 +1116,7 @@ function TradeBuilder({ context, rules, partner, status, sides, impact, blocked 
             fields.map(field => React.createElement(TradeField, { key: field.input, ...field })),
             note && React.createElement("p", { className: "g8fine" }, note)))),
         React.createElement(TradeRestrictions, { ...impact }),
+        React.createElement(DecisionRail, { state: blocked ? 'Deal incomplete or blocked' : 'Deal ready for review', evidence: status, consequence: "Outgoing players use your four-departure allowance; incoming players do not restore it.", nextAction: blocked ? 'Adjust players or picks to form a valid deal' : 'Select Review trade to inspect the full impact', tone: blocked ? 'warn' : 'positive' }),
         React.createElement("div", { className: "g8actions" },
             React.createElement("button", { className: "g8button g8primary", type: "button", "data-action": "propose", "data-args": "[]", disabled: blocked },
                 React.createElement("span", null, "Review trade")),
@@ -1700,6 +1703,20 @@ function ManagementConsequences({ data }) { if (!data)
                     React.createElement("strong", null, e.label),
                     React.createElement("p", null, e.text)),
                 e.player && React.createElement(ManagementAction, { label: `Review ${e.player.name}`, action: "manageInspect", args: [e.player.id], small: true })))))) : React.createElement("p", { className: "gccuiConsequenceQuiet" }, "No new management consequences recorded for this match.")); }
+function DecisionRail({ state, evidence, consequence, nextAction, tone = 'neutral' }) {
+    const items = [
+        state && ['State', state],
+        evidence && ['Evidence', evidence],
+        consequence && ['Consequence', consequence],
+        nextAction && ['Next action', nextAction]
+    ].filter(Boolean);
+    if (!items.length)
+        return null;
+    return React.createElement("section", { className: `gccDecisionRail gccDecisionRail-${tone}`, "aria-label": "Decision summary", "data-v9-decision-rail": "react" },
+        React.createElement("dl", { className: "gccDecisionRailGrid" }, items.map(([label, value]) => React.createElement("div", { key: label, className: "gccDecisionRailItem" },
+            React.createElement("dt", null, label),
+            React.createElement("dd", null, value)))));
+}
 function PlayerReport({ name, order, tab, views, skills, phases, record, management }) {
     return React.createElement(React.Fragment, null,
         order && React.createElement("section", { className: "g8ordereditor" },
@@ -2060,6 +2077,7 @@ function SigningWeek({ heading, day, complete, running, started, speed, joined, 
 }
 function DraftCompanion({ count, coverage, groups, summary }) {
     return React.createElement(React.Fragment, null,
+        React.createElement(DecisionRail, { state: `${count}/15 selected`, evidence: summary ? `Best XI rating ${summary.rating}` : 'Building initial squad', consequence: "Balanced squads cover keeping, batting across phases, and 20 overs of bowling.", nextAction: count < 15 ? 'Pick a player from the pool' : 'Squad complete · proceed to XI', tone: count === 15 ? 'positive' : 'neutral' }),
         summary && React.createElement(DraftSummary, { ...summary }),
         React.createElement("section", { className: "gccuiRoleCoverage", "aria-label": "Squad skill coverage" },
             React.createElement("header", null,
@@ -2451,7 +2469,8 @@ function NextFixture({ year, round, home, away, problem, overall, emergency, con
                         React.createElement(ClubMark, { markup: stadium })),
                     React.createElement("div", null,
                         React.createElement("span", { className: "gccuiKicker" }, home.own ? 'Home ground' : 'Away ground'),
-                        React.createElement("p", { className: "gccuiVenueName" }, ground)))),
+                        React.createElement("p", { className: "gccuiVenueName" }, ground))),
+                React.createElement(DecisionRail, { state: problem ? 'Selection needed' : `XI named · ${overall} overall`, evidence: conditions ? `${trait} · ${conditions}` : trait, consequence: problem ? problem : emergency ? `Emergency keeper ${emergency.name} (keeping ${emergency.keeping}) covers the gloves.` : 'Your named XI is ready for the toss.', nextAction: problem ? 'Choose XI' : 'Watch match or check Match preview', tone: problem ? 'warn' : 'positive' })),
             decisions && React.createElement("aside", { className: "gccuiMatchDecisions", "aria-label": "Your match preparation" },
                 React.createElement(ManagementBrief, { ...brief }))));
 }

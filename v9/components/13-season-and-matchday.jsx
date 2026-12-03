@@ -32,6 +32,13 @@ function NextFixture({year,round,home,away,problem,overall,emergency,conditions,
       <div className="gccuiContest" aria-label="Matchup"><span className="gccuiKicker">{year} · Round {round}</span><h1 className="gccuiContestHeading gccuiAccessibleTitle">{home.name} <span>v</span> {away.name}</h1><div className="gccuiFixtureTeams"><FixtureClub {...home}/><span className="gccuiVersus">v</span><FixtureClub {...away}/></div></div>
       <div className="gccuiMatchConditions" aria-label="Conditions and selection"><ClubMark markup={icons.conditions}/><div><strong>{trait}</strong>{conditions&&<p>{conditions}</p>}</div></div>
       <div className="gccuiVenue"><div className="gccuiVenuePhoto"><ClubMark markup={stadium}/></div><div><span className="gccuiKicker">{home.own?'Home ground':'Away ground'}</span><p className="gccuiVenueName">{ground}</p></div></div>
+      <DecisionRail
+        state={problem ? 'Selection needed' : `XI named · ${overall} overall`}
+        evidence={conditions ? `${trait} · ${conditions}` : trait}
+        consequence={problem ? problem : emergency ? `Emergency keeper ${emergency.name} (keeping ${emergency.keeping}) covers the gloves.` : 'Your named XI is ready for the toss.'}
+        nextAction={problem ? 'Choose XI' : 'Watch match or check Match preview'}
+        tone={problem ? 'warn' : 'positive'}
+      />
     </section>{decisions&&<aside className="gccuiMatchDecisions" aria-label="Your match preparation"><ManagementBrief {...brief}/></aside>}
   </div></div>;
 }
