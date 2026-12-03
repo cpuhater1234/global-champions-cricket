@@ -81,6 +81,17 @@ Next: targeted completed and curtailed chases with independent Standard D/L targ
 - Rain playback and no-result screens had no horizontal overflow at 320, 390, 768 and 1,440 px in Chromium, Firefox and WebKit (24 checks). The full visual, cricket terminology and accessibility review remains open.
 - See `weather-adjudication-browser-evidence.json` for fixture results, capture fingerprints and test reports.
 
+## Weather presentation and historical saves checkpoint
+
+Broadcast presentation was revised at `0c188e0b7fb4e2e933353dda90af1a1fcaef87a8`. Ordinary frames identify the batting side, actual weather frames carry the interruption label, and the playback heading is the single polite live region. All-out scores use cricket notation. The Node presentation test now renders the production innings card from the offline bundle.
+
+- The reviewed combined build reproduced byte-for-byte at SHA-256 `97ed7fe504b5687cda13992ac0e594ac2b0083f1008f38754ef33eb59d00935e`. Normal mode matched the previous normal build exactly. The reviewed build completed a full Chromium career, and 1,560 native checks, 14 broadcast assertions and 12 presentation assertions passed.
+- Real rain playback, interruption, result and scorebook rendered without horizontal overflow at 320, 390, 768 and 1,440 px across Chromium, Firefox and WebKit (48 checks). Keyboard checks covered pause, speed, opening and closing the scorebook, and restored focus. The mobile interruption and mobile/desktop result were also visually reviewed.
+- Round-one saves created by two archived v9 playables resumed through normal and shadow modes in the three browsers, with complete captured result and ladder state preserved. At the same origin, combined mode could not see the standard save. These are six early-career compatibility checks. Historical late-career and v7.2 migration remain outside this verification.
+- See `weather-presentation-review-evidence.json` for the captured measurements, save fingerprints and career output.
+
+Next: check an archived late-career save with season history and validate v7.2 migration from a genuine fixture if available. Extend the visual and accessibility audit to decisive revised-target results, weather history and league navigation, including screen-reader operation. The reviewed pilot remains experimental.
+
 ## Release gates
 
 1. COMPLETE: reproduce native routing report at pinned source and record output; expanded all-position controlled failure regression passed. See evidence JSON.
