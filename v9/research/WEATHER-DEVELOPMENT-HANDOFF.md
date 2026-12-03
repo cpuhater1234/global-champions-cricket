@@ -18,7 +18,9 @@ Runner blob: `ff199091faae94ba09ea493606ab49a5669e1341`
 Build blob: `a744f1a33480131d6cee07611895fa0546ef222d`
 Transaction blob: `52ac503b097739d706209c56827fee0d223e4e38`
 
-Previous conversation reported 1,284/1,284 assertions, 16 league seasons, 224 rounds, 896 fixtures (728 ordinary, 108 rain-adjusted, 60 washouts), 12/12 failed-round rollbacks and 12/12 successful retries. These are carried-forward reported results, not independently reproduced in the recovery session. The runner and source blob identifiers were verified through GitHub. No raw execution output was available here.
+Previous conversation reported 1,284/1,284 assertions, 16 league seasons, 224 rounds, 896 fixtures (728 ordinary, 108 rain-adjusted, 60 washouts), 12/12 failed-round rollbacks and 12/12 successful retries. These results were subsequently independently reproduced exactly using the committed runner and CRC-verified archive engine extracted through the GitHub connector. The Node filesystem/Python ZIP-loading wrapper alone was replaced with an equivalent in-memory loader; the verify function and all input code were unchanged. See `resolved-native-round-routing-source-evidence.json` for exact input blobs and reports.
+
+The runner was then expanded and committed at `7d6b9efcde1f37f005984a6adbd178cc32129103`: 1,560 assertions, 48/48 rollbacks, 48/48 successful retries across all four fixture positions, all enabled pilot combinations and four seeds. An initial failing expansion exposed missing user-pilot failure injection in the test harness; corrected the harness and reran successfully. No gameplay source was altered.
 
 Scope: original playNextRound function, build replacement, outcome ladder, four user/CPU pilot configurations and controlled match/weather dependencies. This is not real delivery-engine, browser, save-codec or 19-season certification.
 
@@ -44,15 +46,15 @@ Inspect build prerequisites and existing certification scripts before running; t
 
 ## Release gates (open)
 
-1. Reproduce native routing report at the pinned source and preserve raw output.
+1. COMPLETE: reproduce native routing report at pinned source and record output; expanded all-position controlled failure regression passed. See evidence JSON.
 2. Verify exact normal build parity with primary branch where expected, shadow non-interference, isolated pilot modes and distinct save namespaces.
 3. Run actual browser fixtures covering pre-toss washout, ordinary and shortened play, mid-match interruptions, applicable target recalculation, tie/no-result, match records, ladder and NRR, playback and native save/reload.
-4. Exercise rollback/retry with actual engine mutations and fault injection across all fixture positions; the existing controlled regression injects a third-fixture failure and disables washouts in the failing attempt.
+4. Exercise rollback/retry with actual engine mutations and fault injection across all fixture positions; controlled regression now covers all four positions, but disables washouts in failing attempts.
 5. Complete 19-season careers with real engine across Chromium, Firefox and WebKit, including an independent additional seed. Check all annual/offseason transitions and legacy saves.
 6. Review desktop/mobile presentation, cricket terminology, accessible controls, no fabricated scorebook, correct result/points/NRR handling, and verify no regressions. Do not describe Standard D/L as official DLS.
 7. Record reproducible playable fingerprints, exact test evidence and remaining defects; only then consider promotion with the primary branch protected.
 
-GitHub Actions was previously reported blocked by billing/spending limits; local verification is the fallback. This recovery environment has connector read access but no direct GitHub network access or checked-out source archive, so no new native/browser execution or playable was produced.
+GitHub Actions was previously reported blocked by billing/spending limits; local verification is the fallback. Direct Git clone failed DNS resolution in this execution environment. The archive was recovered through GitHub connector and native routing logic was executed in-memory in V8; no compiled playable or browser execution was produced. Next gate is build parity and actual compiled browser certification.
 
 ## Continuing in a fresh conversation
 
