@@ -1,0 +1,117 @@
+name: GCC v9 combined weather save stress certification
+on:
+  push:
+    branches: [qa/v9-weather-save-stress]
+    paths:
+      - 'v9/**'
+      - '.github/workflows/v9-weather-save-stress.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gcc-v9-weather-save-stress
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      sha256: ${{ steps.build.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/v9-weather-save-stress
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile canonical React bundle
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          git diff --exit-code -- v9/offline-react-bundle.js
+      - name: Build combined weather candidate twice
+        id: build
+        run: |
+          set -euo pipefail
+          python v9/build.py "$RUNNER_TEMP/GCC_v9_weather.html" --rain-shadow --rain-user-pilot --rain-cpu-pilot
+          python v9/build.py "$RUNNER_TEMP/repeat.html" --rain-shadow --rain-user-pilot --rain-cpu-pilot
+          cmp "$RUNNER_TEMP/GCC_v9_weather.html" "$RUNNER_TEMP/repeat.html"
+          sha256sum "$RUNNER_TEMP/GCC_v9_weather.html" | tee "$RUNNER_TEMP/fingerprint.txt"
+          echo "sha256=$(cut -d ' ' -f1 "$RUNNER_TEMP/fingerprint.txt")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCC-v9-combined-weather-candidate
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/GCC_v9_weather.html
+            ${{ runner.temp }}/fingerprint.txt
+  certify:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            seed: 101
+            reopen_cycles: 3
+          - browser: firefox
+            seed: 101
+            reopen_cycles: 3
+          - browser: webkit
+            seed: 101
+            reopen_cycles: 5
+          - browser: webkit
+            seed: 202
+            reopen_cycles: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/v9-weather-save-stress
+          sparse-checkout: v9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild and verify exact candidate fingerprint
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/gcc-compiler" --no-save --package-lock=false typescript@5.8.3
+          export NODE_PATH="$RUNNER_TEMP/gcc-compiler/node_modules"
+          (cd v9 && node compile_offline.cjs)
+          git diff --exit-code -- v9/offline-react-bundle.js
+          python v9/build.py "$RUNNER_TEMP/GCC_v9_weather.html" --rain-shadow --rain-user-pilot --rain-cpu-pilot
+          python v9/build.py "$RUNNER_TEMP/repeat.html" --rain-shadow --rain-user-pilot --rain-cpu-pilot
+          cmp "$RUNNER_TEMP/GCC_v9_weather.html" "$RUNNER_TEMP/repeat.html"
+          actual="$(sha256sum "$RUNNER_TEMP/GCC_v9_weather.html" | cut -d ' ' -f1)"
+          test "$actual" = "${{ needs.build.outputs.sha256 }}"
+          echo "$actual  GCC_v9_weather.html" > "$RUNNER_TEMP/fingerprint.txt"
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Full 19-season combined weather career and repeated native save recovery
+        run: |
+          set -euo pipefail
+          python v9/check_v117_browser_cert.py "$RUNNER_TEMP/GCC_v9_weather.html" --sha256 "${{ needs.build.outputs.sha256 }}" --browser ${{ matrix.browser }} --seed ${{ matrix.seed }} --full-career --require-annual-draft --native-storage --reopen-cycles ${{ matrix.reopen_cycles }} --layout-report "$RUNNER_TEMP/layout.json" | tee "$RUNNER_TEMP/career.log"
+      - name: Native save adversarial checks in isolated weather namespace
+        run: |
+          python v9/check_native_save.py "$RUNNER_TEMP/GCC_v9_weather.html" --sha256 "${{ needs.build.outputs.sha256 }}" --browser ${{ matrix.browser }} --save-key gcc_dynasty_v8-rain-pilot | tee "$RUNNER_TEMP/native-save.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weather-save-stress-${{ matrix.browser }}-${{ matrix.seed }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/fingerprint.txt
+            ${{ runner.temp }}/layout.json
+            ${{ runner.temp }}/career.log
+            ${{ runner.temp }}/native-save.log
