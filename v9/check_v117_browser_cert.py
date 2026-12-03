@@ -17,17 +17,22 @@ parser.add_argument("--seed", type=int, default=101)
 parser.add_argument("--require-annual-draft", action="store_true")
 parser.add_argument("--full-career", action="store_true")
 parser.add_argument("--native-storage", action="store_true", help="Use real browser storage on loopback HTTP.")
+parser.add_argument("--reopen-cycles", type=int, default=1, help="Close and reopen a fresh tab this many times at each native-save career checkpoint.")
 parser.add_argument("--layout-report", type=Path)
+if options.reopen_cycles < 1:
+    parser.error("--reopen-cycles must be at least 1")
 options = parser.parse_args()
 assert sha256(options.playable.read_bytes()).hexdigest() == options.sha256.lower(), "Wrong playable"
 print(f"Build {options.sha256.upper()} in {options.browser}", flush=True)
 with sync_playwright() as w:
     b=getattr(w, options.browser).launch(executable_path=options.executable)
-    p=b.new_page(viewport={'width':320,'height':850},reduced_motion='reduce')
+    context=b.new_context(viewport={'width':320,'height':850},reduced_motion='reduce')
+    p=context.new_page()
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
-    p.add_init_script("""let seed = SEED;
-    Math.random = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);""".replace("SEED", str(options.seed)))
+    seed_script = """let seed = SEED;
+    Math.random = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);""".replace("SEED", str(options.seed))
+    p.add_init_script(seed_script)
     if options.native_storage:
         handler = partial(SimpleHTTPRequestHandler, directory=options.playable.resolve().parent)
         server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -1291,14 +1296,24 @@ with sync_playwright() as w:
             print(f"PASS {year} regular season, postseason and career transition", flush=True)
             if options.native_storage and year in (2012, 2019, 2026):
                 p.wait_for_function("!GCC8.read.savePending() && GCC8.hasStoredSave()")
-                snapshot = "() => [GCC8.G.state.userClub.abbr,GCC8.G.state.year,GCC8.G.state.dynasty.history.map(row=>row.year)]"
+                snapshot = "() => JSON.stringify(GCC8.G.state)"
                 expected = p.evaluate(snapshot)
-                p.reload(wait_until="domcontentloaded")
-                p.wait_for_function("GCC8.read.storageReady()")
-                go("continue")
-                assert p.evaluate(snapshot) == expected
-                assert stage.get_attribute("data-view") == ("legacy" if year == 2026 else "team")
-                print(f"PASS native career reload after {year}", flush=True)
+                state_sha = sha256(expected.encode("utf-8")).hexdigest()
+                for cycle in range(options.reopen_cycles):
+                    # Close the tab and create a fresh tab in the same native-storage context.
+                    p.close()
+                    p = context.new_page()
+                    p.add_init_script(seed_script)
+                    p.on('pageerror', lambda e: errors.append(str(e)))
+                    p.goto(url, wait_until="domcontentloaded")
+                    p.wait_for_function("GCC8.read.storageReady()")
+                    assert p.evaluate("GCC8.hasStoredSave()"), (year, cycle + 1, "saved career missing")
+                    go("continue")
+                    p.wait_for_function("!GCC8.read.savePending() && GCC8.hasStoredSave()")
+                    assert p.evaluate(snapshot) == expected, (year, cycle + 1, "career state changed after reopen")
+                    stage = p.locator("#g8stage")
+                    assert stage.get_attribute("data-view") == ("legacy" if year == 2026 else "team")
+                    print(f"PASS native career close/reopen after {year} ({cycle + 1}/{options.reopen_cycles}) state={state_sha}", flush=True)
         audit("Legacy")
         legacy=stage.locator('[data-v9-legacy=react]')
         for width in (320,390,420,480,600,620,621,700,768,850,960,1024,1280,1440):
@@ -1325,6 +1340,7 @@ with sync_playwright() as w:
         print('PASS completed career archive, last season scorebook and return navigation',flush=True)
         if options.layout_report:
             write_report(options.layout_report, layout_rows)
+        context.close()
         b.close()
         raise SystemExit(0)
 
