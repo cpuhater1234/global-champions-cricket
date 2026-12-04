@@ -44,6 +44,38 @@ with sync_playwright() as w:
   rows.append({'screen':'xi-swap-labels','width':width,'controls':geometry})
   print('PASS visible XI replacement labels',width,len(geometry),flush=True)
   if width in (320,390,1440):p.evaluate('scrollTo(0,0)');p.screenshot(path=str(args.evidence/f'xi-actions-{width}.png'),animations='disabled')
+
+ # Slice 3: native disabled and pressed semantics, real modal and bench swap journey.
+ for width in (1280,390,320):
+  resize(width);go('teamPane','xi')
+  controls=p.locator('.gccXIControl:visible')
+  assert controls.evaluate_all('es=>es.every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44})'),width
+  assert p.locator('.gccuiArrows:visible').first.evaluate('e=>getComputedStyle(e).gap')=='8px',width
+  analysis=p.locator('.gccuiAnalysis')
+  assert analysis.get_attribute('aria-haspopup')=='dialog' and analysis.get_attribute('aria-expanded')=='false'
+  analysis.press('Enter')
+  assert p.locator('#g8dialog[open]').count()==1 and analysis.get_attribute('aria-expanded')=='true'
+  p.keyboard.press('Escape')
+  assert analysis.get_attribute('aria-expanded')=='false' and analysis.evaluate('e=>e===document.activeElement')
+  move=p.locator('.gccXIMove:enabled:visible').first
+  action_args=move.get_attribute('data-args');move.press('Enter')
+  assert p.evaluate('a=>document.activeElement.dataset.action==="move"&&document.activeElement.dataset.args===a',action_args)
+  go('teamPane','squad')
+  swap=p.locator('[data-action=swapIn]:enabled:visible').first
+  incoming=json.loads(swap.get_attribute('data-args'))[0];swap.press('Enter')
+  assert p.locator('.gccuiSwapIncoming').count()==1
+  assert p.locator('.gccuiSwapIncoming').get_attribute('data-key')==f'xi-player-{incoming}'
+  assert p.locator('.gccuiSwapIncoming [data-action=swapIn]').get_attribute('aria-pressed')=='true'
+  assert p.locator('.gccuiSwapCandidate').count()==11 and p.locator('[data-action=swapIn][aria-pressed=true]').count()==1
+  assert p.locator('[data-action=lodge]').is_disabled() and analysis.is_disabled()
+  assert p.locator('.gccuiSwapIncoming .gccXISwapBadge').inner_text()=='SWAPPING'
+  assert p.locator('.gccuiSwapCandidate .gccXISwapBadge').count()==11
+  go('cancelSwap')
+  assert p.locator('.gccuiSwapIncoming,.gccuiSwapCandidate').count()==0
+  assert p.locator('[data-action=swapIn][aria-pressed=true]').count()==0
+  go('teamPane','xi')
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  print('PASS Slice 3 XI controls and swap identity',width,flush=True)
  p.locator('#g8stage .gccuiOrderRow [data-action=swapSelected]:enabled').first.click()
  assert p.locator('[data-v9-xi-swap=react]').is_visible()
  p.keyboard.press('Escape')

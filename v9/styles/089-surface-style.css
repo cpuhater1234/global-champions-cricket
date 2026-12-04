@@ -69,7 +69,7 @@
 #g8app#g8app#g8app .g8welcomepanel .g8primary *{color:#f2efe4!important}
 #g8app#g8app#g8app .g8continueclub .g8resumemeta{opacity:1!important}
 #g8app#g8app#g8app .g8club.selected{outline:3px solid #1d7a46!important;outline-offset:1px}
-#g8app#g8app#g8app :is(button,summary,a):where(:not(.gccDraftControl, .gccDraftField)):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+#g8app#g8app#g8app :is(button,summary,a):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl)):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 #g8app#g8app#g8app .g8button.g8small{min-height:40px!important}
 #g8app#g8app#g8app#g8app :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog#g8dialog :is(h1,h2,h3){font-style:normal!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:none!important;text-shadow:none!important}
 #g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1,.gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) h1){color:#f2efe4!important;-webkit-text-fill-color:#f2efe4!important}
@@ -666,7 +666,7 @@ html body, #g8app, #g8dialog {
   border-radius: 6px !important;
   font-variant-numeric: tabular-nums !important;
 }
-#g8app :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField)):focus-visible,
+#g8app :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl)):focus-visible,
 #g8dialog :is(button, input, select, summary):focus-visible {
   outline: 2px solid var(--club-accent, #f1c06b) !important;
   outline-offset: 2px !important;
@@ -796,7 +796,7 @@ html body, #g8app, #g8dialog {
 .gccPrimitiveSectionHeader > span { font-size:12px; color:#bac6d6; font-weight:700; font-variant-numeric:tabular-nums; }
 .gccPrimitiveActionBar { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; min-width:0; }
 .gccPrimitiveActionBar > button { min-height:44px; min-width:44px; box-sizing:border-box; white-space:normal; }
-.gccPrimitiveActionBar > button:where(:not(.gccDraftControl, .gccDraftField)):focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
+.gccPrimitiveActionBar > button:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl)):focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
 .gccDecisionRail { box-sizing:border-box; min-width:0; background:transparent; border:0; border-left:3px solid var(--club-accent,#ed7547); padding:10px 14px; margin:12px 0; font-variant-numeric:tabular-nums; }
 .gccDecisionRail-warn { border-left-color:#f1c06b; }
 .gccDecisionRail-positive { border-left-color:#6bd490; }
@@ -940,3 +940,29 @@ html body, #g8app, #g8dialog {
   .gccDraftFilters { grid-template-columns:minmax(0, 1fr); }
 }
 select.gccDraftField { color-scheme:dark; cursor:pointer; }
+
+/* Tier 3 Slice 3: Playing XI controls. */
+.gccuiSelection .gccXIControl {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  box-sizing:border-box; min-width:44px; min-height:44px; padding:8px 10px;
+  border:2px solid var(--gcc-primitive-frame); border-radius:6px;
+  background:var(--gcc-primitive-surface); color:var(--gcc-primitive-ink);
+  font:600 14px/1.2 var(--vx-body,system-ui,sans-serif); text-align:center;
+  white-space:normal; cursor:pointer; box-shadow:none; transform:none;
+}
+.gccuiSelection .gccXIControl:enabled:hover { background:#354364; }
+.gccuiSelection .gccXIControl:disabled { background:#262e36; color:#bac6d6; border-color:#52617d; border-style:dashed; opacity:1; cursor:default; }
+.gccuiSelection .gccXIControl:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; box-shadow:none; }
+.gccuiSelection .gccuiLodge:enabled { background:#b8eed0; color:#102c20; border-color:#d7f9e6; font-weight:800; }
+.gccuiSelection .gccuiLodge:enabled:hover { background:#d7f9e6; }
+.gccuiSelection .gccuiAnalysis[aria-expanded="true"], .gccuiSelection .gccXIControl[aria-pressed="true"] { border-color:#f1c06b; text-decoration:underline; text-underline-offset:3px; }
+.gccuiSelection .gccuiAnalysis[aria-expanded="true"]::after { content:"▾"; }
+.gccuiSelection .gccXIMove { width:44px; height:44px; padding:0; flex:0 0 44px; }
+.gccuiSelection .gccXIMove .gccV9RoleIcon { display:grid; place-items:center; width:20px; height:20px; }
+.gccuiSelection .gccXIMove svg { width:20px; height:20px; }
+.gccuiSelection .gccuiRosterActions>.gccXIControl { min-width:72px; }
+.gccuiSelection .gccuiArrows:has(>.gccXIControl) { gap:8px; }
+.gccuiSelection .gccuiSwapIncoming { outline:2px dashed #f1c06b; outline-offset:-2px; }
+.gccuiSelection .gccXISwapBadge { display:block; width:max-content; max-width:100%; font-size:10px; line-height:1.4; font-weight:800; letter-spacing:.06em; color:#f1c06b; }
+.gccuiSelection .gccuiSwapCandidate .gccXISwapBadge { color:var(--gcc-primitive-ink); }
+

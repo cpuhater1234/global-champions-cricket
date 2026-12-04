@@ -136,7 +136,7 @@ function DraftRoom({year,annual,keeperWarning,turn,selected,club,speed,filters,p
   </div>;
 }
 
-function TeamScreen({desk,venue,returning,pane,bench,order,incoming,brief,benchIcon,xiIcon}) {
+function TeamScreen({desk,venue,returning,pane,bench,order,incoming,pendingSwapIn,brief,benchIcon,xiIcon}) {
   const swapping=desk.swapping;
   const tab=(key,label,disabled)=> <button type="button" className={`g8button${pane===key?' selected':''}`}
     aria-pressed={pane===key} disabled={disabled} data-action="teamPane" data-args={JSON.stringify([key])}><span>{label}</span></button>;
@@ -151,14 +151,14 @@ function TeamScreen({desk,venue,returning,pane,bench,order,incoming,brief,benchI
     <div className="gccuiSelectionGrid" data-pane={pane}>
       <Panel className="gccuiBench">
         <SectionHeader title={order.length===11?'Bench':'Available players'} icon={benchIcon} meta={bench.length+' players'}/>
-        {bench.length ? bench.map(player=><LineupRow key={player.id} {...player}/>) : <p className="gccuiEmpty">Every available player is selected.</p>}
+        {bench.length ? bench.map(player=><LineupRow key={player.id} {...player} pendingSwapIn={pendingSwapIn}/>) : <p className="gccuiEmpty">Every available player is selected.</p>}
       </Panel>
       <Panel className="gccuiXI" primary>
         <SectionHeader title="Starting XI" icon={xiIcon} meta="Batting order"/>
         {swapping ? <div className="gccuiSwapPrompt" role="status"><strong>{incoming} is coming in.</strong>
           <span>Choose who they replace.</span><MatchAction action="cancelSwap" label="Cancel swap"/></div> :
           <p className="gccuiOrderHint">Select a name to scout. Use the arrows to change the order.</p>}
-        <ol className="gccuiOrder">{order.map(player=><LineupRow key={player.id} {...player}/>)}</ol>
+        <ol className="gccuiOrder">{order.map(player=><LineupRow key={player.id} {...player} pendingSwapIn={pendingSwapIn}/>)}</ol>
         {!order.length && <p className="gccuiEmpty">Select eleven players from your squad.</p>}
         <OrderTools swapping={swapping}/>
       </Panel>

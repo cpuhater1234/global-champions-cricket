@@ -127,10 +127,10 @@ script = script[:start] + """  const full=s.xi.length===11;
   });
   return {
    desk:{kicker:s.year+' · '+s.userClub.name,count:s.xi.length,rating:full?pilotRating(Math.round(X.profile().overall)):null,
-    returnLabel,problem,openQuestion:openQ,swapping:swap},
+    returnLabel,problem,openQuestion:openQ,swapping:swap,teamAnalysisOpen:ui.modal==='teamAnalysis'},
    venue:X.managementGroundData(),returning:s.xi.length?0:X.previousSelection().length,pane,order,
    bench:bench.map(p=>({...common(p),icon:icon(roleGlyph(p)),unavailable:X.injury(p)?.status==='OUT'})),
-   incoming:swap?G.byId(s.pendingSwapIn)?.name:'',brief:X.managementBriefData(true),
+   incoming:swap?G.byId(s.pendingSwapIn)?.name:'',pendingSwapIn:swap?s.pendingSwapIn:null,brief:X.managementBriefData(true),
    benchIcon:icon('users-group'),xiIcon:icon('stumps'),
   };""" + script[end:]
 dispatch = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '067-career-dispatch.js')
@@ -427,6 +427,14 @@ commands=commands[:a]+"modal(phases.find(([k])=>k===key)[1],{kind:'ratingDetail'
 a=commands.index('modal(status.currentCoverId?');b=commands.index(';});',a)
 commands=commands[:a]+"""modal(status.currentCoverId?`Replace cover for ${p.name}`:`Cover ${p.name}`,{kind:'injuryCover',name:p.name,current:status.currentCoverId?status.coverName:null,options:options.slice(0,18).map(G.byId).map(q=>({id:q.id,name:q.name,country:q.country,role:q.role,roleLabel:({'BAT':'Batter','WK-BAT':'Wicketkeeper','AR':'All-rounder','BOWL':'Bowler'}[q.role]||q.role),age:s.year-q.birthYear,overall:q.overall,detail:X.roleLine(q),fitness:injury(q)?`${injury(q).status} · ${injury(q).roundsLeft} rounds`:form(q)}))},'cover')"""+commands[b:]
 assert "kind:'careerChoice'" in commands and '<p>Starting again replaces your saved dynasty.</p>' not in commands
+# Keep the analysis trigger's disclosure state aligned with the existing modal controller.
+for old, new in (
+    ("ui.modal=null;document.getElementById('g8feedback').hidden=false;", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');document.getElementById('g8feedback').hidden=false;"),
+    ("if(!dialog.open)dialog.showModal();X.accessibleTables(content);", "if(!dialog.open)dialog.showModal();stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded',String(key==='teamAnalysis'));X.accessibleTables(content);"),
+    ("ui.modal=null;if(dialog.open)dialog.close();", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');if(dialog.open)dialog.close();"),
+):
+    assert commands.count(old) == 1, old
+    commands = commands.replace(old, new)
 ordered[dispatch] = commands.encode()
 
 # Season navigation is a typed view model rendered by the React HUD component.

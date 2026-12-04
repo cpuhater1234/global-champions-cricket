@@ -169,8 +169,8 @@ function ScoutIdentity({ role, roleLabel, metadata, rating, title }) {
                 React.createElement("small", null, "Overall"),
                 React.createElement(Rating, { ...rating })))));
 }
-function LineupAction({ action, args, label, children, disabled, icon }) {
-    return React.createElement("button", { type: "button", className: "g8button g8ghost", "data-action": action, "data-args": JSON.stringify(args), "aria-label": label, disabled: disabled },
+function LineupAction({ action, args, label, children, disabled, icon, owned = false, pressed }) {
+    return React.createElement("button", { type: "button", className: owned ? `gccXIControl${action === 'move' ? ' gccXIMove' : ''}` : "g8button g8ghost", "data-action": action, "data-args": JSON.stringify(args), "aria-label": label, disabled: disabled, "aria-pressed": pressed },
         icon && React.createElement("span", { className: "gccV9RoleIcon", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: icon } }),
         children && React.createElement("span", null, children));
 }
@@ -179,12 +179,14 @@ function RosterStatus({ tags }) {
         return null;
     return React.createElement("span", { className: "g8squadpulse", "data-v9-roster-status": "react" }, tags.map(({ text, tone }, i) => React.createElement("span", { key: i, className: tone ? `g8pulse${tone}` : undefined }, text)));
 }
-function LineupRow({ id, name, role, roleLabel, status, rating, icon, position, total, full, swapping, canSwap, unavailable, outOfRole, upIcon, downIcon }) {
+function LineupRow({ id, name, role, roleLabel, status, rating, icon, position, total, full, swapping, canSwap, unavailable, outOfRole, upIcon, downIcon, pendingSwapIn }) {
     const selected = position !== undefined;
+    const primed = !selected && swapping && pendingSwapIn === id;
+    const candidate = selected && swapping;
     const Tag = selected ? 'li' : 'article';
     const scoutAction = selected && swapping ? 'swapOut' : 'inspect';
     const scoutLabel = selected ? `${swapping ? 'Replace' : 'Edit'} ${name}` : `Scout ${name}`;
-    return React.createElement(Tag, { className: `${selected ? 'gccuiOrderRow' : 'gccuiBenchRow'} g8role-${role}`, "data-key": `xi-player-${id}` },
+    return React.createElement(Tag, { className: `${selected ? 'gccuiOrderRow' : 'gccuiBenchRow'} g8role-${role}${primed ? ' gccuiSwapIncoming' : ''}${candidate ? ' gccuiSwapCandidate' : ''}`, "data-key": `xi-player-${id}` },
         selected ? React.createElement("span", { className: "gccuiOrderNumber" }, position + 1) :
             React.createElement("span", { className: "gccuiRoleIcon", dangerouslySetInnerHTML: { __html: icon } }),
         React.createElement("button", { type: "button", id: `g8${selected ? 'xi' : 'select'}-${id}`, className: "gccuiRosterName", "data-action": scoutAction, "data-args": JSON.stringify([id]), "aria-label": scoutLabel },
@@ -192,15 +194,17 @@ function LineupRow({ id, name, role, roleLabel, status, rating, icon, position, 
             React.createElement("small", null,
                 roleLabel,
                 outOfRole && ' · Out of role'),
-            React.createElement(RosterStatus, { tags: status })),
+            React.createElement(RosterStatus, { tags: status }),
+            primed && React.createElement("span", { className: "gccXISwapBadge" }, "SWAPPING"),
+            candidate && React.createElement("span", { className: "gccXISwapBadge" }, "REPLACE")),
         React.createElement("strong", { className: "gccRatingValue gccuiOverall", "data-tier": rating.band, style: { '--rating-color': rating.tone } },
             rating.value,
             React.createElement("small", null, "OVR")),
         selected ? React.createElement("div", { className: "gccuiRosterActions" }, !swapping && React.createElement(React.Fragment, null,
             React.createElement("div", { className: "gccuiArrows" },
-                React.createElement(LineupAction, { action: "move", args: [id, -1], label: `Move ${name} up the batting order`, disabled: position === 0, icon: upIcon }),
-                React.createElement(LineupAction, { action: "move", args: [id, 1], label: `Move ${name} down the batting order`, disabled: position === total - 1, icon: downIcon })),
-            full && React.createElement(LineupAction, { action: "swapSelected", args: [id], label: `Replace ${name} in the XI`, disabled: !canSwap }, "Swap"))) : React.createElement(LineupAction, { action: full ? 'swapIn' : 'select', args: [id], label: `${full ? 'Swap into XI: ' : 'Select '}${name}`, disabled: unavailable || swapping }, full ? 'Swap' : 'Select'));
+                React.createElement(LineupAction, { owned: true, action: "move", args: [id, -1], label: `Move ${name} up the batting order`, disabled: position === 0, icon: upIcon }),
+                React.createElement(LineupAction, { owned: true, action: "move", args: [id, 1], label: `Move ${name} down the batting order`, disabled: position === total - 1, icon: downIcon })),
+            full && React.createElement(LineupAction, { owned: true, action: "swapSelected", args: [id], label: `Replace ${name} in the XI`, disabled: !canSwap }, "Swap"))) : React.createElement(LineupAction, { owned: true, pressed: full ? primed : undefined, action: full ? 'swapIn' : 'select', args: [id], label: `${full ? 'Swap into XI: ' : 'Select '}${name}`, disabled: unavailable || swapping }, full ? 'Swap' : 'Select'));
 }
 function OrderTools({ swapping }) {
     return React.createElement("div", { className: "gccuiOrderTools", "data-v9-xi-tools": "react" },
@@ -1447,7 +1451,7 @@ function CareerIntro({ icon }) {
                 React.createElement(MatchAction, { action: "world", label: "Reveal the eight clubs", primary: true }),
                 React.createElement(MatchAction, { action: "home", label: "Back" }))));
 }
-function SelectionDesk({ kicker, count, rating, returnLabel, problem, openQuestion, swapping }) {
+function SelectionDesk({ kicker, count, rating, returnLabel, problem, openQuestion, swapping, teamAnalysisOpen }) {
     return (React.createElement("div", { className: "gccuiSelectionHeader gccV9SelectionDesk", "data-v9-selection": "react" },
         React.createElement(ScreenHeader, { kicker: kicker, title: "Name your XI", note: openQuestion, selection: true }),
         React.createElement(DecisionRail, { className: "gccuiSelectionStatus gccPrimitiveSelectionRail", label: "XI selection progress and confirmation", tone: problem ? 'warn' : count === 11 && !swapping ? 'positive' : 'neutral', state: React.createElement("div", { className: "gccPrimitiveSelectionMetric" },
@@ -1457,9 +1461,9 @@ function SelectionDesk({ kicker, count, rating, returnLabel, problem, openQuesti
                 React.createElement("span", null, "Selected")), evidence: React.createElement("div", { className: "gccPrimitiveSelectionMetric" },
                 rating ? React.createElement(Rating, { ...rating }) : React.createElement("strong", null, "\u2013"),
                 React.createElement("span", null, "XI rating")), consequence: React.createElement("span", { className: "gccPrimitiveSelectionConsequence", role: "status" }, problem || (swapping ? 'Choose the player to replace.' : count === 11 ? 'Review your XI before confirming.' : 'Select eleven players before confirming.')), nextAction: React.createElement(ActionBar, { className: "gccuiSelectionActions" },
-                React.createElement("button", { type: "button", className: "g8button g8ghost", "data-action": "teamAnalysis", "data-args": "[]", "aria-label": "Team analysis for selected XI", disabled: swapping },
+                React.createElement("button", { type: "button", className: "gccXIControl gccuiAnalysis", "data-action": "teamAnalysis", "data-args": "[]", "aria-label": "Team analysis for selected XI", "aria-haspopup": "dialog", "aria-expanded": Boolean(teamAnalysisOpen), disabled: swapping },
                     React.createElement("span", null, "View analysis")),
-                React.createElement("button", { type: "button", className: "g8button g8primary", "data-action": "lodge", "data-args": "[]", disabled: Boolean(problem) || swapping },
+                React.createElement("button", { type: "button", className: "gccXIControl gccuiLodge", "data-action": "lodge", "data-args": "[]", disabled: Boolean(problem) || swapping },
                     React.createElement("span", null, returnLabel))) })));
 }
 function HudButton({ label, action, args = [], className = 'gccMenuItem', icon, current, children }) {
@@ -2325,7 +2329,7 @@ function DraftRoom({ year, annual, keeperWarning, turn, selected, club, speed, f
         React.createElement("div", { className: "gccuiHelp" },
             React.createElement(DraftGuide, { data: guide })));
 }
-function TeamScreen({ desk, venue, returning, pane, bench, order, incoming, brief, benchIcon, xiIcon }) {
+function TeamScreen({ desk, venue, returning, pane, bench, order, incoming, pendingSwapIn, brief, benchIcon, xiIcon }) {
     const swapping = desk.swapping;
     const tab = (key, label, disabled) => React.createElement("button", { type: "button", className: `g8button${pane === key ? ' selected' : ''}`, "aria-pressed": pane === key, disabled: disabled, "data-action": "teamPane", "data-args": JSON.stringify([key]) },
         React.createElement("span", null, label));
@@ -2345,7 +2349,7 @@ function TeamScreen({ desk, venue, returning, pane, bench, order, incoming, brie
         React.createElement("div", { className: "gccuiSelectionGrid", "data-pane": pane },
             React.createElement(Panel, { className: "gccuiBench" },
                 React.createElement(SectionHeader, { title: order.length === 11 ? 'Bench' : 'Available players', icon: benchIcon, meta: bench.length + ' players' }),
-                bench.length ? bench.map(player => React.createElement(LineupRow, { key: player.id, ...player })) : React.createElement("p", { className: "gccuiEmpty" }, "Every available player is selected.")),
+                bench.length ? bench.map(player => React.createElement(LineupRow, { key: player.id, ...player, pendingSwapIn: pendingSwapIn })) : React.createElement("p", { className: "gccuiEmpty" }, "Every available player is selected.")),
             React.createElement(Panel, { className: "gccuiXI", primary: true },
                 React.createElement(SectionHeader, { title: "Starting XI", icon: xiIcon, meta: "Batting order" }),
                 swapping ? React.createElement("div", { className: "gccuiSwapPrompt", role: "status" },
@@ -2355,7 +2359,7 @@ function TeamScreen({ desk, venue, returning, pane, bench, order, incoming, brie
                     React.createElement("span", null, "Choose who they replace."),
                     React.createElement(MatchAction, { action: "cancelSwap", label: "Cancel swap" })) :
                     React.createElement("p", { className: "gccuiOrderHint" }, "Select a name to scout. Use the arrows to change the order."),
-                React.createElement("ol", { className: "gccuiOrder" }, order.map(player => React.createElement(LineupRow, { key: player.id, ...player }))),
+                React.createElement("ol", { className: "gccuiOrder" }, order.map(player => React.createElement(LineupRow, { key: player.id, ...player, pendingSwapIn: pendingSwapIn }))),
                 !order.length && React.createElement("p", { className: "gccuiEmpty" }, "Select eleven players from your squad."),
                 React.createElement(OrderTools, { swapping: swapping })),
             React.createElement("div", { className: "gccuiTeamDetails" },

@@ -1,0 +1,101 @@
+{
+  "base": "18adf3e55c492d8b45607a33ef265c7345b19e27",
+  "scope": "Local anchor-patched recovered Slice 2 v9 playable, not canonical source rebuild",
+  "playable_sha256": "881d5d52967ac2e8b83c277b88b515879d87272b217afd3d4ad067a909d10f45",
+  "browser": "System Chromium",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 800,
+      "visibleControls": 39
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "visibleControls": 35
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "visibleControls": 35
+    }
+  ],
+  "passed": [
+    "native blocked Lodge prior to full XI",
+    "44px minimum control width and height",
+    "8px arrow group gap",
+    "analysis expanded state and Escape focus return",
+    "move action focus identity observed",
+    "unique incoming bench identity and one pressed swap control",
+    "eleven distinct XI targets",
+    "disabled Lodge and analysis during pending swap",
+    "cancel removes status indicators",
+    "no page horizontal overflow",
+    "zero page errors"
+  ],
+  "limitations": [
+    "HTML patched from exact recovered Slice 2 artifact, not built from full repository checkout",
+    "Offline bundle corresponding localized anchors updated; canonical compiler equivalence pending",
+    "No Firefox or WebKit run, no career/save certification",
+    "The local set_content harness has unavailable autosave and shows save warning",
+    "Only explicit migrated XI controls are owned; cancel, tabs, names, order tools and swap dialog retain legacy styling",
+    "Full computed cascade audit and existing test suite not executed"
+  ],
+  "debt": [
+    {
+      "path": "v9/styles/019-charcoal-tokens.css",
+      "before": [
+        873,
+        63
+      ],
+      "after": [
+        873,
+        63
+      ]
+    },
+    {
+      "path": "v9/styles/021-decision-interface.css",
+      "before": [
+        1403,
+        22
+      ],
+      "after": [
+        1403,
+        22
+      ]
+    },
+    {
+      "path": "v9/styles/071-floodlit-visual.css",
+      "before": [
+        647,
+        484
+      ],
+      "after": [
+        647,
+        484
+      ]
+    },
+    {
+      "path": "v9/styles/077-visual-pass.css",
+      "before": [
+        18,
+        0
+      ],
+      "after": [
+        18,
+        0
+      ]
+    },
+    {
+      "path": "v9/styles/089-surface-style.css",
+      "before": [
+        304,
+        72
+      ],
+      "after": [
+        304,
+        72
+      ]
+    }
+  ]
+}
