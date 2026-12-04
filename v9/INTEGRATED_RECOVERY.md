@@ -20,3 +20,9 @@ Known blockers:
 - Direct clone in current container failed DNS resolution; no executable build or browser test was run here. GitHub Actions previously blocked by billing limits.
 
 Integration decision: preserve original branch tips and stage the combined tree on a new branch; no modifications to main, v117 or either parent branch.
+
+## Build integrity checkpoint
+
+TypeScript 5.8.3 lockfile synchronized with https://registry.npmjs.org/typescript/5.8.3; all 30 existing lock entries unchanged. npm ci is unverified because npm registry DNS is unavailable in the container.
+
+CSS lexical baseline: 24 stylesheet owners including draft.css, 4284 important markers, 1043 repeated-ID markers. The counts are raw lexical indicators, not unique conflicting selectors or computed-style evidence. The per-owner gate is now called by build.py before building; increases or manifest drift fail. Five local fixture tests passed for marker counting, baseline acceptance, important escalation, repeated-ID escalation and manifest drift. No CSS declarations were changed, and integrated browser/build verification remains outstanding. Reduce individual ceilings only alongside verified ownership remediation; never raise them to bypass this gate.

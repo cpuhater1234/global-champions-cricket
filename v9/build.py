@@ -8,6 +8,11 @@ import sys
 import zipfile
 
 root = Path(__file__).resolve().parent
+# Reject increases in known CSS specificity debt before generating a playable.
+from check_css_debt import audit as audit_css_debt
+_, css_debt_errors = audit_css_debt(root)
+if css_debt_errors:
+    raise RuntimeError(f'CSS specificity debt increased: {css_debt_errors}')
 archive = root / 'GCC_v117_Draft_Visual_Refinement_Source.zip'
 prefix = 'GCC_v117_Draft_Visual_Refinement_Source/v117-source/'
 pin = 'c58f506d48e30aca86c41755dee049838fe52b3e0ced5b72437ff79bf64afdb2'
