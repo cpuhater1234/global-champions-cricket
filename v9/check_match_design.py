@@ -62,6 +62,18 @@ with sync_playwright() as w:
    for nx,ny,nw,nh in geometry[i+1:]:
     assert max(nx-x-w,x-nx-nw,ny-y-h,y-ny-nh)>=7.99,(width,geometry)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  review=rail.locator('[data-action=editXI]')
+  watch=rail.locator('[data-action=watchNext]')
+  background="e=>getComputedStyle(e).backgroundColor"
+  p.mouse.move(0,0)
+  assert watch.evaluate(background)=='rgb(184, 238, 208)'
+  secondary=review.evaluate(background)
+  assert secondary==rail.locator('[data-action=prepare]').evaluate(background)
+  assert secondary not in ('rgb(184, 238, 208)','rgb(53, 67, 100)')
+  review.hover()
+  assert review.evaluate(background)=='rgb(53, 67, 100)'
+  watch.hover()
+  assert watch.evaluate(background)=='rgb(215, 249, 230)'
   preview=rail.locator('[data-action=prepare]')
   assert preview.get_attribute('aria-haspopup')=='dialog' and preview.get_attribute('aria-expanded')=='false'
   preview.scroll_into_view_if_needed();preview.focus();before=p.evaluate('scrollY')
