@@ -729,12 +729,16 @@ function PanelHeading({ title, icon, meta }) {
             React.createElement("span", null, title)),
         meta && React.createElement("span", null, meta));
 }
+function ResultAction({ action, label, primary = false, args = [] }) {
+    return React.createElement("button", { type: "button", className: `gccResultControl${primary ? ' gccResultPrimary' : ''}`, "data-action": action, "data-args": JSON.stringify(args) },
+        React.createElement("span", null, label));
+}
 function ResultTop({ year, nextAction, nextLabel, noScorebook }) {
     return React.createElement("div", { className: "gccuiResultTop", "data-v9-result": "react" },
         React.createElement(ScreenHeading, { kicker: year, title: "Match result" }),
         React.createElement("div", { className: "gccuiResultActions" },
-            !noScorebook && React.createElement(MatchAction, { action: "resultScorecard", label: "Scorebook" }),
-            React.createElement(MatchAction, { action: nextAction, label: nextLabel, primary: true })));
+            !noScorebook && React.createElement(ResultAction, { action: "resultScorecard", label: "Scorebook" }),
+            React.createElement(ResultAction, { action: nextAction, label: nextLabel, primary: true })));
 }
 function NextMatch({ kicker, headline, deed, advice }) {
     return React.createElement("section", { className: "g8nextstep", "aria-label": "Continue your campaign" },
@@ -814,8 +818,7 @@ function FinalsHeader({ year, name, consequences, actions }) {
         consequences && React.createElement("section", { className: "gccuiFinalDecision", "aria-label": "Knockout management consequences" },
             React.createElement(ManagementConsequences, { data: consequences, finals: true }),
             " "),
-        React.createElement("div", { className: "gccuiFinalActions" }, actions.map(({ label, action, args, primary }) => React.createElement("button", { key: action, type: "button", className: `g8button ${primary ? 'g8primary' : 'g8ghost'}`, "data-action": action, "data-args": JSON.stringify(args) },
-            React.createElement("span", null, label)))));
+        React.createElement("div", { className: "gccuiFinalActions" }, actions.map(({ label, action, args, primary }) => React.createElement(ResultAction, { key: action, label: label, action: action, args: args, primary: primary }))));
 }
 function FinalsBracket({ stage, fixtures, scores, stadium, ground }) {
     if (stage === 'gf-ready')
@@ -843,11 +846,7 @@ function FinalsFooter({ note, played }) {
         React.createElement("div", { className: "g8decisionbar" },
             React.createElement("p", null, note),
             React.createElement("div", { className: "g8actions" })),
-        played > 0 && React.createElement("div", { className: "g8actions", "data-v9-finals-books": "react" }, Array.from({ length: played }, (_, index) => React.createElement("button", { key: index, type: "button", className: "g8button g8ghost", "data-action": "finalScorecard", "data-args": JSON.stringify(['semis', index]) },
-            React.createElement("span", null,
-                "Semi-final ",
-                index + 1,
-                " scorebook")))));
+        played > 0 && React.createElement("div", { className: "g8actions", "data-v9-finals-books": "react" }, Array.from({ length: played }, (_, index) => React.createElement(ResultAction, { key: index, action: "finalScorecard", args: ['semis', index], label: `Semi-final ${index + 1} scorebook` }))));
 }
 function MatchAwards({ awards }) {
     return React.createElement("section", { className: "gcc-awards", "aria-label": "Match awards", "data-v9-awards": "react" }, awards.map(({ label, icon, name, figures }, index) => React.createElement("article", { className: `gcc-award gcc-award-${index}`, key: label },

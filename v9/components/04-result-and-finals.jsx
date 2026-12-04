@@ -16,12 +16,17 @@ function PanelHeading({title, icon, meta}) {
   </header>;
 }
 
+function ResultAction({action, label, primary = false, args = []}) {
+  return <button type="button" className={`gccResultControl${primary ? ' gccResultPrimary' : ''}`}
+    data-action={action} data-args={JSON.stringify(args)}><span>{label}</span></button>;
+}
+
 function ResultTop({year, nextAction, nextLabel, noScorebook}) {
   return <div className="gccuiResultTop" data-v9-result="react">
     <ScreenHeading kicker={year} title="Match result"/>
     <div className="gccuiResultActions">
-      {!noScorebook&&<MatchAction action="resultScorecard" label="Scorebook"/>}
-      <MatchAction action={nextAction} label={nextLabel} primary/>
+      {!noScorebook&&<ResultAction action="resultScorecard" label="Scorebook"/>}
+      <ResultAction action={nextAction} label={nextLabel} primary/>
     </div>
   </div>;
 }
@@ -96,8 +101,7 @@ function FinalsHeader({year, name, consequences, actions}) {
     {consequences && <section className="gccuiFinalDecision" aria-label="Knockout management consequences"
       >{<ManagementConsequences data={consequences} finals/>} </section>}
     <div className="gccuiFinalActions">{actions.map(({label, action, args, primary}) =>
-      <button key={action} type="button" className={`g8button ${primary ? 'g8primary' : 'g8ghost'}`}
-        data-action={action} data-args={JSON.stringify(args)}><span>{label}</span></button>)}</div>
+      <ResultAction key={action} label={label} action={action} args={args} primary={primary}/>)}</div>
   </div>;
 }
 
@@ -125,8 +129,7 @@ function FinalsFooter({note, played}) {
     <div className="g8decisionbar"><p>{note}</p><div className="g8actions"/></div>
     {played > 0 && <div className="g8actions" data-v9-finals-books="react">
       {Array.from({length:played}, (_, index) =>
-        <button key={index} type="button" className="g8button g8ghost" data-action="finalScorecard"
-          data-args={JSON.stringify(['semis',index])}><span>Semi-final {index + 1} scorebook</span></button>)}
+        <ResultAction key={index} action="finalScorecard" args={['semis', index]} label={`Semi-final ${index + 1} scorebook`}/>)}
     </div>}
   </>;
 }

@@ -37,7 +37,7 @@
 
 #g8app .gccui .g8button:disabled{opacity:.45!important;cursor:not-allowed}
 #g8app .gccui .g8button:hover:not(:disabled){transform:none!important;filter:brightness(1.12);border-color:var(--gcc-text)!important}
-#g8app .gccui :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl)):focus-visible{outline:3px solid #f1c06b!important;outline-offset:3px}
+#g8app .gccui :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl)):focus-visible{outline:3px solid #f1c06b!important;outline-offset:3px}
 #g8app .gccui .gccuiRating{display:block;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--rating-color,#f3f5f5)!important;text-align:center}
 #g8app .gccui .gccuiTurn{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--ui-panel);border:2px solid var(--ui-line);border-left:6px solid var(--ui-team);border-radius:8px;padding:18px 20px;margin-bottom:20px}
 #g8app .gccui .gccuiTurnMark .g8badge{width:52px;height:52px;min-width:52px;font-size:15px}
@@ -923,7 +923,7 @@ html:has(#g8dialog[open]){overflow:hidden}
 #g8app .gccuiResultActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 #g8app .gccuiScorecard>h2{margin:0 0 16px!important;padding:0!important;border:0!important}
 #g8app .gccui .gccuiScoreSide{background:var(--gcc-inset);border-color:var(--gcc-line)}
-@media(max-width:760px){#g8app .gccuiResultTop{align-items:stretch;flex-direction:column;gap:12px}#g8app .gccuiResultActions{display:grid;grid-template-columns:1fr 1fr}#g8app .gccuiResultActions .g8button{width:100%}}
+@media(max-width:760px){#g8app .gccuiResultTop{align-items:stretch;flex-direction:column;gap:12px}#g8app .gccuiResultActions{display:grid;grid-template-columns:1fr 1fr}#g8app .gccuiResultActions :is(.g8button,.gccResultControl){width:100%}}
 
 /* Shared title names the ladder; its caption remains available to assistive tech. */
 #g8app .gccuiTableView .g8ladder caption{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
