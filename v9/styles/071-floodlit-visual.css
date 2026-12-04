@@ -653,9 +653,9 @@
   font-family:var(--vx-display)!important;font-size:1.9rem!important;font-weight:800;line-height:1}
 #g8app#g8app #g8stage .gccuiOrderNumber{font-family:var(--vx-display)!important;font-size:1.5rem;font-weight:700;color:var(--vx-ink)}
 #g8app#g8app #g8stage .gccuiRosterName{font-weight:700;letter-spacing:.01em}
-#g8app#g8app #g8stage .gccuiSelectionStatus{background:#294438!important;
+#g8app#g8app #g8stage .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){background:#294438!important;
   border:1px solid var(--gcc-line)!important;border-top:3px solid var(--vx-glow)!important;border-radius:12px!important}
-#g8app#g8app #g8stage .gccuiSelectionStatus strong{font-family:var(--vx-display)!important;font-size:28px!important;font-weight:800!important;line-height:1.1!important}
+#g8app#g8app #g8stage .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)) strong{font-family:var(--vx-display)!important;font-size:28px!important;font-weight:800!important;line-height:1.1!important}
 #g8app#g8app #g8stage .gccuiPaneTabs button{font-family:var(--vx-display)!important;letter-spacing:.1em;text-transform:uppercase}
 
 

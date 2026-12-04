@@ -732,8 +732,14 @@ html body, #g8app, #g8dialog {
 .gccDecisionRailItem { min-width:0; }
 .gccDecisionRailItem dt { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--gcc-muted,#bac6d6); margin:0 0 4px; }
 .gccDecisionRailItem dd { margin:0; font-size:14px; line-height:1.4; color:inherit; overflow-wrap:anywhere; }
-.gccPrimitiveSelectionRail > [data-decision-beat="consequence"] { grid-column:1/-1; margin:0; overflow-wrap:anywhere; }
-.gccPrimitiveSelectionRail > .gccPrimitiveActionBar { grid-column:1/-1; }
+.gccPrimitiveSelectionRail .gccDecisionRailGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.gccPrimitiveSelectionRail .gccDecisionRailItem[data-decision-beat="consequence"],
+.gccPrimitiveSelectionRail .gccDecisionRailItem[data-decision-beat="next-action"] { grid-column:1/-1; }
+.gccPrimitiveSelectionMetric { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; }
+.gccPrimitiveSelectionMetric strong { font:800 26px/1.1 var(--vx-display,'Barlow Condensed',system-ui,sans-serif); }
+.gccPrimitiveSelectionMetric > span { color:var(--gcc-muted,#bac6d6); font-size:12px; }
+.gccPrimitiveSelectionConsequence { display:block; overflow-wrap:anywhere; }
+.gccPrimitiveSelectionRail .gccPrimitiveActionBar { justify-content:flex-start; }
 @media(max-width:600px) {
   .gccPrimitiveScreenHeader { padding:10px 12px; }
   .gccPrimitiveActionBar { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)); width:100%; }
