@@ -429,9 +429,9 @@ commands=commands[:a]+"""modal(status.currentCoverId?`Replace cover for ${p.name
 assert "kind:'careerChoice'" in commands and '<p>Starting again replaces your saved dynasty.</p>' not in commands
 # Keep the analysis trigger's disclosure state aligned with the existing modal controller.
 for old, new in (
-    ("ui.modal=null;document.getElementById('g8feedback').hidden=false;", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');document.getElementById('g8feedback').hidden=false;"),
-    ("if(!dialog.open)dialog.showModal();X.accessibleTables(content);", "if(!dialog.open)dialog.showModal();stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded',String(key==='teamAnalysis'));X.accessibleTables(content);"),
-    ("ui.modal=null;if(dialog.open)dialog.close();", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');if(dialog.open)dialog.close();"),
+    ("ui.modal=null;document.getElementById('g8feedback').hidden=false;", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded','false');document.getElementById('g8feedback').hidden=false;"),
+    ("if(!dialog.open)dialog.showModal();X.accessibleTables(content);", "if(!dialog.open)dialog.showModal();stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded',String(key==='teamAnalysis'));stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded',String(key==='prepare'));X.accessibleTables(content);"),
+    ("ui.modal=null;if(dialog.open)dialog.close();", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded','false');if(dialog.open)dialog.close();"),
 ):
     assert commands.count(old) == 1, old
     commands = commands.replace(old, new)
@@ -1200,7 +1200,7 @@ a=script.index(' X.storyFixture=(fx,c,problem)=>{')
 b=script.index('\n };',a)+len('\n };')
 script=script[:a]+""" X.storyFixture=(fx,c,problem)=>{
   const side=(club,site)=>({name:club.name,site,own:club.abbr===s.userClub.abbr,colour:club.c,ink:X.clubInk(club),badge:badge(club)}),conditions=X.managementConditions(),emergency=problem?null:X.read.emergencyKeeper();
-  return {year:s.year,round:s.round+1,home:side(fx.home,'Home'),away:side(fx.away,'Away'),problem,overall:Math.round(X.profile().overall),emergency:emergency?{name:emergency.name,keeping:emergency.keeping}:null,conditions:conditions?.text,trait:X.storyConditions(c)||fx.home.trait,ground:fx.home.ground,stadium:X.stadium(fx.home),brief:X.managementBriefData(true),icons:{selection:icon(problem?'shield-check':'stumps'),conditions:icon('cricket-ball')}};
+  return {year:s.year,round:s.round+1,home:side(fx.home,'Home'),away:side(fx.away,'Away'),problem,previewOpen:ui.modal==='prepare',overall:Math.round(X.profile().overall),emergency:emergency?{name:emergency.name,keeping:emergency.keeping}:null,conditions:conditions?.text,trait:X.storyConditions(c)||fx.home.trait,ground:fx.home.ground,stadium:X.stadium(fx.home),brief:X.managementBriefData(true),icons:{selection:icon(problem?'shield-check':'stumps'),conditions:icon('cricket-ball')}};
  };"""+script[b:]
 script=script.replace("{title:'Ground & conditions',markup:X.groundDetail(c)}","{title:'Ground & conditions',pitch:X.groundDetailData(c)}",1)
 script=script.replace("{title:'Season format',markup:X.ruleNote('Fourteen matches, then finals','Each club plays every opponent home and away. The top four reach two semi-finals and a Grand Final. Ladder position does not determine next year’s draft draw.')}","{title:'Season format',format:true}",1)

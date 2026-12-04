@@ -1,0 +1,5 @@
+# Tier 3 Slice 4 candidate
+
+Parent 170d0bbe309fdbbd2b05322f5cd54d917bdbee68. FixtureAction scoped to NextFixture; MatchAction elsewhere unchanged. Dedicated gccMatchControl/gccMatchPrimary styles in existing 089 and explicit focus fences. Preserve original prepare/watchNext/editXI dispatch, weather routing and selection validation. Preview disclosure synchronized with existing modal lifecycle; Choose XI remains enabled. No new specificity markers or dependencies.
+
+Live anchor-patched Slice 3 playable tested in Chromium at 1280, 768, 390, 320. See research/tier3-matchday-candidate.json. File navigation blocked by administrator; in-memory harness used. A mobile fixture button width rule present in local recovered gcc-v116-perfection-pass was not found in the current 083 source; local rule fenced for test only. Do not claim source/playable identity. Full source rebuild, complete CSS ownership audit and exact three-browser career/save certification remain mandatory. The checked-in GCC_v9.html is still Tier 2. Existing low-contrast conditions/selection metadata noticed outside controls; review separately. Do not promote yet.

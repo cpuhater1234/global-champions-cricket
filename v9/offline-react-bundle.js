@@ -2434,7 +2434,11 @@ function FixtureClub({ name, site, own, colour, ink, badge }) {
                 own ? ' · Your club' : ''),
             React.createElement("b", null, name)));
 }
-function NextFixture({ year, round, home, away, problem, overall, emergency, conditions, trait, ground, stadium, brief, icons }) {
+function FixtureAction({ action, label, primary = false, previewOpen }) {
+    return React.createElement("button", { type: "button", className: `gccMatchControl${primary ? ' gccMatchPrimary' : ''}`, "data-action": action, "data-args": "[]", "aria-haspopup": action === 'prepare' ? 'dialog' : undefined, "aria-expanded": action === 'prepare' ? Boolean(previewOpen) : undefined },
+        React.createElement("span", null, label));
+}
+function NextFixture({ year, round, home, away, problem, overall, emergency, conditions, trait, ground, stadium, brief, icons, previewOpen }) {
     const decisions = !!brief?.decisions?.length;
     return React.createElement("div", { className: "gccui gccuiMatchday", "data-v9-next-fixture": "react" },
         React.createElement("div", { className: `gccuiMatchGrid${decisions ? '' : ' gccuiMatchGridSingle'}` },
@@ -2478,10 +2482,9 @@ function NextFixture({ year, round, home, away, problem, overall, emergency, con
                                 emergency.keeping,
                                 "). No specialist in squad.") : null)),
                     React.createElement(ActionBar, null,
-                        !problem && React.createElement(MatchAction, { action: "editXI", label: "Review XI" }),
-                        React.createElement("button", { type: "button", className: "g8button g8ghost g8small", "data-action": "prepare", "data-args": "[]" },
-                            React.createElement("span", null, "Match preview")),
-                        React.createElement(MatchAction, { action: problem ? 'editXI' : 'watchNext', label: problem ? 'Choose XI' : 'Watch match', primary: true })))),
+                        !problem && React.createElement(FixtureAction, { action: "editXI", label: "Review XI" }),
+                        React.createElement(FixtureAction, { action: "prepare", label: "Match preview", previewOpen: previewOpen }),
+                        React.createElement(FixtureAction, { action: problem ? 'editXI' : 'watchNext', label: problem ? 'Choose XI' : 'Watch match', primary: true })))),
             decisions && React.createElement("aside", { className: "gccuiMatchDecisions", "aria-label": "Your match preparation" },
                 React.createElement(ManagementBrief, { ...brief }))));
 }

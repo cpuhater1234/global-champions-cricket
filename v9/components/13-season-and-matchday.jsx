@@ -23,7 +23,13 @@ function CampaignOverview({played,position,race,wins,losses,noResults=0,nrr,rece
 function FixtureClub({name,site,own,colour,ink,badge}) {
   return <div className="gccuiFixtureClub" style={{'--side':colour,'--side-ink':ink}}><ClubMark markup={badge}/><div><span>{site}{own?' · Your club':''}</span><b>{name}</b></div></div>;
 }
-function NextFixture({year,round,home,away,problem,overall,emergency,conditions,trait,ground,stadium,brief,icons}) {
+function FixtureAction({action,label,primary=false,previewOpen}) {
+  return <button type="button" className={`gccMatchControl${primary ? ' gccMatchPrimary' : ''}`} data-action={action} data-args="[]"
+    aria-haspopup={action === 'prepare' ? 'dialog' : undefined} aria-expanded={action === 'prepare' ? Boolean(previewOpen) : undefined}>
+    <span>{label}</span>
+  </button>;
+}
+function NextFixture({year,round,home,away,problem,overall,emergency,conditions,trait,ground,stadium,brief,icons,previewOpen}) {
   const decisions=!!brief?.decisions?.length;
   return <div className="gccui gccuiMatchday" data-v9-next-fixture="react"><div className={`gccuiMatchGrid${decisions?'':' gccuiMatchGridSingle'}`}>
     <Panel className="gccuiFixture" primary aria-label="Next cricket match">
@@ -38,7 +44,7 @@ function NextFixture({year,round,home,away,problem,overall,emergency,conditions,
         tone={problem ? 'warn' : 'positive'}
       />
       <div className="gccuiFixtureActions" role="group" aria-label="Match controls"><p className={problem?'gccuiBlocked':undefined}><ClubMark markup={icons.selection}/><span><b className="gccuiNextOpponent">{problem?'Selection needed':`XI named · ${overall} overall`}</b>{problem?<small className="gccuiXIReady">{problem}</small>:emergency?<small className="gccuiXIReady">Emergency keeper: {emergency.name} (keeping {emergency.keeping}). No specialist in squad.</small>:null}</span></p>
-      <ActionBar>{!problem&&<MatchAction action="editXI" label="Review XI"/>}<button type="button" className="g8button g8ghost g8small" data-action="prepare" data-args="[]"><span>Match preview</span></button><MatchAction action={problem?'editXI':'watchNext'} label={problem?'Choose XI':'Watch match'} primary/></ActionBar></div>
+      <ActionBar>{!problem&&<FixtureAction action="editXI" label="Review XI"/>}<FixtureAction action="prepare" label="Match preview" previewOpen={previewOpen}/><FixtureAction action={problem?'editXI':'watchNext'} label={problem?'Choose XI':'Watch match'} primary/></ActionBar></div>
     </Panel>{decisions&&<aside className="gccuiMatchDecisions" aria-label="Your match preparation"><ManagementBrief {...brief}/></aside>}
   </div></div>;
 }
