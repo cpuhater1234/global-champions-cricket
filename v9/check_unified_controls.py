@@ -18,14 +18,18 @@ with sync_playwright() as w:
    for action in ('play','world','revealAll','clubs'):go(action)
    page.locator('#g8stage [data-action=club]').first.click()
    for action in ('confirmClub','signingSkip','draftDraw','revealAll','beginDraft'):go(action)
-   root=page.locator('.gccuiFilters')
+   root=page.locator('.gccDraftFilters')
    data=root.evaluate("""e=>{const b=n=>n.getBoundingClientRect(),s=n=>getComputedStyle(n);return {overflow:e.scrollWidth-e.clientWidth,pageOverflow:document.documentElement.scrollWidth-innerWidth,items:[...e.querySelectorAll('input,select')].map(n=>({id:n.id,height:b(n).height,width:b(n).width,left:b(n).left,right:b(n).right,top:b(n).top,bottom:b(n).bottom,font:s(n).fontSize,border:s(n).borderTopColor,radius:s(n).borderTopLeftRadius,background:s(n).backgroundColor,paddingLeft:s(n).paddingLeft,labelLeft:b(n.parentElement).left,appearance:s(n).appearance}))}}""")
    assert data['overflow']<=1 and data['pageOverflow']<=1,(width,data)
-   assert len(data['items'])==3
-   assert all(x['height']>=48 and x['left']>=-1 and x['right']<=width+1 and abs(x['left']-x['labelLeft'])<=1 and x['radius']=='6px' and x['font']=='15px' for x in data['items']),(width,data)
+   assert len(data['items'])==2
+   assert all(x['height']>=44 and x['left']>=-1 and x['right']<=width+1 and abs(x['left']-x['labelLeft'])<=1 and x['radius']=='6px' and x['font']=='16px' for x in data['items']),(width,data)
    assert len({x['border'] for x in data['items']})==1 and len({x['background'] for x in data['items']})==1,(width,data)
-   role=root.locator('#g8filter');role.select_option('WK-BAT');assert role.input_value()=='WK-BAT'
-   role.select_option('ALL')
+   role=root.get_by_role('group',name='Role')
+   keeper=role.get_by_role('button',name='Wicketkeepers')
+   keeper.press('Enter')
+   assert keeper.get_attribute('aria-pressed')=='true'
+   assert keeper.evaluate('element=>element===document.activeElement')
+   role.get_by_role('button',name='All players').press('Enter')
    root.locator('#g8sort').select_option('keeping');assert root.locator('#g8sort').input_value()=='keeping'
    root.locator('#g8sort').select_option('overall')
    root.locator('#g8search').fill('zzzzzz');assert 'No players match' in page.locator('.gccDraftScroll').inner_text()

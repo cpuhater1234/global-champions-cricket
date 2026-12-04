@@ -24,7 +24,7 @@ function PlayerRow({player, canPick}) {
           </span>
         </span>
       </button>
-      <footer><button type="button" className="g8button g8primary" data-action="draftPlayer"
+      <footer><button type="button" className="gccDraftControl gccDraftPick" data-action="draftPlayer"
         data-args={args} disabled={!canPick} aria-label={`Pick ${name}`}><span>Pick</span></button></footer>
     </article>
   );
@@ -64,9 +64,9 @@ function ScoutIdentity({role, roleLabel, metadata, rating, title}) {
   );
 }
 
-function LineupAction({action, args, label, children, disabled, icon}) {
-  return <button type="button" className="g8button g8ghost" data-action={action}
-    data-args={JSON.stringify(args)} aria-label={label} disabled={disabled}>
+function LineupAction({action, args, label, children, disabled, icon, owned=false, pressed}) {
+  return <button type="button" className={owned ? `gccXIControl${action === 'move' ? ' gccXIMove' : ''}` : "g8button g8ghost"} data-action={action}
+    data-args={JSON.stringify(args)} aria-label={label} disabled={disabled} aria-pressed={pressed}>
     {icon && <span className="gccV9RoleIcon" aria-hidden="true" dangerouslySetInnerHTML={{__html: icon}}/>}
     {children && <span>{children}</span>}
   </button>;
@@ -78,33 +78,37 @@ function RosterStatus({tags}) {
 }
 
 function LineupRow({id, name, role, roleLabel, status, rating, icon, position, total,
-  full, swapping, canSwap, unavailable, outOfRole, upIcon, downIcon}) {
+  full, swapping, canSwap, unavailable, outOfRole, upIcon, downIcon, pendingSwapIn}) {
   const selected = position !== undefined;
+  const primed = !selected && swapping && pendingSwapIn === id;
+  const candidate = selected && swapping;
   const Tag = selected ? 'li' : 'article';
   const scoutAction = selected && swapping ? 'swapOut' : 'inspect';
   const scoutLabel = selected ? `${swapping ? 'Replace' : 'Edit'} ${name}` : `Scout ${name}`;
-  return <Tag className={`${selected ? 'gccuiOrderRow' : 'gccuiBenchRow'} g8role-${role}`} data-key={`xi-player-${id}`}>
+  return <Tag className={`${selected ? 'gccuiOrderRow' : 'gccuiBenchRow'} g8role-${role}${primed ? ' gccuiSwapIncoming' : ''}${candidate ? ' gccuiSwapCandidate' : ''}`} data-key={`xi-player-${id}`}>
     {selected ? <span className="gccuiOrderNumber">{position + 1}</span> :
       <span className="gccuiRoleIcon" dangerouslySetInnerHTML={{__html: icon}}/>}
     <button type="button" id={`g8${selected ? 'xi' : 'select'}-${id}`} className="gccuiRosterName"
       data-action={scoutAction} data-args={JSON.stringify([id])} aria-label={scoutLabel}>
       <b>{name}</b><small>{roleLabel}{outOfRole && ' · Out of role'}</small>
       <RosterStatus tags={status}/>
+      {primed && <span className="gccXISwapBadge">SWAPPING</span>}
+      {candidate && <span className="gccXISwapBadge">REPLACE</span>}
     </button>
     <strong className="gccRatingValue gccuiOverall" data-tier={rating.band}
       style={{'--rating-color':rating.tone}}>{rating.value}<small>OVR</small></strong>
     {selected ? <div className="gccuiRosterActions">
       {!swapping && <>
         <div className="gccuiArrows">
-          <LineupAction action="move" args={[id,-1]} label={`Move ${name} up the batting order`}
+          <LineupAction owned action="move" args={[id,-1]} label={`Move ${name} up the batting order`}
             disabled={position === 0} icon={upIcon}/>
-          <LineupAction action="move" args={[id,1]} label={`Move ${name} down the batting order`}
+          <LineupAction owned action="move" args={[id,1]} label={`Move ${name} down the batting order`}
             disabled={position === total - 1} icon={downIcon}/>
         </div>
-        {full && <LineupAction action="swapSelected" args={[id]} label={`Replace ${name} in the XI`}
+        {full && <LineupAction owned action="swapSelected" args={[id]} label={`Replace ${name} in the XI`}
           disabled={!canSwap}>Swap</LineupAction>}
       </>}
-    </div> : <LineupAction action={full ? 'swapIn' : 'select'} args={[id]}
+    </div> : <LineupAction owned pressed={full ? primed : undefined} action={full ? 'swapIn' : 'select'} args={[id]}
       label={`${full ? 'Swap into XI: ' : 'Select '}${name}`} disabled={unavailable || swapping}>
       {full ? 'Swap' : 'Select'}
     </LineupAction>}

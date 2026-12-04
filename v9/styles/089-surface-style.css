@@ -69,7 +69,7 @@
 #g8app#g8app#g8app .g8welcomepanel .g8primary *{color:#f2efe4!important}
 #g8app#g8app#g8app .g8continueclub .g8resumemeta{opacity:1!important}
 #g8app#g8app#g8app .g8club.selected{outline:3px solid #1d7a46!important;outline-offset:1px}
-#g8app#g8app#g8app :is(button,summary,a):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+#g8app#g8app#g8app :is(button,summary,a):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl)):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 #g8app#g8app#g8app .g8button.g8small{min-height:40px!important}
 #g8app#g8app#g8app#g8app :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog#g8dialog :is(h1,h2,h3){font-style:normal!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:none!important;text-shadow:none!important}
 #g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1,.gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) h1){color:#f2efe4!important;-webkit-text-fill-color:#f2efe4!important}
@@ -145,15 +145,15 @@
 
 
 
-:is(#g8stage,#g8dialog) select {
+:is(#g8stage,#g8dialog) select:where(:not(.gccDraftField)) {
   appearance:none; box-sizing:border-box; width:100%; min-width:0; min-height:48px;
   padding:10px 40px 10px 14px; border:1px solid #708276; border-radius:6px;
   background:#243229 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23d3ddce' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px 16px no-repeat;
   color:#f2efe4; color-scheme:dark; cursor:pointer;
   font:600 15px/1.4 var(--vx-body, Arial, sans-serif);
 }
-:is(#g8stage,#g8dialog) select:disabled { cursor:default; opacity:.55; }
-@media(forced-colors:active) { :is(#g8stage,#g8dialog) select { appearance:auto; } }
+:is(#g8stage,#g8dialog) select:where(:not(.gccDraftField)):disabled { cursor:default; opacity:.55; }
+@media(forced-colors:active) { :is(#g8stage,#g8dialog) select:where(:not(.gccDraftField)) { appearance:auto; } }
 :is(#g8app,#g8dialog) .gccAbilityMeter {
   display:grid; grid-template-columns:minmax(0,1fr) 3ch; gap:4px 10px;
   align-items:center; min-width:0; padding:4px 0;
@@ -208,11 +208,11 @@
 @media(max-width:600px) {
   .gccuiSelection .gccuiOrderRow>.gccRatingValue { align-self:start; }
 }
-:is(#g8stage,#g8dialog) select:hover:enabled {
+:is(#g8stage,#g8dialog) select:where(:not(.gccDraftField)):hover:enabled {
   background-color:#304238; border-color:#9caf9e;
 }
 @media(forced-colors:active) {
-  :is(#g8stage,#g8dialog) select { background-image:none; }
+  :is(#g8stage,#g8dialog) select:where(:not(.gccDraftField)) { background-image:none; }
 }
 
 #g8dialog .gccMatchTactics {
@@ -666,7 +666,7 @@ html body, #g8app, #g8dialog {
   border-radius: 6px !important;
   font-variant-numeric: tabular-nums !important;
 }
-#g8app :is(button, input, select, summary):focus-visible,
+#g8app :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl)):focus-visible,
 #g8dialog :is(button, input, select, summary):focus-visible {
   outline: 2px solid var(--club-accent, #f1c06b) !important;
   outline-offset: 2px !important;
@@ -796,7 +796,7 @@ html body, #g8app, #g8dialog {
 .gccPrimitiveSectionHeader > span { font-size:12px; color:#bac6d6; font-weight:700; font-variant-numeric:tabular-nums; }
 .gccPrimitiveActionBar { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; min-width:0; }
 .gccPrimitiveActionBar > button { min-height:44px; min-width:44px; box-sizing:border-box; white-space:normal; }
-.gccPrimitiveActionBar > button:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
+.gccPrimitiveActionBar > button:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl)):focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
 .gccDecisionRail { box-sizing:border-box; min-width:0; background:transparent; border:0; border-left:3px solid var(--club-accent,#ed7547); padding:10px 14px; margin:12px 0; font-variant-numeric:tabular-nums; }
 .gccDecisionRail-warn { border-left-color:#f1c06b; }
 .gccDecisionRail-positive { border-left-color:#6bd490; }
@@ -839,3 +839,149 @@ html body, #g8app, #g8dialog {
   .gccPrimitiveActionBar > button { width:100%; }
   .gccDecisionRailGrid { grid-template-columns:minmax(0,1fr); gap:8px; }
 }
+
+/* Tier 3 Draft controls */
+.gccV9Draft [data-v9-draft-controls] {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  grid-column:1 / -1;
+  gap:8px;
+}
+.gccV9Draft [data-v9-draft-controls] > .gccuiMobileSquad { min-width:max-content; }
+.gccDraftSpeedGroup[role="group"] {
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.gccV9Draft .gccDraftControl {
+  width:auto;
+  min-width:44px;
+  min-height:44px;
+  box-sizing:border-box;
+  padding:8px 12px;
+  border:2px solid var(--gcc-primitive-frame);
+  border-radius:6px;
+  background:var(--gcc-primitive-surface);
+  color:var(--gcc-primitive-ink);
+  font:600 14px/1.2 var(--vx-body, system-ui, sans-serif);
+  cursor:pointer;
+}
+.gccV9Draft .gccDraftControl:enabled:hover { background:#354364; }
+.gccV9Draft .gccDraftControl[aria-pressed="true"] {
+  border-color:#f1c06b;
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.gccV9Draft .gccDraftControl:disabled {
+  opacity:.65;
+  cursor:default;
+}
+.gccV9Draft .gccDraftControl:focus-visible {
+  box-shadow:none;
+  outline:3px solid #f1c06b;
+  outline-offset:2px;
+}
+
+/* Draft pool inputs, role filters and player actions. */
+.gccDraftFilters {
+  display:grid;
+  grid-template-columns:minmax(0, 2fr) minmax(0, 1fr);
+  gap:12px;
+  align-items:end;
+  margin:12px;
+}
+.gccDraftSearch, .gccDraftSort, .gccDraftRoles {
+  display:grid;
+  gap:8px;
+  min-width:0;
+  font-size:13px;
+  font-weight:700;
+}
+.gccDraftRoles { grid-column:1 / -1; }
+.gccDraftSearchRow { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:8px; }
+.gccDraftRoleGroup[role="group"] { display:flex; flex-wrap:wrap; gap:8px; }
+.gccV9Draft .gccDraftField {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  box-sizing:border-box;
+  padding:8px 10px;
+  border:2px solid var(--gcc-primitive-frame);
+  border-radius:6px;
+  background:var(--gcc-primitive-surface);
+  color:var(--gcc-primitive-ink);
+  font:500 16px/1.2 var(--vx-body, system-ui, sans-serif);
+}
+.gccV9Draft .gccDraftField::placeholder { color:#bcc8dd; }
+.gccV9Draft .gccDraftField:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
+.gccV9Draft .gccDraftPick {
+  width:100%;
+  padding-inline:4px;
+  font-weight:800;
+}
+.gccV9Draft .gccDraftPick:enabled {
+  background:#b8eed0;
+  color:#102c20;
+  border-color:#d7f9e6;
+}
+.gccV9Draft .gccDraftPick:enabled:hover { background:#d7f9e6; }
+.gccV9Draft .gccDraftPick:disabled {
+  background:#262e36;
+  color:#bac6d6;
+  border-color:#52617d;
+  opacity:1;
+}
+.gccV9Draft .gccDraftPick:focus-visible { outline-offset:-4px; }
+@media (max-width:600px) {
+  .gccDraftFilters { grid-template-columns:minmax(0, 1fr); }
+}
+select.gccDraftField { color-scheme:dark; cursor:pointer; }
+
+/* Tier 3 Slice 3: Playing XI controls. */
+.gccuiSelection .gccXIControl {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  box-sizing:border-box; min-width:44px; min-height:44px; padding:8px 10px;
+  border:2px solid var(--gcc-primitive-frame); border-radius:6px;
+  background:var(--gcc-primitive-surface); color:var(--gcc-primitive-ink);
+  font:600 14px/1.2 var(--vx-body,system-ui,sans-serif); text-align:center;
+  white-space:normal; cursor:pointer; box-shadow:none; transform:none;
+}
+.gccuiSelection .gccXIControl:enabled:hover { background:#354364; }
+.gccuiSelection .gccXIControl:disabled { background:#262e36; color:#bac6d6; border-color:#52617d; border-style:dashed; opacity:1; cursor:default; }
+.gccuiSelection .gccXIControl:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; box-shadow:none; }
+.gccuiSelection .gccuiLodge:enabled { background:#b8eed0; color:#102c20; border-color:#d7f9e6; font-weight:800; }
+.gccuiSelection .gccuiLodge:enabled:hover { background:#d7f9e6; }
+.gccuiSelection .gccuiAnalysis[aria-expanded="true"], .gccuiSelection .gccXIControl[aria-pressed="true"] { border-color:#f1c06b; text-decoration:underline; text-underline-offset:3px; }
+.gccuiSelection .gccuiAnalysis[aria-expanded="true"]::after { content:"▾"; }
+.gccuiSelection .gccXIMove { width:44px; height:44px; padding:0; flex:0 0 44px; }
+.gccuiSelection .gccXIMove .gccV9RoleIcon { display:grid; place-items:center; width:20px; height:20px; }
+.gccuiSelection .gccXIMove svg { width:20px; height:20px; }
+.gccuiSelection .gccuiRosterActions>.gccXIControl { min-width:72px; }
+.gccuiSelection .gccuiArrows:has(>.gccXIControl) { gap:8px; }
+.gccuiSelection .gccuiSwapIncoming { outline:2px dashed #f1c06b; outline-offset:-2px; }
+.gccuiSelection .gccXISwapBadge { display:block; width:max-content; max-width:100%; font-size:10px; line-height:1.4; font-weight:800; letter-spacing:.06em; color:#f1c06b; }
+.gccuiSelection .gccuiSwapCandidate .gccXISwapBadge { color:var(--gcc-primitive-ink); }
+
+/* Tier 3 Slice 4: Matchday fixture controls only. */
+.gccuiMatchday .gccMatchControl {
+  display:inline-flex; align-items:center; justify-content:center;
+  box-sizing:border-box; min-width:44px; min-height:44px; padding:10px 12px;
+  border:2px solid var(--gcc-primitive-frame); border-radius:6px;
+  background:var(--gcc-primitive-surface); color:var(--gcc-primitive-ink);
+  font:600 13px/1.2 var(--vx-body,system-ui,sans-serif); text-align:center;
+  white-space:normal; cursor:pointer; box-shadow:none; transform:none;
+}
+.gccuiMatchday .gccMatchControl:enabled:hover { background:#354364; }
+.gccuiMatchday .gccMatchPrimary:enabled { background:#b8eed0; color:#102c20; border-color:#d7f9e6; font-weight:800; }
+.gccuiMatchday .gccMatchPrimary:enabled:hover { background:#d7f9e6; }
+.gccuiMatchday .gccMatchControl[aria-expanded="true"] { border-color:#f1c06b; text-decoration:underline; text-underline-offset:3px; }
+.gccuiMatchday .gccMatchControl:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; box-shadow:none; }
+@media (max-width:760px) {
+  .gccuiMatchday .gccMatchControl { width:100%; }
+}
+
+

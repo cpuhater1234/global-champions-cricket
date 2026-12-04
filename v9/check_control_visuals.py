@@ -17,14 +17,14 @@ with sync_playwright() as w:
  metrics=[];responsive=measure(page,'Draft')
  for width in (320,390,768,1024,1440):
   page.set_viewport_size({'width':width,'height':900})
-  controls=page.locator('.gccuiFilters :is(input,select)').evaluate_all('''es=>es.map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {id:e.id,width:r.width,height:r.height,paddingRight:s.paddingRight,backgroundImage:s.backgroundImage,appearance:s.appearance,top:r.top}})''')
+  controls=page.locator('.gccDraftFilters :is(input,select)').evaluate_all('''es=>es.map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {id:e.id,width:r.width,height:r.height,paddingRight:s.paddingRight,backgroundImage:s.backgroundImage,appearance:s.appearance,top:r.top}})''')
   print('Draft',width,controls,flush=True)
   assert all(c['height']>=44 for c in controls),controls
-  assert all('data:image/svg+xml' in c['backgroundImage'] and float(c['paddingRight'].replace('px',''))>=30 for c in controls if c['id']!='g8search'),controls
+  assert len(controls)==2,controls
   metrics.append({'state':'Draft','width':width,'controls':controls})
   if width in (390,1440):page.screenshot(path=str(a.screenshots/f'Draft-{width}.png'))
- page.locator('#g8filter').select_option('WK-BAT');assert page.locator('.gccDraftScroll article').count()>0;assert page.locator('.gccDraftScroll article:not(.g8role-WK-BAT)').count()==0
- page.locator('#g8filter').select_option('ALL');page.locator('#g8sort').select_option('keeping');assert 'Keeping' in page.locator('.gccuiDraftHint').inner_text();page.locator('#g8sort').select_option('overall')
+ page.get_by_role('button',name='Wicketkeepers',exact=True).click();assert page.locator('.gccDraftScroll article').count()>0;assert page.locator('.gccDraftScroll article:not(.g8role-WK-BAT)').count()==0
+ page.get_by_role('button',name='All players',exact=True).click();page.locator('#g8sort').select_option('keeping');assert 'Keeping' in page.locator('.gccuiDraftHint').inner_text();page.locator('#g8sort').select_option('overall')
  page.locator('#g8search').fill('zzzzzz');assert 'No players match' in page.locator('.gccDraftScroll').inner_text();page.locator('#g8search').fill('')
  for i in range(15):
   go('skipPick');button=page.locator('#g8stage [data-action=draftPlayer]:enabled').first

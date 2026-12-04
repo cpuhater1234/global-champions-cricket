@@ -1,0 +1,155 @@
+{
+  "base": "170d0bbe309fdbbd2b05322f5cd54d917bdbee68",
+  "playable_sha256": "7978df691d2f2d247fccb32694f86b45431abf7480e7885e29d14aad2df18cd2",
+  "scope": "Live Chromium candidate patched from Slice 3 HTML; not canonical source build",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 800,
+      "dimensions": [
+        [
+          89.4375,
+          44
+        ],
+        [
+          120.609375,
+          44
+        ],
+        [
+          112.84375,
+          44
+        ]
+      ]
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "dimensions": [
+        [
+          338.96875,
+          44
+        ],
+        [
+          338.96875,
+          44
+        ],
+        [
+          338.96875,
+          44
+        ]
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dimensions": [
+        [
+          161,
+          44
+        ],
+        [
+          161,
+          44
+        ],
+        [
+          330,
+          44
+        ]
+      ]
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "dimensions": [
+        [
+          126,
+          44
+        ],
+        [
+          126,
+          44
+        ],
+        [
+          260,
+          44
+        ]
+      ]
+    }
+  ],
+  "passed": [
+    "12 button dimensions at least 44x44",
+    "8px gaps and pairwise separation",
+    "zero page horizontal overflow",
+    "preview expanded state and Escape focus return without page jump at all four widths",
+    "3px gold focus with 2px offset",
+    "actual invalid XI Choose XI route",
+    "re-lodge and Watch match opens dialog",
+    "no page errors"
+  ],
+  "debt": [
+    {
+      "path": "v9/styles/019-charcoal-tokens.css",
+      "before": [
+        873,
+        63
+      ],
+      "after": [
+        873,
+        63
+      ]
+    },
+    {
+      "path": "v9/styles/021-decision-interface.css",
+      "before": [
+        1403,
+        22
+      ],
+      "after": [
+        1403,
+        22
+      ]
+    },
+    {
+      "path": "v9/styles/071-floodlit-visual.css",
+      "before": [
+        647,
+        484
+      ],
+      "after": [
+        647,
+        484
+      ]
+    },
+    {
+      "path": "v9/styles/077-visual-pass.css",
+      "before": [
+        18,
+        0
+      ],
+      "after": [
+        18,
+        0
+      ]
+    },
+    {
+      "path": "v9/styles/089-surface-style.css",
+      "before": [
+        304,
+        72
+      ],
+      "after": [
+        304,
+        72
+      ]
+    }
+  ],
+  "limitations": [
+    "file navigation blocked by administrator; in-memory harness does not certify native saves",
+    "full repository checkout blocked by DNS",
+    "Firefox and WebKit not available",
+    "source and bundle anchors matched manually; no canonical compilation",
+    "legacy generic typography/layout remain, single ownership of all computed properties not independently proven",
+    "local recovered HTML contains an additional spaced mobile Matchday sizing rule in gcc-v116-perfection-pass; not found in current 083 source. Local rule fenced for test only. Reconcile full source/playable before promoting.",
+    "existing non-control contrast issue in conditions and selection metadata visible in screenshot; deferred for targeted audit"
+  ]
+}

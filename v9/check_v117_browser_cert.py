@@ -245,7 +245,7 @@ with sync_playwright() as w:
     if disabled.count():
         p.wait_for_function("""()=>{
             const pick=document.querySelector('.gccuiDraft [data-action=draftPlayer]:disabled');
-            return !pick || (getComputedStyle(pick).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(pick).borderLeftWidth === '1px');
+            return !pick || (getComputedStyle(pick).backgroundColor === 'rgb(38, 46, 54)' && getComputedStyle(pick).borderLeftWidth === '2px');
         }""")
     go('skipPick')
     assert p.locator(".gccuiDraft [data-action=draftPlayer]:enabled").first.evaluate("(e)=>getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)"
@@ -266,7 +266,7 @@ with sync_playwright() as w:
                 css.paddingBlockStart === css.paddingBlockEnd;
         }"""), width
         x=note.evaluate("(e)=>e.getBoundingClientRect().left+parseFloat(getComputedStyle(e).paddingLeft)")
-        row=p.locator(".gccuiDraft .gccuiFilters label").first.evaluate("e=>e.getBoundingClientRect().left")
+        row=p.locator(".gccDraftFilters label").first.evaluate("e=>e.getBoundingClientRect().left")
         assert abs(x-row) <= 1.5,(width,x,row)
     print("PASS ratings note and filter-label alignment across five widths",flush=True)
     scroller = p.get_by_role("region",name="Draft player list")
@@ -1238,6 +1238,14 @@ with sync_playwright() as w:
         annual_draft.click()
         audit('Annual draft room')
         assert stage.get_attribute('data-v9-owner') == 'react'
+        speed_group = stage.get_by_role('group', name='Draft speed')
+        for pace in (2, 4, 4, 1):
+            speed = speed_group.get_by_role('button', name=f'{pace}×', exact=True)
+            speed.press('Enter')
+            assert speed.get_attribute('aria-pressed') == 'true'
+            assert speed.evaluate('element=>element===document.activeElement')
+            assert speed_group.locator('[aria-pressed="true"]').count() == 1
+        print('PASS live annual draft speed selection, repeated selection and focus', flush=True)
         picks = 0
         for _ in range(15):
             if stage.get_attribute('data-view') == 'team':

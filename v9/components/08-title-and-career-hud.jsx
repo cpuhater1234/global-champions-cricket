@@ -66,7 +66,7 @@ function CareerIntro({icon}) {
   </section>;
 }
 
-function SelectionDesk({kicker, count, rating, returnLabel, problem, openQuestion, swapping}) {
+function SelectionDesk({kicker, count, rating, returnLabel, problem, openQuestion, swapping, teamAnalysisOpen}) {
   return (
     <div className="gccuiSelectionHeader gccV9SelectionDesk" data-v9-selection="react">
       <ScreenHeader kicker={kicker} title="Name your XI" note={openQuestion} selection/>
@@ -76,9 +76,9 @@ function SelectionDesk({kicker, count, rating, returnLabel, problem, openQuestio
         evidence={<div className="gccPrimitiveSelectionMetric">{rating ? <Rating {...rating}/> : <strong>–</strong>}<span>XI rating</span></div>}
         consequence={<span className="gccPrimitiveSelectionConsequence" role="status">{problem || (swapping ? 'Choose the player to replace.' : count===11 ? 'Review your XI before confirming.' : 'Select eleven players before confirming.')}</span>}
         nextAction={<ActionBar className="gccuiSelectionActions">
-          <button type="button" className="g8button g8ghost" data-action="teamAnalysis" data-args="[]"
-            aria-label="Team analysis for selected XI" disabled={swapping}><span>View analysis</span></button>
-          <button type="button" className="g8button g8primary" data-action="lodge" data-args="[]"
+          <button type="button" className="gccXIControl gccuiAnalysis" data-action="teamAnalysis" data-args="[]"
+            aria-label="Team analysis for selected XI" aria-haspopup="dialog" aria-expanded={Boolean(teamAnalysisOpen)} disabled={swapping}><span>View analysis</span></button>
+          <button type="button" className="gccXIControl gccuiLodge" data-action="lodge" data-args="[]"
             disabled={Boolean(problem) || swapping}><span>{returnLabel}</span></button>
         </ActionBar>}/>
     </div>

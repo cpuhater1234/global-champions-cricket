@@ -28,8 +28,8 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .g8button[aria-pressed=true]{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--gcc-accent)!important}
 #g8app .g8button:hover:not(:disabled),#g8dialog .g8button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px);outline:1px solid #d7ddc6;outline-offset:1px}
 #g8app .g8button:disabled,#g8dialog .g8button:disabled{opacity:.5;filter:none;transform:none}
-#g8app :is(button,input,select,summary):focus-visible,#g8dialog :is(button,input,select,summary):focus-visible{outline:3px solid #ffd27b!important;outline-offset:3px}
-#g8app input,#g8dialog input{background:var(--gcc-inset)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important}
+#g8app :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl)):focus-visible,#g8dialog :is(button,input,select,summary):focus-visible{outline:3px solid #ffd27b!important;outline-offset:3px}
+#g8app input:where(:not(.gccDraftField)),#g8dialog input{background:var(--gcc-inset)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important}
 
 #g8app .g8table th,#g8dialog .g8table th{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app .g8table td,#g8dialog .g8table td{color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}

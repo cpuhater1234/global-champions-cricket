@@ -50,6 +50,49 @@ with sync_playwright() as w:
  for i in range(11):
   available=p.locator('#g8stage [data-action=select]:enabled');idx=available.evaluate_all('bs=>bs.findIndex(b=>GCC8.R.isKeeper(GCC8.G.byId(JSON.parse(b.dataset.args)[0])))') if i==0 else 0;go('select',json.loads(available.nth(max(0,idx)).get_attribute('data-args'))[0])
  go('lodge');audit('matchday',p.locator('[data-v9-matchday=react]'))
+ # Tier 3 Slice 4: actual route, touch geometry, dialog disclosure and focus.
+ for width in (1280,768,390,320):
+  resize(width)
+  rail=p.locator('.gccuiFixtureActions .gccPrimitiveActionBar')
+  buttons=rail.locator('.gccMatchControl')
+  assert buttons.count()==3 and rail.evaluate('e=>getComputedStyle(e).gap')=='8px'
+  geometry=buttons.evaluate_all("""es=>es.map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})""")
+  assert all(w>=44 and h>=44 for _,_,w,h in geometry),(width,geometry)
+  for i,(x,y,w,h) in enumerate(geometry):
+   for nx,ny,nw,nh in geometry[i+1:]:
+    assert max(nx-x-w,x-nx-nw,ny-y-h,y-ny-nh)>=7.99,(width,geometry)
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  review=rail.locator('[data-action=editXI]')
+  watch=rail.locator('[data-action=watchNext]')
+  background="e=>getComputedStyle(e).backgroundColor"
+  p.mouse.move(0,0)
+  assert watch.evaluate(background)=='rgb(184, 238, 208)'
+  secondary=review.evaluate(background)
+  assert secondary==rail.locator('[data-action=prepare]').evaluate(background)
+  assert secondary not in ('rgb(184, 238, 208)','rgb(53, 67, 100)')
+  review.hover()
+  assert review.evaluate(background)=='rgb(53, 67, 100)'
+  watch.hover()
+  assert watch.evaluate(background)=='rgb(215, 249, 230)'
+  preview=rail.locator('[data-action=prepare]')
+  assert preview.get_attribute('aria-haspopup')=='dialog' and preview.get_attribute('aria-expanded')=='false'
+  preview.scroll_into_view_if_needed();preview.focus();before=p.evaluate('scrollY')
+  preview.press('Enter')
+  assert p.locator('#g8dialog[open][data-prompt=prepare]').count()==1 and preview.get_attribute('aria-expanded')=='true'
+  p.keyboard.press('Escape')
+  assert preview.get_attribute('aria-expanded')=='false'
+  assert preview.evaluate("""e=>e===document.activeElement&&e.matches(':focus-visible')&&getComputedStyle(e).outlineWidth==='3px'&&getComputedStyle(e).outlineColor==='rgb(241, 192, 107)'&&getComputedStyle(e).outlineOffset==='2px'""")
+  assert abs(p.evaluate('scrollY')-before)<=1
+  print('PASS owned match controls and dialog focus',width,flush=True)
+ go('editXI');go('clearXI');go('careerSection','matchday')
+ choose=p.get_by_role('button',name='Choose XI',exact=True)
+ assert choose.is_enabled() and choose.get_attribute('aria-disabled') is None and choose.get_attribute('data-action')=='editXI'
+ choose.press('Enter')
+ assert p.locator('[data-v9-team=react]').is_visible()
+ for i in range(11):
+  available=p.locator('#g8stage [data-action=select]:enabled');idx=available.evaluate_all('bs=>bs.findIndex(b=>GCC8.R.isKeeper(GCC8.G.byId(JSON.parse(b.dataset.args)[0])))') if i==0 else 0;go('select',json.loads(available.nth(max(0,idx)).get_attribute('data-args'))[0])
+ go('lodge')
+ print('PASS actionable Choose XI and re-lodging',flush=True)
  # Exercise the real two-panel matchday state, rather than a fabricated DOM fixture.
  go('editXI')
  pid=p.evaluate('GCC8.roster().find(p=>GCC8.managementPlayerData(p)?.choices)?.id')

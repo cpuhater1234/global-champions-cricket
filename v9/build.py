@@ -100,10 +100,10 @@ script = script[:a] + """ const draftData=(annual)=>{
     club:current.club.name,badge:badge(current.club)}:null,
    club:{name:s.userClub.name,badge:badge(s.userClub)},speed:[1,2,4][s.draftSpeedIndex||0],
    filters:{search:ui.search,selects:[
-    {id:'g8filter',label:'Role',input:'filter',value:ui.filter,
-     options:[['ALL','All players'],['BAT','Batters'],['WK-BAT','Wicketkeepers'],['AR','All-rounders'],['BOWL','Bowlers']]},
     {id:'g8sort',label:'Sort by',input:'sort',value:ui.sort,
      options:[['overall','Overall ability'],['keeping','Keeping'],...X.phases.slice(0,6)]},
+    {id:'g8filter',label:'Role',input:'filter',value:ui.filter,
+     options:[['ALL','All players'],['BAT','Batters'],['WK-BAT','Wicketkeepers'],['AR','All-rounders'],['BOWL','Bowlers']]},
    ]},
    pool:poolData(annual),companion:X.draftCompanion(),scouting:annual?X.scoutingBriefData():null,
    guide:annual?X.pickGuideData():{foundation:true},
@@ -127,14 +127,78 @@ script = script[:start] + """  const full=s.xi.length===11;
   });
   return {
    desk:{kicker:s.year+' · '+s.userClub.name,count:s.xi.length,rating:full?pilotRating(Math.round(X.profile().overall)):null,
-    returnLabel,problem,openQuestion:openQ,swapping:swap},
+    returnLabel,problem,openQuestion:openQ,swapping:swap,teamAnalysisOpen:ui.modal==='teamAnalysis'},
    venue:X.managementGroundData(),returning:s.xi.length?0:X.previousSelection().length,pane,order,
    bench:bench.map(p=>({...common(p),icon:icon(roleGlyph(p)),unavailable:X.injury(p)?.status==='OUT'})),
-   incoming:swap?G.byId(s.pendingSwapIn)?.name:'',brief:X.managementBriefData(true),
+   incoming:swap?G.byId(s.pendingSwapIn)?.name:'',pendingSwapIn:swap?s.pendingSwapIn:null,brief:X.managementBriefData(true),
    benchIcon:icon('users-group'),xiIcon:icon('stumps'),
   };""" + script[end:]
 dispatch = next(i for i, row in enumerate(manifest['segments']) if row['file'] == '067-career-dispatch.js')
 commands = ordered[dispatch].decode()
+foundation_index = style_indices['047-cricket-engine.js']
+foundation = ordered[foundation_index].decode()
+pace_cycle = '  function cycleDraftPace() {\n    state.draftSpeedIndex = (state.draftSpeedIndex + 1) % draftPaceLabels.length;'
+assert foundation.count(pace_cycle) == 1 and foundation.count('    cycleDraftPace,') == 1
+foundation = foundation.replace(pace_cycle, '''  function cycleDraftPace() {
+    setDraftPace((state.draftSpeedIndex + 1) % draftPaceLabels.length);
+  }
+
+  function setDraftPace(index) {
+    if (state.draftSpeedIndex === index) return;
+    state.draftSpeedIndex = index;''')
+ordered[foundation_index] = foundation.replace('    cycleDraftPace,', '    cycleDraftPace,\n    setDraftPace,').encode()
+pool_controls = commands.index(" bind('more',")
+commands = commands[:pool_controls] + """ bind('setDraftRole',['draft','dynasty'],role=>{
+  assert(ui.view==='draft'||annual(),'The draft is not open.');
+  assert(['ALL','BAT','WK-BAT','AR','BOWL'].includes(role),'Choose a draft role.');
+  if(ui.filter===role)return;
+  ui.filter=role;
+  refreshDraftPool();
+ });
+ bind('clearDraftSearch',['draft','dynasty'],()=>{
+  assert(ui.view==='draft'||annual(),'The draft is not open.');
+  const search=stage.querySelector('#g8search');
+  if(!search)return;
+  search.value='';
+  ui.search='';
+  refreshDraftPool();
+ });
+""" + commands[pool_controls:]
+speed_binding = commands.index(" bind('draftSpeed',")
+commands = commands[:speed_binding] + ''' bind('setDraftSpeed',['draft','dynasty'],index=>{
+  assert(ui.view==='draft'||annual(),'The draft is not open.');
+  assert(Number.isInteger(index),'Choose a draft speed.');
+  const idx=Math.max(0,Math.min(2,index));
+  if((s.draftSpeedIndex||0)===idx)return;
+  if(annual()){s.draftSpeedIndex=idx;D.runCpuDraftUntilUser(false);}
+  else G.setDraftPace(idx);
+ });
+''' + commands[speed_binding:]
+draft_click = "X.dispatch(b.dataset.action,JSON.parse(b.dataset.args||'[]'));"
+assert commands.count(draft_click) == 1
+draft_scroll = "if(resetPosition&&target?.id==='gccuiDraftTurnTitle')window.scrollTo({left:0,top:0,behavior:'instant'});"
+assert commands.count(draft_scroll) == 1
+commands = commands.replace(draft_scroll, "if(resetPosition&&target?.id==='gccuiDraftTurnTitle')window.scrollTo({left:x,top:y,behavior:'instant'});")
+commands = commands.replace(draft_click, '''const {action,args}=b.dataset;
+  const draftControl=b.matches('.gccDraftControl');
+  if(!X.dispatch(action,JSON.parse(args||'[]'))||!draftControl)return;
+  if(action==='clearDraftSearch')stage.querySelector('#g8search')?.focus({preventScroll:true});
+  if(action==='setDraftRole')stage.querySelector('#gccDraftRole-'+JSON.parse(args)[0])?.focus({preventScroll:true});
+  const controls=stage.querySelector('[data-v9-draft-controls]');
+  if(!controls)return;
+  if(action==='setDraftSpeed'){
+   const speed=[...controls.querySelectorAll('[data-action="setDraftSpeed"]')].find(button=>button.dataset.args===args);
+   speed?.focus({preventScroll:true});
+  }else if(action==='skipPick'&&(b.disabled||!b.isConnected)){
+   const list=stage.querySelector('.gccDraftScroll');
+   const pick=list?.querySelector('[data-action="draftPlayer"]:enabled');
+   const bounds=pick?.getBoundingClientRect();
+   const viewport=list?.getBoundingClientRect();
+   const visible=bounds?.width>0&&bounds.height>0&&bounds.top>=Math.max(0,viewport.top)
+     &&bounds.bottom<=Math.min(window.innerHeight,viewport.bottom);
+   (visible?pick:controls.querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true});
+  }''')
+
 swap_start = commands.index('  modal(`Replace ', commands.index(" bind('swapSelected',"))
 swap_end = commands.index("\n });", swap_start)
 commands = commands[:swap_start] + """  const content={kind:'swapChoices',
@@ -363,6 +427,14 @@ commands=commands[:a]+"modal(phases.find(([k])=>k===key)[1],{kind:'ratingDetail'
 a=commands.index('modal(status.currentCoverId?');b=commands.index(';});',a)
 commands=commands[:a]+"""modal(status.currentCoverId?`Replace cover for ${p.name}`:`Cover ${p.name}`,{kind:'injuryCover',name:p.name,current:status.currentCoverId?status.coverName:null,options:options.slice(0,18).map(G.byId).map(q=>({id:q.id,name:q.name,country:q.country,role:q.role,roleLabel:({'BAT':'Batter','WK-BAT':'Wicketkeeper','AR':'All-rounder','BOWL':'Bowler'}[q.role]||q.role),age:s.year-q.birthYear,overall:q.overall,detail:X.roleLine(q),fitness:injury(q)?`${injury(q).status} · ${injury(q).roundsLeft} rounds`:form(q)}))},'cover')"""+commands[b:]
 assert "kind:'careerChoice'" in commands and '<p>Starting again replaces your saved dynasty.</p>' not in commands
+# Keep the analysis trigger's disclosure state aligned with the existing modal controller.
+for old, new in (
+    ("ui.modal=null;document.getElementById('g8feedback').hidden=false;", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded','false');document.getElementById('g8feedback').hidden=false;"),
+    ("if(!dialog.open)dialog.showModal();X.accessibleTables(content);", "if(!dialog.open)dialog.showModal();stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded',String(key==='teamAnalysis'));stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded',String(key==='prepare'));X.accessibleTables(content);"),
+    ("ui.modal=null;if(dialog.open)dialog.close();", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded','false');if(dialog.open)dialog.close();"),
+):
+    assert commands.count(old) == 1, old
+    commands = commands.replace(old, new)
 ordered[dispatch] = commands.encode()
 
 # Season navigation is a typed view model rendered by the React HUD component.
@@ -1128,7 +1200,7 @@ a=script.index(' X.storyFixture=(fx,c,problem)=>{')
 b=script.index('\n };',a)+len('\n };')
 script=script[:a]+""" X.storyFixture=(fx,c,problem)=>{
   const side=(club,site)=>({name:club.name,site,own:club.abbr===s.userClub.abbr,colour:club.c,ink:X.clubInk(club),badge:badge(club)}),conditions=X.managementConditions(),emergency=problem?null:X.read.emergencyKeeper();
-  return {year:s.year,round:s.round+1,home:side(fx.home,'Home'),away:side(fx.away,'Away'),problem,overall:Math.round(X.profile().overall),emergency:emergency?{name:emergency.name,keeping:emergency.keeping}:null,conditions:conditions?.text,trait:X.storyConditions(c)||fx.home.trait,ground:fx.home.ground,stadium:X.stadium(fx.home),brief:X.managementBriefData(true),icons:{selection:icon(problem?'shield-check':'stumps'),conditions:icon('cricket-ball')}};
+  return {year:s.year,round:s.round+1,home:side(fx.home,'Home'),away:side(fx.away,'Away'),problem,previewOpen:ui.modal==='prepare',overall:Math.round(X.profile().overall),emergency:emergency?{name:emergency.name,keeping:emergency.keeping}:null,conditions:conditions?.text,trait:X.storyConditions(c)||fx.home.trait,ground:fx.home.ground,stadium:X.stadium(fx.home),brief:X.managementBriefData(true),icons:{selection:icon(problem?'shield-check':'stumps'),conditions:icon('cricket-ball')}};
  };"""+script[b:]
 script=script.replace("{title:'Ground & conditions',markup:X.groundDetail(c)}","{title:'Ground & conditions',pitch:X.groundDetailData(c)}",1)
 script=script.replace("{title:'Season format',markup:X.ruleNote('Fourteen matches, then finals','Each club plays every opponent home and away. The top four reach two semi-finals and a Grand Final. Ladder position does not determine next year’s draft draw.')}","{title:'Season format',format:true}",1)
