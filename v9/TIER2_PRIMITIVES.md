@@ -10,3 +10,5 @@ Base 2bae20c025a721753e7a99b13db94f43c8888331; isolated from Tier 1. Five primit
 - Static literal action/data-v9 hook comparison completed, not a DOM or runtime proof.
 - Build requires --compile-react on this branch because the generated bundle is intentionally unchanged and stale. Run python3 v9/build.py /tmp/GCC_v9.html --compile-react with TypeScript 5.8.3 and then exact-build checks. Local git ls-remote failed DNS. No browser or compiler verification of full candidate in this turn.
 - Do not promote before rendered review, complete build and tests.
+
+Follow-up: excluded migrated Panel from floodlit global frame rule and removed DecisionRail from premium skin group. Shared declaration counts unchanged because other components still use those declarations. Full cascade review remains open.

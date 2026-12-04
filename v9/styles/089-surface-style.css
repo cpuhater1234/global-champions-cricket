@@ -551,7 +551,7 @@ html body, #g8app, #g8dialog {
 }
 
 /* 2. Replace Heavy 2px/3px Borders with 1px Hairlines */
-#g8app :is(.gccuiPanel:where(:not(.gccPrimitivePanel)), .g8sheet, .g8preflight, .gccScorecard, .gcc-scoreinnings, .gccuiLiveScoreboard, .gcc-delivery, .gcc-crease, .g8overrow, .g8disclosure, .gccPreviewSection, .gccDecisionRail),
+#g8app :is(.gccuiPanel:where(:not(.gccPrimitivePanel)), .g8sheet, .g8preflight, .gccScorecard, .gcc-scoreinnings, .gccuiLiveScoreboard, .gcc-delivery, .gcc-crease, .g8overrow, .g8disclosure, .gccPreviewSection),
 #g8dialog {
   background: var(--gcc-panel) !important;
   border: 1px solid var(--gcc-line) !important;
