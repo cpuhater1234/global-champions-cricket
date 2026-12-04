@@ -37,7 +37,7 @@
 
 #g8app .gccui .g8button:disabled{opacity:.45!important;cursor:not-allowed}
 #g8app .gccui .g8button:hover:not(:disabled){transform:none!important;filter:brightness(1.12);border-color:var(--gcc-text)!important}
-#g8app .gccui :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl)):focus-visible{outline:3px solid #f1c06b!important;outline-offset:3px}
+#g8app .gccui :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible{outline:3px solid #f1c06b!important;outline-offset:3px}
 #g8app .gccui .gccuiRating{display:block;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--rating-color,#f3f5f5)!important;text-align:center}
 #g8app .gccui .gccuiTurn{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--ui-panel);border:2px solid var(--ui-line);border-left:6px solid var(--ui-team);border-radius:8px;padding:18px 20px;margin-bottom:20px}
 #g8app .gccui .gccuiTurnMark .g8badge{width:52px;height:52px;min-width:52px;font-size:15px}
@@ -470,7 +470,7 @@
 .gccTradeSide-give>h3{color:#ffd0aa!important}.gccTradeSide-receive>h3{color:#a8dfa9!important}
 .gccTradeField{min-width:0;display:grid;gap:8px}
 #g8dialog .gccTradeField label{display:grid;gap:8px;min-width:0;font-size:.875rem!important;line-height:1.35!important;margin:0!important}
-#g8dialog .gccTradeField select{width:100%;min-width:0;min-height:48px;margin:0!important;font-size:.875rem!important;padding-inline:10px 28px}
+#g8dialog .gccTradeField select{width:100%;min-width:0;min-height:44px;margin:0!important;font-size:16px!important;padding-inline:10px 28px}
 .gccTradePartner{margin:12px 0}.gccTradePartner .gccTradeField>label{grid-template-columns:minmax(80px,110px) minmax(0,1fr);align-items:center}
 .gccTradePlayer{display:grid;gap:8px;min-width:0;padding:10px;background:#26382d;border:1px solid #65776a;border-radius:5px}
 .gccTradePlayer>header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -484,7 +484,7 @@
 @media(max-width:620px){.gccTradePackage{grid-template-columns:minmax(0,1fr)}.gccTradePartner .gccTradeField>label{grid-template-columns:1fr}}
 /* Keep the trade decision available while reviewing a long package. */
 #g8dialog:is([data-prompt=trade],[data-prompt=tradeReview]) .g8modalbody>.g8actions:last-child{position:sticky!important;bottom:0!important;z-index:3!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important;padding:12px 0!important;margin:14px 0 0!important;border-top:1px solid var(--gcc-line)!important}
-#g8dialog:is([data-prompt=trade],[data-prompt=tradeReview]) .g8modalbody>.g8actions:last-child>.g8button{width:100%!important;min-height:46px!important;align-self:stretch!important}
+#g8dialog:is([data-prompt=trade],[data-prompt=tradeReview]) .g8modalbody>.g8actions:last-child>.g8button:not(.gccTradeControl, .gccOffseasonControl){width:100%!important;min-height:46px!important;align-self:stretch!important}
 /* Restore the agreed card detail and grouped draft companion. */
 #g8app .gccui .gccuiPlayerSkills{grid-template-columns:repeat(var(--skill-count,2),minmax(0,1fr))}
 #g8app .gccui .gccuiRoleCoverage>header,#g8app .gccui .gccuiDraftSelected>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--ui-rule);margin-bottom:12px}
@@ -693,7 +693,7 @@
 #g8app .gccuiCareer .gccuiOffseasonIssues .g8decisionline{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important;align-items:center!important;padding:10px 0!important}
 #g8app .gccuiCareer .gccuiOffseasonIssues .g8decisionline>div{min-width:0}
 #g8app .gccuiCareer .gccuiOffseasonIssues .g8decisionline :is(strong,span,small){display:block!important;white-space:normal!important;text-align:left!important;font-size:14px!important;line-height:1.45!important}
-#g8app .gccuiCareer .gccuiOffseasonIssues .g8button{min-height:44px!important;margin:0!important;font-size:14px!important}
+#g8app .gccuiCareer .gccuiOffseasonIssues .g8button:not(.gccTradeControl, .gccOffseasonControl){min-height:44px!important;margin:0!important;font-size:14px!important}
 #g8app .gccuiCareer .gccuiOffseasonActions{grid-column:1/-1;border-top:0;padding-top:20px}
 #g8app .gccuiCareer .gccuiOffseasonActions>.g8actions{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:0!important}
 #g8app .gccuiCareer .gccuiOffseasonActions .g8button{min-height:44px!important;font-size:14px!important;width:auto!important}

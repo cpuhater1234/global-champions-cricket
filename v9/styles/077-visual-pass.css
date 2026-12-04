@@ -1,7 +1,7 @@
 
 /* GCC visual pass — cosmetics only. Append-only overrides; remove this block to revert. */
 :root{--focus:#f7b27c}
-:focus-visible:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl)){outline-color:var(--focus)!important;outline-offset:2px!important}
+:focus-visible:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)){outline-color:var(--focus)!important;outline-offset:2px!important}
 /* 1. The home CTA carried cream text on orange at 2.6:1. Ink on accent instead. */
 .g8welcomepanel .g8primary,.g8welcomepanel .g8primary *{color:#1d1108!important}
 .g8welcomepanel .g8primary .g8resumemeta{color:rgba(29,17,8,.70)!important}

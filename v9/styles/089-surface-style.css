@@ -69,7 +69,7 @@
 #g8app#g8app#g8app .g8welcomepanel .g8primary *{color:#f2efe4!important}
 #g8app#g8app#g8app .g8continueclub .g8resumemeta{opacity:1!important}
 #g8app#g8app#g8app .g8club.selected{outline:3px solid #1d7a46!important;outline-offset:1px}
-#g8app#g8app#g8app :is(button,summary,a):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl)):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+#g8app#g8app#g8app :is(button,summary,a):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 #g8app#g8app#g8app .g8button.g8small{min-height:40px!important}
 #g8app#g8app#g8app#g8app :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog#g8dialog :is(h1,h2,h3){font-style:normal!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:none!important;text-shadow:none!important}
 #g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1,.gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) h1){color:#f2efe4!important;-webkit-text-fill-color:#f2efe4!important}
@@ -655,7 +655,7 @@ html body, #g8app, #g8dialog {
 }
 
 /* 8. Remaining Screens: Hub, Offseason, Trade, Finals, History & Interactive Polish */
- #g8app :is(.g8clubcard, .g8annualhero, .g8seasonplan, .g8compare, .g8dressingroom, .gccDevPanel, .gccTradeSide, .g8drawcard, .g8draftsummary, .g8bracket, .g8awards, .g8history) {
+ #g8app :is(.g8clubcard, .g8annualhero, .g8seasonplan, .g8compare, .g8dressingroom, .gccDevPanel, .g8drawcard, .g8draftsummary, .g8bracket, .g8awards, .g8history) {
   background: var(--gcc-panel) !important;
   border: 1px solid var(--gcc-line) !important;
   border-radius: 8px !important;
@@ -666,8 +666,8 @@ html body, #g8app, #g8dialog {
   border-radius: 6px !important;
   font-variant-numeric: tabular-nums !important;
 }
-#g8app :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl)):focus-visible,
-#g8dialog :is(button, input, select, summary):focus-visible {
+#g8app :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible,
+#g8dialog :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible {
   outline: 2px solid var(--club-accent, #f1c06b) !important;
   outline-offset: 2px !important;
 }
@@ -796,7 +796,7 @@ html body, #g8app, #g8dialog {
 .gccPrimitiveSectionHeader > span { font-size:12px; color:#bac6d6; font-weight:700; font-variant-numeric:tabular-nums; }
 .gccPrimitiveActionBar { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; min-width:0; }
 .gccPrimitiveActionBar > button { min-height:44px; min-width:44px; box-sizing:border-box; white-space:normal; }
-.gccPrimitiveActionBar > button:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl)):focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
+.gccPrimitiveActionBar > button:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
 .gccDecisionRail { box-sizing:border-box; min-width:0; background:transparent; border:0; border-left:3px solid var(--club-accent,#ed7547); padding:10px 14px; margin:12px 0; font-variant-numeric:tabular-nums; }
 .gccDecisionRail-warn { border-left-color:#f1c06b; }
 .gccDecisionRail-positive { border-left-color:#6bd490; }
@@ -985,7 +985,7 @@ select.gccDraftField { color-scheme:dark; cursor:pointer; }
 }
 
 /* Tier 3 Slice 5: result and finals controls only. MatchAction stays on toss and playback. */
-:is(.gccuiResultActions, .gccuiFinalActions, [data-v9-finals-books]) .gccResultControl {
+:is(.gccuiResultActions, .gccuiFinalActions, [data-v9-finals-books], .gccuiConsequences) .gccResultControl {
   display:inline-flex; align-items:center; justify-content:center;
   box-sizing:border-box; min-width:44px; min-height:44px; padding:10px 12px;
   border:2px solid var(--gcc-primitive-frame); border-radius:6px;
@@ -993,12 +993,55 @@ select.gccDraftField { color-scheme:dark; cursor:pointer; }
   font:600 13px/1.2 var(--vx-body,system-ui,sans-serif); text-align:center;
   white-space:nowrap; cursor:pointer; box-shadow:none; transform:none;
 }
-:is(.gccuiResultActions, .gccuiFinalActions, [data-v9-finals-books]) .gccResultControl:enabled:hover { background:#354364; }
+:is(.gccuiResultActions, .gccuiFinalActions, [data-v9-finals-books], .gccuiConsequences) .gccResultControl:enabled:hover { background:#354364; }
 :is(.gccuiResultActions, .gccuiFinalActions) .gccResultPrimary:enabled { background:#b8eed0; color:#102c20; border-color:#d7f9e6; font-weight:800; }
 :is(.gccuiResultActions, .gccuiFinalActions) .gccResultPrimary:enabled:hover { background:#d7f9e6; }
-:is(.gccuiResultActions, .gccuiFinalActions, [data-v9-finals-books]) .gccResultControl:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; box-shadow:none; }
+:is(.gccuiResultActions, .gccuiFinalActions, [data-v9-finals-books], .gccuiConsequences) .gccResultControl:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; box-shadow:none; }
 @media (max-width:760px) {
   :is(.gccuiResultActions, .gccuiFinalActions) .gccResultControl { width:100%; }
+}
+
+/* Tier 3 Slice 6: trade and offseason controls. Native trade selects stay on data-input. */
+:is(#g8dialog, #g8app) .gccTradeControl,
+:is(#g8app .g8actions, #g8app .g8manageactions, #g8app .gccuiManageContinue, #g8app .gccOffseasonRoles, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  box-sizing:border-box; min-width:44px; min-height:44px; padding:10px 12px;
+  border:2px solid var(--gcc-primitive-frame); border-radius:6px;
+  background:var(--gcc-primitive-surface); color:var(--gcc-primitive-ink);
+  font:600 13px/1.2 var(--vx-body,system-ui,sans-serif); text-align:center;
+  cursor:pointer; box-shadow:none; transform:none;
+}
+:is(#g8dialog, #g8app) .gccTradeControl:enabled:hover,
+:is(#g8app .g8actions, #g8app .g8manageactions, #g8app .gccOffseasonRoles, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl:enabled:hover { background:#354364; }
+:is(#g8dialog, #g8app) .gccTradePrimary:enabled,
+:is(#g8app .g8actions, #g8app .gccuiManageContinue, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonPrimary:enabled {
+  background:#b8eed0; color:#102c20; border-color:#d7f9e6; font-weight:800;
+}
+:is(#g8dialog, #g8app) .gccTradePrimary:enabled:hover,
+:is(#g8app .g8actions, #g8app .gccuiManageContinue, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonPrimary:enabled:hover { background:#d7f9e6; }
+:is(#g8dialog, #g8app) .gccTradeControl:disabled,
+:is(#g8app .g8actions, #g8app .g8manageactions, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl:disabled {
+  background:#262e36; color:#bac6d6; border-color:#52617d; border-style:dashed; opacity:1; cursor:default;
+}
+#g8app .g8manageactions .gccOffseasonDanger:enabled {
+  background:transparent; color:#ffb3bd; border:1px solid rgba(255,120,140,.38);
+}
+#g8app .g8manageactions .gccOffseasonDanger:enabled:hover,
+#g8dialog .g8actions .gccOffseasonDanger:enabled:hover { background:#8c2438; color:#fff; border-color:#ff7b92; }
+#g8dialog .g8actions .gccOffseasonDanger:enabled { background:transparent; color:#ffb3bd; border:1px solid rgba(255,120,140,.38); }
+:is(#g8dialog, #g8app) .gccTradeControl:focus-visible,
+:is(#g8app, #g8dialog) .gccOffseasonControl:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; box-shadow:none; }
+:is(#g8dialog, #g8app) .gccTradeControl[aria-expanded="true"],
+#g8app .gccOffseasonRoles .gccOffseasonControl[aria-pressed="true"] {
+  border-color:#f1c06b; text-decoration:underline; text-underline-offset:3px;
+}
+#g8app .gccOffseasonRoles { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+#g8dialog .gccTradePlayer .gccTradeControl,
+#g8dialog .g8actions > .gccTradeControl,
+#g8dialog .g8actions > .gccOffseasonControl { width:100%; }
+@media (max-width:600px) {
+  #g8app .gccuiOffseasonActions .gccOffseasonControl,
+  #g8app .gccuiManageContinue .gccOffseasonControl { width:100%; }
 }
 
 

@@ -427,11 +427,56 @@ commands=commands[:a]+"modal(phases.find(([k])=>k===key)[1],{kind:'ratingDetail'
 a=commands.index('modal(status.currentCoverId?');b=commands.index(';});',a)
 commands=commands[:a]+"""modal(status.currentCoverId?`Replace cover for ${p.name}`:`Cover ${p.name}`,{kind:'injuryCover',name:p.name,current:status.currentCoverId?status.coverName:null,options:options.slice(0,18).map(G.byId).map(q=>({id:q.id,name:q.name,country:q.country,role:q.role,roleLabel:({'BAT':'Batter','WK-BAT':'Wicketkeeper','AR':'All-rounder','BOWL':'Bowler'}[q.role]||q.role),age:s.year-q.birthYear,overall:q.overall,detail:X.roleLine(q),fitness:injury(q)?`${injury(q).status} · ${injury(q).roundsLeft} rounds`:form(q)}))},'cover')"""+commands[b:]
 assert "kind:'careerChoice'" in commands and '<p>Starting again replaces your saved dynasty.</p>' not in commands
+# Dialog openers are (data-action, data-args), not a live node, so Semi-final 1
+# and Semi-final 2 stay distinct after a render. Trade steps keep the outer
+# squad-row mark; inspect pushes an inner scout mark and its dialog scroll.
+opener_decl = "let busy=false,lastSignature='',archiveReturn='season',dialogOpener=null,pendingFocus=null,pendingScrollTop=false;"
+assert commands.count(opener_decl) == 1
+commands = commands.replace(opener_decl, opener_decl.replace('dialogOpener=null,', 'dialogOpener=null,openerStack=[],'), 1)
+commands = commands.replace(
+ " function closeDialog(){if(ui.modal==='club'&&!s.userClub)s.selectedClub=null;if(dialog.open)dialog.close();ui.modal=null;document.getElementById('g8feedback').hidden=false;const opener=dialogOpener;dialogOpener=null;opener?.focus?.({preventScroll:true});if(!document.hidden&&!['home','story'].includes(ui.view))clock.resume();}",
+ """ function dialogMark(node){
+  const menu=node?.closest?.('.gccUtilityMenu');
+  const el=menu?menu.querySelector('summary'):node?.closest?.('button[data-action]');
+  return {action:el?.dataset?.action||'',args:el?.dataset?.args??'',scout:el?.getAttribute?.('data-trade-scout')||'',summary:!!menu,page:window.scrollY,dialog:dialog.open?dialog.scrollTop:0};
+ }
+ function resolveDialogMark(mark){
+  if(!mark)return null;
+  if(mark.summary){const summary=document.querySelector('.gccUtilityMenu summary');if(summary)return summary;}
+  if(mark.scout){const scout=document.querySelector('[data-trade-scout="'+String(mark.scout).replace(/[^0-9]/g,'')+'"]');if(scout&&!scout.disabled&&scout.getClientRects().length)return scout;}
+  if(!mark.action)return null;
+  return [...document.querySelectorAll('button[data-action]')].find(b=>b.dataset.action===mark.action&&(b.dataset.args||'')===(mark.args||'')&&!b.disabled&&b.getClientRects().length)||null;
+ }
+ function fallbackDialogControl(){
+  const root=document.getElementById('g8stage');
+  return root?.querySelector('.g8managerow [data-action="trade"]:not(:disabled)')
+   ||root?.querySelector('.g8managerow [data-action="release"]:not(:disabled)')
+   ||root?.querySelector('[data-v9-final-squad] [data-action="finalCut"]:not(:disabled),[data-v9-final-squad] [data-action="inspect"]:not(:disabled)')
+   ||root?.querySelector('[data-action="lodgeList"]:not(:disabled),[data-action="annualTeam"]:not(:disabled)')
+   ||root?.querySelector('[data-action="offseasonPane"]:not(:disabled)')
+   ||root?.querySelector('[data-action="reviewList"]:not(:disabled),[data-action="keepSquad"]:not(:disabled)')
+   ||null;
+ }
+ function focusDialogMark(mark,fallback){
+  const next=resolveDialogMark(mark)||(fallback?fallbackDialogControl():null);
+  if(mark&&Number.isFinite(mark.page))window.scrollTo({left:window.scrollX,top:mark.page,behavior:'instant'});
+  next?.focus?.({preventScroll:true});
+  return next;
+ }
+ function closeDialog(){if(ui.modal==='club'&&!s.userClub)s.selectedClub=null;if(dialog.open)dialog.close();ui.modal=null;document.getElementById('g8feedback').hidden=false;const mark=openerStack[0]||null;openerStack=[];dialogOpener=null;if(mark)focusDialogMark(mark,!mark.summary&&!!mark.action);if(!document.hidden&&!['home','story'].includes(ui.view))clock.resume();}""",
+ 1)
+commands = commands.replace(
+ "if(!replacing)dialogOpener=document.activeElement?.closest?.('.gccUtilityMenu')?.querySelector('summary')||document.activeElement;",
+ "if(!replacing){openerStack=[dialogMark(document.activeElement)];dialogOpener=document.activeElement;}else if(key==='player'&&['trade','undrafted','tradeReview','mobileSquad'].includes(previousKey))openerStack.push(dialogMark(document.activeElement));",
+ 1)
+close_bind = " bind('close','*',()=>{const back=ui.modal==='player'?ui.scoutReturn:null,scroll=ui.scoutReturnScroll;ui.scoutReturn=null;ui.scoutReturnScroll=null;if(back==='mobileSquad'){const id=Number(ui.selectedPlayer);draftSquadDialog();if(Number.isFinite(scroll))dialog.scrollTop=scroll;content.querySelector(`.gccuiPickedPlayer[data-args=\"[${id}]\"]`)?.focus({preventScroll:true});return;}closeDialog();if(back==='trade'){tradeDialog();content.querySelector(`[data-trade-scout=\"${Number(ui.selectedPlayer)}\"]`)?.focus({preventScroll:true});}else if(back==='tradeReview'){ui.modal='trade';commands.propose();}if(back&&ui.modal&&Number.isFinite(scroll))dialog.scrollTop=scroll;});"
+assert commands.count(close_bind) == 1
+commands = commands.replace(close_bind, """ bind('close','*',()=>{const back=ui.modal==='player'?ui.scoutReturn:null;const nested=openerStack.length>1?openerStack.pop():null;const scroll=nested&&Number.isFinite(nested.dialog)?nested.dialog:ui.scoutReturnScroll;ui.scoutReturn=null;ui.scoutReturnScroll=null;if(back==='mobileSquad'){const id=Number(ui.selectedPlayer);draftSquadDialog();if(Number.isFinite(scroll))dialog.scrollTop=scroll;(content.querySelector(`.gccuiPickedPlayer[data-args=\"[${id}]\"]`)||resolveDialogMark(nested))?.focus({preventScroll:true});return;}if(back==='trade'||back==='undrafted'){tradeDialog();if(Number.isFinite(scroll))dialog.scrollTop=scroll;(content.querySelector(`[data-trade-scout=\"${Number(ui.selectedPlayer)}\"]`)||resolveDialogMark(nested))?.focus({preventScroll:true});return;}if(back==='tradeReview'){ui.modal='trade';commands.propose();if(Number.isFinite(scroll))dialog.scrollTop=scroll;resolveDialogMark(nested)?.focus({preventScroll:true});return;}closeDialog();});""", 1)
 # Keep the analysis trigger's disclosure state aligned with the existing modal controller.
 for old, new in (
     ("ui.modal=null;document.getElementById('g8feedback').hidden=false;", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded','false');document.getElementById('g8feedback').hidden=false;"),
     ("if(!dialog.open)dialog.showModal();X.accessibleTables(content);", "if(!dialog.open)dialog.showModal();stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded',String(key==='teamAnalysis'));stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded',String(key==='prepare'));X.accessibleTables(content);"),
-    ("ui.modal=null;if(dialog.open)dialog.close();", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded','false');if(dialog.open)dialog.close();"),
+    ("ui.modal=null;if(dialog.open)dialog.close();", "ui.modal=null;stage.querySelector('.gccuiAnalysis')?.setAttribute('aria-expanded','false');stage.querySelector('.gccMatchControl[data-action=prepare]')?.setAttribute('aria-expanded','false');if(dialog.open)dialog.close();openerStack.length=0;"),
 ):
     assert commands.count(old) == 1, old
     commands = commands.replace(old, new)

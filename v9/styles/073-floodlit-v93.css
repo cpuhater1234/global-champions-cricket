@@ -37,7 +37,7 @@
   background:#33301b!important;border:1px solid #d4b66c!important;color:#f6e4ad!important}
 #g8app#g8app#g8app .g8managerow .g8managescoutcue{color:var(--vx-ink)!important;font-weight:600}
 /* actions: trade is a normal secondary; release review is deliberately quiet until you reach for it */
-#g8app#g8app#g8app .g8manageactions .g8button{min-height:44px!important}
+#g8app#g8app#g8app .g8manageactions .g8button:not(.gccTradeControl, .gccOffseasonControl){min-height:44px!important}
 #g8app#g8app#g8app .g8manageactions .g8danger{
   background:transparent!important;color:#ffb3bd!important;border:1px solid rgba(255,120,140,.38)!important;box-shadow:none!important}
 #g8app#g8app#g8app .g8manageactions .g8danger:hover:enabled,

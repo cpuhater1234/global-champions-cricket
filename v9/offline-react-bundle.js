@@ -1011,14 +1011,14 @@ function OffseasonOverview({ club, year, vacancies, staying, retired, need, issu
                 React.createElement(ManagementBrief, { ...issues.brief })))),
         React.createElement("div", { className: "gccuiOffseasonActions" },
             React.createElement("div", { className: "g8actions" },
-                React.createElement(MatchAction, { label: nextLabel, action: vacancies ? 'reviewList' : 'keepSquad', primary: true }),
-                React.createElement(LineupAction, { action: "offseasonPane", args: ['players'] }, "Manage players")),
+                React.createElement(OffseasonControl, { label: nextLabel, action: vacancies ? 'reviewList' : 'keepSquad', primary: true }),
+                React.createElement(OffseasonControl, { label: "Manage players", action: "offseasonPane", args: ['players'] })),
             React.createElement("span", { className: "g8fine" }, vacancies ? 'Trading and releasing are optional.' :
                 'Keeping this squad closes trading and releases for this preseason.')));
 }
 function ManagedPlayers({ players }) {
     return React.createElement("div", { className: "g8managementlist", "data-v9-managed-players": "react" }, players.map(({ id, name, role, roleLabel, overall, status, releaseDisabled, tradeIcon }) => React.createElement("article", { key: id, className: `g8managerow g8role-${role}`, "data-key": `manage-${id}` },
-        React.createElement("button", { type: "button", className: "g8namescout g8managescout", "data-action": "inspect", "data-args": JSON.stringify([id]), "aria-label": `Scout ${name}` },
+        React.createElement("button", { type: "button", className: "g8namescout g8managescout gccOffseasonControl", "data-action": "inspect", "data-args": JSON.stringify([id]), "aria-label": `Scout ${name}` },
             React.createElement("span", { className: "g8nameandrating" },
                 React.createElement("b", null, name),
                 React.createElement("span", { className: "g8rowrating", "aria-label": `Current ability ${overall}` }, overall)),
@@ -1026,11 +1026,17 @@ function ManagedPlayers({ players }) {
             React.createElement(RosterStatus, { tags: status }),
             React.createElement("span", { className: "g8managescoutcue" }, "Scout player \u203A")),
         React.createElement("div", { className: "g8manageactions" },
-            React.createElement("button", { type: "button", className: "g8button g8small", "data-action": "trade", "data-args": JSON.stringify([false, id]), "aria-label": `Trade ${name}` },
-                React.createElement(ClubMark, { markup: tradeIcon }),
-                React.createElement("span", null, "Trade")),
-            React.createElement("button", { type: "button", className: "g8button g8small g8danger", "data-action": "release", "data-args": JSON.stringify([id]), "aria-label": `Review release of ${name}`, disabled: releaseDisabled },
-                React.createElement("span", null, "Review release"))))));
+            React.createElement(OffseasonControl, { action: "trade", args: [false, id], ariaLabel: `Trade ${name}`, icon: tradeIcon, label: "Trade" }),
+            React.createElement(OffseasonControl, { action: "release", args: [id], danger: true, disabled: releaseDisabled, ariaLabel: `Review release of ${name}`, label: "Review release" })))));
+}
+function TradeControl({ action = 'close', label, primary = false, args = [], disabled = false, scout, ariaLabel, popup = false }) {
+    return React.createElement("button", { type: "button", className: `gccTradeControl${primary ? ' gccTradePrimary' : ''}`, "data-action": action, "data-args": JSON.stringify(args), disabled: disabled, "data-trade-scout": scout, "aria-label": ariaLabel, "aria-haspopup": popup ? 'dialog' : undefined, "aria-expanded": popup ? false : undefined },
+        React.createElement("span", null, label));
+}
+function OffseasonControl({ action, label, primary = false, args = [], disabled = false, danger = false, pressed, ariaLabel, icon }) {
+    return React.createElement("button", { type: "button", className: `gccOffseasonControl${primary ? ' gccOffseasonPrimary' : ''}${danger ? ' gccOffseasonDanger' : ''}`, "data-action": action, "data-args": JSON.stringify(args), disabled: disabled, "aria-pressed": pressed, "aria-label": ariaLabel },
+        icon && React.createElement(ClubMark, { markup: icon }),
+        React.createElement("span", null, label));
 }
 function ReleaseReview({ id, name, before, after, vacancies, nextVacancies, warning, remaining }) {
     return React.createElement("div", { "data-v9-release": "react" },
@@ -1055,11 +1061,8 @@ function ReleaseReview({ id, name, before, after, vacancies, nextVacancies, warn
             remaining === 1 ? 'release' : 'releases',
             " would remain. Another club could draft this player. A confirmed release cannot be undone here."),
         React.createElement("div", { className: "g8actions" },
-            React.createElement(MatchAction, { label: "Keep player", action: "close", primary: true }),
-            React.createElement("button", { type: "button", className: "g8button g8danger", "data-action": "confirmRelease", "data-args": JSON.stringify([id]) },
-                React.createElement("span", null,
-                    "Release ",
-                    name))));
+            React.createElement(OffseasonControl, { label: "Keep player", action: "close", primary: true }),
+            React.createElement(OffseasonControl, { label: `Release ${name}`, action: "confirmRelease", args: [id], danger: true })));
 }
 function TradeAssets({ label, players, picks }) {
     return React.createElement("section", null,
@@ -1091,9 +1094,8 @@ function TradeReview({ give, take, impact, mid, blocked }) {
             mid ?
                 'review your XI before the next match.' : 'the listed assets change clubs immediately.'),
         React.createElement("div", { className: "g8actions" },
-            React.createElement("button", { className: "g8button g8primary", type: "button", "data-action": "confirmTrade", "data-args": "[]", disabled: blocked },
-                React.createElement("span", null, "Confirm and send offer")),
-            React.createElement(MatchAction, { label: "Edit trade", action: "editTrade" })));
+            React.createElement(TradeControl, { label: "Confirm and send offer", action: "confirmTrade", primary: true, disabled: blocked }),
+            React.createElement(TradeControl, { label: "Edit trade", action: "editTrade" })));
 }
 function TradeField({ input, label, selected, options, card }) {
     return React.createElement("div", { className: "gccTradeField" },
@@ -1121,9 +1123,8 @@ function TradeBuilder({ context, rules, partner, status, sides, impact, blocked 
         React.createElement(TradeRestrictions, { ...impact }),
         React.createElement(DecisionRail, { state: blocked ? 'Deal incomplete or blocked' : 'Deal ready for review', evidence: status, consequence: "Outgoing players use your four-departure allowance; incoming players do not restore it.", nextAction: blocked ? 'Adjust players or picks to form a valid deal' : 'Select Review trade to inspect the full impact', tone: blocked ? 'warn' : 'positive' }),
         React.createElement("div", { className: "g8actions" },
-            React.createElement("button", { className: "g8button g8primary", type: "button", "data-action": "propose", "data-args": "[]", disabled: blocked },
-                React.createElement("span", null, "Review trade")),
-            React.createElement(MatchAction, { label: "Keep my squad", action: "close" })));
+            React.createElement(TradeControl, { label: "Review trade", action: "propose", primary: true, disabled: blocked }),
+            React.createElement(TradeControl, { label: "Keep my squad", action: "close" })));
 }
 function TradeOutcome({ message, accepted, incoming, outgoing, picksGiven, picksReceived, partner, tradesRemaining, departuresRemaining }) {
     return React.createElement("div", { "data-v9-trade-outcome": accepted ? 'accepted' : 'declined' },
@@ -1161,11 +1162,11 @@ function TradeOutcome({ message, accepted, incoming, outgoing, picksGiven, picks
                 departuresRemaining === 1 ? '' : 's',
                 " left this season."),
             React.createElement("div", { className: "g8actions" },
-                React.createElement(MatchAction, { label: "Back to my squad", action: "close", primary: true }))) : React.createElement(React.Fragment, null,
+                React.createElement(TradeControl, { label: "Back to my squad", action: "close", primary: true }))) : React.createElement(React.Fragment, null,
             React.createElement("p", null, "No players or picks moved. You can change the package or keep your side."),
             React.createElement("div", { className: "g8actions" },
-                React.createElement(MatchAction, { label: "Try another offer", action: "editTrade", primary: true }),
-                React.createElement(MatchAction, { label: "Keep my squad", action: "close" }))));
+                React.createElement(TradeControl, { label: "Try another offer", action: "editTrade", primary: true }),
+                React.createElement(TradeControl, { label: "Keep my squad", action: "close" }))));
 }
 function DraftDrawReview({ staying, retired, released, vacancies, rule }) {
     return React.createElement("div", { "data-v9-draw-review": "react" },
@@ -1184,8 +1185,8 @@ function DraftDrawReview({ staying, retired, released, vacancies, rule }) {
         rule && React.createElement(RuleNote, { ...rule }),
         React.createElement("p", null, "Your remaining players stay. Optional releases close now; trades remain open until you enter the draft."),
         React.createElement("div", { className: "g8actions" },
-            React.createElement(MatchAction, { label: "Confirm list \u00B7 reveal order", action: "annualDraw", primary: true }),
-            React.createElement(MatchAction, { label: "Back to my squad", action: "close" })));
+            React.createElement(OffseasonControl, { label: "Confirm list \u00B7 reveal order", action: "annualDraw", primary: true }),
+            React.createElement(OffseasonControl, { label: "Back to my squad", action: "close" })));
 }
 function DrawCard({ position, club }) {
     const key = `order-${position - 1}`;
@@ -1223,11 +1224,9 @@ function FinalSquad({ players, ready }) {
                     " ",
                     React.createElement("span", { className: "g8rowrating", "aria-label": `Current player rating ${overall}` }, overall)),
                 React.createElement("small", null, role)),
-            React.createElement("button", { type: "button", className: "g8button g8small", "data-action": cutting ? 'finalCut' : 'inspect', "data-args": JSON.stringify([id]), "aria-label": cutting ? `Release ${name}` : `Scout ${name}` },
-                React.createElement("span", null, cutting ? 'Release' : 'Scout'))))),
+            React.createElement(OffseasonControl, { action: cutting ? 'finalCut' : 'inspect', args: [id], ariaLabel: cutting ? `Release ${name}` : `Scout ${name}`, label: cutting ? 'Release' : 'Scout' })))),
         React.createElement("div", { className: "g8actions" },
-            React.createElement("button", { type: "button", className: "g8button g8primary", "data-action": ready ? 'annualTeam' : 'lodgeList', "data-args": "[]", disabled: !ready && players.length !== 15 },
-                React.createElement("span", null, ready ? 'Name the opening XI' : 'Lodge the final fifteen'))));
+            React.createElement(OffseasonControl, { action: ready ? 'annualTeam' : 'lodgeList', primary: true, disabled: !ready && players.length !== 15, label: ready ? 'Name the opening XI' : 'Lodge the final fifteen' })));
 }
 function FinalCut({ id, count }) {
     return React.createElement("div", { "data-v9-final-cut": "react" },
@@ -1250,9 +1249,8 @@ function FinalCut({ id, count }) {
                     Math.max(0, count - 16)))),
         React.createElement("p", null, "The player returns to the draft pool. This corrects an oversized squad and does not open a new draft place."),
         React.createElement("div", { className: "g8actions" },
-            React.createElement(MatchAction, { label: "Keep player", action: "close", primary: true }),
-            React.createElement("button", { type: "button", className: "g8button g8danger", "data-action": "confirmFinalCut", "data-args": JSON.stringify([id]) },
-                React.createElement("span", null, "Confirm release"))));
+            React.createElement(OffseasonControl, { label: "Keep player", action: "close", primary: true }),
+            React.createElement(OffseasonControl, { label: "Confirm release", action: "confirmFinalCut", args: [id], danger: true })));
 }
 function CareerMetrics({ items }) {
     return React.createElement("dl", { className: "gccHistoryMetrics" }, items.map(([label, value]) => React.createElement("div", { key: label },
@@ -1714,7 +1712,7 @@ function ManagementConsequences({ data, finals = false }) { if (!data)
                 React.createElement("div", null,
                     React.createElement("strong", null, e.label),
                     React.createElement("p", null, e.text)),
-                e.player && React.createElement(ManagementAction, { label: `Review ${e.player.name}`, action: "manageInspect", args: [e.player.id], small: true })))))) : React.createElement("p", { className: "gccuiConsequenceQuiet" }, "No new management consequences recorded for this match.")); }
+                e.player && React.createElement(ResultAction, { label: `Review ${e.player.name}`, action: "manageInspect", args: [e.player.id] })))))) : React.createElement("p", { className: "gccuiConsequenceQuiet" }, "No new management consequences recorded for this match.")); }
 function DecisionRail({ state, evidence, consequence, nextAction, tone = 'neutral', className = '', label = 'Decision summary', children }) {
     const items = [
         state && ['State', state],
@@ -2190,7 +2188,7 @@ function ScoutingBrief({ data }) {
                         p.bowlBalls,
                         " bowling balls.")),
                     React.createElement("p", null, "Regular-season scorebooks only. Phases require at least 36 legal balls per side. Chase lengths and wickets affect these rates; they do not establish causes."))) : React.createElement("p", null, "No previous-season phase evidence was retained for this save. Review the current squad before making changes."),
-            data.market && React.createElement(LineupAction, { action: "offseasonPane", args: ['players'] }, "Review squad")));
+            data.market && React.createElement(OffseasonControl, { label: "Review squad", action: "offseasonPane", args: ['players'] })));
 }
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 function DepartureGuide({ data: d }) { return React.createElement("section", { className: "g8departureguide", "aria-label": "Your departure allowance", "data-v9-departure-guide": "react" },
@@ -2224,9 +2222,12 @@ function ManagementAllowance({ data: d }) { return React.createElement("section"
         " remaining"),
     React.createElement(NativeDisclosure, { title: "Departure rules" },
         React.createElement(DepartureGuide, { data: d }))); }
-function SquadFilters({ value }) { return React.createElement("label", { className: "g8squadfilters", htmlFor: "g8squadrole", "data-v9-squad-filter": "react" },
-    React.createElement("span", null, "Role"),
-    React.createElement("select", { id: "g8squadrole", "data-input": "squadFilter", value: value, onChange: () => { } }, [['ALL', 'All roles'], ['BAT', 'Batters'], ['WK-BAT', 'Keepers'], ['AR', 'All-rounders'], ['BOWL', 'Bowlers']].map(([key, label]) => React.createElement("option", { key: key, value: key }, label)))); }
+function SquadFilters({ value }) {
+    const options = [['ALL', 'All roles'], ['BAT', 'Batters'], ['WK-BAT', 'Keepers'], ['AR', 'All-rounders'], ['BOWL', 'Bowlers']];
+    return React.createElement("div", { className: "g8squadfilters gccOffseasonRoles", role: "group", "aria-labelledby": "gccSquadRoleLabel", "data-v9-squad-filter": "react" },
+        React.createElement("span", { id: "gccSquadRoleLabel" }, "Role"),
+        options.map(([key, label]) => React.createElement(OffseasonControl, { key: key, action: "squadFilter", args: [key], label: label, pressed: value === key })));
+}
 function ManagementRules() { return React.createElement(NativeDisclosure, { title: "Releases, trades & replacement picks" },
     React.createElement("div", { className: "g8rulesgrid" },
         React.createElement(RuleNote, { title: "Your squad stays", copy: "Keeping players requires no action. Releases are optional and return a player to the pool for any club to draft." }),
@@ -2538,8 +2539,7 @@ function TradePlayerCard({ id, name, overall, role, age }) {
             role,
             " \u00B7 Age ",
             age),
-        React.createElement("button", { className: "g8button", type: "button", "aria-label": `Scout ${name}`, "data-trade-scout": id, "data-action": "inspect", "data-args": JSON.stringify([id]) },
-            React.createElement("span", null, "Scout player")));
+        React.createElement(TradeControl, { action: "inspect", args: [id], scout: id, popup: true, ariaLabel: `Scout ${name}`, label: "Scout player" }));
 }
 function MatchdayDisclosure({ title, pitch, format }) {
     return React.createElement("details", { className: "gccGuideDisclosure" },
@@ -2790,7 +2790,7 @@ function MatchPlaybackScreen({ preMatch, scoreboard, controls, delivery, crease,
 function MarketScreen({ heading, managing, steps, allowance, overview, scouting, development, rules, movements, analysis, arrivals, players, remaining, filters, managed, continueAction, continueLabel }) {
     return React.createElement(React.Fragment, null,
         React.createElement(FoundationHeading, { ...heading, actions: managing &&
-                React.createElement(LineupAction, { action: "offseasonPane", args: ['overview'] }, "Back to overview") }),
+                React.createElement(OffseasonControl, { label: "Back to overview", action: "offseasonPane", args: ['overview'] }) }),
         managing ? React.createElement(React.Fragment, null,
             React.createElement(ManagementAllowance, { data: allowance }),
             React.createElement("section", { className: "g8sheet g8manageworkspace" },
@@ -2807,7 +2807,7 @@ function MarketScreen({ heading, managing, steps, allowance, overview, scouting,
                 managed.length ? React.createElement(ManagedPlayers, { players: managed }) : React.createElement("p", null, "No players in this role."),
                 React.createElement(ScoutingBrief, { data: scouting }),
                 React.createElement("div", { className: "gccuiManageContinue" },
-                    React.createElement(MatchAction, { action: continueAction, label: continueLabel, primary: true })),
+                    React.createElement(OffseasonControl, { action: continueAction, label: continueLabel, primary: true })),
                 React.createElement(ManagementRules, null))) : React.createElement(React.Fragment, null,
             steps && React.createElement(OffseasonSteps, { ...steps }),
             React.createElement("div", { className: "g8annualworkspace" },

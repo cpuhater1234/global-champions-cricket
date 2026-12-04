@@ -65,7 +65,7 @@ function TradePlayerCard({id,name,overall,role,age}) {
   return <article className="gccTradePlayer" data-v9-trade-card="react">
     <header><h3>{name}</h3><strong className="g8rowrating" aria-label={`Current ability ${overall}`}>{overall}</strong></header>
     <p>{role} · Age {age}</p>
-    <button className="g8button" type="button" aria-label={`Scout ${name}`} data-trade-scout={id} data-action="inspect" data-args={JSON.stringify([id])}><span>Scout player</span></button>
+    <TradeControl action="inspect" args={[id]} scout={id} popup ariaLabel={`Scout ${name}`} label="Scout player"/>
   </article>;
 }
 

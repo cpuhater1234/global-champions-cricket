@@ -104,8 +104,8 @@ function OffseasonOverview({club, year, vacancies, staying, retired, need, issue
     <div className="gccuiOffseasonIssues">{issues&&<details className={`g8disclosure gccuiSquadDecisions${issues.alert?' has-alert':''}`}><summary>{issues.label}</summary><div className="g8disclosurebody"><ManagementBrief {...issues.brief}/></div></details>}</div>
     <div className="gccuiOffseasonActions">
       <div className="g8actions">
-        <MatchAction label={nextLabel} action={vacancies ? 'reviewList' : 'keepSquad'} primary/>
-        <LineupAction action="offseasonPane" args={['players']}>Manage players</LineupAction>
+        <OffseasonControl label={nextLabel} action={vacancies ? 'reviewList' : 'keepSquad'} primary/>
+        <OffseasonControl label="Manage players" action="offseasonPane" args={['players']}/>
       </div>
       <span className="g8fine">{vacancies ? 'Trading and releasing are optional.' :
         'Keeping this squad closes trading and releases for this preseason.'}</span>
@@ -117,7 +117,7 @@ function ManagedPlayers({players}) {
   return <div className="g8managementlist" data-v9-managed-players="react">
     {players.map(({id,name,role,roleLabel,overall,status,releaseDisabled,tradeIcon}) =>
       <article key={id} className={`g8managerow g8role-${role}`} data-key={`manage-${id}`}>
-        <button type="button" className="g8namescout g8managescout" data-action="inspect"
+        <button type="button" className="g8namescout g8managescout gccOffseasonControl" data-action="inspect"
           data-args={JSON.stringify([id])} aria-label={`Scout ${name}`}>
           <span className="g8nameandrating"><b>{name}</b>
             <span className="g8rowrating" aria-label={`Current ability ${overall}`}>{overall}</span></span>
@@ -125,14 +125,9 @@ function ManagedPlayers({players}) {
           <span className="g8managescoutcue">Scout player ›</span>
         </button>
         <div className="g8manageactions">
-          <button type="button" className="g8button g8small" data-action="trade"
-            data-args={JSON.stringify([false,id])} aria-label={`Trade ${name}`}>
-            <ClubMark markup={tradeIcon}/><span>Trade</span>
-          </button>
-          <button type="button" className="g8button g8small g8danger" data-action="release"
-            data-args={JSON.stringify([id])} aria-label={`Review release of ${name}`} disabled={releaseDisabled}>
-            <span>Review release</span>
-          </button>
+          <OffseasonControl action="trade" args={[false,id]} ariaLabel={`Trade ${name}`} icon={tradeIcon} label="Trade"/>
+          <OffseasonControl action="release" args={[id]} danger disabled={releaseDisabled}
+            ariaLabel={`Review release of ${name}`} label="Review release"/>
         </div>
       </article>)}
   </div>;

@@ -87,7 +87,7 @@ function MarketScreen({heading,managing,steps,allowance,overview,scouting,develo
   players,remaining,filters,managed,continueAction,continueLabel}) {
   return <>
     <FoundationHeading {...heading} actions={managing &&
-      <LineupAction action="offseasonPane" args={['overview']}>Back to overview</LineupAction>}/>
+      <OffseasonControl label="Back to overview" action="offseasonPane" args={['overview']}/>}/>
     {managing ? <>
       <ManagementAllowance data={allowance}/>
       <section className="g8sheet g8manageworkspace">
@@ -95,7 +95,7 @@ function MarketScreen({heading,managing,steps,allowance,overview,scouting,develo
         <SquadFilters value={filters}/>
         {managed.length ? <ManagedPlayers players={managed}/> : <p>No players in this role.</p>}
         <ScoutingBrief data={scouting}/>
-        <div className="gccuiManageContinue"><MatchAction action={continueAction} label={continueLabel} primary/></div>
+        <div className="gccuiManageContinue"><OffseasonControl action={continueAction} label={continueLabel} primary/></div>
         <ManagementRules/>
       </section>
     </> : <>

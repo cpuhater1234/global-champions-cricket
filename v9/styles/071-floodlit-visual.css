@@ -85,9 +85,9 @@
 #g8app#g8app#g8app .g8primary:disabled{filter:grayscale(.8) brightness(.6)}
 
 /* Adjacent campaign commands share one shape and type scale. Colour marks the primary action. */
-#g8app#g8app#g8app :is(.gccuiSelectionActions,.gccuiFixtureActions>div,.gccuiFinalActions,.gccuiResultActions,.gccuiOffseasonActions,.gccuiPreMatchActions)>:is(.g8button,.gccResultControl){align-self:stretch}
+#g8app#g8app#g8app :is(.gccuiSelectionActions,.gccuiFixtureActions>div,.gccuiFinalActions,.gccuiResultActions,.gccuiOffseasonActions,.gccuiPreMatchActions)>:is(.g8button,.gccResultControl):not(.gccTradeControl,.gccOffseasonControl){align-self:stretch}
 
-#g8app#g8app#g8app :focus-visible:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl)){outline:3px solid #c66a2e!important;outline-offset:3px}
+#g8app#g8app#g8app :focus-visible:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)){outline:3px solid #c66a2e!important;outline-offset:3px}
 #g8stage#g8stage#g8stage:focus-visible,#g8stage#g8stage#g8stage:focus{outline:none!important}
 
 /* 7 ─ Home hero */
@@ -265,7 +265,7 @@
 #g8dialog#g8dialog#g8dialog .gccuiManagementContext .g8playercontext>div{background:var(--gcc-raised)!important;border:1px solid var(--gcc-line)!important;border-radius:6px;padding:10px 12px!important;min-width:0}
 #g8dialog#g8dialog#g8dialog .g8playercontext dt{color:var(--gcc-muted)!important}
 #g8dialog#g8dialog#g8dialog .g8playercontext dd{margin:4px 0 0!important;color:var(--gcc-text)!important}
-#g8app#g8app#g8app :is(button,summary,a,input,select):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl)):focus-visible,#g8dialog#g8dialog#g8dialog :is(button,summary,a,input,select):focus-visible{outline:3px solid #c66a2e!important;outline-offset:3px}
+#g8app#g8app#g8app :is(button,summary,a,input,select):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible,#g8dialog#g8dialog#g8dialog :is(button,summary,a,input,select):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible{outline:3px solid #c66a2e!important;outline-offset:3px}
 #g8app#g8app#g8app .gccuiPickedPlayer:focus-visible{outline-offset:-4px!important}
 #g8app#g8app#g8app .gccuiPlayerStatsTable .g8table tr>:first-child{box-shadow:2px 0 var(--gcc-line)!important}
 @media(max-width:400px){#g8dialog#g8dialog#g8dialog .gccuiManagementContext .g8playercontext{grid-template-columns:1fr!important}}

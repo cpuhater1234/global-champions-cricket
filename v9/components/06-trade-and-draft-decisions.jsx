@@ -1,3 +1,16 @@
+function TradeControl({action='close', label, primary=false, args=[], disabled=false, scout, ariaLabel, popup=false}) {
+  return <button type="button" className={`gccTradeControl${primary ? ' gccTradePrimary' : ''}`}
+    data-action={action} data-args={JSON.stringify(args)} disabled={disabled}
+    data-trade-scout={scout} aria-label={ariaLabel}
+    aria-haspopup={popup ? 'dialog' : undefined} aria-expanded={popup ? false : undefined}>
+    <span>{label}</span></button>;
+}
+function OffseasonControl({action, label, primary=false, args=[], disabled=false, danger=false, pressed, ariaLabel, icon}) {
+  return <button type="button" className={`gccOffseasonControl${primary ? ' gccOffseasonPrimary' : ''}${danger ? ' gccOffseasonDanger' : ''}`}
+    data-action={action} data-args={JSON.stringify(args)} disabled={disabled}
+    aria-pressed={pressed} aria-label={ariaLabel}>
+    {icon && <ClubMark markup={icon}/>}<span>{label}</span></button>;
+}
 function ReleaseReview({id,name,before,after,vacancies,nextVacancies,warning,remaining}) {
   return <div data-v9-release="react">
     <p>Keeping this player needs no action. Releasing them returns them to the draft pool.</p>
@@ -8,9 +21,8 @@ function ReleaseReview({id,name,before,after,vacancies,nextVacancies,warning,rem
     <p className="g8decisionwarning">{warning}</p>
     <p>{remaining} optional {remaining === 1 ? 'release' : 'releases'} would remain. Another club could draft this player. A confirmed release cannot be undone here.</p>
     <div className="g8actions">
-      <MatchAction label="Keep player" action="close" primary/>
-      <button type="button" className="g8button g8danger" data-action="confirmRelease"
-        data-args={JSON.stringify([id])}><span>Release {name}</span></button>
+      <OffseasonControl label="Keep player" action="close" primary/>
+      <OffseasonControl label={`Release ${name}`} action="confirmRelease" args={[id]} danger/>
     </div>
   </div>;
 }
@@ -35,9 +47,8 @@ function TradeReview({give, take, impact, mid, blocked}) {
     <p className="g8dialogcontext">If accepted, {mid ?
       'review your XI before the next match.' : 'the listed assets change clubs immediately.'}</p>
     <div className="g8actions">
-      <button className="g8button g8primary" type="button" data-action="confirmTrade"
-        data-args="[]" disabled={blocked}><span>Confirm and send offer</span></button>
-      <MatchAction label="Edit trade" action="editTrade"/>
+      <TradeControl label="Confirm and send offer" action="confirmTrade" primary disabled={blocked}/>
+      <TradeControl label="Edit trade" action="editTrade"/>
     </div>
   </div>;
 }
@@ -73,9 +84,8 @@ function TradeBuilder({context,rules,partner,status,sides,impact,blocked}) {
       tone={blocked ? 'warn' : 'positive'}
     />
     <div className="g8actions">
-      <button className="g8button g8primary" type="button" data-action="propose" data-args="[]" disabled={blocked}>
-        <span>Review trade</span></button>
-      <MatchAction label="Keep my squad" action="close"/>
+      <TradeControl label="Review trade" action="propose" primary disabled={blocked}/>
+      <TradeControl label="Keep my squad" action="close"/>
     </div>
   </div>;
 }
@@ -93,12 +103,12 @@ function TradeOutcome({message, accepted, incoming, outgoing, picksGiven, picksR
         'pick now belongs' : 'picks now belong'} to {partner}.</p>}
       {picksReceived.length > 0 && <p>You receive their {picksReceived.map(round => 'Round ' + round.slice(1)).join(' and ')} {picksReceived.length === 1 ? 'pick' : 'picks'}.</p>}
       <p>{tradesRemaining} trade{tradesRemaining === 1 ? '' : 's'} and {departuresRemaining} voluntary departure{departuresRemaining === 1 ? '' : 's'} left this season.</p>
-      <div className="g8actions"><MatchAction label="Back to my squad" action="close" primary/></div>
+      <div className="g8actions"><TradeControl label="Back to my squad" action="close" primary/></div>
     </> : <>
       <p>No players or picks moved. You can change the package or keep your side.</p>
       <div className="g8actions">
-        <MatchAction label="Try another offer" action="editTrade" primary/>
-        <MatchAction label="Keep my squad" action="close"/>
+        <TradeControl label="Try another offer" action="editTrade" primary/>
+        <TradeControl label="Keep my squad" action="close"/>
       </div>
     </>}
   </div>;
@@ -113,8 +123,8 @@ function DraftDrawReview({staying, retired, released, vacancies, rule}) {
     {rule&&<RuleNote {...rule}/>}
     <p>Your remaining players stay. Optional releases close now; trades remain open until you enter the draft.</p>
     <div className="g8actions">
-      <MatchAction label="Confirm list · reveal order" action="annualDraw" primary/>
-      <MatchAction label="Back to my squad" action="close"/>
+      <OffseasonControl label="Confirm list · reveal order" action="annualDraw" primary/>
+      <OffseasonControl label="Back to my squad" action="close"/>
     </div>
   </div>;
 }
@@ -150,16 +160,13 @@ function FinalSquad({players, ready}) {
     <ol className="g8roster">{players.map(({id,name,overall,role}) => <li key={id}>
       <div><b>{name} <span className="g8rowrating" aria-label={`Current player rating ${overall}`}>{overall}</span></b>
         <small>{role}</small></div>
-      <button type="button" className="g8button g8small" data-action={cutting ? 'finalCut' : 'inspect'}
-        data-args={JSON.stringify([id])} aria-label={cutting ? `Release ${name}` : `Scout ${name}`}>
-        <span>{cutting ? 'Release' : 'Scout'}</span>
-      </button>
+      <OffseasonControl action={cutting ? 'finalCut' : 'inspect'} args={[id]}
+        ariaLabel={cutting ? `Release ${name}` : `Scout ${name}`} label={cutting ? 'Release' : 'Scout'}/>
     </li>)}</ol>
     <div className="g8actions">
-      <button type="button" className="g8button g8primary" data-action={ready ? 'annualTeam' : 'lodgeList'}
-        data-args="[]" disabled={!ready && players.length !== 15}>
-        <span>{ready ? 'Name the opening XI' : 'Lodge the final fifteen'}</span>
-      </button>
+      <OffseasonControl action={ready ? 'annualTeam' : 'lodgeList'} primary
+        disabled={!ready && players.length !== 15}
+        label={ready ? 'Name the opening XI' : 'Lodge the final fifteen'}/>
     </div>
   </section>;
 }
@@ -173,9 +180,8 @@ function FinalCut({id,count}) {
     </div>
     <p>The player returns to the draft pool. This corrects an oversized squad and does not open a new draft place.</p>
     <div className="g8actions">
-      <MatchAction label="Keep player" action="close" primary/>
-      <button type="button" className="g8button g8danger" data-action="confirmFinalCut"
-        data-args={JSON.stringify([id])}><span>Confirm release</span></button>
+      <OffseasonControl label="Keep player" action="close" primary/>
+      <OffseasonControl label="Confirm release" action="confirmFinalCut" args={[id]} danger/>
     </div>
   </div>;
 }
