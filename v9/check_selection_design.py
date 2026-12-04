@@ -57,6 +57,7 @@ with sync_playwright() as w:
   assert p.locator('#g8dialog[open]').count()==1 and analysis.get_attribute('aria-expanded')=='true'
   p.keyboard.press('Escape')
   assert analysis.get_attribute('aria-expanded')=='false' and analysis.evaluate('e=>e===document.activeElement')
+  assert analysis.evaluate("""e=>e.matches(':focus-visible')&&getComputedStyle(e).outlineWidth==='3px'&&getComputedStyle(e).outlineColor==='rgb(241, 192, 107)'&&getComputedStyle(e).outlineOffset==='2px'""")
   move=p.locator('.gccXIMove:enabled:visible').first
   action_args=move.get_attribute('data-args');move.press('Enter')
   assert p.evaluate('a=>document.activeElement.dataset.action==="move"&&document.activeElement.dataset.args===a',action_args)

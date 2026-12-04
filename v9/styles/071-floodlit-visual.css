@@ -87,7 +87,7 @@
 /* Adjacent campaign commands share one shape and type scale. Colour marks the primary action. */
 #g8app#g8app#g8app :is(.gccuiSelectionActions,.gccuiFixtureActions>div,.gccuiFinalActions,.gccuiResultActions,.gccuiOffseasonActions,.gccuiPreMatchActions)>.g8button{align-self:stretch}
 
-#g8app#g8app#g8app :focus-visible:where(:not(.gccDraftControl, .gccDraftField)){outline:3px solid #c66a2e!important;outline-offset:3px}
+#g8app#g8app#g8app :focus-visible:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl)){outline:3px solid #c66a2e!important;outline-offset:3px}
 #g8stage#g8stage#g8stage:focus-visible,#g8stage#g8stage#g8stage:focus{outline:none!important}
 
 /* 7 ─ Home hero */

@@ -1,7 +1,7 @@
 {
   "base": "18adf3e55c492d8b45607a33ef265c7345b19e27",
   "scope": "Local anchor-patched recovered Slice 2 v9 playable, not canonical source rebuild",
-  "playable_sha256": "881d5d52967ac2e8b83c277b88b515879d87272b217afd3d4ad067a909d10f45",
+  "playable_sha256": "7b59f1c83d9fe7d7853eb985f555dc9a4443d3aef8ff39b7e37dbe07e330dde4",
   "browser": "System Chromium",
   "viewports": [
     {
@@ -31,7 +31,8 @@
     "disabled Lodge and analysis during pending swap",
     "cancel removes status indicators",
     "no page horizontal overflow",
-    "zero page errors"
+    "zero page errors",
+    "computed gold 3px keyboard focus outline, 2px offset after dialog close at all three widths"
   ],
   "limitations": [
     "HTML patched from exact recovered Slice 2 artifact, not built from full repository checkout",
@@ -97,5 +98,12 @@
         72
       ]
     }
-  ]
+  ],
+  "focusFences": {
+    "remainingReversedSyntax": [
+      1,
+      1
+    ],
+    "notes": "Fenced the two legacy rules whose :focus-visible preceded :where; no new specificity markers."
+  }
 }
