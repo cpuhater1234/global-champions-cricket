@@ -18,3 +18,5 @@ Fixture follow-up: 12 isolated Chromium cases passed across draft, XI and matchd
 ## Decision label and review refinement
 
 XI now passes all four values (including the actual ActionBar) through the existing DecisionRail definition, so labels share the same semantic dt/dd path. Fenced explicit selection-status selectors in 021 and 071; preserved compatibility class, dispatcher attributes, disabled logic and rating component. No new important or repeated-ID markers. Six direct DecisionRail call sites audited; Finals has separate management consequences, abandoned result bypasses winner rail. Existing Matchday badge and authored colour/ink pairing preserved for actual contrast audit. Previous fixture images intentionally captured after Tab, not a resting state. Full build and cascade verification remain outstanding. See research/tier2-review-audit.json.
+
+Review fixture follow-up: 12/12 cases passed with identical four labels, no resting outlines, keyboard-visible focus, geometry and 44px controls. Resting screenshots taken before Tab. These are representative static fixtures, not game certification.
