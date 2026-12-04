@@ -12,3 +12,5 @@ Base 2bae20c025a721753e7a99b13db94f43c8888331; isolated from Tier 1. Five primit
 - Do not promote before rendered review, complete build and tests.
 
 Follow-up: excluded migrated Panel from floodlit global frame rule and removed DecisionRail from premium skin group. Shared declaration counts unchanged because other components still use those declarations. Full cascade review remains open.
+
+Fixture follow-up: 12 isolated Chromium cases passed across draft, XI and matchday at 320, 390, 768, 1280px. Local primitive CSS matched committed text fingerprint. Fixture-only markup/layout, no actual React or engine execution. All 15 registered component sources inspected for unique primitive definitions (five, no duplicates). Existing shared DecisionRail callers outside reference screens are also affected visually. See research/tier2-primitives-fixture-evidence.json. No release promotion.
