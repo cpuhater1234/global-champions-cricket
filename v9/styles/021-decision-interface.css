@@ -37,20 +37,20 @@
 
 #g8app .gccui .g8button:disabled{opacity:.45!important;cursor:not-allowed}
 #g8app .gccui .g8button:hover:not(:disabled){transform:none!important;filter:brightness(1.12);border-color:var(--gcc-text)!important}
-#g8app .gccui :is(button,input,select,summary):focus-visible{outline:3px solid #f1c06b!important;outline-offset:3px}
+#g8app .gccui :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField)):focus-visible{outline:3px solid #f1c06b!important;outline-offset:3px}
 #g8app .gccui .gccuiRating{display:block;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--rating-color,#f3f5f5)!important;text-align:center}
 #g8app .gccui .gccuiTurn{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--ui-panel);border:2px solid var(--ui-line);border-left:6px solid var(--ui-team);border-radius:8px;padding:18px 20px;margin-bottom:20px}
 #g8app .gccui .gccuiTurnMark .g8badge{width:52px;height:52px;min-width:52px;font-size:15px}
 #g8app .gccui .gccuiTurn h2{font-size:24px;margin:0 0 4px}
 #g8app .gccui .gccuiTurn p{font-size:14px;color:var(--ui-muted)}
-#g8app .gccui .gccuiTurnActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#g8app .gccui .gccuiTurnActions:where(:not([data-v9-draft-controls])){display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #g8app .gccuiDraft .gccuiTurn{padding:10px 14px;margin-bottom:12px;grid-template-columns:44px minmax(0,1fr) auto;gap:12px}
 #g8app .gccuiDraft .gccuiTurnMark .g8badge{width:42px;height:42px;min-width:42px}
 #g8app .gccuiDraft .gccuiTurn h2{font-size:clamp(1.35rem,2.2vw,1.6rem);margin:0;text-wrap:wrap;overflow-wrap:anywhere}
 .gccuiTurnVerb{white-space:nowrap}
 @media(min-width:761px) and (max-width:1199px){
  #g8app .gccuiDraft .gccuiTurn{grid-template-columns:44px minmax(0,1fr)}
- #g8app .gccuiDraft .gccuiTurnActions{grid-column:1/-1;justify-content:flex-start}
+ #g8app .gccuiDraft .gccuiTurnActions:where(:not([data-v9-draft-controls])){grid-column:1/-1;justify-content:flex-start}
 }
 #g8app .gccuiDraft .gccuiTurn p{display:none}
 #g8app .gccui .gccuiDraftGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);gap:16px;align-items:start}
@@ -247,13 +247,13 @@
  #g8app .gccui .gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) p{font-size:12px}
  #g8app .gccui .gccuiTurn{grid-template-columns:44px minmax(0,1fr);padding:16px;gap:12px;margin-bottom:16px}
  #g8app .gccui .gccuiTurnMark .g8badge{width:44px;height:44px;min-width:44px;font-size:12px}
- #g8app .gccui .gccuiTurnActions{grid-column:1/-1;justify-content:stretch}
+ #g8app .gccui .gccuiTurnActions:where(:not([data-v9-draft-controls])){grid-column:1/-1;justify-content:stretch}
  #g8app .gccuiDraft .gccuiTurn{grid-template-columns:44px minmax(0,1fr);padding:12px;margin-bottom:12px}
  #g8app .gccuiDraft .gccuiHeading{padding-bottom:8px;margin-bottom:10px}
  #g8app .gccuiDraft .gccuiHeadingIcon{flex-basis:36px;height:36px}
  #g8app .gccuiDraft .gccuiTurnActions>.gccuiMobileSquad{display:inline-flex!important}
  #g8app .gccuiDraft .gccuiTurnActions>.g8button{flex:1 1 130px!important}
- #g8app .gccuiDraft .gccuiTurnActions>[data-action=skipPick]:disabled{display:none!important}
+ #g8app .gccuiDraft .gccuiTurnActions>[data-action=skipPick]:where(:not(.gccDraftControl, .gccDraftField)):disabled{display:none!important}
 
  #g8app .gccui .gccuiTurnActions>.g8button{flex:1}
  #g8app .gccui .gccuiDraftGrid,#g8app .gccui .gccuiMatchGrid,#g8app .gccui .gccuiTeamDetails{grid-template-columns:minmax(0,1fr);gap:16px}

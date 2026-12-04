@@ -2250,7 +2250,7 @@ html,body{background:#191c1a}
 #g8stage .g8drawcontrols>div:first-child p>span,#g8stage .g8clock .g8pickread>span{grid-area:1/1}
 #g8stage .g8drawstatusreserve,#g8stage .g8pickreserve{visibility:hidden;pointer-events:none;user-select:none}
 @media(max-width:1000px){#g8stage .g8drawcontrols{grid-template-columns:minmax(0,1fr)}}
-#g8app :is(input,textarea){color-scheme:dark;color:#fff}
+#g8app :is(input,textarea):where(:not(.gccDraftField)){color-scheme:dark;color:#fff}
 #g8app input::placeholder,#g8dialog input::placeholder{color:#d3def2;opacity:1}
 
 #g8stage .g8runlabel{display:grid;min-width:0}
@@ -2279,7 +2279,7 @@ html,body{background:#191c1a}
 @media(max-width:760px){#g8dialog .g8briefbody>.g8clubpriorities{flex:0;grid-template-rows:none}#g8dialog .g8clubpriorities>li{padding:1rem 0}}
 @media(forced-colors:active){#g8app .g8recruitcard .g8candidateidentity::after{display:none}}
 /* Dark controls own both their fill and ink, including trade selectors. */
-#g8app :is(input,textarea),#g8dialog :is(input,textarea){background:#183b81;color:#fff;color-scheme:dark;border-color:#7696cf}
+#g8app :is(input,textarea):where(:not(.gccDraftField)),#g8dialog :is(input,textarea){background:#183b81;color:#fff;color-scheme:dark;border-color:#7696cf}
 #g8app :is(input,select,textarea)::placeholder,#g8dialog :is(input,select,textarea)::placeholder{color:#d3def2;opacity:1}
 /* Compact player typography shares one left edge, with no indented discipline box. */
 #g8app .g8recruitcard .g8cardheader{grid-template-columns:3.1rem minmax(0,1fr);padding:.65rem;gap:.15rem .65rem;border-top:0}

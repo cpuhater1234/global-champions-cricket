@@ -77,13 +77,19 @@ function DraftRoom({year,annual,keeperWarning,turn,selected,club,speed,filters,p
           </h2>
           <p>{turn ? mine ? '' : 'Watch the room or skip to your next selection.' : 'Review your players and name the opening XI.'}</p>
         </div>
-        <ActionBar className="gccuiTurnActions" aria-label="Draft controls">
+        <ActionBar className="gccuiTurnActions" data-v9-draft-controls={turn ? "active" : undefined} aria-label="Draft controls">
           <button type="button" className="g8button g8ghost gccuiMobileSquad" data-action="draftSquad" data-args="[]" aria-haspopup="dialog"
             onClick={event => event.currentTarget.focus({preventScroll:true})}>
             <span>Squad · {selected}/15</span></button>
           {turn ? <>
-            <LineupAction action="draftSpeed" args={[]} icon={icons.speed}>{`Speed ${speed}×`}</LineupAction>
-            <LineupAction action="skipPick" args={[]} icon={icons.speed} disabled={mine}>Skip to my pick</LineupAction>
+            <div className="gccDraftSpeedGroup" role="group" aria-label="Draft speed">
+              {[1, 2, 4].map((pace, index) =>
+                <button key={pace} type="button" className="gccDraftControl"
+                  data-action="setDraftSpeed" data-args={JSON.stringify([index])}
+                  aria-pressed={speed === pace}>{pace}×</button>)}
+            </div>
+            <button type="button" className="gccDraftControl" data-action="skipPick"
+              data-args="[]" disabled={mine}>Skip to my pick</button>
           </> : <MatchAction action={annual ? 'annualList' : 'team'} label={annual ? 'Review final list' : 'Enter the team room'} primary/>}
         </ActionBar>
       </section>
@@ -92,12 +98,31 @@ function DraftRoom({year,annual,keeperWarning,turn,selected,club,speed,filters,p
     <div className="gccuiDraftGrid">
       <Panel className="gccuiPool" primary>
         <SectionHeader title="Available players" icon={icons.search} meta={pool.players.length + " available"}/>
-        <div className="gccuiFilters">
-          <label htmlFor="g8search">Find player<input id="g8search" type="search" data-input="search" placeholder="Name or country" defaultValue={filters.search}/></label>
-          {filters.selects.map(({id,label,input,value,options}) => <label key={id} htmlFor={id}>{label}
-            <select id={id} data-input={input} defaultValue={value}>{options.map(([key,name]) =>
-              <option key={key} value={key}>{name}</option>)}</select>
-          </label>)}
+        <div className="gccDraftFilters">
+          <div className="gccDraftSearch">
+            <label htmlFor="g8search">Find player</label>
+            <div className="gccDraftSearchRow">
+              <input id="g8search" className="gccDraftField" type="search" data-input="search"
+                placeholder="Name or country" defaultValue={filters.search}/>
+              <button type="button" className="gccDraftControl" data-action="clearDraftSearch"
+                data-args="[]" aria-label="Clear player search" disabled={!filters.search}>Clear</button>
+            </div>
+          </div>
+          {filters.selects.map(({id,label,input,value,options}) => input === 'filter' ?
+            <div key={id} className="gccDraftRoles">
+              <span id="gccDraftRoleLabel">{label}</span>
+              <div id={id} className="gccDraftRoleGroup" role="group" aria-labelledby="gccDraftRoleLabel">
+                {options.map(([key,name]) =>
+                  <button key={key} id={`gccDraftRole-${key}`} type="button" className="gccDraftControl"
+                    data-action="setDraftRole" data-args={JSON.stringify([key])}
+                    aria-pressed={value===key}>{name}</button>)}
+              </div>
+            </div> :
+            <label key={id} htmlFor={id} className="gccDraftSort">{label}
+              <select id={id} className="gccDraftField" data-input={input} defaultValue={value}>
+                {options.map(([key,name]) => <option key={key} value={key}>{name}</option>)}
+              </select>
+            </label>)}
         </div>
         <div id="g8pool"><PlayerPool {...pool}/></div>
       </Panel>

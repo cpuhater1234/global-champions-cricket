@@ -24,7 +24,7 @@ function PlayerRow({player, canPick}) {
           </span>
         </span>
       </button>
-      <footer><button type="button" className="g8button g8primary" data-action="draftPlayer"
+      <footer><button type="button" className="gccDraftControl gccDraftPick" data-action="draftPlayer"
         data-args={args} disabled={!canPick} aria-label={`Pick ${name}`}><span>Pick</span></button></footer>
     </article>
   );

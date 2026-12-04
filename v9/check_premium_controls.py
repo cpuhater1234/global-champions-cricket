@@ -31,14 +31,17 @@ with sync_playwright() as w:
  p.get_by_role('button',name='Start new career').click();p.get_by_role('button',name='Reveal the eight clubs').click()
  def go(a):assert p.evaluate('a=>GCC8.dispatch(a,[])',a),a
  go('revealAll');go('clubs');p.locator('#g8stage [data-action=club]').first.click();go('confirmClub');go('signingSkip');go('draftDraw');go('revealAll');p.locator('#gccuiRevealNext').click()
- f=p.locator('.gccuiFilters');assert f.is_visible()
+ f=p.locator('.gccDraftFilters');assert f.is_visible()
  for width in (320,390,768,1440):
   resize_viewport(p,{'width':width,'height':900})
   data=f.evaluate('''e=>{const r=n=>n.getBoundingClientRect(),items=[...e.querySelectorAll('input,select')];return {overflow:e.scrollWidth-e.clientWidth,items:items.map(n=>({id:n.id,height:r(n).height,bottom:r(n).bottom,width:r(n).width,overflow:n.scrollWidth-n.clientWidth}))}}''')
   assert data['overflow']<=1 and all(n['height']>=44 and n['overflow']<=1 for n in data['items']),data
   rows.append({'screen':'draft','width':width,**data});print('DRAFT',width,data,flush=True)
   if width in (390,1440):p.screenshot(path=str(args.evidence/f'draft-{width}.png'))
- role=f.locator('select').first;opts=role.locator('option').evaluate_all('es=>es.map(e=>e.value)');role.select_option(opts[1]);assert role.input_value()==opts[1];role.select_option(opts[0]);assert role.input_value()==opts[0]
+ role=f.get_by_role('group',name='Role')
+ role.get_by_role('button',name='Batters').press('Enter')
+ assert role.get_by_role('button',name='Batters').get_attribute('aria-pressed')=='true'
+ role.get_by_role('button',name='All players').press('Enter')
  assert not errors,errors
  b.close()
 (args.evidence/'geometry.json').write_text(json.dumps(rows,indent=2));print('PASS',len(rows),'layout checks and native selection',flush=True)
