@@ -1,0 +1,30 @@
+[
+  [
+    "function beginMatch(r,returnView='result',snapshot=null){",
+    "function beginMatch(r,returnView='result',snapshot=null){if(isRainResult(r)){ui.result=r;ui.match=rainMatchState(r,returnView,snapshot);setView('matchReveal');return;}"
+  ],
+  [
+    "ui.match.count>=X.matchBeatCount(ui.result)",
+    "ui.match.count>=(isRainResult(ui.result)?rainView(ui.result).frames.length-1:X.matchBeatCount(ui.result))"
+  ],
+  [
+    "},X.matchDelay(m,ui.result));",
+    "},isRainResult(ui.result)?Math.round(700/[1,2,4][m.speedIndex]):X.matchDelay(m,ui.result));"
+  ],
+  [
+    "function scorecard(r){",
+    "function scorecard(r){if(isRainResult(r)){modal('Match scorecard',{kind:'rainScorebook',data:rainView(r).result},'scorecard');return;}"
+  ],
+  [
+    "const body=views[ui.view]();",
+    "const rainRoute=rainStage();const body=rainRoute?rainRoute.body:views[ui.view]();"
+  ],
+  [
+    "window.GCCV9.ownsStage(ui.view,body)",
+    "window.GCCV9.ownsStage(rainRoute?.screen??ui.view,body)"
+  ],
+  [
+    "window.GCCV9.renderStage(stage,ui.view,body);",
+    "window.GCCV9.renderStage(stage,rainRoute?.screen??ui.view,body);"
+  ]
+]

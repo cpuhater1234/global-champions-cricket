@@ -1,0 +1,1691 @@
+{
+  "sourceCommit": "84bc4528777e08e81dee008df2f77442359428ce",
+  "builds": {
+    "normal": "b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693",
+    "shadow": "cb6c54848f85aaa0a3bb605f304a2eef2edb547d3ced60561856b9301eb443d8",
+    "user": "f147f161a685cc92df36e51f1fef7fda7ecb19baca0d6bc43a90e366fc15411c",
+    "cpu": "91ec8fdf18ae1818a329a988a2a1d493c0c22942ec0f61c771eb97b0ed3364c1",
+    "both": "66f94ea00639041fad47e28a59b66fc3b1d7723ab96e0ab825fea5710e3cf704"
+  },
+  "chromiumTargetedSeason": {
+    "worldSeed": 101,
+    "weatherSeed": 168,
+    "normalShadowResultAndLadderParity": true,
+    "modes": {
+      "normal": {
+        "rounds": 14,
+        "diagnostics": null,
+        "pageErrors": [],
+        "userRainResults": []
+      },
+      "shadow": {
+        "rounds": 14,
+        "diagnostics": {
+          "probed": 2,
+          "exceptional": 2,
+          "legacy": 0,
+          "failures": 0,
+          "lastError": null,
+          "lastOutcome": "noResult",
+          "cpuCommitted": 0,
+          "cpuLegacy": 0,
+          "userCommitted": 0,
+          "userLegacy": 0
+        },
+        "pageErrors": [],
+        "userRainResults": []
+      },
+      "user": {
+        "rounds": 14,
+        "diagnostics": {
+          "probed": 1,
+          "exceptional": 1,
+          "legacy": 0,
+          "failures": 0,
+          "lastError": null,
+          "lastOutcome": "noResult",
+          "cpuCommitted": 0,
+          "cpuLegacy": 0,
+          "userCommitted": 1,
+          "userLegacy": 0
+        },
+        "pageErrors": [],
+        "userRainResults": [
+          {
+            "round": 5,
+            "kind": "rainMatchV1",
+            "status": "noResult"
+          }
+        ]
+      },
+      "cpu": {
+        "rounds": 14,
+        "diagnostics": {
+          "probed": 1,
+          "exceptional": 1,
+          "legacy": 0,
+          "failures": 0,
+          "lastError": null,
+          "lastOutcome": "noResult",
+          "cpuCommitted": 1,
+          "cpuLegacy": 0,
+          "userCommitted": 0,
+          "userLegacy": 0
+        },
+        "pageErrors": [],
+        "userRainResults": []
+      },
+      "both": {
+        "rounds": 14,
+        "diagnostics": {
+          "probed": 0,
+          "exceptional": 0,
+          "legacy": 0,
+          "failures": 0,
+          "lastError": null,
+          "lastOutcome": null,
+          "cpuCommitted": 1,
+          "cpuLegacy": 0,
+          "userCommitted": 1,
+          "userLegacy": 0
+        },
+        "pageErrors": [],
+        "userRainResults": [
+          {
+            "round": 5,
+            "kind": "rainMatchV1",
+            "status": "noResult"
+          }
+        ]
+      }
+    }
+  },
+  "nativePlaybackAndResultReload": {
+    "chromium": {
+      "version": "156.0.8078.79",
+      "round": 5,
+      "playbackVersion": 4,
+      "result": "noResult",
+      "errors": []
+    },
+    "firefox": {
+      "version": "153.0",
+      "round": 5,
+      "playbackVersion": 4,
+      "result": "noResult",
+      "errors": []
+    },
+    "webkit": {
+      "version": "26.5",
+      "round": 5,
+      "playbackVersion": 4,
+      "result": "noResult",
+      "errors": []
+    }
+  },
+  "careerRuns": [
+    {
+      "engine": "chromium",
+      "worldSeed": 101,
+      "firstWeatherSeed": 168,
+      "seasons": [
+        {
+          "year": 2008,
+          "played": 14,
+          "w": 1,
+          "l": 12,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 1,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2009,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 1,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2010,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2011,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2012,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2013,
+          "played": 14,
+          "w": 6,
+          "l": 8,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2014,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2015,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 5,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2016,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 6,
+            "cpuLegacy": 0,
+            "userCommitted": 3,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2017,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 4,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2018,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 4,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2019,
+          "played": 14,
+          "w": 4,
+          "l": 9,
+          "t": 1,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 6,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2020,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 10,
+            "cpuLegacy": 0,
+            "userCommitted": 6,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2021,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 12,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2022,
+          "played": 14,
+          "w": 3,
+          "l": 10,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 13,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2023,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 15,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2024,
+          "played": 14,
+          "w": 1,
+          "l": 12,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 16,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2025,
+          "played": 14,
+          "w": 4,
+          "l": 10,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 17,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2026,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 17,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "worldSeed": 202,
+      "firstWeatherSeed": 321,
+      "seasons": [
+        {
+          "year": 2008,
+          "played": 14,
+          "w": 9,
+          "l": 4,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 0,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2009,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 2,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2010,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2011,
+          "played": 14,
+          "w": 8,
+          "l": 6,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2012,
+          "played": 14,
+          "w": 4,
+          "l": 10,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2013,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 5,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2014,
+          "played": 14,
+          "w": 5,
+          "l": 8,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 5,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2015,
+          "played": 14,
+          "w": 4,
+          "l": 10,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 5,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2016,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 5,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2017,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 6,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2018,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 7,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2019,
+          "played": 14,
+          "w": 3,
+          "l": 10,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2020,
+          "played": 14,
+          "w": 4,
+          "l": 10,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2021,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2022,
+          "played": 14,
+          "w": 6,
+          "l": 8,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2023,
+          "played": 14,
+          "w": 8,
+          "l": 6,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2024,
+          "played": 14,
+          "w": 6,
+          "l": 8,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 9,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2025,
+          "played": 14,
+          "w": 4,
+          "l": 10,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 9,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2026,
+          "played": 14,
+          "w": 6,
+          "l": 8,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 9,
+            "cpuLegacy": 1,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "worldSeed": 101,
+      "firstWeatherSeed": 168,
+      "seasons": [
+        {
+          "year": 2008,
+          "played": 14,
+          "w": 1,
+          "l": 12,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 1,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2009,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 1,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2010,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2011,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2012,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2013,
+          "played": 14,
+          "w": 6,
+          "l": 8,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2014,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2015,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 5,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2016,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 6,
+            "cpuLegacy": 0,
+            "userCommitted": 3,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2017,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 4,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2018,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 4,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2019,
+          "played": 14,
+          "w": 4,
+          "l": 9,
+          "t": 1,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 6,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2020,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 10,
+            "cpuLegacy": 0,
+            "userCommitted": 6,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2021,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 12,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2022,
+          "played": 14,
+          "w": 3,
+          "l": 10,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 13,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2023,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 15,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2024,
+          "played": 14,
+          "w": 1,
+          "l": 12,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 16,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2025,
+          "played": 14,
+          "w": 4,
+          "l": 10,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 17,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2026,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 17,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "worldSeed": 101,
+      "firstWeatherSeed": 168,
+      "seasons": [
+        {
+          "year": 2008,
+          "played": 14,
+          "w": 1,
+          "l": 12,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 1,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2009,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 1,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2010,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2011,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2012,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2013,
+          "played": 14,
+          "w": 6,
+          "l": 8,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 1,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2014,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 3,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2015,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 5,
+            "cpuLegacy": 0,
+            "userCommitted": 2,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2016,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 6,
+            "cpuLegacy": 0,
+            "userCommitted": 3,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2017,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 4,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2018,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 4,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2019,
+          "played": 14,
+          "w": 4,
+          "l": 9,
+          "t": 1,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 8,
+            "cpuLegacy": 0,
+            "userCommitted": 6,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2020,
+          "played": 14,
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 10,
+            "cpuLegacy": 0,
+            "userCommitted": 6,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2021,
+          "played": 14,
+          "w": 2,
+          "l": 12,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 12,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2022,
+          "played": 14,
+          "w": 3,
+          "l": 10,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 13,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2023,
+          "played": 14,
+          "w": 5,
+          "l": 9,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 15,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2024,
+          "played": 14,
+          "w": 1,
+          "l": 12,
+          "t": 0,
+          "nr": 1,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 16,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2025,
+          "played": 14,
+          "w": 4,
+          "l": 10,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 17,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        },
+        {
+          "year": 2026,
+          "played": 14,
+          "w": 3,
+          "l": 11,
+          "t": 0,
+          "nr": 0,
+          "diagnostics": {
+            "probed": 0,
+            "exceptional": 0,
+            "legacy": 0,
+            "failures": 0,
+            "lastError": null,
+            "lastOutcome": null,
+            "cpuCommitted": 17,
+            "cpuLegacy": 0,
+            "userCommitted": 7,
+            "userLegacy": 0
+          }
+        }
+      ]
+    }
+  ],
+  "actualEngineRollback": {
+    "failurePolicyCall": 4,
+    "observedMutation": true,
+    "rollback": true,
+    "retry": true
+  },
+  "actualEngineWashoutRollback": {
+    "washoutSeed": 329,
+    "round": 1,
+    "washoutAfterRetry": "noResult",
+    "failurePolicyCall": 4,
+    "observedMutation": true,
+    "rollback": true,
+    "retry": true
+  }
+}

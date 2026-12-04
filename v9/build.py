@@ -16,6 +16,9 @@ pin = 'c58f506d48e30aca86c41755dee049838fe52b3e0ced5b72437ff79bf64afdb2'
 if '--compile-react' in sys.argv:
     subprocess.run(['node', 'compile_offline.cjs'], cwd=root, check=True)
 bundle = (root / 'offline-react-bundle.js').read_bytes()
+if '--rain-shadow' in sys.argv:
+    from rain_react_build import install as install_rain_react
+    bundle = install_rain_react(root, bundle)
 assert b'</script' not in bundle.lower()
 with zipfile.ZipFile(archive) as source:
     manifest = json.loads(source.read(prefix + 'manifest.json'))
@@ -1330,6 +1333,139 @@ for before, after in history_patches:
     assert source.count(before) == 1, ('Washout history anchor changed', before)
     source = source.replace(before, after)
 ordered[engine] = source.encode()
+
+# Explicit pilot modes. The normal build remains unchanged.
+if any(flag in sys.argv for flag in ('--rain-cpu-pilot','--rain-user-pilot')) and '--rain-shadow' not in sys.argv:
+    raise SystemExit('Rain pilots require --rain-shadow')
+if '--rain-shadow' in sys.argv and any(a.startswith('--without-') for a in sys.argv):
+    raise SystemExit('Rain pilot/shadow builds require all existing weather modules')
+if '--rain-shadow' in sys.argv:
+    from rain_shadow_build import install
+    native_idx = style_indices['047-cricket-engine.js']
+    delivery_idx = style_indices['033-compression-and-player-data.js']
+    with zipfile.ZipFile(archive) as src:
+        archived_native = src.read(prefix + '047-cricket-engine.js').decode()
+    resolved_native = ordered[native_idx].decode()
+    hook = (root / 'runtime' / 'rain-shadow-hook.js').read_text()
+    # The preceding washout-result patches CREATE playLeagueFixture and route
+    # both native round callers through it. The archived engine alone is not
+    # the input to this transformation. Preserve the pre-toss washout guard.
+    seam = '  function playLeagueFixture(fixture, captaincy = null, tossPlan = null) {'
+    round_seam = '  function playNextRound(fromAuto = false, scheduleNext = true, captaincy = null, tossPlan = null) {'
+    user_call = 'const userRes = playLeagueFixture(fx, captaincy, tossPlan);'
+    cpu_call = '.forEach(f => playLeagueFixture(f));'
+    for marker in (seam, round_seam, user_call, cpu_call):
+        assert resolved_native.count(marker) == 1, ('Resolved career boundary changed', marker)
+    wrapper = resolved_native[resolved_native.index(seam):resolved_native.index(round_seam)]
+    anchor = '    return simulateMatch(home,away,round,captaincy,tossPlan);'
+    assert wrapper.count(anchor) == 1, 'Resolved fixture fallback changed'
+    assert 0 <= wrapper.index('window.GCC8_WASHOUT.scheduled') < wrapper.index(anchor), 'Washout precedence changed'
+    assert resolved_native.count(anchor) == 1, 'League fixture boundary changed'
+    pilot = 'true' if '--rain-cpu-pilot' in sys.argv else 'false'
+    user_pilot = 'true' if '--rain-user-pilot' in sys.argv else 'false'
+    resolved_native = resolved_native.replace(anchor, '''    if('''+user_pilot+'''&&[home.abbr,away.abbr].includes(state.userClub?.abbr)){
+      const committed=probeMidMatchRain(fixture,captaincy,tossPlan,'user');
+      if(committed)return committed;
+      return simulateMatch(home,away,round,captaincy,tossPlan);
+    }
+    if('''+pilot+'''&&![home.abbr,away.abbr].includes(state.userClub?.abbr)){
+      const committed=probeMidMatchRain(fixture,captaincy,tossPlan,true);
+      if(committed)return committed;
+      return simulateMatch(home,away,round,captaincy,tossPlan);
+    }
+    let rainPreview=null;
+    try{rainPreview=probeMidMatchRain(fixture,captaincy,tossPlan);}catch(e){console.warn("Rain shadow:",e);}
+    const result=simulateMatch(home,away,round,captaincy,tossPlan);
+    if(rainPreview&&[home.abbr,away.abbr].includes(state.userClub?.abbr))window.GCC8_RAIN_SHADOW.rememberUserResult(result,rainPreview);
+    return result;''')
+    # A round contains multiple fixtures. Roll back earlier match commits if
+    # a later fixture fails before the round itself is committed.
+    if '--rain-user-pilot' in sys.argv or '--rain-cpu-pilot' in sys.argv:
+        transaction = (root / 'runtime' / 'rain-round-transaction.js').read_text()
+        start = resolved_native.index(round_seam)
+        stop = resolved_native.index('  function simulateSeason()', start)
+        round_source = resolved_native[start:stop]
+        round_begin = '    const userRes = playLeagueFixture(fx, captaincy, tossPlan);'
+        round_end = '    state.round = r;'
+        assert round_source.count(round_begin) == 1 and round_source.count(round_end) == 1
+        round_source = round_source.replace(round_begin, '''    const checkpoint=captureRainRound(state);
+    let userRes;
+    try {
+      userRes = playLeagueFixture(fx, captaincy, tossPlan);''')
+        round_source = round_source.replace(round_end, '''    state.round = r;
+    } catch(error) {
+      restoreRainRound(state,checkpoint);
+      throw error;
+    }''')
+        resolved_native = resolved_native[:start] + transaction + '\n' + round_source + resolved_native[stop:]
+    ordered[native_idx] = resolved_native.replace(seam,hook+'\n'+seam).encode()
+    # Install the registry after patching owners so embedded source strings cannot
+    # accidentally satisfy or duplicate exact replacement anchors.
+    dispatch_idx = style_indices['067-career-dispatch.js']
+    dispatch = ordered[dispatch_idx].decode()
+    anchor = 'const body=views[ui.view]();'
+    assert dispatch.count(anchor) == 1
+    dispatch = dispatch.replace(anchor, anchor + "\n  if(ui.view==='result'&&body?.top&&window.GCC8_RAIN_SHADOW.hasPreview(ui.result))body.top={...body.top,rainPreview:true};")
+    anchor = " bind('resultScorecard',['result'],()=>scorecard(ui.result));"
+    assert dispatch.count(anchor) == 1
+    dispatch = dispatch.replace(anchor, anchor + "\n bind('rainPreview',['result'],()=>{const preview=window.GCC8_RAIN_SHADOW.previewFor(ui.result);assert(preview,'No rain preview for this match.');modal('Experimental rain preview',{kind:'rainPreview',preview},'rainPreview');});")
+    # Committed-record routes are installed before enabling user fixture commits.
+    dispatch_hook = (root / 'runtime' / 'rain-committed-dispatch.js').read_text()
+    marker = ' function beginMatch('
+    assert dispatch.count(marker) == 1
+    dispatch = dispatch.replace(marker, dispatch_hook+'\n'+marker)
+    for before, after in json.loads((root / 'runtime' / 'rain-committed-dispatch-patches.json').read_text()):
+        assert dispatch.count(before) == 1, ('Rain committed dispatch anchor changed',before)
+        dispatch = dispatch.replace(before,after)
+    ordered[dispatch_idx] = dispatch.encode()
+    # Rain-aware management and comparative analysis are experimental only.
+    ordered[delivery_idx] += (root / 'runtime' / 'rain-evidence.js').read_bytes()
+    for before, after, expected in json.loads((root / 'runtime' / 'rain-evidence-patches.json').read_text()):
+        a,b = before.encode(),after.encode()
+        assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Rain evidence anchor changed',before)
+        for i in js_owners:
+            if a in ordered[i]:
+                ordered[i] = ordered[i].replace(a,b)
+
+    # Explicit shadow builds validate and archive exceptional records.
+    # User fixture activation remains gated pending browser certification.
+    dynasty_source = ordered[engine].decode()
+    for before, after in json.loads((root / 'runtime' / 'rain-save-patches.json').read_text()):
+        assert dynasty_source.count(before) == 1, ('Rain save anchor changed',before)
+        dynasty_source = dynasty_source.replace(before,after)
+    ordered[engine] = dynasty_source.encode()
+
+    # Read-only season display migration. No consequential user matches yet.
+    ordered[delivery_idx] += (root / 'runtime' / 'rain-season.js').read_bytes()
+    for before, after, expected in json.loads((root / 'runtime' / 'rain-season-patches.json').read_text()):
+        a,b = before.encode(),after.encode()
+        assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Rain season anchor changed',before)
+        for i in js_owners:
+            if a in ordered[i]:
+                ordered[i] = ordered[i].replace(a,b)
+
+    # Legacy fixture markup is still generated by the native engine beneath React.
+    native = ordered[native_idx].decode()
+    marker = '    const won = res ? res.winner.abbr === state.userClub.abbr : null;'
+    assert native.count(marker) == 1
+    native = native.replace(marker, '''    if(res?.kind==='rainMatchV1'){
+      const d=window.GCC8_RAIN_SEASON.describe(res,state.userClub.abbr);
+      const label='R'+f.round+' · '+opp.name;
+      const score=d.sides.map(x=>x.score).join(' v ');
+      return '<div class="fixture"><div><b>'+matchdayEsc(label)+'</b><small>'+matchdayEsc(score)+'</small></div><div class="fixture-result">'+matchdayEsc(d.status)+'</div></div>';
+    }
+'''+marker)
+    marker = "      if(res.status==='noResult')return false;"
+    assert native.count(marker) == 1
+    native = native.replace(marker, "      if(res.status==='noResult'||res.kind==='rainMatchV1')return false;")
+    ordered[native_idx] = native.encode()
+    # Isolate experimental career storage and recovery from the normal game.
+    if '--rain-user-pilot' in sys.argv or '--rain-cpu-pilot' in sys.argv:
+        for i in js_owners:
+            for key in ('gcc_dynasty_v8','gcc_dynasty_v7_2','gcc_dynasty_meta_v8','gcc-career-recovery-v1'):
+                ordered[i] = ordered[i].replace(key.encode(),(key+'-rain-pilot').encode())
+    ordered[delivery_idx] += install(root, resolved_native, archived_native).encode()
+    assert ordered[delivery_idx].count(b'window.GCC8_RAIN_SHADOW=Object.freeze(') == 1, 'Rain registry must be installed exactly once'
 
 output = Path(sys.argv[1])
 data = b''.join(ordered)

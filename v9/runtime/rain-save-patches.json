@@ -1,0 +1,26 @@
+[
+  [
+    "r?.status==='noResult'\n  ? !validSavedWashout(r)",
+    "window.GCC8_NATIVE_RAIN.isRain(r)\n  ? !window.GCC8_NATIVE_RAIN.validCurrentRainResult(r,s,ids)\n  : r?.status==='noResult'\n  ? !validSavedWashout(r)"
+  ],
+  [
+    " if(washouts.length!==(s.table[s.userClub?.abbr]?.nr??0))return false;",
+    " if(washouts.length!==(s.table[s.userClub?.abbr]?.nr??0))return false;\n const ties=s.results.filter(r=>r.status==='tie');\n if(ties.length!==(s.table[s.userClub?.abbr]?.t??0))return false;\n const exceptional=s.results.filter(r=>window.GCC8_NATIVE_RAIN.isRain(r));\n if(exceptional.some(r=>s.results.some(other=>other!==r&&other.round===r.round)))return false;"
+  ],
+  [
+    "  for(const h of d.history){",
+    "  for(const h of d.history){\n   if(!window.GCC8_NATIVE_RAIN.validRainArchive(h,clubs,ids))return false;"
+  ],
+  [
+    "d.history.push(record);d.archivedYears[y]=true;",
+    "const rainArchive=window.GCC8_NATIVE_RAIN.archiveRainResults(state);if(rainArchive)record.rainArchive=rainArchive;d.history.push(record);d.archivedYears[y]=true;"
+  ],
+  [
+    "const m=d.v8Match;if(m&&(",
+    "const m=d.v8Match;if(m?.presentationVersion===4){if(!window.GCC8_NATIVE_RAIN.validRainPlayback(m,s,ids))return false;}else if(m&&("
+  ],
+  [
+    "if(m?.presentationVersion!=null&&![2,3].includes(m.presentationVersion))return false;",
+    "if(m?.presentationVersion!=null&&![2,3,4].includes(m.presentationVersion))return false;"
+  ]
+]

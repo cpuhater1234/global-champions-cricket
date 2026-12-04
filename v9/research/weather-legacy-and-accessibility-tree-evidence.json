@@ -1,0 +1,841 @@
+{
+  "sourceCommit": "9285e9b1b34bc337524c8a3c856a9a98a514de8f",
+  "historicalPlayable": {
+    "branch": "work/v7.3-game-experience",
+    "path": "game/global_champions_cricket_v7_2_0_launcher_architecture.html",
+    "gitBlob": "9bb6efa236b4418319549589b7e451a6fce83fbd",
+    "sha256": "365245b618ffa09a799c32006faa09acc896598c5aecfa60501fe7cdd080d4ef"
+  },
+  "destinationNormalSha256": "b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693",
+  "accessibilityCombinedSha256": "5ffb8d41952b936666413bf37d482ed60c558b72ec3a6f09cabf357a7d422ccc",
+  "browsers": {
+    "chromium": {
+      "foundationMigration": {
+        "browser": "chromium",
+        "browserVersion": "156.0.8078.79",
+        "source": {
+          "version": "7.2.0",
+          "year": 2008,
+          "club": "SOM",
+          "league": [
+            "SOM",
+            "CSK",
+            "RR",
+            "MI",
+            "SCO",
+            "STR",
+            "HEA",
+            "LAN"
+          ],
+          "screen": "recruit"
+        },
+        "migrated": true,
+        "reload": true
+      },
+      "roundOneMigration": {
+        "browser": "chromium",
+        "browserVersion": "156.0.8078.79",
+        "source": {
+          "version": "7.2.0",
+          "year": 2008,
+          "club": "LAN",
+          "league": [
+            "LAN",
+            "RR",
+            "KKR",
+            "STA",
+            "SIX",
+            "RCB",
+            "REN",
+            "SUR"
+          ],
+          "screen": "season",
+          "round": 1,
+          "results": [
+            [
+              "LAN",
+              "SUR",
+              "LAN",
+              202,
+              201
+            ]
+          ],
+          "teams": {
+            "RR": [
+              17,
+              95,
+              72,
+              45,
+              46,
+              168,
+              159,
+              151,
+              228,
+              198,
+              207,
+              163,
+              269,
+              155,
+              212
+            ],
+            "LAN": [
+              2,
+              6,
+              8,
+              12,
+              16,
+              19,
+              22,
+              26,
+              29,
+              33,
+              35,
+              53,
+              55,
+              63,
+              67
+            ],
+            "RCB": [
+              89,
+              39,
+              254,
+              114,
+              32,
+              49,
+              243,
+              135,
+              223,
+              197,
+              169,
+              185,
+              107,
+              99,
+              94
+            ],
+            "REN": [
+              84,
+              20,
+              73,
+              92,
+              199,
+              182,
+              181,
+              188,
+              229,
+              210,
+              201,
+              184,
+              58,
+              79,
+              142
+            ],
+            "SUR": [
+              3,
+              86,
+              48,
+              242,
+              122,
+              191,
+              106,
+              257,
+              43,
+              186,
+              178,
+              238,
+              69,
+              217,
+              221
+            ],
+            "KKR": [
+              57,
+              249,
+              87,
+              62,
+              165,
+              147,
+              157,
+              167,
+              161,
+              108,
+              187,
+              117,
+              125,
+              76,
+              136
+            ],
+            "STA": [
+              74,
+              13,
+              83,
+              47,
+              250,
+              70,
+              211,
+              152,
+              131,
+              138,
+              66,
+              81,
+              193,
+              174,
+              149
+            ],
+            "SIX": [
+              38,
+              60,
+              44,
+              205,
+              24,
+              190,
+              255,
+              158,
+              85,
+              224,
+              173,
+              141,
+              263,
+              88,
+              111
+            ]
+          }
+        },
+        "migrated": true,
+        "reload": true
+      },
+      "legacyKeyPathFromArchivedV9": {
+        "browser": "156.0.8078.79",
+        "archivedPayloadViaLegacyKey": true,
+        "migratedToCurrentKey": true,
+        "round": 1,
+        "reload": true
+      },
+      "accessibilityTree": {
+        "engine": "chromium",
+        "version": "156.0.8078.79",
+        "result": {
+          "round": 1,
+          "winner": {
+            "name": "Brisbane Heat",
+            "abbr": "HEA",
+            "region": "Australia",
+            "league": "Big Bash",
+            "ground": "The Gabba",
+            "trait": "Bounce and carry",
+            "c": "#00a6b2",
+            "a": "#102b34",
+            "t": "#102b34",
+            "conditions": {
+              "pace": 4,
+              "spin": -1,
+              "boundary": 2
+            }
+          },
+          "target": 87,
+          "par": 86,
+          "scores": [
+            103,
+            97
+          ]
+        },
+        "widths": [
+          {
+            "width": 320,
+            "document": 320,
+            "card": 292,
+            "contents": 292
+          },
+          {
+            "width": 390,
+            "document": 390,
+            "card": 362,
+            "contents": 362
+          },
+          {
+            "width": 768,
+            "document": 768,
+            "card": 718,
+            "contents": 718
+          },
+          {
+            "width": 1440,
+            "document": 1440,
+            "card": 1270,
+            "contents": 1270
+          }
+        ],
+        "contrast": [
+          {
+            "bg": "rgb(0, 75, 160)",
+            "fg": "rgb(244, 214, 117)",
+            "ratio": 5.8559507276942355
+          },
+          {
+            "bg": "rgb(0, 166, 178)",
+            "fg": "rgb(16, 43, 52)",
+            "ratio": 5.008122861349372
+          }
+        ],
+        "accessibilityTrees": {
+          "result": true,
+          "scorebook": true,
+          "archive": true
+        },
+        "archiveKeyboard": true,
+        "scorebookKeyboard": true,
+        "errors": []
+      }
+    },
+    "firefox": {
+      "foundationMigration": {
+        "browser": "firefox",
+        "browserVersion": "153.0",
+        "source": {
+          "version": "7.2.0",
+          "year": 2008,
+          "club": "KKR",
+          "league": [
+            "KKR",
+            "SUR",
+            "RR",
+            "HUR",
+            "SOM",
+            "SCO",
+            "THU",
+            "CSK"
+          ],
+          "screen": "recruit"
+        },
+        "migrated": true,
+        "reload": true
+      },
+      "roundOneMigration": {
+        "browser": "firefox",
+        "browserVersion": "153.0",
+        "source": {
+          "version": "7.2.0",
+          "year": 2008,
+          "club": "KKR",
+          "league": [
+            "KKR",
+            "THU",
+            "SCO",
+            "RCB",
+            "MI",
+            "YOR",
+            "LAN",
+            "STA"
+          ],
+          "screen": "season",
+          "round": 1,
+          "results": [
+            [
+              "KKR",
+              "STA",
+              "STA",
+              146,
+              147
+            ]
+          ],
+          "teams": {
+            "RCB": [
+              89,
+              48,
+              73,
+              248,
+              32,
+              49,
+              256,
+              203,
+              161,
+              183,
+              108,
+              65,
+              170,
+              94,
+              212
+            ],
+            "YOR": [
+              84,
+              62,
+              44,
+              165,
+              70,
+              198,
+              64,
+              129,
+              131,
+              197,
+              175,
+              258,
+              225,
+              82,
+              174
+            ],
+            "KKR": [
+              1,
+              2,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11,
+              12,
+              16,
+              25,
+              27,
+              28,
+              42,
+              50
+            ],
+            "THU": [
+              13,
+              242,
+              92,
+              46,
+              191,
+              121,
+              181,
+              255,
+              169,
+              100,
+              187,
+              31,
+              220,
+              269,
+              99
+            ],
+            "LAN": [
+              4,
+              196,
+              75,
+              114,
+              246,
+              85,
+              211,
+              257,
+              166,
+              102,
+              81,
+              58,
+              125,
+              107,
+              251
+            ],
+            "MI": [
+              61,
+              254,
+              109,
+              45,
+              243,
+              159,
+              135,
+              186,
+              43,
+              201,
+              176,
+              160,
+              184,
+              79,
+              217
+            ],
+            "SCO": [
+              86,
+              95,
+              241,
+              205,
+              41,
+              229,
+              239,
+              223,
+              234,
+              222,
+              90,
+              117,
+              142,
+              263,
+              136
+            ],
+            "STA": [
+              60,
+              20,
+              103,
+              47,
+              190,
+              182,
+              210,
+              151,
+              207,
+              230,
+              173,
+              178,
+              189,
+              193,
+              76
+            ]
+          }
+        },
+        "migrated": true,
+        "reload": true
+      },
+      "legacyKeyPathFromArchivedV9": {
+        "browser": "153.0",
+        "archivedPayloadViaLegacyKey": true,
+        "migratedToCurrentKey": true,
+        "round": 1,
+        "reload": true
+      },
+      "accessibilityTree": {
+        "engine": "firefox",
+        "version": "153.0",
+        "result": {
+          "round": 1,
+          "winner": {
+            "name": "Brisbane Heat",
+            "abbr": "HEA",
+            "region": "Australia",
+            "league": "Big Bash",
+            "ground": "The Gabba",
+            "trait": "Bounce and carry",
+            "c": "#00a6b2",
+            "a": "#102b34",
+            "t": "#102b34",
+            "conditions": {
+              "pace": 4,
+              "spin": -1,
+              "boundary": 2
+            }
+          },
+          "target": 87,
+          "par": 86,
+          "scores": [
+            103,
+            97
+          ]
+        },
+        "widths": [
+          {
+            "width": 320,
+            "document": 320,
+            "card": 292,
+            "contents": 292
+          },
+          {
+            "width": 390,
+            "document": 390,
+            "card": 362,
+            "contents": 362
+          },
+          {
+            "width": 768,
+            "document": 768,
+            "card": 718,
+            "contents": 718
+          },
+          {
+            "width": 1440,
+            "document": 1440,
+            "card": 1270,
+            "contents": 1270
+          }
+        ],
+        "contrast": [
+          {
+            "bg": "rgb(0, 75, 160)",
+            "fg": "rgb(244, 214, 117)",
+            "ratio": 5.8559507276942355
+          },
+          {
+            "bg": "rgb(0, 166, 178)",
+            "fg": "rgb(16, 43, 52)",
+            "ratio": 5.008122861349372
+          }
+        ],
+        "accessibilityTrees": {
+          "result": true,
+          "scorebook": true,
+          "archive": true
+        },
+        "archiveKeyboard": true,
+        "scorebookKeyboard": true,
+        "errors": []
+      }
+    },
+    "webkit": {
+      "foundationMigration": {
+        "browser": "webkit",
+        "browserVersion": "26.5",
+        "source": {
+          "version": "7.2.0",
+          "year": 2008,
+          "club": "SOM",
+          "league": [
+            "SOM",
+            "SIX",
+            "REN",
+            "RCB",
+            "RR",
+            "LAN",
+            "STA",
+            "KKR"
+          ],
+          "screen": "recruit"
+        },
+        "migrated": true,
+        "reload": true
+      },
+      "roundOneMigration": {
+        "browser": "webkit",
+        "browserVersion": "26.5",
+        "source": {
+          "version": "7.2.0",
+          "year": 2008,
+          "club": "RR",
+          "league": [
+            "RR",
+            "HEA",
+            "RCB",
+            "MI",
+            "YOR",
+            "SCO",
+            "HAM",
+            "HUR"
+          ],
+          "screen": "season",
+          "round": 1,
+          "results": [
+            [
+              "RR",
+              "HUR",
+              "HUR",
+              176,
+              253
+            ]
+          ],
+          "teams": {
+            "RCB": [
+              89,
+              242,
+              47,
+              191,
+              165,
+              49,
+              135,
+              220,
+              256,
+              102,
+              178,
+              245,
+              174,
+              215,
+              212
+            ],
+            "RR": [
+              1,
+              2,
+              5,
+              7,
+              8,
+              10,
+              11,
+              12,
+              16,
+              33,
+              34,
+              36,
+              37,
+              42,
+              50
+            ],
+            "HUR": [
+              57,
+              59,
+              62,
+              114,
+              182,
+              157,
+              151,
+              257,
+              186,
+              131,
+              173,
+              163,
+              200,
+              76,
+              237
+            ],
+            "HEA": [
+              84,
+              241,
+              205,
+              190,
+              168,
+              228,
+              167,
+              223,
+              43,
+              222,
+              175,
+              185,
+              128,
+              269,
+              194
+            ],
+            "HAM": [
+              38,
+              87,
+              83,
+              250,
+              24,
+              198,
+              229,
+              161,
+              207,
+              230,
+              187,
+              258,
+              88,
+              251,
+              142
+            ],
+            "MI": [
+              60,
+              44,
+              46,
+              70,
+              159,
+              104,
+              188,
+              183,
+              129,
+              201,
+              100,
+              56,
+              184,
+              79,
+              217
+            ],
+            "YOR": [
+              86,
+              254,
+              75,
+              71,
+              41,
+              138,
+              244,
+              181,
+              210,
+              172,
+              66,
+              170,
+              82,
+              193,
+              63
+            ],
+            "SCO": [
+              95,
+              196,
+              92,
+              248,
+              22,
+              122,
+              255,
+              211,
+              90,
+              166,
+              141,
+              152,
+              115,
+              189,
+              221
+            ]
+          }
+        },
+        "migrated": true,
+        "reload": true
+      },
+      "legacyKeyPathFromArchivedV9": {
+        "browser": "26.5",
+        "archivedPayloadViaLegacyKey": true,
+        "migratedToCurrentKey": true,
+        "round": 1,
+        "reload": true
+      },
+      "accessibilityTree": {
+        "engine": "webkit",
+        "version": "26.5",
+        "result": {
+          "round": 1,
+          "winner": {
+            "name": "Brisbane Heat",
+            "abbr": "HEA",
+            "region": "Australia",
+            "league": "Big Bash",
+            "ground": "The Gabba",
+            "trait": "Bounce and carry",
+            "c": "#00a6b2",
+            "a": "#102b34",
+            "t": "#102b34",
+            "conditions": {
+              "pace": 4,
+              "spin": -1,
+              "boundary": 2
+            }
+          },
+          "target": 87,
+          "par": 86,
+          "scores": [
+            103,
+            97
+          ]
+        },
+        "widths": [
+          {
+            "width": 320,
+            "document": 320,
+            "card": 292,
+            "contents": 292
+          },
+          {
+            "width": 390,
+            "document": 390,
+            "card": 362,
+            "contents": 362
+          },
+          {
+            "width": 768,
+            "document": 768,
+            "card": 718,
+            "contents": 718
+          },
+          {
+            "width": 1440,
+            "document": 1440,
+            "card": 1270,
+            "contents": 1270
+          }
+        ],
+        "contrast": [
+          {
+            "bg": "rgb(0, 75, 160)",
+            "fg": "rgb(244, 214, 117)",
+            "ratio": 5.8559507276942355
+          },
+          {
+            "bg": "rgb(0, 166, 178)",
+            "fg": "rgb(16, 43, 52)",
+            "ratio": 5.008122861349372
+          }
+        ],
+        "accessibilityTrees": {
+          "result": true,
+          "scorebook": true,
+          "archive": true
+        },
+        "archiveKeyboard": true,
+        "scorebookKeyboard": true,
+        "errors": []
+      }
+    }
+  }
+}

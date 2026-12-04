@@ -1,0 +1,23 @@
+{
+  "source": "85461baae2105e53aed846a9690c94fea9025b0c",
+  "checks": [
+    "result locked before terminal frame",
+    "scorebook locked before terminal frame",
+    "previous clamps at zero",
+    "next clamps at terminal frame",
+    "result unlocks at end",
+    "scorebook unlocks at end",
+    "explicit skip unlocks result",
+    "restart resets playback",
+    "return to broadcast preserves frame",
+    "React initial frame contains no later events or outcome",
+    "preview disclaimer visible",
+    "native dialog ownership recognized",
+    "normal result has no preview action",
+    "eligible result has preview action"
+  ],
+  "passed": 14,
+  "actualReactSSR": true,
+  "compiledPlayable": false,
+  "scope": "Pinned React SSR and pure state transitions; no DOM event execution or full browser build."
+}

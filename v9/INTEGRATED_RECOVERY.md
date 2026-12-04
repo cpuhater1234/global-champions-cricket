@@ -1,0 +1,22 @@
+# GCC v9 integrated recovery checkpoint
+
+Status: source integration only; NOT a certified playable or release.
+
+Parents:
+- Visual: e3751c6a96b5b0cfcff439c439dc186df3d1f04a
+- Weather: 69a2c31d1b1795ae6632b6a7792829b15c68a9f6
+- Common baseline: 32588afba4390ce75c462044088d66258241aa6e
+
+Complete recursive Git tree comparison (not truncated): 11 visual changes, 83 weather changes, zero overlapping paths. Retain all weather changes and ten visual source/configuration/bundle changes. Deliberately omit v9/GCC_v9.html: it is a generated visual-only artifact and is still retrievable from the visual parent. Existing playable.sha256 and certification.json are historical evidence, not evidence for this combined source. No release or primary branch promotion.
+
+Static compatibility check: each of the six rain_react_build.py literal bundle anchors and ten rain-season-react-patches.json anchors occurs exactly once in the visual compiled bundle. This verifies anchor presence only, not executed build or browser behavior.
+
+Known blockers:
+- package.json declares TypeScript 5.8.3 but package-lock.json does not include the new dependency. Regenerate or reconcile lock using trusted registry metadata and verify npm ci.
+- 089-surface-style.css contains 307 !important declarations; the final visual commit adds repeated ID selectors. Migrate to definitive owners with computed-style regression evidence; do not globally strip rules.
+- Recompile offline bundle with pinned TypeScript and verify parity with committed bundle; build normal and experimental weather variants twice, check hashes and run exact-build certification.
+- Experimental rain retains release isolation and Standard D/L resource status; do not promote it as official DLS.
+- Native WebKit save stress and real device/screen reader review remain open.
+- Direct clone in current container failed DNS resolution; no executable build or browser test was run here. GitHub Actions previously blocked by billing limits.
+
+Integration decision: preserve original branch tips and stage the combined tree on a new branch; no modifications to main, v117 or either parent branch.

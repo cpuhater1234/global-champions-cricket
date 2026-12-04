@@ -1,0 +1,24 @@
+{
+  "source": "280dbba658748126d32e847cf3266d9fdbd305a3",
+  "checks": [
+    "Native playback anchor: function beginMatch(r,returnView='result',snapshot",
+    "Native playback anchor: ui.match.count>=X.matchBeatCount(ui.result)",
+    "Native playback anchor: },X.matchDelay(m,ui.result));",
+    "Actual rain result starts native playback",
+    "First frame hides result",
+    "Native timer scheduled",
+    "Native timer advances to interruption",
+    "Speed control changes native timer delay",
+    "Pause cancels timer",
+    "Recovery resumes same paused frame",
+    "Out-of-range recovery rejected",
+    "Terminal frame completes actual result",
+    "Native next fixture action retained",
+    "Actual scorebook opens native dialog",
+    "Other screens unaffected",
+    "Legacy playback unchanged"
+  ],
+  "passed": 16,
+  "scope": "Extracted native dispatcher timer and route helpers, simulated clock and view data; no compiled browser, no actual save codec integration",
+  "compiledPlayable": false
+}

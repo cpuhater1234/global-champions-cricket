@@ -1,0 +1,72 @@
+[
+  [
+    "const matches = completedUserMatches(includeFinals).filter(r=>r.status!=='noResult');",
+    "const matches = completedUserMatches(includeFinals).filter(window.GCC8_RAIN_EVIDENCE.comparable);",
+    1
+  ],
+  [
+    "const played=state.results.filter(r=>r.status!=='noResult');",
+    "const played=state.results.filter(window.GCC8_RAIN_EVIDENCE.comparable);",
+    1
+  ],
+  [
+    "const matches=completedUserMatches(true).filter(res=>res.status!=='noResult');",
+    "const matches=completedUserMatches(true).filter(window.GCC8_RAIN_EVIDENCE.comparable);",
+    2
+  ],
+  [
+    "[res.homeInnings, res.awayInnings].forEach(inn => {",
+    "if(!window.GCC8_RAIN_EVIDENCE.comparable(res))return;\n      [res.homeInnings, res.awayInnings].forEach(inn => {",
+    1
+  ],
+  [
+    "if(userRes.status!=='noResult')renderMatchStory(userRes);",
+    "if(userRes.status!=='noResult'&&!window.GCC8_RAIN_EVIDENCE.exceptional(userRes))renderMatchStory(userRes);",
+    1
+  ],
+  [
+    "for(const r of results){if(!r?.home||!r?.away||![r.home.abbr,r.away.abbr].includes(club))continue;",
+    "for(const r of results){if(!window.GCC8_RAIN_EVIDENCE.comparable(r)||![r.home.abbr,r.away.abbr].includes(club))continue;",
+    1
+  ],
+  [
+    "const book=r=>r?.scorecard?.innings?.find(i=>i.club.abbr===own())",
+    "const book=r=>window.GCC8_RAIN_EVIDENCE.innings(r,own())",
+    1
+  ],
+  [
+    "const opposition=r.scorecard?.innings?.find(i=>i.club.abbr!==own()),bowlers=opposition?.bowling||[];s.dynasty.v8Management=E.applyMatch(X.managementState(),{key:keys(r),year:s.year,oppositionBalls:opposition?.balls||0,players:context.players.map(p=>({...p,bowled:bowlers.find(b=>b.player.id===p.id)?.balls||0}))});",
+    "const evidence=window.GCC8_RAIN_EVIDENCE.management(r,own(),context.players);if(!evidence)return;s.dynasty.v8Management=E.applyMatch(X.managementState(),{key:keys(r),year:s.year,...evidence});",
+    1
+  ],
+  [
+    "if(p.batting)p.mismatch=row.fit<88?p.mismatch+1:0;",
+    "if(p.batting&&row.battingOpportunity!==false)p.mismatch=row.fit<88?p.mismatch+1:0;",
+    1
+  ],
+  [
+    "z.kind==='batting'||f.oppositionBalls>=90",
+    "z.kind==='batting'&&row.battingOpportunity!==false||z.kind==='bowling'&&f.oppositionBalls>=90",
+    1
+  ],
+  [
+    "const suited=(!p.batting||row.fit>=88)",
+    "const suited=(!p.batting||row.battingOpportunity===false||row.fit>=88)",
+    1
+  ],
+  [
+    "r.scorecard?.innings?.find(i=>i.club.abbr===own())?.batting",
+    "window.GCC8_RAIN_EVIDENCE.innings(r,own())?.batting",
+    1
+  ],
+  [
+    "r.scorecard?.innings?.find(i=>i.club.abbr!==own())?.bowling",
+    "window.GCC8_RAIN_EVIDENCE.innings(r,r.home.abbr===own()?r.away.abbr:r.home.abbr)?.bowling",
+    1
+  ],
+  [
+    "X.storyAfter=(context,r)=>{if(!context",
+    "X.storyAfter=(context,r)=>{if(window.GCC8_RAIN_EVIDENCE.preToss(r))return;if(!context",
+    1
+  ]
+]

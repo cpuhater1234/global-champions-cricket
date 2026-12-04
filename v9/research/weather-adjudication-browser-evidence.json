@@ -1,0 +1,970 @@
+{
+  "sourceCommit": "84bc4528777e08e81dee008df2f77442359428ce",
+  "worldSeed": 101,
+  "initialWeatherSeed": 168,
+  "candidateTableBlob": "88558705b4aecd669a0ffba056b6248b1c75c1fa",
+  "browserRuns": {
+    "chromium": {
+      "sha256": "69fe8b676f7474b0d4a5fda0e7828a5fb1701d50e73e31a4fbfadd97674e7f97",
+      "checks": {
+        "noResult": 9,
+        "ladderRows": 48,
+        "completedChase": 9,
+        "win": 14,
+        "stoppedChase": 6,
+        "tie": 1
+      },
+      "layout": {
+        "mode": "both",
+        "browser": "156.0.8078.79",
+        "layout": [
+          {
+            "screen": "rain playback",
+            "viewport": 320,
+            "document": 320,
+            "stage": 320,
+            "stageWidth": 320
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 390,
+            "document": 390,
+            "stage": 390,
+            "stageWidth": 390
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 768,
+            "document": 768,
+            "stage": 768,
+            "stageWidth": 768
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 1440,
+            "document": 1440,
+            "stage": 1360,
+            "stageWidth": 1360
+          },
+          {
+            "screen": "rain result",
+            "viewport": 320,
+            "document": 320,
+            "stage": 320,
+            "stageWidth": 320
+          },
+          {
+            "screen": "rain result",
+            "viewport": 390,
+            "document": 390,
+            "stage": 390,
+            "stageWidth": 390
+          },
+          {
+            "screen": "rain result",
+            "viewport": 768,
+            "document": 768,
+            "stage": 768,
+            "stageWidth": 768
+          },
+          {
+            "screen": "rain result",
+            "viewport": 1440,
+            "document": 1440,
+            "stage": 1360,
+            "stageWidth": 1360
+          }
+        ],
+        "errors": []
+      }
+    },
+    "firefox": {
+      "sha256": "69fe8b676f7474b0d4a5fda0e7828a5fb1701d50e73e31a4fbfadd97674e7f97",
+      "checks": {
+        "noResult": 9,
+        "ladderRows": 48,
+        "completedChase": 9,
+        "win": 14,
+        "stoppedChase": 6,
+        "tie": 1
+      },
+      "layout": {
+        "mode": "both",
+        "browser": "153.0",
+        "layout": [
+          {
+            "screen": "rain playback",
+            "viewport": 320,
+            "document": 320,
+            "stage": 320,
+            "stageWidth": 320
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 390,
+            "document": 390,
+            "stage": 390,
+            "stageWidth": 390
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 768,
+            "document": 768,
+            "stage": 768,
+            "stageWidth": 768
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 1440,
+            "document": 1440,
+            "stage": 1360,
+            "stageWidth": 1360
+          },
+          {
+            "screen": "rain result",
+            "viewport": 320,
+            "document": 320,
+            "stage": 320,
+            "stageWidth": 320
+          },
+          {
+            "screen": "rain result",
+            "viewport": 390,
+            "document": 390,
+            "stage": 390,
+            "stageWidth": 390
+          },
+          {
+            "screen": "rain result",
+            "viewport": 768,
+            "document": 768,
+            "stage": 768,
+            "stageWidth": 768
+          },
+          {
+            "screen": "rain result",
+            "viewport": 1440,
+            "document": 1440,
+            "stage": 1360,
+            "stageWidth": 1360
+          }
+        ],
+        "errors": []
+      }
+    },
+    "webkit": {
+      "sha256": "69fe8b676f7474b0d4a5fda0e7828a5fb1701d50e73e31a4fbfadd97674e7f97",
+      "checks": {
+        "noResult": 9,
+        "ladderRows": 48,
+        "completedChase": 9,
+        "win": 14,
+        "stoppedChase": 6,
+        "tie": 1
+      },
+      "layout": {
+        "mode": "both",
+        "browser": "26.5",
+        "layout": [
+          {
+            "screen": "rain playback",
+            "viewport": 320,
+            "document": 320,
+            "stage": 320,
+            "stageWidth": 320
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 390,
+            "document": 390,
+            "stage": 390,
+            "stageWidth": 390
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 768,
+            "document": 768,
+            "stage": 768,
+            "stageWidth": 768
+          },
+          {
+            "screen": "rain playback",
+            "viewport": 1440,
+            "document": 1440,
+            "stage": 1360,
+            "stageWidth": 1360
+          },
+          {
+            "screen": "rain result",
+            "viewport": 320,
+            "document": 320,
+            "stage": 320,
+            "stageWidth": 320
+          },
+          {
+            "screen": "rain result",
+            "viewport": 390,
+            "document": 390,
+            "stage": 390,
+            "stageWidth": 390
+          },
+          {
+            "screen": "rain result",
+            "viewport": 768,
+            "document": 768,
+            "stage": 768,
+            "stageWidth": 768
+          },
+          {
+            "screen": "rain result",
+            "viewport": 1440,
+            "document": 1440,
+            "stage": 1360,
+            "stageWidth": 1360
+          }
+        ],
+        "errors": []
+      }
+    }
+  },
+  "matchedCrossBrowserRecords": [
+    {
+      "fixture": {
+        "round": 2,
+        "home": "DER",
+        "away": "STA",
+        "firstClub": "DER"
+      },
+      "year": 2008,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "First innings below minimum"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    },
+    {
+      "fixture": {
+        "round": 5,
+        "home": "MI",
+        "away": "HUR",
+        "firstClub": "MI"
+      },
+      "year": 2008,
+      "route": "playUser",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "Second innings below minimum"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    },
+    {
+      "fixture": {
+        "round": 5,
+        "home": "DC",
+        "away": "DER",
+        "firstClub": "DER"
+      },
+      "year": 2010,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "Second innings not started"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    },
+    {
+      "fixture": {
+        "round": 13,
+        "home": "DER",
+        "away": "HEA",
+        "firstClub": "DER"
+      },
+      "year": 2010,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "Second innings not started"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    },
+    {
+      "fixture": {
+        "round": 1,
+        "home": "MI",
+        "away": "HEA",
+        "firstClub": "MI"
+      },
+      "year": 2014,
+      "route": "playUser",
+      "adjudication": {
+        "status": "win",
+        "target": 87,
+        "par": 86
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "HEA",
+        "method": "standardDL",
+        "margin": {
+          "value": 2,
+          "unit": "wickets"
+        },
+        "nrr": {
+          "MI": {
+            "runs": 86,
+            "balls": 90
+          },
+          "HEA": {
+            "runs": 97,
+            "balls": 89
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 1,
+        "home": "DER",
+        "away": "HUR",
+        "firstClub": "DER"
+      },
+      "year": 2015,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 69,
+        "par": 68
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "DER",
+        "method": "standardDL",
+        "margin": {
+          "value": 30,
+          "unit": "runs"
+        },
+        "nrr": {
+          "DER": {
+            "runs": 68,
+            "balls": 47
+          },
+          "HUR": {
+            "runs": 38,
+            "balls": 47
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 6,
+        "home": "GLO",
+        "away": "PBKS",
+        "firstClub": "GLO"
+      },
+      "year": 2015,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "Second innings not started"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    },
+    {
+      "fixture": {
+        "round": 1,
+        "home": "DC",
+        "away": "GLO",
+        "firstClub": "DC"
+      },
+      "year": 2016,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 41,
+        "par": 40
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "GLO",
+        "method": "standardDL",
+        "margin": {
+          "value": 10,
+          "unit": "wickets"
+        },
+        "nrr": {
+          "DC": {
+            "runs": 40,
+            "balls": 66
+          },
+          "GLO": {
+            "runs": 51,
+            "balls": 29
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 7,
+        "home": "MI",
+        "away": "STA",
+        "firstClub": "MI"
+      },
+      "year": 2016,
+      "route": "playUser",
+      "adjudication": {
+        "status": "win",
+        "target": 93,
+        "par": 92
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "STA",
+        "method": "standardDL",
+        "margin": {
+          "value": 6,
+          "unit": "wickets"
+        },
+        "nrr": {
+          "MI": {
+            "runs": 92,
+            "balls": 60
+          },
+          "STA": {
+            "runs": 93,
+            "balls": 58
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 9,
+        "home": "STA",
+        "away": "DER",
+        "firstClub": "DER"
+      },
+      "year": 2017,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "Second innings not started"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    },
+    {
+      "fixture": {
+        "round": 10,
+        "home": "PBKS",
+        "away": "DER",
+        "firstClub": "DER"
+      },
+      "year": 2017,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 49,
+        "par": 48
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "DER",
+        "method": "standardDL",
+        "margin": {
+          "value": 7,
+          "unit": "runs"
+        },
+        "nrr": {
+          "DER": {
+            "runs": 48,
+            "balls": 36
+          },
+          "PBKS": {
+            "runs": 41,
+            "balls": 36
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 12,
+        "home": "HUR",
+        "away": "MI",
+        "firstClub": "HUR"
+      },
+      "year": 2017,
+      "route": "playUser",
+      "adjudication": {
+        "status": "win",
+        "target": 167,
+        "par": 166
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "HUR",
+        "method": "standardDL",
+        "margin": {
+          "value": 32,
+          "unit": "runs"
+        },
+        "nrr": {
+          "HUR": {
+            "runs": 166,
+            "balls": 78
+          },
+          "MI": {
+            "runs": 134,
+            "balls": 78
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 4,
+        "home": "DER",
+        "away": "MI",
+        "firstClub": "DER"
+      },
+      "year": 2019,
+      "route": "playUser",
+      "adjudication": {
+        "status": "win",
+        "target": 44,
+        "par": 43
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "DER",
+        "method": "standardDL",
+        "margin": {
+          "value": 20,
+          "unit": "runs"
+        },
+        "nrr": {
+          "DER": {
+            "runs": 43,
+            "balls": 30
+          },
+          "MI": {
+            "runs": 23,
+            "balls": 30
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 7,
+        "home": "MI",
+        "away": "STA",
+        "firstClub": "STA"
+      },
+      "year": 2019,
+      "route": "playUser",
+      "adjudication": {
+        "status": "tie",
+        "target": 110,
+        "par": 109
+      },
+      "outcome": {
+        "status": "tie",
+        "winner": null,
+        "method": "standardDL",
+        "margin": null,
+        "nrr": {
+          "STA": {
+            "runs": 109,
+            "balls": 67
+          },
+          "MI": {
+            "runs": 109,
+            "balls": 67
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 7,
+        "home": "GLO",
+        "away": "DER",
+        "firstClub": "GLO"
+      },
+      "year": 2020,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "Second innings not started"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    },
+    {
+      "fixture": {
+        "round": 8,
+        "home": "GLO",
+        "away": "DC",
+        "firstClub": "GLO"
+      },
+      "year": 2020,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 44,
+        "par": 43
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "DC",
+        "method": "standardDL",
+        "margin": {
+          "value": 30,
+          "unit": "runs"
+        },
+        "nrr": {
+          "GLO": {
+            "runs": 43,
+            "balls": 37
+          },
+          "DC": {
+            "runs": 73,
+            "balls": 37
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 4,
+        "home": "DER",
+        "away": "MI",
+        "firstClub": "DER"
+      },
+      "year": 2021,
+      "route": "playUser",
+      "adjudication": {
+        "status": "win",
+        "target": 157,
+        "par": 156
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "DER",
+        "method": "standardDL",
+        "margin": {
+          "value": 59,
+          "unit": "runs"
+        },
+        "nrr": {
+          "DER": {
+            "runs": 156,
+            "balls": 90
+          },
+          "MI": {
+            "runs": 97,
+            "balls": 90
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 5,
+        "home": "GLO",
+        "away": "STA",
+        "firstClub": "STA"
+      },
+      "year": 2021,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 158,
+        "par": 157
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "STA",
+        "method": "standardDL",
+        "margin": {
+          "value": 3,
+          "unit": "runs"
+        },
+        "nrr": {
+          "STA": {
+            "runs": 157,
+            "balls": 108
+          },
+          "GLO": {
+            "runs": 154,
+            "balls": 108
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 11,
+        "home": "HUR",
+        "away": "GLO",
+        "firstClub": "GLO"
+      },
+      "year": 2021,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 169,
+        "par": 168
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "GLO",
+        "method": "standardDL",
+        "margin": {
+          "value": 39,
+          "unit": "runs"
+        },
+        "nrr": {
+          "GLO": {
+            "runs": 168,
+            "balls": 102
+          },
+          "HUR": {
+            "runs": 129,
+            "balls": 102
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 8,
+        "home": "HUR",
+        "away": "DER",
+        "firstClub": "HUR"
+      },
+      "year": 2022,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 36,
+        "par": 35
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "HUR",
+        "method": "standardDL",
+        "margin": {
+          "value": 5,
+          "unit": "runs"
+        },
+        "nrr": {
+          "HUR": {
+            "runs": 35,
+            "balls": 32
+          },
+          "DER": {
+            "runs": 30,
+            "balls": 32
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 3,
+        "home": "DER",
+        "away": "PBKS",
+        "firstClub": "DER"
+      },
+      "year": 2023,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 89,
+        "par": 88
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "DER",
+        "method": "standardDL",
+        "margin": {
+          "value": 1,
+          "unit": "runs"
+        },
+        "nrr": {
+          "DER": {
+            "runs": 88,
+            "balls": 54
+          },
+          "PBKS": {
+            "runs": 87,
+            "balls": 54
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 6,
+        "home": "HUR",
+        "away": "STA",
+        "firstClub": "HUR"
+      },
+      "year": 2023,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "Second innings below minimum"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    },
+    {
+      "fixture": {
+        "round": 4,
+        "home": "GLO",
+        "away": "HUR",
+        "firstClub": "GLO"
+      },
+      "year": 2024,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "win",
+        "target": 177,
+        "par": 176
+      },
+      "outcome": {
+        "status": "win",
+        "winner": "GLO",
+        "method": "standardDL",
+        "margin": {
+          "value": 4,
+          "unit": "runs"
+        },
+        "nrr": {
+          "GLO": {
+            "runs": 176,
+            "balls": 108
+          },
+          "HUR": {
+            "runs": 172,
+            "balls": 108
+          }
+        }
+      }
+    },
+    {
+      "fixture": {
+        "round": 6,
+        "home": "HEA",
+        "away": "DER",
+        "firstClub": "HEA"
+      },
+      "year": 2025,
+      "route": "playCPU",
+      "adjudication": {
+        "status": "noResult",
+        "reason": "Second innings not started"
+      },
+      "outcome": {
+        "status": "noResult",
+        "winner": null,
+        "method": null,
+        "margin": null,
+        "nrr": null
+      }
+    }
+  ],
+  "chromiumRollback": [
+    {
+      "failurePolicyCall": 1,
+      "observedMutation": false,
+      "rollback": true,
+      "retry": true
+    },
+    {
+      "failurePolicyCall": 2,
+      "observedMutation": true,
+      "rollback": true,
+      "retry": true
+    },
+    {
+      "failurePolicyCall": 3,
+      "observedMutation": true,
+      "rollback": true,
+      "retry": true
+    },
+    {
+      "failurePolicyCall": 4,
+      "observedMutation": true,
+      "rollback": true,
+      "retry": true
+    }
+  ],
+  "chromiumWashoutRollback": {
+    "washoutSeed": 329,
+    "round": 1,
+    "washoutAfterRetry": "noResult",
+    "failurePolicyCall": 4,
+    "observedMutation": true,
+    "rollback": true,
+    "retry": true
+  },
+  "chromiumStandardSaveCompatibility": {
+    "browser": "156.0.8078.79",
+    "round": 1,
+    "shadowResume": true,
+    "pilotIsolated": true,
+    "normalResume": true
+  }
+}
