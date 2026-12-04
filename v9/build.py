@@ -18,6 +18,8 @@ prefix = 'GCC_v117_Draft_Visual_Refinement_Source/v117-source/'
 pin = 'c58f506d48e30aca86c41755dee049838fe52b3e0ced5b72437ff79bf64afdb2'
 # Canonical compilation uses the same pinned runtime and JSX emitter as the
 # checked-in offline bundle. Assemble the ordered component sources first.
+if '--compile-react' not in sys.argv:
+    raise SystemExit('Tier 2 source candidate requires --compile-react; stale offline bundle must not be used')
 if '--compile-react' in sys.argv:
     subprocess.run(['node', 'compile_offline.cjs'], cwd=root, check=True)
 bundle = (root / 'offline-react-bundle.js').read_bytes()

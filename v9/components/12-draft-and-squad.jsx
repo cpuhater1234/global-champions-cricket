@@ -66,7 +66,7 @@ function DraftRoom({year,annual,keeperWarning,turn,selected,club,speed,filters,p
   const pickLabel=turn ? `${turn.supplementary ? 'Supplementary' : 'Round '+turn.round} · Pick ${turn.number}` : 'Draft complete';
   return <div className="gccui gccuiDraft gccV9Draft" data-v9-draft-room="react">
     <div className="gccV9Desk">
-      <ScreenHeading kicker={year + (annual ? " · Annual draft" : " · Foundation draft")}
+      <ScreenHeader kicker={year + (annual ? " · Annual draft" : " · Foundation draft")}
         title="Build your squad" icon={icons.heading}
         note={keeperWarning && "No specialist keeper selected. Consider drafting one before the last pick."}/>
       <section className="gccuiTurn" data-v9-turn={turn ? mine ? 'user' : 'league' : 'complete'} aria-label="Current draft turn">
@@ -77,7 +77,7 @@ function DraftRoom({year,annual,keeperWarning,turn,selected,club,speed,filters,p
           </h2>
           <p>{turn ? mine ? '' : 'Watch the room or skip to your next selection.' : 'Review your players and name the opening XI.'}</p>
         </div>
-        <div className="gccuiTurnActions" aria-label="Draft controls">
+        <ActionBar className="gccuiTurnActions" aria-label="Draft controls">
           <button type="button" className="g8button g8ghost gccuiMobileSquad" data-action="draftSquad" data-args="[]" aria-haspopup="dialog"
             onClick={event => event.currentTarget.focus({preventScroll:true})}>
             <span>Squad · {selected}/15</span></button>
@@ -85,13 +85,13 @@ function DraftRoom({year,annual,keeperWarning,turn,selected,club,speed,filters,p
             <LineupAction action="draftSpeed" args={[]} icon={icons.speed}>{`Speed ${speed}×`}</LineupAction>
             <LineupAction action="skipPick" args={[]} icon={icons.speed} disabled={mine}>Skip to my pick</LineupAction>
           </> : <MatchAction action={annual ? 'annualList' : 'team'} label={annual ? 'Review final list' : 'Enter the team room'} primary/>}
-        </div>
+        </ActionBar>
       </section>
     </div>
     {scouting && <ScoutingBrief data={scouting}/>}
     <div className="gccuiDraftGrid">
-      <section className="gccuiPanel gccuiPool">
-        <PanelHeading title="Available players" icon={icons.search} meta={pool.players.length + " available"}/>
+      <Panel className="gccuiPool" primary>
+        <SectionHeader title="Available players" icon={icons.search} meta={pool.players.length + " available"}/>
         <div className="gccuiFilters">
           <label htmlFor="g8search">Find player<input id="g8search" type="search" data-input="search" placeholder="Name or country" defaultValue={filters.search}/></label>
           {filters.selects.map(({id,label,input,value,options}) => <label key={id} htmlFor={id}>{label}
@@ -100,12 +100,12 @@ function DraftRoom({year,annual,keeperWarning,turn,selected,club,speed,filters,p
           </label>)}
         </div>
         <div id="g8pool"><PlayerPool {...pool}/></div>
-      </section>
-      <aside className="gccuiPanel gccuiCompanion" aria-label="Your draft squad">
+      </Panel>
+      <Panel as="aside" className="gccuiCompanion" aria-label="Your draft squad">
         <header className="gccuiClubHead"><ClubMark markup={club.badge}/>
           <div><h2>{club.name}</h2><p>{selected}/15 players selected</p></div></header>
         <div className="gccuiCompanionBody"><DraftCompanion {...companion}/></div>
-      </aside>
+      </Panel>
     </div>
     <div className="gccuiHelp"><DraftGuide data={guide}/></div>
   </div>;
@@ -124,19 +124,19 @@ function TeamScreen({desk,venue,returning,pane,bench,order,incoming,brief,benchI
       {tab('squad',`Bench · ${bench.length}`,swapping)}{tab('xi',`Starting XI · ${order.length}`,false)}
     </div>
     <div className="gccuiSelectionGrid" data-pane={pane}>
-      <section className="gccuiPanel gccuiBench">
-        <header className="gccuiPanelHead"><h2><ClubMark markup={benchIcon}/>{order.length===11?'Bench':'Available players'}</h2><span>{bench.length} players</span></header>
+      <Panel className="gccuiBench">
+        <SectionHeader title={order.length===11?'Bench':'Available players'} icon={benchIcon} meta={bench.length+' players'}/>
         {bench.length ? bench.map(player=><LineupRow key={player.id} {...player}/>) : <p className="gccuiEmpty">Every available player is selected.</p>}
-      </section>
-      <section className="gccuiPanel gccuiXI">
-        <header className="gccuiPanelHead"><h2><ClubMark markup={xiIcon}/>Starting XI</h2><span>Batting order</span></header>
+      </Panel>
+      <Panel className="gccuiXI" primary>
+        <SectionHeader title="Starting XI" icon={xiIcon} meta="Batting order"/>
         {swapping ? <div className="gccuiSwapPrompt" role="status"><strong>{incoming} is coming in.</strong>
           <span>Choose who they replace.</span><MatchAction action="cancelSwap" label="Cancel swap"/></div> :
           <p className="gccuiOrderHint">Select a name to scout. Use the arrows to change the order.</p>}
         <ol className="gccuiOrder">{order.map(player=><LineupRow key={player.id} {...player}/>)}</ol>
         {!order.length && <p className="gccuiEmpty">Select eleven players from your squad.</p>}
         <OrderTools swapping={swapping}/>
-      </section>
+      </Panel>
       <div className="gccuiTeamDetails"><ManagementBrief {...brief}/><details className="g8disclosure"><summary>Selection essentials</summary><div className="g8disclosurebody"><div className="g8rulesgrid">{[
 ['Choose roles, not just ratings','Batting order affects performance. Open a player to see their batting position and detailed skills; select a name in your XI to change their place.'],
 ['Cover a full innings','Choose a recognised keeper when your squad has one. With no specialist on the list, the best keeper in your XI takes the gloves at their actual rating. Choose an attack suited to the contest.'],

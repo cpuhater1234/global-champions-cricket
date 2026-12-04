@@ -1,3 +1,25 @@
+// Opt-in reference-screen primitives; legacy callers retain existing presentation.
+function ScreenHeader({kicker,title,icon,note,actions,selection=false}) {
+  return <header className={`gccPrimitiveScreenHeader ${selection?'gccV9SelectionTitle':'gccuiHeading gccV9ScreenHeading'}`} data-v9-primitive="screen-header">
+    {icon && <div className="gccuiHeadingIcon"><ClubMark markup={icon}/></div>}
+    {selection ? <><span>{kicker}</span><h1>{title}</h1>{note && <p role="status">{note}</p>}</> :
+      <div className="gccV9HeadingCopy"><span className="gccuiKicker">{kicker}</span><h1>{title}</h1>{note && <p>{note}</p>}</div>}
+    {actions && <ActionBar>{actions}</ActionBar>}
+  </header>;
+}
+function Panel({as:Tag='section',className='',primary=false,children,...attrs}) {
+  return <Tag {...attrs} className={`gccuiPanel gccPrimitivePanel ${primary?'gccPrimitivePanelPrimary':''} ${className}`} data-v9-primitive="panel">{children}</Tag>;
+}
+function SectionHeader({title,icon,meta,actions}) {
+  return <header className="gccuiPanelHead gccV9PanelHeading gccPrimitiveSectionHeader" data-v9-primitive="section-header">
+    <h2>{icon && <ClubMark markup={icon}/>}<span>{title}</span></h2>
+    {meta && <span>{meta}</span>}{actions}
+  </header>;
+}
+function ActionBar({className='',children,...attrs}) {
+  return <div {...attrs} className={`gccPrimitiveActionBar ${className}`} data-v9-primitive="action-bar">{children}</div>;
+}
+
 function ResultBody({score,worm,awards,continuation,ladder,analysis}) {
   return <><ResultScoreCard {...score}/>{!score?.noResult&&<><MatchWorm {...worm}/><MatchAwards {...awards}/></>}
     {continuation && <><NextMatch {...continuation}/><div className="g8resulttools">{ladder && <span>Ladder position {ladder}</span>}</div></>}

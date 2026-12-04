@@ -30,3 +30,7 @@ CSS lexical baseline: 24 stylesheet owners including draft.css, 4284 important m
 ## Dialog cascade ownership checkpoint
 
 Removed seven earlier shadowed important declarations from 071-floodlit-visual.css; the later 089-surface-style.css dialog and button rules retain their existing winning declarations. Floodlit ceiling reduced from 666 to 659; global lexical total 4,277. Targeted Chromium extracted-rule fixture passed 48 settled computed-style comparisons across four viewport widths, two motion modes, two color configurations and three interaction states. This is not full-game visual parity. See research/dialog-cascade-ownership-evidence.json. Full integration build remains blocked by unavailable GitHub/npm DNS in the local container. No primary branch promotion.
+
+## Tier 2 isolated source candidate
+
+See TIER2_PRIMITIVES.md for scope, remaining legacy interference and mandatory compilation/review gate. No Tier 1 merge.

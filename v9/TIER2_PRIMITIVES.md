@@ -1,0 +1,12 @@
+# Tier 2 source candidate
+
+Base 2bae20c025a721753e7a99b13db94f43c8888331; isolated from Tier 1. Five primitives: ScreenHeader, Panel, SectionHeader, ActionBar and existing DecisionRail. Reference screens only; legacy ScreenHeading/PanelHeading callers remain. No dependencies or simulation/save/weather changes.
+
+- Draft: heading, pool, companion and controls use primitives; retain existing draft decision summary.
+- XI: shared header, selection decision rail (state/evidence/consequence/actions), two roster panels and section headers.
+- Matchday: new stage heading, existing matchup heading demoted to h2, fixture and lower panels, action group placed after evidence. Existing dispatcher attributes retained.
+- Retired seven exclusive decision-rail rules in 021 and fenced generic 021/089 panel/header rules. New rules in existing 089 only. Broad and higher-specificity legacy rules still need computed-style audit; single ownership is not complete.
+- No increase in lexical important/repeated-ID counts. Existing exact legacy colour assertion in check_draft_layout.py remains unchanged; review intentional design change after actual render.
+- Static literal action/data-v9 hook comparison completed, not a DOM or runtime proof.
+- Build requires --compile-react on this branch because the generated bundle is intentionally unchanged and stale. Run python3 v9/build.py /tmp/GCC_v9.html --compile-react with TypeScript 5.8.3 and then exact-build checks. Local git ls-remote failed DNS. No browser or compiler verification of full candidate in this turn.
+- Do not promote before rendered review, complete build and tests.

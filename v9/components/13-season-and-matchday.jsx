@@ -26,10 +26,8 @@ function FixtureClub({name,site,own,colour,ink,badge}) {
 function NextFixture({year,round,home,away,problem,overall,emergency,conditions,trait,ground,stadium,brief,icons}) {
   const decisions=!!brief?.decisions?.length;
   return <div className="gccui gccuiMatchday" data-v9-next-fixture="react"><div className={`gccuiMatchGrid${decisions?'':' gccuiMatchGridSingle'}`}>
-    <section className="gccuiPanel gccuiFixture" aria-label="Next cricket match">
-      <div className="gccuiFixtureActions" role="group" aria-label="Match controls"><p className={problem?'gccuiBlocked':undefined}><ClubMark markup={icons.selection}/><span><b className="gccuiNextOpponent">{problem?'Selection needed':`XI named · ${overall} overall`}</b>{problem?<small className="gccuiXIReady">{problem}</small>:emergency?<small className="gccuiXIReady">Emergency keeper: {emergency.name} (keeping {emergency.keeping}). No specialist in squad.</small>:null}</span></p>
-      <div>{!problem&&<MatchAction action="editXI" label="Review XI"/>}<button type="button" className="g8button g8ghost g8small" data-action="prepare" data-args="[]"><span>Match preview</span></button><MatchAction action={problem?'editXI':'watchNext'} label={problem?'Choose XI':'Watch match'} primary/></div></div>
-      <div className="gccuiContest" aria-label="Matchup"><span className="gccuiKicker">{year} · Round {round}</span><h1 className="gccuiContestHeading gccuiAccessibleTitle">{home.name} <span>v</span> {away.name}</h1><div className="gccuiFixtureTeams"><FixtureClub {...home}/><span className="gccuiVersus">v</span><FixtureClub {...away}/></div></div>
+    <Panel className="gccuiFixture" primary aria-label="Next cricket match">
+      <div className="gccuiContest" aria-label="Matchup"><span className="gccuiKicker">{year} · Round {round}</span><h2 className="gccuiContestHeading gccuiAccessibleTitle">{home.name} <span>v</span> {away.name}</h2><div className="gccuiFixtureTeams"><FixtureClub {...home}/><span className="gccuiVersus">v</span><FixtureClub {...away}/></div></div>
       <div className="gccuiMatchConditions" aria-label="Conditions and selection"><ClubMark markup={icons.conditions}/><div><strong>{trait}</strong>{conditions&&<p>{conditions}</p>}</div></div>
       <div className="gccuiVenue"><div className="gccuiVenuePhoto"><ClubMark markup={stadium}/></div><div><span className="gccuiKicker">{home.own?'Home ground':'Away ground'}</span><p className="gccuiVenueName">{ground}</p></div></div>
       <DecisionRail
@@ -39,7 +37,9 @@ function NextFixture({year,round,home,away,problem,overall,emergency,conditions,
         nextAction={problem ? 'Choose XI' : 'Watch match or check Match preview'}
         tone={problem ? 'warn' : 'positive'}
       />
-    </section>{decisions&&<aside className="gccuiMatchDecisions" aria-label="Your match preparation"><ManagementBrief {...brief}/></aside>}
+      <div className="gccuiFixtureActions" role="group" aria-label="Match controls"><p className={problem?'gccuiBlocked':undefined}><ClubMark markup={icons.selection}/><span><b className="gccuiNextOpponent">{problem?'Selection needed':`XI named · ${overall} overall`}</b>{problem?<small className="gccuiXIReady">{problem}</small>:emergency?<small className="gccuiXIReady">Emergency keeper: {emergency.name} (keeping {emergency.keeping}). No specialist in squad.</small>:null}</span></p>
+      <ActionBar>{!problem&&<MatchAction action="editXI" label="Review XI"/>}<button type="button" className="g8button g8ghost g8small" data-action="prepare" data-args="[]"><span>Match preview</span></button><MatchAction action={problem?'editXI':'watchNext'} label={problem?'Choose XI':'Watch match'} primary/></ActionBar></div>
+    </Panel>{decisions&&<aside className="gccuiMatchDecisions" aria-label="Your match preparation"><ManagementBrief {...brief}/></aside>}
   </div></div>;
 }
 function SeasonFormat(){return <section className="g8rulenote" data-v9-season-format="react"><strong>Fourteen matches, then finals</strong><p>Each club plays every opponent home and away. The top four reach two semi-finals and a Grand Final. Ladder position does not determine next year’s draft draw.</p></section>}
@@ -71,24 +71,25 @@ function MatchdayDisclosure({title,pitch,format}) {
 
 function MatchdayHub({overview,trade,fixture,last,information,analysis,icons}) {
   return <div className="gccui gccuiCommandCentre" data-v9-matchday="react">
+    <ScreenHeader kicker={`${fixture.year} · Round ${fixture.round}`} title="Matchday"/>
     <CampaignOverview {...overview}/>
     {trade && <div className="gccuiTradeEntry">
       <LineupAction action="trade" args={[true]}>Trade window · closes after Round 3</LineupAction>
     </div>}
     <NextFixture {...fixture}/>
     <div className="gccuiMatchdayLower">
-      {last && <section className="gccuiPanel gccuiLatestMatch" aria-label="Latest match">
-        <PanelHeading title="Last match" icon={icons.last} meta={"Round " + last.round}/>
+      {last && <Panel className="gccuiLatestMatch" aria-label="Latest match">
+        <SectionHeader title="Last match" icon={icons.last} meta={"Round " + last.round}/>
         <div><strong className={last.noResult?'is-no-result':last.won?'is-won':'is-lost'}>{last.noResult?'No result · Rain':`${last.won?'Won':'Lost'} ${last.margin}`}</strong>
           {!last.noResult&&<dl className="gccuiLatestScores">{last.scores.map(({name,score}) =>
             <div key={name}><dt>{name}</dt><dd>{score}</dd></div>)}</dl>}
           <LineupAction action="result" args={[last.round]}>View result</LineupAction>
         </div>
-      </section>}
-      <section className="gccuiPanel gccuiMatchdayInfo" aria-label="Matchday information">
-        <PanelHeading title="Matchday information" icon={icons.info}/>
+      </Panel>}
+      <Panel className="gccuiMatchdayInfo" aria-label="Matchday information">
+        <SectionHeader title="Matchday information" icon={icons.info}/>
         <div>{information.map(info => <MatchdayDisclosure key={info.title} {...info}/>)}</div>
-      </section>
+      </Panel>
     </div>
     {analysis && <SeasonAnalysisDisclosure analysis={analysis}/>}
   </div>;
