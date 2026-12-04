@@ -1470,7 +1470,7 @@ function SelectionDesk({ kicker, count, rating, returnLabel, problem, openQuesti
             problem && React.createElement("p", { className: "gccuiSelectionBlocker", role: "status" }, problem))));
 }
 function HudButton({ label, action, args = [], className = 'gccMenuItem', icon, current, children }) {
-    return React.createElement("button", { type: "button", className: className, "data-action": action, "data-args": JSON.stringify(args), "aria-current": current ? 'page' : undefined },
+    return React.createElement("button", { type: "button", className: className, "data-action": action, "data-args": JSON.stringify(args), "aria-current": current ? 'page' : undefined, "aria-label": label },
         icon && React.createElement("span", { "aria-hidden": "true", dangerouslySetInnerHTML: { __html: icon } }),
         children || React.createElement("span", null, label));
 }
@@ -1501,7 +1501,7 @@ function GameHud({ club, seasonLabel, menuItems, careerItems, saveStatus }) {
             React.createElement("details", { className: "gccUtilityMenu" },
                 React.createElement("summary", null, "Menu"),
                 React.createElement("div", null, menuItems.map(item => React.createElement(HudButton, { key: item.action, ...item }))))),
-        careerItems.length > 0 && React.createElement("nav", { className: "g8careernav", "aria-label": "Season navigation" }, careerItems.map(item => React.createElement(HudButton, { key: item.key, label: item.label, action: "careerSection", args: [item.key], className: `g8button g8navitem ${item.selected ? 'selected' : ''}`, icon: item.icon, current: item.selected }))),
+        careerItems.length > 0 && React.createElement("nav", { className: "g8careernav", "aria-label": "Season navigation" }, careerItems.map(item => React.createElement(HudButton, { key: item.key, label: item.label, action: "careerSection", args: [item.key], className: `g8navitem ${item.selected ? 'selected' : ''}`, icon: item.icon, current: item.selected }))),
         React.createElement(HudSaveStatus, { status: saveStatus }));
 }
 function DialogClose({ title }) {

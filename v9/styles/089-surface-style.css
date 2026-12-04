@@ -6,11 +6,11 @@
   --clay:#c66a2e;--cream:#f2efe4;--paper:#f4f1e3;--ink:#1d2a22;--hairline:#3a463c;
 }
 #g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog{text-shadow:none}
-#g8hud,#g8dialog,#g8dialog::backdrop{backdrop-filter:none!important}
+#g8dialog,#g8dialog::backdrop{backdrop-filter:none!important}
 #g8app#g8app#g8app{
   background:#0d130f!important;
 }
-#g8hud{background:#171f1b!important;border-bottom:1px solid #3a463c!important}
+
 #g8app#g8app#g8app :is(.g8sheet:not(.g8manageworkspace),.g8result),
 #g8dialog#g8dialog#g8dialog .g8sheet{
   background:var(--paper)!important;
@@ -121,49 +121,30 @@
 
 
 /* Menu, form controls and ratings */
-#g8hud#g8hud>nav[aria-label="Game menu"]{position:relative;justify-self:end;overflow:visible;z-index:100}
-#g8hud .gccUtilityMenu{position:relative;display:block}
-#g8hud .gccUtilityMenu>summary{
-  display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 14px;
-  list-style:none;cursor:pointer;border:1px solid #69776a;border-bottom:3px solid #0c4227;border-radius:5px;
-  background:#24372a;color:#f2efe4;font:800 17px/1 var(--vx-display,"Barlow Condensed",Arial,sans-serif);
-  letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;box-sizing:border-box;
-}
-#g8hud .gccUtilityMenu>summary::-webkit-details-marker{display:none}
-#g8hud .gccUtilityMenu>summary::before{
-  content:"";flex:0 0 14px;height:12px;background:linear-gradient(currentColor,currentColor) 0 0/100% 2px no-repeat,
-    linear-gradient(currentColor,currentColor) 0 5px/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 10px/100% 2px no-repeat;
-}
-#g8hud .gccUtilityMenu>summary::after{
-  content:"";flex:0 0 6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);
-}
-#g8hud .gccUtilityMenu[open]>summary{background:#1d7a46;border-color:#a5c6ad;color:#fff}
-#g8hud .gccUtilityMenu[open]>summary::after{transform:translateY(2px) rotate(225deg)}
-#g8hud .gccUtilityMenu>summary:hover{background:#34483a}
-#g8hud .gccUtilityMenu>summary:focus-visible,#g8hud .gccMenuItem:focus-visible{outline:3px solid #e6c17b;outline-offset:2px}
-#g8hud .gccUtilityMenu:not([open])>div{display:none!important}
-#g8hud .gccUtilityMenu>div{
-  position:absolute;z-index:110;inset:calc(100% + 8px) 0 auto auto;display:grid;grid-template-columns:minmax(0,1fr);
-  gap:2px;width:min(18rem,calc(100vw - 24px));max-height:65vh;overflow:auto;padding:8px;box-sizing:border-box;
-  background:#202c25;border:1px solid #6a7f70;border-radius:10px;box-shadow:0 12px 28px #0009;
-}
+
+
+
+
+
+
+
+
+
+
+
+
 @media(max-width:600px){
-  #g8hud#g8hud>nav[aria-label="Game menu"],#g8hud .gccUtilityMenu{position:static}
-  #g8hud .gccUtilityMenu>div{inset:calc(100% + 8px) 12px auto auto}
+  
+  
 }
-#g8hud .gccMenuItem{
-  display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;margin:0;
-  box-sizing:border-box;text-align:left;white-space:normal;overflow-wrap:break-word;background:transparent;
-  border:0;border-radius:5px;color:#f2efe4;font:600 15px/1.4 var(--vx-body,Arial,sans-serif);
-  box-shadow:none;transition:none;
-}
-#g8hud .gccMenuItem>span{color:inherit;min-width:0}
-#g8hud .gccMenuItem>span:first-child{display:grid;place-items:center;color:#e6c17b}
-#g8hud .gccMenuItem[data-action=careerProfile]{margin-bottom:6px}
-#g8hud .gccMenuItem:hover:enabled{background:#34483b;color:#fff;cursor:pointer}
-#g8hud .gccMenuItem:active:enabled{background:#42604b}
-#g8hud .gccMenuItem:disabled{opacity:.55;cursor:default}
-#g8hud .gccMenuItem svg{flex:none;width:20px;height:20px;color:inherit}
+
+
+
+
+
+
+
+
 :is(#g8stage,#g8dialog) select {
   appearance:none; box-sizing:border-box; width:100%; min-width:0; min-height:48px;
   padding:10px 40px 10px 14px; border:1px solid #708276; border-radius:6px;
@@ -674,7 +655,7 @@ html body, #g8app, #g8dialog {
 }
 
 /* 8. Remaining Screens: Hub, Offseason, Trade, Finals, History & Interactive Polish */
-#g8hud, #g8app :is(.g8clubcard, .g8annualhero, .g8seasonplan, .g8compare, .g8dressingroom, .gccDevPanel, .gccTradeSide, .g8drawcard, .g8draftsummary, .g8bracket, .g8awards, .g8history) {
+ #g8app :is(.g8clubcard, .g8annualhero, .g8seasonplan, .g8compare, .g8dressingroom, .gccDevPanel, .gccTradeSide, .g8drawcard, .g8draftsummary, .g8bracket, .g8awards, .g8history) {
   background: var(--gcc-panel) !important;
   border: 1px solid var(--gcc-line) !important;
   border-radius: 8px !important;
@@ -709,4 +690,90 @@ html body, #g8app, #g8dialog {
   background: var(--club-accent, #ed7547) !important;
   color: var(--club-ink, #0b0e14) !important;
   border-color: transparent !important;
+}
+
+/* Tier 1: authoritative application shell. Screen and dialog styles remain separate. */
+#g8hud {
+  position: sticky; top: 0; z-index: 60; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto;
+  align-items: center; gap: 8px 16px; padding: 8px 16px;
+  min-width: 0; background: #151a24; color: #f3f4f6;
+  border: 0; border-bottom: 3px solid var(--club-accent,#ed7547);
+  box-shadow: 0 3px 0 #080c10; overflow: visible;
+  font: 600 14px/1.3 var(--vx-body,system-ui,sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+#g8hud > .g8hudclub { display:flex; align-items:center; gap:10px; min-width:0; }
+#g8hud .g8brand {
+  display:grid; place-items:center; flex:0 0 52px; width:52px; height:52px;
+  min-width:52px; padding:4px; margin:0; box-sizing:border-box;
+  color:inherit; background:#0b0e14; border:2px solid #414a59; border-radius:6px;
+  box-shadow:none; cursor:pointer;
+}
+#g8hud .gccBrandMini { display:block; width:40px; height:40px; }
+#g8hud .g8hudclub > .g8badge {
+  display:grid; place-items:center; flex:0 0 40px; width:40px; height:40px; min-width:40px;
+  box-sizing:border-box; padding:0; margin:0; border:0; border-radius:4px;
+  background:var(--club,#1c2230); color:var(--clubtext,#fff);
+  font-size:12px; font-weight:800; line-height:1; white-space:nowrap;
+}
+#g8hud .g8hudclub > div { display:grid; gap:2px; min-width:0; }
+#g8hud .g8hudclub strong { display:block; font-size:15px; line-height:1.2; color:#f3f4f6; overflow-wrap:anywhere; }
+#g8hud .g8hudclub small { display:block; font-size:12px; color:#bac6d6; line-height:1.3; }
+#g8hud > .g8headerslogan { margin:0; justify-self:center; font:800 15px/1.2 var(--vx-display,system-ui,sans-serif); letter-spacing:.06em; color:#f3f4f6; }
+#g8hud > .g8headerslogan span { color:var(--club-accent,#ed7547); }
+#g8hud:has(> .g8careernav) > .g8headerslogan { display:none; }
+#g8hud > nav[aria-label="Game menu"] { grid-column:3; grid-row:1; justify-self:end; min-width:0; position:relative; z-index:2; }
+#g8hud > .g8careernav { grid-column:2; grid-row:1; display:flex; gap:4px; align-items:center; min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin; padding:2px; }
+#g8hud .g8navitem, #g8hud .gccUtilityMenu > summary {
+  box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:6px;
+  flex:0 0 auto; min-height:44px; padding:0 12px; margin:0;
+  border:1px solid #414a59; border-radius:4px; background:#1c2230; color:#f3f4f6;
+  font:700 13px/1.2 var(--vx-body,system-ui,sans-serif); white-space:nowrap; cursor:pointer;
+  box-shadow:none;
+}
+#g8hud .g8navitem[aria-current="page"] { background:var(--club-accent,#ed7547); color:var(--club-ink,#0b0e14); border-color:var(--club-accent,#ed7547); box-shadow:inset 0 -3px 0 #0004; }
+#g8hud .g8navitem:hover:not([aria-current="page"]), #g8hud .gccUtilityMenu > summary:hover, #g8hud .gccUtilityMenu[open] > summary { background:#30394a; }
+#g8hud .g8navitem > span[aria-hidden="true"] { display:grid; place-items:center; flex:none; }
+#g8hud .g8navitem svg, #g8hud .gccMenuItem svg { display:block; width:18px; height:18px; }
+#g8hud .gccUtilityMenu { position:relative; display:block; }
+#g8hud .gccUtilityMenu > summary { list-style:none; min-width:76px; }
+#g8hud .gccUtilityMenu > summary::-webkit-details-marker { display:none; }
+#g8hud .gccUtilityMenu > summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+#g8hud .gccUtilityMenu[open] > summary::after { transform:translateY(2px) rotate(225deg); }
+#g8hud .gccUtilityMenu:not([open]) > div { display:none; }
+#g8hud .gccUtilityMenu > div {
+  position:absolute; inset:calc(100% + 8px) 0 auto auto; z-index:3;
+  display:grid; gap:4px; box-sizing:border-box; width:min(18rem,calc(100vw - 24px));
+  max-height:65vh; overflow:auto; padding:8px; background:#151a24;
+  border:2px solid #414a59; border-radius:6px; box-shadow:0 8px 20px #0008;
+}
+#g8hud .gccMenuItem { display:flex; align-items:center; gap:12px; box-sizing:border-box; width:100%; min-height:48px; padding:8px 12px; margin:0; text-align:left; white-space:normal; overflow-wrap:anywhere; color:#f3f4f6; background:transparent; border:0; border-radius:4px; font:600 14px/1.4 var(--vx-body,system-ui,sans-serif); cursor:pointer; box-shadow:none; }
+#g8hud .gccMenuItem:hover { background:#30394a; }
+#g8hud :is(.g8brand,.g8navitem,.gccMenuItem,summary):focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
+#g8hud .g8navitem:focus-visible { outline-offset:-3px; }
+#g8hud > #g8saveStatus { grid-column:1/-1; min-width:0; font-size:12px; }
+#g8hud > #g8saveStatus[hidden] { display:none; }
+#g8hud > #g8saveStatus:has(.g8savepending:not(.g8saveslow)) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#g8hud .g8savewarning, #g8hud .g8saveslow { padding:8px 12px; background:#39281d; color:#ffdfaa; border-left:3px solid #f1c06b; overflow-wrap:anywhere; }
+#g8hud .g8savewarning strong { display:block; }
+@media (max-width:960px) {
+  #g8hud { grid-template-columns:minmax(0,1fr) auto; gap:6px 8px; padding:8px 12px; }
+  #g8hud > nav[aria-label="Game menu"] { grid-column:2; }
+  #g8hud > .g8careernav { grid-column:1/-1; grid-row:2; width:100%; box-sizing:border-box; }
+  #g8hud > .g8headerslogan { display:none; }
+}
+@media (max-width:600px) {
+  #g8hud { padding:6px 8px; }
+  #g8hud > .g8hudclub { gap:6px; }
+  #g8hud .g8brand { width:44px; height:44px; min-width:44px; flex-basis:44px; }
+  #g8hud .gccBrandMini { width:34px; height:34px; }
+  #g8hud .g8hudclub > .g8badge { width:32px; height:32px; min-width:32px; flex-basis:32px; font-size:11px; }
+  #g8hud .g8hudclub strong { font-size:13px; }
+  #g8hud .g8hudclub small { font-size:11px; }
+  #g8hud .g8navitem { padding-inline:10px; }
+}
+@media (max-height:500px) { #g8hud { position:static; } }
+@media (forced-colors:active) {
+  #g8hud .g8navitem[aria-current="page"] { border:2px solid Highlight; }
 }

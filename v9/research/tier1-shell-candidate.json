@@ -1,0 +1,161 @@
+{
+  "parent": "2bae20c025a721753e7a99b13db94f43c8888331",
+  "status": "QA candidate, not integrated or certified",
+  "audit": [
+    {
+      "owner": "003-foundation-style.css",
+      "removedSelectorBranches": 133,
+      "removedWholeRules": 122,
+      "before": {
+        "important": 54,
+        "repeated_id": 0
+      },
+      "after": {
+        "important": 54,
+        "repeated_id": 0
+      }
+    },
+    {
+      "owner": "007-responsive-foundation.css",
+      "removedSelectorBranches": 13,
+      "removedWholeRules": 13,
+      "before": {
+        "important": 0,
+        "repeated_id": 0
+      },
+      "after": {
+        "important": 0,
+        "repeated_id": 0
+      }
+    },
+    {
+      "owner": "009-save-status-style.css",
+      "removedSelectorBranches": 2,
+      "removedWholeRules": 2,
+      "before": {
+        "important": 0,
+        "repeated_id": 0
+      },
+      "after": {
+        "important": 0,
+        "repeated_id": 0
+      }
+    },
+    {
+      "owner": "019-charcoal-tokens.css",
+      "removedSelectorBranches": 7,
+      "removedWholeRules": 4,
+      "before": {
+        "important": 884,
+        "repeated_id": 63
+      },
+      "after": {
+        "important": 873,
+        "repeated_id": 63
+      }
+    },
+    {
+      "owner": "021-decision-interface.css",
+      "removedSelectorBranches": 18,
+      "removedWholeRules": 18,
+      "before": {
+        "important": 1454,
+        "repeated_id": 22
+      },
+      "after": {
+        "important": 1403,
+        "repeated_id": 22
+      }
+    },
+    {
+      "owner": "023-campaign-ribbon-responsive.css",
+      "removedSelectorBranches": 2,
+      "removedWholeRules": 2,
+      "before": {
+        "important": 3,
+        "repeated_id": 4
+      },
+      "after": {
+        "important": 0,
+        "repeated_id": 2
+      }
+    },
+    {
+      "owner": "071-floodlit-visual.css",
+      "removedSelectorBranches": 19,
+      "removedWholeRules": 15,
+      "before": {
+        "important": 659,
+        "repeated_id": 503
+      },
+      "after": {
+        "important": 647,
+        "repeated_id": 484
+      }
+    },
+    {
+      "owner": "073-floodlit-v93.css",
+      "removedSelectorBranches": 12,
+      "removedWholeRules": 11,
+      "before": {
+        "important": 46,
+        "repeated_id": 38
+      },
+      "after": {
+        "important": 36,
+        "repeated_id": 26
+      }
+    },
+    {
+      "owner": "089-surface-style.css",
+      "removedSelectorBranches": 27,
+      "removedWholeRules": 23,
+      "before": {
+        "important": 307,
+        "repeated_id": 74
+      },
+      "after": {
+        "important": 304,
+        "repeated_id": 72
+      }
+    }
+  ],
+  "fixture": {
+    "browser": "Chromium",
+    "scope": "isolated new shell CSS and representative static markup; dummy crest and nav glyphs; not real game or full legacy cascade",
+    "widths": [
+      320,
+      390,
+      600,
+      768,
+      960,
+      1024,
+      1280,
+      1440
+    ],
+    "heights": [
+      116.484375,
+      113,
+      113,
+      125,
+      125,
+      71,
+      71,
+      71
+    ],
+    "pageOverflow": 0,
+    "hudOverflow": 0,
+    "minTouchTarget": 44,
+    "menuFits": 8,
+    "navReachable": 8,
+    "fastSaveStable": 8,
+    "warningVisible": 8
+  },
+  "remaining": [
+    "Canonical TypeScript rebuild and full integrated game build",
+    "Full legacy cascade and game-specific styling audit; shared global element and stage rules intentionally retained",
+    "Real crest, actual club names, live save/recovery, keyboard dispatch/focus and viewport clearance certification",
+    "Firefox and WebKit, full career and release suite"
+  ],
+  "bundle": "Two exact generated bundle anchors updated in parallel with JSX; not independently recompiled."
+}

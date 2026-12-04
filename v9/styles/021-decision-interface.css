@@ -15,12 +15,12 @@
 #g8app .gccui .gccuiHeading p{color:var(--ui-muted);margin-top:6px;font-size:14px}
 /* Draft-specific density keeps the first decision near the top of the viewport. */
 #g8app .gccuiDraft{max-width:72rem;margin-inline:auto}
-#g8app:has(.gccuiDraft) #g8hud{padding:10px 16px!important;min-height:0!important}
-#g8app:has(.gccuiDraft) .g8hudclub{flex-wrap:nowrap!important;gap:10px!important}
-#g8app:has(.gccuiDraft) .g8hudclub>div{min-width:0!important;width:auto!important}
-#g8app:has(.gccuiDraft) .g8brand{width:48px!important;min-width:48px!important;height:48px!important}
-#g8app:has(.gccuiDraft) .gccBrandMini{width:40px!important;height:40px!important;flex-basis:40px!important}
-#g8app:has(.gccuiDraft) .g8hudclub>.g8badge{width:36px!important;height:36px!important;min-width:36px!important}
+
+
+
+
+
+
 #g8app:has(.gccuiDraft) #g8stage{padding-top:16px!important}
 #g8app:has(.gccuiDraft) .g8offseasonsteps{margin-bottom:10px!important}
 #g8app:has(.gccuiDraft) .g8offseasonsteps li{padding:6px 10px!important}
@@ -323,9 +323,9 @@
 #g8app .gccBrandStart:hover{transform:scale(1.025)}
 #g8app .gccBrandStart:focus-visible{outline:3px solid #edb65b;outline-offset:5px;border-radius:8px}
 #g8app .gccBrandHero{display:block;width:100%;height:auto;aspect-ratio:1222/1287}
-#g8app .g8brand{width:76px!important;min-width:76px!important;height:76px!important;padding:3px!important;background:#1e2021!important}
-#g8app .gccBrandMini{display:block;width:66px;height:66px;flex:0 0 66px}
-@media(max-width:600px){#g8app .gccBrandStart{width:220px}#g8app .g8brand{width:58px!important;min-width:58px!important;height:58px!important}#g8app .gccBrandMini{width:48px;height:48px;flex-basis:48px}}
+
+
+@media(max-width:600px){#g8app .gccBrandStart{width:220px}}
 @media(prefers-reduced-motion:reduce){#g8app .gccBrandStart{transition:none}}
 /* Home: keep the career actions visible and preserve the whole ground photo. */
 #g8app .g8hero{min-height:0!important;align-items:stretch!important;gap:24px!important}
@@ -793,7 +793,7 @@
   #g8dialog .g8guideintro>h3{font-size:25px}
   #g8dialog .g8guidecard{padding:12px}
 }
-#g8hud .g8utilitymenu>div>.g8button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-height:44px!important}
+
 #g8dialog[data-prompt=prepare] .g8previewvenue>.g8eyebrow{justify-content:flex-start!important;text-align:left!important}
 /* Archive scorebooks: four readable columns, neutral rows and a stable name edge. */
 #g8dialog[data-prompt=archiveSeason] .gccuiArchiveSeasonSummary{margin:0 0 12px!important;line-height:1.5;font-size:15px}
@@ -874,7 +874,7 @@
 @media(max-width:380px){#g8dialog .gccuiDraftSquadReport .gccuiRoleCoverage>div{grid-template-columns:minmax(0,1fr)}}
 
 /* Macro/micro review: compact desktop context, atomic club identity. */
-#g8app #g8hud .g8hudclub>.g8badge{box-sizing:border-box!important;padding:0!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-size:12px!important;line-height:1!important;flex-shrink:0!important;align-items:center;justify-content:center}
+
 #g8app .gccuiDraft .gccuiHeadingIcon .g8icon{width:24px!important;height:24px!important}
 @media(min-width:1001px){
  #g8app .gccuiDraft{display:grid;grid-template-columns:minmax(250px,.7fr) minmax(0,1.3fr);column-gap:16px;align-items:center}
@@ -884,7 +884,7 @@
  #g8app .gccuiDraft .gccuiPanelHead{min-height:48px;padding:10px 16px}
  #g8app .gccuiDraft .gccuiFilters{align-items:end}
  #g8app .gccuiDraft .gccuiFilters label{gap:8px}
- #g8app:has(.gccuiDraft) #g8hud{padding:6px 16px!important}
+ 
  #g8app:has(.gccuiDraft) #g8stage{padding-top:10px!important}
  #g8app:has(.gccuiDraft) .g8offseasonsteps li{padding:4px 10px!important}
  #g8app:has(.gccuiDraft) .g8offseasonsteps{margin-bottom:8px!important}
@@ -899,9 +899,9 @@ html:has(#g8dialog[open]){overflow:hidden}
 @media(max-width:760px){#g8dialog[data-prompt=player] .gccuiDossierRail{flex-direction:column;align-items:stretch;gap:10px}#g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiProfileViews{width:100%}#g8dialog[data-prompt=player] .gccuiDossierRail>.gccuiDossierActions>.g8button{width:100%}#g8dialog[data-prompt=player] .gccuiProfileOverview{grid-template-columns:minmax(0,1fr);gap:20px}}
 
 /* Career framing leaves the roster and fixture as the primary surfaces. */
-#g8app #g8hud:has(.g8hudclub>.g8badge){padding:8px 16px!important;gap:10px!important}
-#g8app #g8hud:has(.g8hudclub>.g8badge) .g8brand{width:48px!important;min-width:48px!important;height:48px!important}
-#g8app #g8hud:has(.g8hudclub>.g8badge) .gccBrandMini{width:40px!important;height:40px!important;flex-basis:40px!important}
+
+
+
 #g8app .gccuiSelection .g8selectionground{padding:12px!important;gap:12px}
 #g8app .gccuiSelection .gccuiSelectionStatus{display:grid;grid-template-columns:64px 64px minmax(0,1fr);gap:12px;padding:12px}
 #g8app .gccuiSelection .gccuiSelectionActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1058,7 +1058,7 @@ html:has(#g8dialog[open]){overflow:hidden}
 #g8app .gccui .gccuiScheduleCard>footer>span{min-width:0}
 #g8app .gccuiSelection .gccuiOverall{display:flex;flex-direction:column;align-items:center;gap:3px}
 #g8app .gccuiSelection .gccuiOverall>small{font-size:11px;line-height:1.2;font-weight:700;color:var(--gcc-muted);letter-spacing:.03em}
-#g8app .g8utilitymenu>summary:hover{background:var(--gcc-inset)!important;border-color:var(--gcc-text)!important;color:var(--gcc-text)!important}
+
 @media(max-width:380px){
  #g8app .gccuiTableView>.g8tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #g8app .gccuiTableView>.g8tabs>.g8button{min-width:0;padding:8px!important;font-size:12px!important;gap:6px}
@@ -1110,7 +1110,7 @@ html:has(#g8dialog[open]){overflow:hidden}
 #g8app .gccui .gccuiConsequences:has(.gccuiConsequenceQuiet){border-left:0;padding:0 2px;background:none}
 #g8app .gccui .gccuiResult>.gccuiHeading{margin-bottom:12px}
 #g8app .gccui .g8nextstep{border-top:1px solid var(--gcc-line);border-bottom:1px solid var(--gcc-line);border-left:0;border-right:0;border-radius:0;box-shadow:none}
-#g8app .g8utilitymenu[open]>summary{background:var(--gcc-inset)!important;border-color:var(--gcc-text)!important;color:var(--gcc-text)!important}
+
 @media(max-width:760px){
  #g8app .gccui .gccuiFixtureClub b{font-size:20px}
  #g8app .gccui .gccuiContest .gccuiFixtureTeams{grid-template-columns:1fr 14px 1fr;gap:7px}

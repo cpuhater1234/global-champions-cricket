@@ -34,18 +34,11 @@
 *{scrollbar-width:thin;scrollbar-color:#52655a #151f19}
 
 /* 3 ─ Top bar: the same flat pitch, no glass and no glow underline */
-#g8hud#g8hud#g8hud{
-  position:sticky;top:0;z-index:60;
-  background:#171f1b!important;
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-  border-bottom:1px solid #3a463c!important;
-  box-shadow:none}
-#g8hud#g8hud#g8hud .g8headerslogan{font-family:var(--vx-display)!important;font-weight:700;
-  font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;color:#dbe9f3}
-#g8hud#g8hud#g8hud .g8headerslogan span{color:var(--vx-glow)}
-#g8hud#g8hud#g8hud summary:not(.gccUtilityMenu>summary){border:1px solid var(--gcc-line)!important;background:rgba(255,255,255,.04)!important;
-  border-radius:8px!important;letter-spacing:.06em;text-transform:uppercase;font-weight:700;font-size:.85rem}
-#g8hud#g8hud#g8hud summary:not(.gccUtilityMenu>summary):hover{border-color:var(--vx-glow)!important}
+
+
+
+
+
 
 /* 4 ─ Headings: big, condensed, uppercase, broadcast-title feel */
 #g8stage#g8stage#g8stage h1{font-weight:800!important;text-transform:uppercase;letter-spacing:.015em;line-height:.98;
@@ -194,7 +187,7 @@
   #g8app#g8app#g8app *,#g8app#g8app#g8app *::before,#g8app#g8app#g8app *::after{animation:none!important;transition:none!important}}
 
 /* Current game screens adopt the approved treatment at the same cascade strength. */
-#g8app#g8app#g8app,#g8hud#g8hud#g8hud,#g8dialog#g8dialog#g8dialog{--vx-glow:var(--gcc-accent,#ed7547);--vx-signal:color-mix(in srgb,var(--vx-glow) 48%,#fff);font-family:var(--vx-body)!important}
+#g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog{--vx-glow:var(--gcc-accent,#ed7547);--vx-signal:color-mix(in srgb,var(--vx-glow) 48%,#fff);font-family:var(--vx-body)!important}
 #g8stage#g8stage#g8stage .gccuiHeadingIcon{color:var(--vx-signal)!important}
 #g8app#g8app#g8app .g8primary,#g8dialog#g8dialog#g8dialog .g8primary{background:#1d7a46!important;color:var(--gcc-accent-ink)!important}
 #g8app#g8app#g8app .g8button{max-width:100%;min-width:0;white-space:normal!important}
@@ -251,14 +244,14 @@
 #g8dialog .gcc-fow{background:var(--gcc-inset);color:var(--gcc-text)}
 #g8dialog#g8dialog#g8dialog .g8modalbody>.g8actions:last-child{box-shadow:0 -10px 16px var(--gcc-inset)!important}
 ::selection{background:var(--club-accent,#ed7547);color:var(--club-ink,#171717)}
-#g8app#g8app#g8app .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]),#g8hud#g8hud#g8hud .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]),#g8dialog#g8dialog#g8dialog .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]){background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--vx-signal)!important;box-shadow:inset 0 -3px 0 var(--vx-signal)!important}
+#g8app#g8app#g8app .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]),#g8dialog#g8dialog#g8dialog .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]){background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--vx-signal)!important;box-shadow:inset 0 -3px 0 var(--vx-signal)!important}
 #g8app#g8app#g8app .g8button.gccuiStatPlayer:hover:enabled{background:none!important;border:0!important;box-shadow:none!important;transform:none!important;text-decoration:underline;text-underline-offset:3px}
 #g8app#g8app#g8app .g8button.g8danger,#g8dialog#g8dialog#g8dialog .g8button.g8danger{background:linear-gradient(180deg,#a32635,#791c29)!important;color:#fff!important;border:1px solid #e98690!important}
 /* Resolve club colour at the action itself, including saved-career and club-preview overrides. */
 #g8app#g8app#g8app .g8button.g8primary,#g8dialog#g8dialog#g8dialog .g8button.g8primary{--vx-glow:var(--gcc-accent,#ed7547)}
 #g8app#g8app#g8app .g8button.gccuiStatPlayer{display:flex!important;justify-content:flex-start!important}
 #g8dialog#g8dialog#g8dialog .g8button.g8swapchoice:hover:enabled{background:color-mix(in srgb,var(--vx-signal) 8%,var(--gcc-raised))!important;border-color:var(--vx-signal)!important}
-#g8app#g8app#g8app .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]):hover:enabled,#g8hud#g8hud#g8hud .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]):hover:enabled,#g8dialog#g8dialog#g8dialog .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]):hover:enabled{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--vx-signal)!important;box-shadow:inset 0 -3px 0 var(--vx-signal)!important}
+#g8app#g8app#g8app .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]):hover:enabled,#g8dialog#g8dialog#g8dialog .g8button:is(.selected,[aria-pressed="true"],[aria-current="page"]):hover:enabled{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--vx-signal)!important;box-shadow:inset 0 -3px 0 var(--vx-signal)!important}
 #g8app#g8app#g8app .g8button.g8danger:hover:enabled,#g8dialog#g8dialog#g8dialog .g8button.g8danger:hover:enabled{background:linear-gradient(180deg,#a32635,#791c29)!important;color:#fff!important;border-color:#e98690!important}
 
 /* Shared secondary surfaces complete the Floodlit palette without changing status colours. */
@@ -293,7 +286,7 @@
 #g8app#g8app#g8app .gccuiPlayerScout:focus-visible{outline-offset:-4px!important}
 #g8app#g8app#g8app .g8table :is(td,th),#g8dialog#g8dialog#g8dialog .g8table :is(td,th){border-color:var(--gcc-line)!important}
 #g8dialog#g8dialog#g8dialog .g8previewvenue>span:last-child{background:var(--gcc-inset)!important;border-color:var(--gcc-line)!important;color:var(--gcc-muted)!important}
-#g8hud#g8hud#g8hud .g8headerslogan span{color:var(--vx-signal)!important}
+
 @media(max-width:600px){#g8dialog#g8dialog#g8dialog .gccuiIdentityText #g8dialogTitle{font-size:24px!important}}
 @media(max-width:480px){#g8app#g8app#g8app .gccuiSelection .gccuiOrderRow{grid-template-columns:18px minmax(0,1fr) 30px!important}#g8app#g8app#g8app .gccuiSelection .gccuiRosterActions{grid-column:2/-1!important;justify-content:flex-start!important}}
 @media(prefers-reduced-motion:reduce){#g8app#g8app#g8app .g8button:hover,#g8app#g8app#g8app .g8club:hover,#g8app#g8app#g8app .gccuiPlayer:hover,#g8dialog#g8dialog#g8dialog .g8button:hover{transform:none!important}}
@@ -323,7 +316,7 @@
 :root,#g8app#g8app#g8app{--vx-ink:color-mix(in oklab,var(--gcc-accent,#ed7547) 45%,#fff)}
 @supports (color:oklch(from red l c h)){
   :root,#g8app#g8app#g8app{--vx-ink:oklch(from var(--gcc-accent,#ed7547) max(l,.8) min(c,.16) h)}}
-#g8app#g8app#g8app .g8eyebrow,#g8app#g8app#g8app .gccuiKicker,#g8hud#g8hud#g8hud .g8headerslogan span,
+#g8app#g8app#g8app .g8eyebrow,#g8app#g8app#g8app .gccuiKicker,
 #g8app#g8app#g8app .gccuiVenue .gccuiKicker{color:var(--vx-ink)!important}
 
 /* 13 ─ Badge fix: crest text sat in the top-left corner on the live scoreboard */
@@ -660,14 +653,14 @@
 
 
 /* 22 ─ Small screens */
-#g8hud#g8hud#g8hud .g8hudclub{min-width:0}
-#g8app#g8app#g8app .g8careernav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
-#g8app#g8app#g8app .g8careernav::-webkit-scrollbar{display:none}
-#g8app#g8app#g8app .g8careernav .g8navitem{flex:0 0 auto}
+
+
+
+
 @media (max-width:700px){
-  #g8hud#g8hud#g8hud .g8headerslogan{font-size:.85rem}
-  #g8app#g8app#g8app .g8careernav{padding-inline:3vw;gap:.1rem}
-  #g8app#g8app#g8app .g8careernav .g8navitem{font-size:.95rem;padding:.5rem .7rem!important;letter-spacing:.06em}
+  
+  
+  
   #g8app#g8app #g8stage .gccBrandWordmark{font-size:clamp(1.7rem,8.4vw,2.5rem)!important;overflow-wrap:normal}
   #g8app#g8app #g8stage .gccuiCampaignRibbon{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #g8app#g8app #g8stage .gccuiCampaignRibbon>div{padding:10px;grid-template-rows:minmax(34px,auto) minmax(38px,1fr) auto}
@@ -692,7 +685,7 @@
 }
 
 /* Short viewports must be able to scroll the full header out of the way. */
-@media(max-height:500px){#g8hud#g8hud#g8hud{position:static}}
+@media(max-height:500px){}
 
 /* 23 ─ Dialogs (scout report, club guide, how-to-play, scorebook) */
 #g8dialog#g8dialog#g8dialog{overflow-x:hidden;overflow-y:auto;
@@ -704,8 +697,7 @@
 #g8dialog#g8dialog#g8dialog .g8eyebrow,#g8dialog#g8dialog#g8dialog .gccuiKicker{color:var(--vx-ink)!important}
 #g8dialog#g8dialog#g8dialog .gccuiRating,#g8dialog#g8dialog#g8dialog [class*="overall"] strong{font-family:var(--vx-display)!important;font-weight:800}
 /* Skill labels remain plain text; avoid wildcard bar-name glow. */
-#g8app#g8app#g8app .g8utilitymenu>div{background:linear-gradient(180deg,#143048,#0b1b2b)!important;border:1px solid var(--gcc-line)!important;
-  border-radius:12px!important;box-shadow:0 24px 50px -16px #000}
+
 
 /* 24 ─ Finals: no medallion in the cramped knockout fixtures; headlines scale with their card */
 #g8app#g8app #g8stage[data-view="finals"] .gccuiFixtureTeams{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}

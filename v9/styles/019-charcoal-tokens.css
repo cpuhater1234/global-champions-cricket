@@ -2,12 +2,12 @@
 /* One final semantic palette. Club fills and numerical rating scales remain authored. */
 :root{--body:Arial,Helvetica,sans-serif;--display:Arial,Helvetica,sans-serif;--gcc-ground:#181818;--gcc-inset:#202020;--gcc-panel:#282828;--gcc-raised:#333333;--gcc-line:#666666;--gcc-text:#f1f1f1;--gcc-muted:#c6c6c6;--gcc-accent:#ed7547;--gcc-accent-ink:#171717;--gcc-space:20px;--ink:var(--gcc-text);--paper:var(--gcc-text);--forest:var(--gcc-panel);--navy:var(--gcc-ground);--muted:var(--gcc-muted);--gold:#edb65b;--cyan:#f1c571;--orange:#ed7547;color-scheme:dark}
 /* Resolve identity at each rendering root, including the sibling dialog. */
-#g8app,#g8dialog,#g8hud{--gcc-accent:var(--club-accent,#ed7547);--gcc-accent-ink:var(--club-ink,#171717)}
+#g8app,#g8dialog{--gcc-accent:var(--club-accent,#ed7547);--gcc-accent-ink:var(--club-ink,#171717)}
 html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-text)!important}
 #g8app{background-image:none!important}
-#g8hud{background:var(--gcc-raised)!important;border-bottom:3px solid var(--gcc-accent)!important;box-shadow:none!important}
-#g8hud .g8headerslogan{color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
-#g8app .g8brand{background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important;box-shadow:none!important}
+
+
+
 #g8app .g8heading{border:2px solid var(--gcc-line)!important;border-left:7px solid var(--gcc-accent)!important;}
 #g8app .g8heading h1,#g8app .g8heading p{color:var(--gcc-text)!important}
 #g8app :is(.g8sheet,.g8draftaside,.g8decisionbar,.g8selectionground,.g8teamworkspace,.g8signingpanel,.g8liveboard,.g8matcharena,.g8seasonbook,.g8reviewsummary,.g8careerrecord,.g8playerdetail,.g8dressingroom,.g8relationship),#g8dialog{background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important;box-shadow:none!important}
@@ -23,14 +23,14 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .g8relationship :is(h2,h3,strong,b,dd),#g8dialog :is(h2,h3,dd){color:var(--gcc-text)!important}
 #g8app .g8dressingroom :is(h2,h3,strong,b,dd,p,small,.g8eyebrow){color:#1d2a22!important}
 
-#g8app .g8button,#g8dialog .g8button,#g8app .g8utilitymenu summary{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important;border-radius:4px;box-shadow:none!important;font-weight:700}
+#g8app .g8button,#g8dialog .g8button{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important;border-radius:4px;box-shadow:none!important;font-weight:700}
 #g8app .g8button.g8primary,#g8dialog .g8button.g8primary{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;}
-#g8app .g8button[aria-pressed=true],#g8app .g8careernav .active{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--gcc-accent)!important}
+#g8app .g8button[aria-pressed=true]{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--gcc-accent)!important}
 #g8app .g8button:hover:not(:disabled),#g8dialog .g8button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px);outline:1px solid #d7ddc6;outline-offset:1px}
 #g8app .g8button:disabled,#g8dialog .g8button:disabled{opacity:.5;filter:none;transform:none}
 #g8app :is(button,input,select,summary):focus-visible,#g8dialog :is(button,input,select,summary):focus-visible{outline:3px solid #ffd27b!important;outline-offset:3px}
 #g8app input,#g8dialog input{background:var(--gcc-inset)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important}
-#g8app .g8utilitymenu>div{background:var(--gcc-panel)!important;border-color:var(--gcc-line)!important}
+
 #g8app .g8table th,#g8dialog .g8table th{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app .g8table td,#g8dialog .g8table td{color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app .g8table tbody tr:nth-child(even),#g8dialog .g8table tbody tr:nth-child(even){background:var(--gcc-raised)!important}

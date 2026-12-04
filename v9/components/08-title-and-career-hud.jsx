@@ -93,7 +93,7 @@ function SelectionDesk({kicker, count, rating, returnLabel, problem, openQuestio
 
 function HudButton({label, action, args = [], className = 'gccMenuItem', icon, current, children}) {
   return <button type="button" className={className} data-action={action}
-    data-args={JSON.stringify(args)} aria-current={current ? 'page' : undefined}>
+    data-args={JSON.stringify(args)} aria-current={current ? 'page' : undefined} aria-label={label}>
     {icon && <span aria-hidden="true" dangerouslySetInnerHTML={{__html:icon}}/>}
     {children || <span>{label}</span>}
   </button>;
@@ -129,7 +129,7 @@ function GameHud({club, seasonLabel, menuItems, careerItems, saveStatus}) {
     </details></nav>
     {careerItems.length > 0 && <nav className="g8careernav" aria-label="Season navigation">
       {careerItems.map(item => <HudButton key={item.key} label={item.label} action="careerSection"
-        args={[item.key]} className={`g8button g8navitem ${item.selected ? 'selected' : ''}`}
+        args={[item.key]} className={`g8navitem ${item.selected ? 'selected' : ''}`}
         icon={item.icon} current={item.selected}/>) }
     </nav>}
     <HudSaveStatus status={saveStatus}/>
