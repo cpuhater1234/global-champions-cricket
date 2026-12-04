@@ -26,7 +26,7 @@
   overflow: hidden;
   background: var(--draft-turf);
 }
-#g8app#g8app#g8app#g8app .gccV9Desk > .gccuiHeading {
+#g8app#g8app#g8app#g8app .gccV9Desk > .gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) {
   display: flex;
   align-items: center;
   margin: 0;
@@ -35,11 +35,11 @@
   padding: clamp(16px, 2vw, 28px);
   background: var(--draft-paper);
 }
-#g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading :is(h1, p) {
+#g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) :is(h1, p) {
   color: var(--draft-ink) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-#g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading .gccuiKicker {
+#g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) .gccuiKicker {
   color: #77501f !important;
 }
 #g8app#g8app#g8app .gccV9Desk > .gccuiTurn {
@@ -94,11 +94,11 @@
     grid-column: 1 / -1;
   }
 }
-#g8app#g8app#g8app#g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
+#g8app#g8app#g8app#g8app .gccV9Draft .gccuiPool > .gccuiPanelHead:where(:not(.gccPrimitiveSectionHeader)) {
   background: #2a3f33;
   border-bottom: 0;
 }
-#g8app#g8app#g8app#g8app .gccV9Draft :is(.gccuiPool,.gccuiCompanion) {
+#g8app#g8app#g8app#g8app .gccV9Draft :is(.gccuiPool,.gccuiCompanion):where(:not(.gccPrimitivePanel)) {
   border-top: 1px solid var(--draft-frame) !important;
 }
 
@@ -108,6 +108,8 @@
 }
 
 #g8app#g8app .gccV9Draft .gccDraftScroll {
+  /* CPU picks remove keyed rows above the viewport. Keep the pool offset stable. */
+  overflow-anchor: none;
   border-color: var(--draft-frame);
   background: #17231d;
 }
@@ -163,30 +165,30 @@
   border-radius: 12px;
   overflow: hidden;
 }
-#g8app .gccV9SelectionTitle {
+#g8app .gccV9SelectionTitle:where(:not(.gccPrimitiveScreenHeader)) {
   background: #f1e8d4;
   color: #26382c;
   padding: clamp(16px, 2vw, 28px);
   align-content: center;
 }
-#g8app .gccV9SelectionTitle > span {
+#g8app .gccV9SelectionTitle:where(:not(.gccPrimitiveScreenHeader)) > span {
   color: #77501f;
   font-weight: 800;
   font-size: .75rem;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-#g8app#g8app#g8app .gccV9SelectionTitle h1 {
+#g8app#g8app#g8app .gccV9SelectionTitle:where(:not(.gccPrimitiveScreenHeader)) h1 {
   margin: 5px 0 0;
   color: #26382c !important;
   -webkit-text-fill-color: currentColor !important;
   font: 700 clamp(1.8rem, 3vw, 3rem)/1.08 var(--vx-display, sans-serif);
 }
-#g8app .gccV9SelectionTitle p {
+#g8app .gccV9SelectionTitle:where(:not(.gccPrimitiveScreenHeader)) p {
   margin: 8px 0 0;
   color: #26382c;
 }
-#g8app#g8app#g8app .gccV9SelectionDesk > .gccuiSelectionStatus {
+#g8app#g8app#g8app .gccV9SelectionDesk > .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)) {
   align-self: stretch;
   align-content: center;
   margin: 0;

@@ -69,22 +69,18 @@ function CareerIntro({icon}) {
 function SelectionDesk({kicker, count, rating, returnLabel, problem, openQuestion, swapping}) {
   return (
     <div className="gccuiSelectionHeader gccV9SelectionDesk" data-v9-selection="react">
-      <header className="gccV9SelectionTitle">
-        <span>{kicker}</span>
-        <h1>Name your XI</h1>
-        {openQuestion && <p role="status">{openQuestion}</p>}
-      </header>
-      <section className="gccuiSelectionStatus" aria-label="XI selection progress and confirmation">
-        <div><strong>{count}/11</strong><span>Selected</span></div>
-        <div>{rating ? <Rating {...rating}/> : <strong>–</strong>}<span>XI rating</span></div>
-        <div className="gccuiSelectionActions">
+      <ScreenHeader kicker={kicker} title="Name your XI" note={openQuestion} selection/>
+      <DecisionRail className="gccuiSelectionStatus gccPrimitiveSelectionRail"
+        label="XI selection progress and confirmation" tone={problem?'warn':count===11&&!swapping?'positive':'neutral'}
+        state={<div className="gccPrimitiveSelectionMetric"><strong>{count}/11</strong><span>Selected</span></div>}
+        evidence={<div className="gccPrimitiveSelectionMetric">{rating ? <Rating {...rating}/> : <strong>–</strong>}<span>XI rating</span></div>}
+        consequence={<span className="gccPrimitiveSelectionConsequence" role="status">{problem || (swapping ? 'Choose the player to replace.' : count===11 ? 'Review your XI before confirming.' : 'Select eleven players before confirming.')}</span>}
+        nextAction={<ActionBar className="gccuiSelectionActions">
           <button type="button" className="g8button g8ghost" data-action="teamAnalysis" data-args="[]"
             aria-label="Team analysis for selected XI" disabled={swapping}><span>View analysis</span></button>
           <button type="button" className="g8button g8primary" data-action="lodge" data-args="[]"
             disabled={Boolean(problem) || swapping}><span>{returnLabel}</span></button>
-        </div>
-        {problem && <p className="gccuiSelectionBlocker" role="status">{problem}</p>}
-      </section>
+        </ActionBar>}/>
     </div>
   );
 }

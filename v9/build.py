@@ -18,6 +18,8 @@ prefix = 'GCC_v117_Draft_Visual_Refinement_Source/v117-source/'
 pin = 'c58f506d48e30aca86c41755dee049838fe52b3e0ced5b72437ff79bf64afdb2'
 # Canonical compilation uses the same pinned runtime and JSX emitter as the
 # checked-in offline bundle. Assemble the ordered component sources first.
+if '--compile-react' not in sys.argv:
+    raise SystemExit('Tier 2 source candidate requires --compile-react; stale offline bundle must not be used')
 if '--compile-react' in sys.argv:
     subprocess.run(['node', 'compile_offline.cjs'], cwd=root, check=True)
 bundle = (root / 'offline-react-bundle.js').read_bytes()
@@ -38,6 +40,8 @@ assert len(style_names) == len(set(style_names))
 assert set(style_names) == {p.name for p in style_dir.glob('*.css')}
 style_indices = {row['file']: i for i, row in enumerate(manifest['segments'])}
 assert set(style_names) == {row['file'] for row in manifest['segments'] if row['file'].endswith('.css')}, 'Incomplete resolved CSS owner register'
+surface_index = style_indices['089-surface-style.css']
+assert surface_index == max(style_indices[name] for name in style_names), 'Surface owner must follow all legacy styles'
 for name in style_names:
     assert name.endswith('.css') and Path(name).name == name and name in style_indices, name
     idx = style_indices[name]

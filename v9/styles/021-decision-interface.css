@@ -9,10 +9,10 @@
 #g8app .gccui h3{font-size:17px}
 #g8app .gccui .g8icon,#g8app .gccuiIcon,#g8dialog .gccuiIcon{display:inline-block!important;width:22px!important;height:22px!important;min-width:22px;flex:0 0 22px;opacity:1!important;filter:none!important;vertical-align:middle;color:inherit}
 #g8app .gccui .gccuiHeadingIcon .g8icon{width:30px!important;height:30px!important}
-#g8app .gccui .gccuiHeading{display:flex;align-items:center;gap:12px;padding:0;margin:0 0 16px;border-bottom:0}
+#g8app .gccui .gccuiHeading:where(:not(.gccPrimitiveScreenHeader)){display:flex;align-items:center;gap:12px;padding:0;margin:0 0 16px;border-bottom:0}
 #g8app .gccui .gccuiHeadingIcon{display:grid;place-items:center;flex:0 0 56px;height:56px;border:2px solid var(--ui-team);border-radius:8px;background:var(--ui-inset);color:var(--ui-text)}
 #g8app .gccui .gccuiKicker{display:block;font-size:12px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ui-muted);margin-bottom:5px}
-#g8app .gccui .gccuiHeading p{color:var(--ui-muted);margin-top:6px;font-size:14px}
+#g8app .gccui .gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) p{color:var(--ui-muted);margin-top:6px;font-size:14px}
 /* Draft-specific density keeps the first decision near the top of the viewport. */
 #g8app .gccuiDraft{max-width:72rem;margin-inline:auto}
 
@@ -29,10 +29,10 @@
 #g8app .gccuiDraft .gccuiHeading h1{font-size:26px}
 #g8app .gccuiDraft .gccuiHeadingIcon{display:none}
 #g8app .gccuiDraft .gccuiHeading p{display:none}
-#g8app .gccui .gccuiPanel{min-width:0;border:2px solid var(--ui-line);border-radius:8px;background:var(--ui-panel);overflow:hidden;box-shadow:none}
-#g8app .gccui .gccuiPanelHead{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;min-height:52px;padding:12px var(--gcc-v9-panel-inset);background:transparent;border-bottom:0;flex-wrap:wrap}
-#g8app .gccui .gccuiPanelHead h2{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.2;min-width:0;margin:0;overflow-wrap:break-word}
-#g8app .gccui .gccuiPanelHead>span{font-size:12px;color:var(--ui-muted);font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0}
+#g8app .gccui .gccuiPanel:where(:not(.gccPrimitivePanel)){min-width:0;border:2px solid var(--ui-line);border-radius:8px;background:var(--ui-panel);overflow:hidden;box-shadow:none}
+#g8app .gccui .gccuiPanelHead:where(:not(.gccPrimitiveSectionHeader)){display:flex;align-items:center;justify-content:space-between;gap:8px 12px;min-height:52px;padding:12px var(--gcc-v9-panel-inset);background:transparent;border-bottom:0;flex-wrap:wrap}
+#g8app .gccui .gccuiPanelHead:where(:not(.gccPrimitiveSectionHeader)) h2{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.2;min-width:0;margin:0;overflow-wrap:break-word}
+#g8app .gccui .gccuiPanelHead:where(:not(.gccPrimitiveSectionHeader))>span{font-size:12px;color:var(--ui-muted);font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0}
 #g8app .gccui .g8button{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;text-align:center}
 
 #g8app .gccui .g8button:disabled{opacity:.45!important;cursor:not-allowed}
@@ -59,13 +59,6 @@
 }
 #g8app .gccui .gccuiFilters{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:16px 20px;border-bottom:1px solid var(--ui-rule);background:var(--gcc-raised)}
 /* Shared decision rail: state -> evidence -> consequence -> next action */
-.gccDecisionRail{background:var(--gcc-panel);border:2px solid var(--gcc-line);border-left:5px solid var(--gcc-accent);border-radius:8px;padding:12px 16px;margin:12px 0}
-.gccDecisionRail-warn{border-left-color:#f1c06b}
-.gccDecisionRail-positive{border-left-color:#6bd490}
-.gccDecisionRailGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 16px;margin:0}
-.gccDecisionRailItem{min-width:0}
-.gccDecisionRailItem dt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gcc-muted);margin-bottom:2px}
-.gccDecisionRailItem dd{margin:0;font-size:13.5px;line-height:1.4;color:var(--gcc-text);overflow-wrap:break-word}
 #g8app .gccui .gccuiFilters label{display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4;font-weight:700;color:var(--ui-muted);min-width:0}
 #g8app .gccui .gccuiFilters input{width:100%;min-width:0;min-height:48px;margin:0;padding:10px 14px!important;background:var(--gcc-inset)!important;border:1px solid var(--gcc-line)!important;border-radius:6px!important;color:var(--ui-text)!important;font:600 15px/1.4 var(--vx-body,Arial,sans-serif)}
 #g8app .gccui .gccuiPlayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:14px;min-width:0}
@@ -106,11 +99,11 @@
 #g8app .gccui .gccuiCompanion .g8actions{display:flex;gap:10px;flex-wrap:wrap}
 #g8app .gccui .gccuiHelp{margin-top:20px}
 #g8app .gccui .gccuiEmpty{grid-column:1/-1;color:var(--ui-muted);padding:28px 20px;text-align:center}
-#g8app .gccui .gccuiSelectionStatus{display:flex;align-items:center;gap:20px;padding:18px 20px;border:2px solid var(--ui-line);border-top:4px solid var(--ui-team);background:var(--ui-panel);border-radius:8px}
-#g8app .gccui .gccuiSelectionStatus>div:not(.gccuiSelectionActions){text-align:center;min-width:64px}
-#g8app .gccui .gccuiSelectionStatus strong{display:block;font-size:28px;line-height:1.1;font-weight:700;white-space:nowrap}
-#g8app .gccui .gccuiSelectionStatus span{display:block;font-size:12px;color:var(--ui-muted);font-weight:700;margin-top:6px}
-#g8app .gccui .gccuiSelectionActions{display:flex;flex-direction:column;gap:8px;flex:1}
+#g8app .gccui .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){display:flex;align-items:center;gap:20px;padding:18px 20px;border:2px solid var(--ui-line);border-top:4px solid var(--ui-team);background:var(--ui-panel);border-radius:8px}
+#g8app .gccui .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail))>div:not(.gccuiSelectionActions){text-align:center;min-width:64px}
+#g8app .gccui .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)) strong{display:block;font-size:28px;line-height:1.1;font-weight:700;white-space:nowrap}
+#g8app .gccui .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)) span{display:block;font-size:12px;color:var(--ui-muted);font-weight:700;margin-top:6px}
+#g8app .gccui .gccuiSelectionActions:where(:not(.gccPrimitiveActionBar)){display:flex;flex-direction:column;gap:8px;flex:1}
 #g8app .gccui .gccuiSelectionActions .g8button span{font-size:14px;color:inherit;margin:0}
 #g8app .gccui .gccuiSelectionGrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"bench xi" "details xi";grid-template-rows:auto 1fr;gap:20px;align-items:start}
 #g8app .gccuiSelectionGrid>.gccuiBench{grid-area:bench}
@@ -148,7 +141,7 @@
 #g8app .gccui .gccuiMatchGridSingle{grid-template-columns:minmax(0,1fr)}
 #g8app .gccuiMatchDecisions{min-width:0}
 
-#g8app .gccui .gccuiFixture{border-top:5px solid var(--ui-team)}
+#g8app .gccui .gccuiFixture:where(:not(.gccPrimitivePanel)){border-top:5px solid var(--ui-team)}
 #g8app .gccui .gccuiVenue{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:center;padding:20px;background:var(--gcc-raised);border-bottom:1px solid var(--ui-line)}
 #g8app .gccui .gccuiVenue h1{font-size:clamp(23px,2.5vw,32px);overflow-wrap:anywhere}
 #g8app .gccui .gccuiVenue p{font-size:13px;color:var(--ui-muted);margin-top:8px}
@@ -248,10 +241,10 @@
  #g8app .gccui .gccuiFixtureClub{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:760px){
- #g8app .gccui .gccuiHeading{gap:12px;padding-bottom:16px;margin-bottom:16px}
+ #g8app .gccui .gccuiHeading:where(:not(.gccPrimitiveScreenHeader)){gap:12px;padding-bottom:16px;margin-bottom:16px}
  #g8app .gccui .gccuiHeadingIcon{flex-basis:46px;height:46px}
  #g8app .gccui h1{font-size:28px}
- #g8app .gccui .gccuiHeading p{font-size:12px}
+ #g8app .gccui .gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) p{font-size:12px}
  #g8app .gccui .gccuiTurn{grid-template-columns:44px minmax(0,1fr);padding:16px;gap:12px;margin-bottom:16px}
  #g8app .gccui .gccuiTurnMark .g8badge{width:44px;height:44px;min-width:44px;font-size:12px}
  #g8app .gccui .gccuiTurnActions{grid-column:1/-1;justify-content:stretch}
@@ -268,14 +261,14 @@
  #g8app .gccui .gccuiFilters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
  #g8app .gccui .gccuiFilters>label:first-child{grid-column:1/-1}
  #g8app .gccui .gccuiPlayers{grid-template-columns:1fr;padding:12px;gap:12px}
- #g8app .gccui .gccuiPanelHead{padding:12px var(--gcc-v9-panel-inset);min-height:52px}
+ #g8app .gccui .gccuiPanelHead:where(:not(.gccPrimitiveSectionHeader)){padding:12px var(--gcc-v9-panel-inset);min-height:52px}
  #g8app .gccui .gccuiPlayerScout{grid-template-columns:54px minmax(0,1fr);padding:12px;gap:10px}
  #g8app .gccui .gccuiPlayerIdentity>b{font-size:19px}
  #g8app .gccui .gccuiPaneTabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
  #g8app .gccui .gccuiPaneTabs .selected{background:var(--ui-team)!important;color:var(--club-ink,#fff)!important;border-color:var(--ui-team)!important}
  #g8app .gccui .gccuiSelectionGrid{display:block}
  #g8app .gccui .gccuiSelectionGrid[data-pane=xi]>.gccuiBench,#g8app .gccui .gccuiSelectionGrid[data-pane=squad]>.gccuiXI{display:none}
- #g8app .gccui .gccuiSelectionStatus{gap:16px;padding:16px}
+ #g8app .gccui .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){gap:16px;padding:16px}
  #g8app .gccui .gccuiBenchRow{grid-template-columns:minmax(0,1fr) 30px auto;gap:10px;padding:14px}
  #g8app .gccui .gccuiBenchRow>.gccuiRoleIcon{display:none}
  #g8app .gccui .gccuiOrderRow{padding:14px;gap:10px}
@@ -310,9 +303,9 @@
  #g8app .gccui .gccuiPlayerScout{grid-template-columns:50px minmax(0,1fr);gap:10px;padding:14px 10px}
  #g8app .gccui .gccuiPlayerIdentity>b{font-size:17px}
  #g8app .gccui .gccuiPlayerRole{font-size:12px}
- #g8app .gccui .gccuiSelectionStatus{flex-wrap:wrap}
- #g8app .gccui .gccuiSelectionActions{flex-basis:100%;flex-direction:row}
- #g8app .gccui .gccuiSelectionActions>.g8button{flex:1}
+ #g8app .gccui .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){flex-wrap:wrap}
+ #g8app .gccui .gccuiSelectionActions:where(:not(.gccPrimitiveActionBar)){flex-basis:100%;flex-direction:row}
+ #g8app .gccui .gccuiSelectionActions:where(:not(.gccPrimitiveActionBar))>.g8button{flex:1}
  #g8app .gccui .gccuiVenue{grid-template-columns:1fr}
  #g8app .gccui .gccuiVenuePhoto .g8stadium{height:140px!important}
 }
@@ -539,10 +532,10 @@
  #g8app .gccuiTableView .g8finals .g8table :is(th,td):nth-child(3){width:18%}
  #g8app .gccuiTableView .g8finals .g8table :is(th,td):nth-child(4){width:24%}
  #g8app .g8tablewrap[data-scrollable-table=true]::before{content:'More columns → Swipe or use arrow keys';display:block;font-size:12px;line-height:1.4;color:#d0cec8;padding:8px 0;text-align:left}
- #g8app .gccuiSelection .gccuiSelectionStatus{display:grid;padding:12px;margin-bottom:12px}
- #g8app .gccuiSelection .gccuiSelectionStatus>div:not(.gccuiSelectionActions){display:flex;gap:8px;align-items:baseline;justify-content:center}
- #g8app .gccuiSelection .gccuiSelectionStatus span{margin:0;font-size:12px}
- #g8app .gccuiSelection .gccuiSelectionActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #g8app .gccuiSelection .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){display:grid;padding:12px;margin-bottom:12px}
+ #g8app .gccuiSelection .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail))>div:not(.gccuiSelectionActions){display:flex;gap:8px;align-items:baseline;justify-content:center}
+ #g8app .gccuiSelection .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)) span{margin:0;font-size:12px}
+ #g8app .gccuiSelection .gccuiSelectionActions:where(:not(.gccPrimitiveActionBar)){display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #g8app .gccuiSelection .gccuiSelectionActions .g8button{min-height:44px;padding:8px!important}
  #g8app .gccuiSelection .gccuiSelectionActions .g8button span{font-size:14px;line-height:1.2}
  #g8app .gccuiSelection .gccuiPaneTabs{margin-bottom:12px}
@@ -812,7 +805,7 @@
 @media(max-width:600px){#g8dialog[data-prompt=archiveSeason] .g8table :is(th,td){padding:11px 4px!important}#g8dialog[data-prompt=archiveSeason] .g8table thead th{font-size:12px!important;letter-spacing:0!important}#g8dialog[data-prompt=archiveSeason] .g8modalbody{padding:12px!important}}
 #g8dialog[data-prompt=archiveSeason] .g8table tbody th[scope=row]{text-transform:none!important;letter-spacing:normal!important}
 
-#g8app .gccuiSelectionStatus{flex-wrap:wrap}
+#g8app .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){flex-wrap:wrap}
 #g8app .gccuiSelectionBlocker{flex-basis:100%;margin:4px 0 0;color:#ffb5aa;font-size:13px;line-height:1.4;font-weight:600}
 /* Give selection names the full workspace before the two-column layout crowds them. */
 @media(min-width:761px) and (max-width:1000px){
@@ -881,7 +874,7 @@
  #g8app .gccuiDraft>.gccuiHeading{margin:0 0 12px;padding:0;border:0}
  #g8app .gccuiDraft>.gccuiTurn{margin:0 0 12px;min-width:0}
  #g8app .gccuiDraft>.gccuiDraftGrid,#g8app .gccuiDraft>.gccuiHelp{grid-column:1/-1}
- #g8app .gccuiDraft .gccuiPanelHead{min-height:48px;padding:10px 16px}
+ #g8app .gccuiDraft .gccuiPanelHead:where(:not(.gccPrimitiveSectionHeader)){min-height:48px;padding:10px 16px}
  #g8app .gccuiDraft .gccuiFilters{align-items:end}
  #g8app .gccuiDraft .gccuiFilters label{gap:8px}
  
@@ -903,8 +896,8 @@ html:has(#g8dialog[open]){overflow:hidden}
 
 
 #g8app .gccuiSelection .g8selectionground{padding:12px!important;gap:12px}
-#g8app .gccuiSelection .gccuiSelectionStatus{display:grid;grid-template-columns:64px 64px minmax(0,1fr);gap:12px;padding:12px}
-#g8app .gccuiSelection .gccuiSelectionActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#g8app .gccuiSelection .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){display:grid;grid-template-columns:64px 64px minmax(0,1fr);gap:12px;padding:12px}
+#g8app .gccuiSelection .gccuiSelectionActions:where(:not(.gccPrimitiveActionBar)){display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #g8app .gccuiSelection .gccuiSelectionBlocker{grid-column:1/-1;margin:0}
 #g8app .gccuiSelection .gccuiReturning{padding:10px 14px;margin-bottom:12px}
 #g8app .gccuiSelection .gccuiPanelHead{min-height:52px;padding:12px var(--gcc-v9-panel-inset)}
@@ -920,8 +913,8 @@ html:has(#g8dialog[open]){overflow:hidden}
  #g8app .gccuiCommandCentre .gccuiVenuePhoto .g8stadium{height:80px!important}
 }
 @media(max-width:760px){
- #g8app .gccuiSelection .gccuiSelectionStatus{grid-template-columns:1fr 1fr;gap:10px}
- #g8app .gccuiSelection .gccuiSelectionActions{grid-column:1/-1}
+ #g8app .gccuiSelection .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){grid-template-columns:1fr 1fr;gap:10px}
+ #g8app .gccuiSelection .gccuiSelectionActions:where(:not(.gccPrimitiveActionBar)){grid-column:1/-1}
  #g8app .gcc-worm svg text{font-size:30px!important}
 }
 
@@ -1049,7 +1042,7 @@ html:has(#g8dialog[open]){overflow:hidden}
    Short viewports retain normal flow so the panel cannot obscure the workspace. */
 @media(max-width:760px) and (min-height:640px){
  #g8app .gccuiSelection .gccuiSelectionHeader{display:contents}
- #g8app .gccuiSelection .gccuiSelectionStatus{position:sticky;top:8px;z-index:6;box-shadow:0 4px 0 var(--gcc-inset)}
+ #g8app .gccuiSelection .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){position:sticky;top:8px;z-index:6;box-shadow:0 4px 0 var(--gcc-inset)}
 }
 
 /* Inspection42: keep fixture action labels intact beside long match margins. */
@@ -1120,8 +1113,8 @@ html:has(#g8dialog[open]){overflow:hidden}
  #g8app .gccuiSelection .gccuiHeadingIcon{display:none}
  #g8app .gccuiSelection .gccuiHeading .gccuiKicker{display:none}
  #g8app .gccuiSelection .gccuiHeading h1{font-size:22px!important;line-height:1.3}
- #g8app .gccuiSelection .gccuiSelectionStatus{gap:6px;padding:8px;margin-bottom:8px}
- #g8app .gccuiSelection .gccuiSelectionStatus strong{font-size:23px}
+ #g8app .gccuiSelection .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)){gap:6px;padding:8px;margin-bottom:8px}
+ #g8app .gccuiSelection .gccuiSelectionStatus:where(:not(.gccPrimitiveSelectionRail)) strong{font-size:23px}
  #g8app .gccuiSelection .gccuiPaneTabs{gap:8px;margin-bottom:8px}
  #g8app .gccuiSelection .gccuiPanelHead{min-height:48px;padding:10px var(--gcc-v9-panel-inset)}
  #g8app .gccuiSelection .gccuiOrderHint{padding:0 var(--gcc-v9-panel-inset) 8px;font-size:12px;line-height:1.4}

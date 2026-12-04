@@ -60,22 +60,23 @@ function DevelopmentPanel({data}) {
     {remaining.length>0&&<details className="gccDevAll"><summary>{top.length?'Other returning players':'Returning players'} · {remaining.length}</summary><div className="gccDevGrid">{remaining.map(r=><DevelopmentRow key={r.id} {...r}/>)}</div></details>}
   </section>;
 }
-function ManagementConsequences({data}) {if(!data)return null;const {events,urgent,concerns,positive}=data,n=events.length;return <section className={`g8dressingroom gccuiConsequences ${urgent?'has-urgent':''}`} aria-label="Match management consequences" data-v9-consequences="react"><header><span className="g8eyebrow">BEYOND THE SCORE</span><h2>What this changes</h2></header>{n?<><p className="gccuiConsequenceCount"><strong>{n} management consequence{n===1?'':'s'}</strong>{urgent?` · ${urgent} urgent`:''}{concerns?` · ${concerns} role or selection concern${concerns===1?'':'s'}`:''}{positive?` · ${positive} positive`:''}</p>{urgent>0&&<p className="gccuiConsequenceAlert">A commitment was not met or a player requested a move. Review the changes before continuing.</p>}<details className="gccuiConsequenceList"><summary>{n===1?'Review this consequence and affected player':`Review all ${n} consequences and affected players`}</summary><ol>{events.map((e,i)=><li key={i}><div><strong>{e.label}</strong><p>{e.text}</p></div>{e.player&&<ManagementAction label={`Review ${e.player.name}`} action="manageInspect" args={[e.player.id]} small/>}</li>)}</ol></details></>:<p className="gccuiConsequenceQuiet">No new management consequences recorded for this match.</p>}</section>}
-function DecisionRail({state, evidence, consequence, nextAction, tone='neutral'}) {
+function ManagementConsequences({data, finals=false}) {if(!data)return null;const {events,urgent,concerns,positive}=data,n=events.length;return <section className={`gccuiConsequences ${finals ? '' : 'g8dressingroom'} ${urgent?'has-urgent':''}`} aria-label="Match management consequences" data-v9-consequences="react"><header><span className="g8eyebrow">BEYOND THE SCORE</span><h2>What this changes</h2></header>{n?<><p className="gccuiConsequenceCount"><strong>{n} management consequence{n===1?'':'s'}</strong>{urgent?` · ${urgent} urgent`:''}{concerns?` · ${concerns} role or selection concern${concerns===1?'':'s'}`:''}{positive?` · ${positive} positive`:''}</p>{urgent>0&&<p className="gccuiConsequenceAlert">A commitment was not met or a player requested a move. Review the changes before continuing.</p>}<details className="gccuiConsequenceList"><summary>{n===1?'Review this consequence and affected player':`Review all ${n} consequences and affected players`}</summary><ol>{events.map((e,i)=><li key={i}><div><strong>{e.label}</strong><p>{e.text}</p></div>{e.player&&<ManagementAction label={`Review ${e.player.name}`} action="manageInspect" args={[e.player.id]} small/>}</li>)}</ol></details></>:<p className="gccuiConsequenceQuiet">No new management consequences recorded for this match.</p>}</section>}
+function DecisionRail({state, evidence, consequence, nextAction, tone='neutral', className='', label='Decision summary', children}) {
   const items = [
     state && ['State', state],
     evidence && ['Evidence', evidence],
     consequence && ['Consequence', consequence],
     nextAction && ['Next action', nextAction]
   ].filter(Boolean);
-  if (!items.length) return null;
-  return <section className={`gccDecisionRail gccDecisionRail-${tone}`} aria-label="Decision summary" data-v9-decision-rail="react">
+  if (!items.length && !children) return null;
+  return <section className={`gccDecisionRail gccDecisionRail-${tone} ${className}`} aria-label={label} data-v9-decision-rail="react" data-v9-primitive="decision-rail">
+    {children ||
     <dl className="gccDecisionRailGrid">
-      {items.map(([label, value]) => <div key={label} className="gccDecisionRailItem">
+      {items.map(([label, value]) => <div key={label} className="gccDecisionRailItem" data-decision-beat={label.toLowerCase().replace(/ /g,'-')}>
         <dt>{label}</dt>
         <dd>{value}</dd>
       </div>)}
-    </dl>
+    </dl>}
   </section>;
 }
 function PlayerReport({name,order,tab,views,skills,phases,record,management}) {

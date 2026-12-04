@@ -38,3 +38,7 @@ Designate existing 089-surface-style.css as shell-specific owner. Remove explici
 ## Tier 1 HUD edge-case refinement
 
 Active career route changes now reveal the selected tab using horizontal rail scrolling only. The layout effect depends on the selected key, not save updates. Recovery messages have their own class and remain visible instead of being clipped as fast autosaves. Chromium isolated fixtures passed 32 route and 32 save-state checks over eight widths, including clearance and published height. Firefox and WebKit executables are missing; DNS still prevents full checkout. Stage fonts are declared in source, not certified in a real render. Extended exact-game HUD regression awaits build. See research/tier1-hud-edge-evidence.json. Do not promote.
+
+## Tier 2 isolated source candidate
+
+See TIER2_PRIMITIVES.md for scope, remaining legacy interference and mandatory compilation/review gate.

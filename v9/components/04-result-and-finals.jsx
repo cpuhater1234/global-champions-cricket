@@ -94,7 +94,7 @@ function FinalsHeader({year, name, consequences, actions}) {
   return <div className="gccuiCampaignTop" data-v9-finals-header="react">
     <ScreenHeading kicker={year + " · Finals"} title={name}/>
     {consequences && <section className="gccuiFinalDecision" aria-label="Knockout management consequences"
-      >{<ManagementConsequences data={consequences}/>} </section>}
+      >{<ManagementConsequences data={consequences} finals/>} </section>}
     <div className="gccuiFinalActions">{actions.map(({label, action, args, primary}) =>
       <button key={action} type="button" className={`g8button ${primary ? 'g8primary' : 'g8ghost'}`}
         data-action={action} data-args={JSON.stringify(args)}><span>{label}</span></button>)}</div>

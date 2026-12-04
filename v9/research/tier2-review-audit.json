@@ -1,0 +1,68 @@
+{
+  "base": "2eed615a02b83b321dc08cb2fb64592fe964da74",
+  "scope": "Source audit and isolated Chromium static markup fixtures; not exact-game execution",
+  "decisionRailCallSites": [
+    {
+      "screen": "Result",
+      "file": "04-result-and-finals.jsx"
+    },
+    {
+      "screen": "Offseason",
+      "file": "05-season-review-and-offseason.jsx"
+    },
+    {
+      "screen": "Trade",
+      "file": "06-trade-and-draft-decisions.jsx"
+    },
+    {
+      "screen": "XI",
+      "file": "08-title-and-career-hud.jsx"
+    },
+    {
+      "screen": "Draft",
+      "file": "12-draft-and-squad.jsx"
+    },
+    {
+      "screen": "Matchday",
+      "file": "13-season-and-matchday.jsx"
+    }
+  ],
+  "finals": "Uses separate ManagementConsequences, not a direct DecisionRail caller",
+  "noResult": "AbandonedMatchCard returns before result rail; no fabricated winner or match data",
+  "focus": "Previous fixture screenshots taken after Tab; CSS focus-visible rule intentional; no suppression of accessibility indicator.",
+  "clubArtwork": "FixtureClub already renders ClubMark with supplied badge and paired --side/--side-ink. Actual asset/contrast testing outstanding; no speculative palette changes.",
+  "build": "Direct git DNS failed; no exact-game compilation.",
+  "fixture": {
+    "screens": [
+      "Draft",
+      "XI",
+      "Matchday"
+    ],
+    "widths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "cases": 12,
+    "passed": 12,
+    "checks": [
+      "all four visible decision labels",
+      "DOM decision beat order",
+      "no resting action outline",
+      "keyboard focus outline after Tab",
+      "panel/page containment",
+      "minimum 44px action targets"
+    ],
+    "limitations": [
+      "representative content, fixture supporting CSS and system fonts",
+      "no React lifecycle, real club assets, full cascade or engine execution"
+    ],
+    "screenshots": "Captured before keyboard focus testing"
+  },
+  "ownerCssFingerprint": {
+    "algorithm": "FNV-1a trimmed source",
+    "hash": "b26eae15",
+    "characters": 3701
+  }
+}

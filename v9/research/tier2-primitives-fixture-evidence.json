@@ -1,0 +1,49 @@
+{
+  "source_commit": "2cf9a8d967b36eebb29d82b117022614bc49e664",
+  "scope": "Isolated Chromium static HTML fixtures with representative draft, XI and matchday content; not actual React/engine screens, not full legacy cascade, system font fallback, fixture-only layout and control styles.",
+  "owner_css_fingerprint": {
+    "algorithm": "FNV-1a over trimmed text",
+    "hash": "5b271109",
+    "characters": 3147,
+    "matched_repository": true
+  },
+  "screens": [
+    "draft",
+    "xi",
+    "matchday"
+  ],
+  "widths": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "cases": 12,
+  "failed": 0,
+  "assertions_per_case": [
+    "page and panel overflow <= 1px",
+    "each action button width and height >= 44px, no text overflow",
+    "four decision beats in intended DOM order",
+    "first keyboard-focused control has solid outline"
+  ],
+  "source_checks": {
+    "one_definition_each": [
+      "ScreenHeader",
+      "Panel",
+      "SectionHeader",
+      "ActionBar",
+      "DecisionRail"
+    ],
+    "literal_action_args_and_data_v9_hooks_retained": true,
+    "retired_exclusive_decision_rail_rules": 7,
+    "important_delta": 0,
+    "repeated_id_delta": 0
+  },
+  "limitations": [
+    "Canonical JSX recompilation and full playable not run; GitHub direct DNS failed.",
+    "Fixture-only CSS supplies sample screen grid, button styling and XI layout; full cascade may differ.",
+    "Actual fonts, player and club art, real actions, saved career and performance not verified.",
+    "Shared DecisionRail visual change also affects existing callers outside reference screens.",
+    "Remaining legacy rules and older design-specific tests require review."
+  ]
+}

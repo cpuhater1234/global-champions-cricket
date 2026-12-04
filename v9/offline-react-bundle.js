@@ -808,7 +808,7 @@ function FinalsHeader({ year, name, consequences, actions }) {
     return React.createElement("div", { className: "gccuiCampaignTop", "data-v9-finals-header": "react" },
         React.createElement(ScreenHeading, { kicker: year + " · Finals", title: name }),
         consequences && React.createElement("section", { className: "gccuiFinalDecision", "aria-label": "Knockout management consequences" },
-            React.createElement(ManagementConsequences, { data: consequences }),
+            React.createElement(ManagementConsequences, { data: consequences, finals: true }),
             " "),
         React.createElement("div", { className: "gccuiFinalActions" }, actions.map(({ label, action, args, primary }) => React.createElement("button", { key: action, type: "button", className: `g8button ${primary ? 'g8primary' : 'g8ghost'}`, "data-action": action, "data-args": JSON.stringify(args) },
             React.createElement("span", null, label)))));
@@ -1449,25 +1449,18 @@ function CareerIntro({ icon }) {
 }
 function SelectionDesk({ kicker, count, rating, returnLabel, problem, openQuestion, swapping }) {
     return (React.createElement("div", { className: "gccuiSelectionHeader gccV9SelectionDesk", "data-v9-selection": "react" },
-        React.createElement("header", { className: "gccV9SelectionTitle" },
-            React.createElement("span", null, kicker),
-            React.createElement("h1", null, "Name your XI"),
-            openQuestion && React.createElement("p", { role: "status" }, openQuestion)),
-        React.createElement("section", { className: "gccuiSelectionStatus", "aria-label": "XI selection progress and confirmation" },
-            React.createElement("div", null,
+        React.createElement(ScreenHeader, { kicker: kicker, title: "Name your XI", note: openQuestion, selection: true }),
+        React.createElement(DecisionRail, { className: "gccuiSelectionStatus gccPrimitiveSelectionRail", label: "XI selection progress and confirmation", tone: problem ? 'warn' : count === 11 && !swapping ? 'positive' : 'neutral', state: React.createElement("div", { className: "gccPrimitiveSelectionMetric" },
                 React.createElement("strong", null,
                     count,
                     "/11"),
-                React.createElement("span", null, "Selected")),
-            React.createElement("div", null,
+                React.createElement("span", null, "Selected")), evidence: React.createElement("div", { className: "gccPrimitiveSelectionMetric" },
                 rating ? React.createElement(Rating, { ...rating }) : React.createElement("strong", null, "\u2013"),
-                React.createElement("span", null, "XI rating")),
-            React.createElement("div", { className: "gccuiSelectionActions" },
+                React.createElement("span", null, "XI rating")), consequence: React.createElement("span", { className: "gccPrimitiveSelectionConsequence", role: "status" }, problem || (swapping ? 'Choose the player to replace.' : count === 11 ? 'Review your XI before confirming.' : 'Select eleven players before confirming.')), nextAction: React.createElement(ActionBar, { className: "gccuiSelectionActions" },
                 React.createElement("button", { type: "button", className: "g8button g8ghost", "data-action": "teamAnalysis", "data-args": "[]", "aria-label": "Team analysis for selected XI", disabled: swapping },
                     React.createElement("span", null, "View analysis")),
                 React.createElement("button", { type: "button", className: "g8button g8primary", "data-action": "lodge", "data-args": "[]", disabled: Boolean(problem) || swapping },
-                    React.createElement("span", null, returnLabel))),
-            problem && React.createElement("p", { className: "gccuiSelectionBlocker", role: "status" }, problem))));
+                    React.createElement("span", null, returnLabel))) })));
 }
 function HudButton({ label, action, args = [], className = 'gccMenuItem', icon, current, children }) {
     return React.createElement("button", { type: "button", className: className, "data-action": action, "data-args": JSON.stringify(args), "aria-current": current ? 'page' : undefined, "aria-label": label },
@@ -1697,8 +1690,8 @@ function DevelopmentPanel({ data }) {
                 remaining.length),
             React.createElement("div", { className: "gccDevGrid" }, remaining.map(r => React.createElement(DevelopmentRow, { key: r.id, ...r })))));
 }
-function ManagementConsequences({ data }) { if (!data)
-    return null; const { events, urgent, concerns, positive } = data, n = events.length; return React.createElement("section", { className: `g8dressingroom gccuiConsequences ${urgent ? 'has-urgent' : ''}`, "aria-label": "Match management consequences", "data-v9-consequences": "react" },
+function ManagementConsequences({ data, finals = false }) { if (!data)
+    return null; const { events, urgent, concerns, positive } = data, n = events.length; return React.createElement("section", { className: `gccuiConsequences ${finals ? '' : 'g8dressingroom'} ${urgent ? 'has-urgent' : ''}`, "aria-label": "Match management consequences", "data-v9-consequences": "react" },
     React.createElement("header", null,
         React.createElement("span", { className: "g8eyebrow" }, "BEYOND THE SCORE"),
         React.createElement("h2", null, "What this changes")),
@@ -1719,17 +1712,17 @@ function ManagementConsequences({ data }) { if (!data)
                     React.createElement("strong", null, e.label),
                     React.createElement("p", null, e.text)),
                 e.player && React.createElement(ManagementAction, { label: `Review ${e.player.name}`, action: "manageInspect", args: [e.player.id], small: true })))))) : React.createElement("p", { className: "gccuiConsequenceQuiet" }, "No new management consequences recorded for this match.")); }
-function DecisionRail({ state, evidence, consequence, nextAction, tone = 'neutral' }) {
+function DecisionRail({ state, evidence, consequence, nextAction, tone = 'neutral', className = '', label = 'Decision summary', children }) {
     const items = [
         state && ['State', state],
         evidence && ['Evidence', evidence],
         consequence && ['Consequence', consequence],
         nextAction && ['Next action', nextAction]
     ].filter(Boolean);
-    if (!items.length)
+    if (!items.length && !children)
         return null;
-    return React.createElement("section", { className: `gccDecisionRail gccDecisionRail-${tone}`, "aria-label": "Decision summary", "data-v9-decision-rail": "react" },
-        React.createElement("dl", { className: "gccDecisionRailGrid" }, items.map(([label, value]) => React.createElement("div", { key: label, className: "gccDecisionRailItem" },
+    return React.createElement("section", { className: `gccDecisionRail gccDecisionRail-${tone} ${className}`, "aria-label": label, "data-v9-decision-rail": "react", "data-v9-primitive": "decision-rail" }, children ||
+        React.createElement("dl", { className: "gccDecisionRailGrid" }, items.map(([label, value]) => React.createElement("div", { key: label, className: "gccDecisionRailItem", "data-decision-beat": label.toLowerCase().replace(/ /g, '-') },
             React.createElement("dt", null, label),
             React.createElement("dd", null, value)))));
 }
@@ -2278,7 +2271,7 @@ function DraftRoom({ year, annual, keeperWarning, turn, selected, club, speed, f
     const pickLabel = turn ? `${turn.supplementary ? 'Supplementary' : 'Round ' + turn.round} · Pick ${turn.number}` : 'Draft complete';
     return React.createElement("div", { className: "gccui gccuiDraft gccV9Draft", "data-v9-draft-room": "react" },
         React.createElement("div", { className: "gccV9Desk" },
-            React.createElement(ScreenHeading, { kicker: year + (annual ? " · Annual draft" : " · Foundation draft"), title: "Build your squad", icon: icons.heading, note: keeperWarning && "No specialist keeper selected. Consider drafting one before the last pick." }),
+            React.createElement(ScreenHeader, { kicker: year + (annual ? " · Annual draft" : " · Foundation draft"), title: "Build your squad", icon: icons.heading, note: keeperWarning && "No specialist keeper selected. Consider drafting one before the last pick." }),
             React.createElement("section", { className: "gccuiTurn", "data-v9-turn": turn ? mine ? 'user' : 'league' : 'complete', "aria-label": "Current draft turn" },
                 React.createElement("div", { className: "gccuiTurnMark" },
                     React.createElement(ClubMark, { markup: turn?.badge || icons.complete })),
@@ -2289,7 +2282,7 @@ function DraftRoom({ year, annual, keeperWarning, turn, selected, club, speed, f
                         " ",
                         React.createElement("span", { className: "gccuiTurnVerb" }, "are choosing")) : 'Squad complete'),
                     React.createElement("p", null, turn ? mine ? '' : 'Watch the room or skip to your next selection.' : 'Review your players and name the opening XI.')),
-                React.createElement("div", { className: "gccuiTurnActions", "aria-label": "Draft controls" },
+                React.createElement(ActionBar, { className: "gccuiTurnActions", "aria-label": "Draft controls" },
                     React.createElement("button", { type: "button", className: "g8button g8ghost gccuiMobileSquad", "data-action": "draftSquad", "data-args": "[]", "aria-haspopup": "dialog", onClick: event => event.currentTarget.focus({ preventScroll: true }) },
                         React.createElement("span", null,
                             "Squad \u00B7 ",
@@ -2300,8 +2293,8 @@ function DraftRoom({ year, annual, keeperWarning, turn, selected, club, speed, f
                         React.createElement(LineupAction, { action: "skipPick", args: [], icon: icons.speed, disabled: mine }, "Skip to my pick")) : React.createElement(MatchAction, { action: annual ? 'annualList' : 'team', label: annual ? 'Review final list' : 'Enter the team room', primary: true })))),
         scouting && React.createElement(ScoutingBrief, { data: scouting }),
         React.createElement("div", { className: "gccuiDraftGrid" },
-            React.createElement("section", { className: "gccuiPanel gccuiPool" },
-                React.createElement(PanelHeading, { title: "Available players", icon: icons.search, meta: pool.players.length + " available" }),
+            React.createElement(Panel, { className: "gccuiPool", primary: true },
+                React.createElement(SectionHeader, { title: "Available players", icon: icons.search, meta: pool.players.length + " available" }),
                 React.createElement("div", { className: "gccuiFilters" },
                     React.createElement("label", { htmlFor: "g8search" },
                         "Find player",
@@ -2311,7 +2304,7 @@ function DraftRoom({ year, annual, keeperWarning, turn, selected, club, speed, f
                         React.createElement("select", { id: id, "data-input": input, defaultValue: value }, options.map(([key, name]) => React.createElement("option", { key: key, value: key }, name)))))),
                 React.createElement("div", { id: "g8pool" },
                     React.createElement(PlayerPool, { ...pool }))),
-            React.createElement("aside", { className: "gccuiPanel gccuiCompanion", "aria-label": "Your draft squad" },
+            React.createElement(Panel, { as: "aside", className: "gccuiCompanion", "aria-label": "Your draft squad" },
                 React.createElement("header", { className: "gccuiClubHead" },
                     React.createElement(ClubMark, { markup: club.badge }),
                     React.createElement("div", null,
@@ -2342,21 +2335,11 @@ function TeamScreen({ desk, venue, returning, pane, bench, order, incoming, brie
             tab('squad', `Bench · ${bench.length}`, swapping),
             tab('xi', `Starting XI · ${order.length}`, false)),
         React.createElement("div", { className: "gccuiSelectionGrid", "data-pane": pane },
-            React.createElement("section", { className: "gccuiPanel gccuiBench" },
-                React.createElement("header", { className: "gccuiPanelHead" },
-                    React.createElement("h2", null,
-                        React.createElement(ClubMark, { markup: benchIcon }),
-                        order.length === 11 ? 'Bench' : 'Available players'),
-                    React.createElement("span", null,
-                        bench.length,
-                        " players")),
+            React.createElement(Panel, { className: "gccuiBench" },
+                React.createElement(SectionHeader, { title: order.length === 11 ? 'Bench' : 'Available players', icon: benchIcon, meta: bench.length + ' players' }),
                 bench.length ? bench.map(player => React.createElement(LineupRow, { key: player.id, ...player })) : React.createElement("p", { className: "gccuiEmpty" }, "Every available player is selected.")),
-            React.createElement("section", { className: "gccuiPanel gccuiXI" },
-                React.createElement("header", { className: "gccuiPanelHead" },
-                    React.createElement("h2", null,
-                        React.createElement(ClubMark, { markup: xiIcon }),
-                        "Starting XI"),
-                    React.createElement("span", null, "Batting order")),
+            React.createElement(Panel, { className: "gccuiXI", primary: true },
+                React.createElement(SectionHeader, { title: "Starting XI", icon: xiIcon, meta: "Batting order" }),
                 swapping ? React.createElement("div", { className: "gccuiSwapPrompt", role: "status" },
                     React.createElement("strong", null,
                         incoming,
@@ -2443,29 +2426,13 @@ function NextFixture({ year, round, home, away, problem, overall, emergency, con
     const decisions = !!brief?.decisions?.length;
     return React.createElement("div", { className: "gccui gccuiMatchday", "data-v9-next-fixture": "react" },
         React.createElement("div", { className: `gccuiMatchGrid${decisions ? '' : ' gccuiMatchGridSingle'}` },
-            React.createElement("section", { className: "gccuiPanel gccuiFixture", "aria-label": "Next cricket match" },
-                React.createElement("div", { className: "gccuiFixtureActions", role: "group", "aria-label": "Match controls" },
-                    React.createElement("p", { className: problem ? 'gccuiBlocked' : undefined },
-                        React.createElement(ClubMark, { markup: icons.selection }),
-                        React.createElement("span", null,
-                            React.createElement("b", { className: "gccuiNextOpponent" }, problem ? 'Selection needed' : `XI named · ${overall} overall`),
-                            problem ? React.createElement("small", { className: "gccuiXIReady" }, problem) : emergency ? React.createElement("small", { className: "gccuiXIReady" },
-                                "Emergency keeper: ",
-                                emergency.name,
-                                " (keeping ",
-                                emergency.keeping,
-                                "). No specialist in squad.") : null)),
-                    React.createElement("div", null,
-                        !problem && React.createElement(MatchAction, { action: "editXI", label: "Review XI" }),
-                        React.createElement("button", { type: "button", className: "g8button g8ghost g8small", "data-action": "prepare", "data-args": "[]" },
-                            React.createElement("span", null, "Match preview")),
-                        React.createElement(MatchAction, { action: problem ? 'editXI' : 'watchNext', label: problem ? 'Choose XI' : 'Watch match', primary: true }))),
+            React.createElement(Panel, { className: "gccuiFixture", primary: true, "aria-label": "Next cricket match" },
                 React.createElement("div", { className: "gccuiContest", "aria-label": "Matchup" },
                     React.createElement("span", { className: "gccuiKicker" },
                         year,
                         " \u00B7 Round ",
                         round),
-                    React.createElement("h1", { className: "gccuiContestHeading gccuiAccessibleTitle" },
+                    React.createElement("h2", { className: "gccuiContestHeading gccuiAccessibleTitle" },
                         home.name,
                         " ",
                         React.createElement("span", null, "v"),
@@ -2486,7 +2453,23 @@ function NextFixture({ year, round, home, away, problem, overall, emergency, con
                     React.createElement("div", null,
                         React.createElement("span", { className: "gccuiKicker" }, home.own ? 'Home ground' : 'Away ground'),
                         React.createElement("p", { className: "gccuiVenueName" }, ground))),
-                React.createElement(DecisionRail, { state: problem ? 'Selection needed' : `XI named · ${overall} overall`, evidence: conditions ? `${trait} · ${conditions}` : trait, consequence: problem ? problem : emergency ? `Emergency keeper ${emergency.name} (keeping ${emergency.keeping}) covers the gloves.` : 'Your named XI is ready for the toss.', nextAction: problem ? 'Choose XI' : 'Watch match or check Match preview', tone: problem ? 'warn' : 'positive' })),
+                React.createElement(DecisionRail, { state: problem ? 'Selection needed' : `XI named · ${overall} overall`, evidence: conditions ? `${trait} · ${conditions}` : trait, consequence: problem ? problem : emergency ? `Emergency keeper ${emergency.name} (keeping ${emergency.keeping}) covers the gloves.` : 'Your named XI is ready for the toss.', nextAction: problem ? 'Choose XI' : 'Watch match or check Match preview', tone: problem ? 'warn' : 'positive' }),
+                React.createElement("div", { className: "gccuiFixtureActions", role: "group", "aria-label": "Match controls" },
+                    React.createElement("p", { className: problem ? 'gccuiBlocked' : undefined },
+                        React.createElement(ClubMark, { markup: icons.selection }),
+                        React.createElement("span", null,
+                            React.createElement("b", { className: "gccuiNextOpponent" }, problem ? 'Selection needed' : `XI named · ${overall} overall`),
+                            problem ? React.createElement("small", { className: "gccuiXIReady" }, problem) : emergency ? React.createElement("small", { className: "gccuiXIReady" },
+                                "Emergency keeper: ",
+                                emergency.name,
+                                " (keeping ",
+                                emergency.keeping,
+                                "). No specialist in squad.") : null)),
+                    React.createElement(ActionBar, null,
+                        !problem && React.createElement(MatchAction, { action: "editXI", label: "Review XI" }),
+                        React.createElement("button", { type: "button", className: "g8button g8ghost g8small", "data-action": "prepare", "data-args": "[]" },
+                            React.createElement("span", null, "Match preview")),
+                        React.createElement(MatchAction, { action: problem ? 'editXI' : 'watchNext', label: problem ? 'Choose XI' : 'Watch match', primary: true })))),
             decisions && React.createElement("aside", { className: "gccuiMatchDecisions", "aria-label": "Your match preparation" },
                 React.createElement(ManagementBrief, { ...brief }))));
 }
@@ -2551,21 +2534,22 @@ function MatchdayDisclosure({ title, pitch, format }) {
 }
 function MatchdayHub({ overview, trade, fixture, last, information, analysis, icons }) {
     return React.createElement("div", { className: "gccui gccuiCommandCentre", "data-v9-matchday": "react" },
+        React.createElement(ScreenHeader, { kicker: `${fixture.year} · Round ${fixture.round}`, title: "Matchday" }),
         React.createElement(CampaignOverview, { ...overview }),
         trade && React.createElement("div", { className: "gccuiTradeEntry" },
             React.createElement(LineupAction, { action: "trade", args: [true] }, "Trade window \u00B7 closes after Round 3")),
         React.createElement(NextFixture, { ...fixture }),
         React.createElement("div", { className: "gccuiMatchdayLower" },
-            last && React.createElement("section", { className: "gccuiPanel gccuiLatestMatch", "aria-label": "Latest match" },
-                React.createElement(PanelHeading, { title: "Last match", icon: icons.last, meta: "Round " + last.round }),
+            last && React.createElement(Panel, { className: "gccuiLatestMatch", "aria-label": "Latest match" },
+                React.createElement(SectionHeader, { title: "Last match", icon: icons.last, meta: "Round " + last.round }),
                 React.createElement("div", null,
                     React.createElement("strong", { className: last.noResult ? 'is-no-result' : last.won ? 'is-won' : 'is-lost' }, last.noResult ? 'No result · Rain' : `${last.won ? 'Won' : 'Lost'} ${last.margin}`),
                     !last.noResult && React.createElement("dl", { className: "gccuiLatestScores" }, last.scores.map(({ name, score }) => React.createElement("div", { key: name },
                         React.createElement("dt", null, name),
                         React.createElement("dd", null, score)))),
                     React.createElement(LineupAction, { action: "result", args: [last.round] }, "View result"))),
-            React.createElement("section", { className: "gccuiPanel gccuiMatchdayInfo", "aria-label": "Matchday information" },
-                React.createElement(PanelHeading, { title: "Matchday information", icon: icons.info }),
+            React.createElement(Panel, { className: "gccuiMatchdayInfo", "aria-label": "Matchday information" },
+                React.createElement(SectionHeader, { title: "Matchday information", icon: icons.info }),
                 React.createElement("div", null, information.map(info => React.createElement(MatchdayDisclosure, { key: info.title, ...info }))))),
         analysis && React.createElement(SeasonAnalysisDisclosure, { analysis: analysis }));
 }
@@ -2678,6 +2662,34 @@ function SeasonScreen(props) {
     if (props.tab)
         return React.createElement(SeasonTables, { ...props });
     return React.createElement(MatchdayHub, { ...props });
+}
+function ScreenHeader({ kicker, title, icon, note, actions, selection = false }) {
+    return React.createElement("header", { className: `gccPrimitiveScreenHeader ${selection ? 'gccV9SelectionTitle' : 'gccuiHeading gccV9ScreenHeading'}`, "data-v9-primitive": "screen-header" },
+        icon && React.createElement("div", { className: "gccuiHeadingIcon" },
+            React.createElement(ClubMark, { markup: icon })),
+        selection ? React.createElement(React.Fragment, null,
+            React.createElement("span", null, kicker),
+            React.createElement("h1", null, title),
+            note && React.createElement("p", { role: "status" }, note)) :
+            React.createElement("div", { className: "gccV9HeadingCopy" },
+                React.createElement("span", { className: "gccuiKicker" }, kicker),
+                React.createElement("h1", null, title),
+                note && React.createElement("p", null, note)),
+        actions && React.createElement(ActionBar, null, actions));
+}
+function Panel({ as: Tag = 'section', className = '', primary = false, children, ...attrs }) {
+    return React.createElement(Tag, { ...attrs, className: `gccuiPanel gccPrimitivePanel ${primary ? 'gccPrimitivePanelPrimary' : ''} ${className}`, "data-v9-primitive": "panel" }, children);
+}
+function SectionHeader({ title, icon, meta, actions }) {
+    return React.createElement("header", { className: "gccuiPanelHead gccV9PanelHeading gccPrimitiveSectionHeader", "data-v9-primitive": "section-header" },
+        React.createElement("h2", null,
+            icon && React.createElement(ClubMark, { markup: icon }),
+            React.createElement("span", null, title)),
+        meta && React.createElement("span", null, meta),
+        actions);
+}
+function ActionBar({ className = '', children, ...attrs }) {
+    return React.createElement("div", { ...attrs, className: `gccPrimitiveActionBar ${className}`, "data-v9-primitive": "action-bar" }, children);
 }
 function ResultBody({ score, worm, awards, continuation, ladder, analysis }) {
     return React.createElement(React.Fragment, null,
