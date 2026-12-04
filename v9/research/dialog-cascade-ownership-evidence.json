@@ -1,0 +1,52 @@
+{
+  "source_commit": "ffd8f034813e45e4083661c2f727eb07388bae5c",
+  "scope": "Targeted extracted-rule Chromium fixture, not the complete game or full stylesheet cascade",
+  "removed": [
+    {
+      "selector": "#g8dialog#g8dialog#g8dialog",
+      "properties": [
+        "background",
+        "border-color",
+        "border",
+        "border-radius",
+        "box-shadow"
+      ]
+    },
+    {
+      "selector": "#g8dialog#g8dialog#g8dialog .g8button",
+      "properties": [
+        "border",
+        "box-shadow"
+      ]
+    }
+  ],
+  "before_important": 666,
+  "after_important": 659,
+  "fixture_comparisons": 48,
+  "failed_final_comparisons": 0,
+  "viewport_widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "reduced_motion": [
+    "reduce",
+    "no-preference"
+  ],
+  "themes": [
+    "default",
+    "club"
+  ],
+  "states": [
+    "normal",
+    "hover",
+    "focus"
+  ],
+  "comparison": "All enumerated computed-style properties for dialog and five child controls; transitions disabled in both fixtures to compare settled styles",
+  "limitations": [
+    "First attempt timed out; second detected transient color interpolation from reused pages; higher-specificity fixture-only transition-duration reset eliminated it.",
+    "No integrated build, full game browser journey or Firefox/WebKit execution.",
+    "No removal of repeated-ID selectors or alteration of winning surface declarations."
+  ]
+}
