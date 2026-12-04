@@ -101,6 +101,7 @@ with sync_playwright() as p:
         assert hud.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),width
         reachable=season_nav.evaluate('e=>{const last=e.lastElementChild;if(e.scrollWidth>e.clientWidth+1)e.scrollLeft=e.scrollWidth;const r=last.getBoundingClientRect(),box=e.getBoundingClientRect();return r.left>=box.left-1&&r.right<=box.right+1}')
         assert reachable,width
+        assert season_nav.locator('button').evaluate_all('ns=>ns.every(n=>n.getBoundingClientRect().height>=44&&n.scrollWidth<=n.clientWidth+1)'),width
     print('PASS live season HUD and navigation at six viewport widths',flush=True)
 
     # Route changes must reveal the selected tab without a user click scrolling it first.
