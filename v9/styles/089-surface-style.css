@@ -754,8 +754,8 @@ html body, #g8app, #g8dialog {
 #g8hud .g8navitem:focus-visible { outline-offset:-3px; }
 #g8hud > #g8saveStatus { grid-column:1/-1; min-width:0; font-size:12px; }
 #g8hud > #g8saveStatus[hidden] { display:none; }
-#g8hud > #g8saveStatus:has(.g8savepending:not(.g8saveslow)) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-#g8hud .g8savewarning, #g8hud .g8saveslow { padding:8px 12px; background:#39281d; color:#ffdfaa; border-left:3px solid #f1c06b; overflow-wrap:anywhere; }
+#g8hud > #g8saveStatus:has(.g8savepending:not(.g8saveslow,.g8saverecovery)) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#g8hud .g8savewarning, #g8hud .g8saveslow, #g8hud .g8saverecovery { padding:8px 12px; background:#39281d; color:#ffdfaa; border-left:3px solid #f1c06b; overflow-wrap:anywhere; }
 #g8hud .g8savewarning strong { display:block; }
 @media (max-width:960px) {
   #g8hud { grid-template-columns:minmax(0,1fr) auto; gap:6px 8px; padding:8px 12px; }

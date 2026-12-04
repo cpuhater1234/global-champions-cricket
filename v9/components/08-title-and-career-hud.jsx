@@ -110,11 +110,25 @@ function HudSaveStatus({status}) {
       {status.slow ? 'Saving is taking longer. Keep the game open.' : 'Saving progress…'}
     </div> : status.warning ? <div className="g8savewarning" role="status">
       <strong>Progress not saved</strong><span>{status.warning}</span>
-    </div> : status.recovery ? <div className="g8savepending" role="status">{status.recovery}</div> : null}
+    </div> : status.recovery ? <div className="g8savepending g8saverecovery" role="status">{status.recovery}</div> : null}
   </div>;
 }
 
+function revealActiveCareerTab(nav) {
+  const active = nav?.querySelector('[aria-current="page"]');
+  if (!active) return;
+  const bounds = nav.getBoundingClientRect();
+  const item = active.getBoundingClientRect();
+  const left = bounds.left + nav.clientLeft;
+  const right = left + nav.clientWidth;
+  if (item.left < left) nav.scrollLeft += item.left - left;
+  else if (item.right > right) nav.scrollLeft += item.right - right;
+}
+
 function GameHud({club, seasonLabel, menuItems, careerItems, saveStatus}) {
+  const navRef = React.useRef(null);
+  const selectedKey = careerItems.find(item => item.selected)?.key;
+  React.useLayoutEffect(() => { revealActiveCareerTab(navRef.current); }, [selectedKey]);
   return <>
     <div className="g8hudclub">
       <HudButton action="home" args={[]} className="g8brand" label="Global Champions Cricket home">
@@ -127,7 +141,7 @@ function GameHud({club, seasonLabel, menuItems, careerItems, saveStatus}) {
       <summary>Menu</summary>
       <div>{menuItems.map(item => <HudButton key={item.action} {...item}/>)}</div>
     </details></nav>
-    {careerItems.length > 0 && <nav className="g8careernav" aria-label="Season navigation">
+    {careerItems.length > 0 && <nav ref={navRef} className="g8careernav" aria-label="Season navigation">
       {careerItems.map(item => <HudButton key={item.key} label={item.label} action="careerSection"
         args={[item.key]} className={`g8navitem ${item.selected ? 'selected' : ''}`}
         icon={item.icon} current={item.selected}/>) }

@@ -1481,9 +1481,25 @@ function HudSaveStatus({ status }) {
     const visible = status.pending || !!status.warning || !!status.recovery;
     return React.createElement("div", { id: "g8saveStatus", className: "g8savestatus", hidden: !visible }, status.pending ? React.createElement("div", { className: `g8savepending ${status.slow ? 'g8saveslow' : ''}`, role: "status" }, status.slow ? 'Saving is taking longer. Keep the game open.' : 'Saving progress…') : status.warning ? React.createElement("div", { className: "g8savewarning", role: "status" },
         React.createElement("strong", null, "Progress not saved"),
-        React.createElement("span", null, status.warning)) : status.recovery ? React.createElement("div", { className: "g8savepending", role: "status" }, status.recovery) : null);
+        React.createElement("span", null, status.warning)) : status.recovery ? React.createElement("div", { className: "g8savepending g8saverecovery", role: "status" }, status.recovery) : null);
+}
+function revealActiveCareerTab(nav) {
+    const active = nav?.querySelector('[aria-current="page"]');
+    if (!active)
+        return;
+    const bounds = nav.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    const left = bounds.left + nav.clientLeft;
+    const right = left + nav.clientWidth;
+    if (item.left < left)
+        nav.scrollLeft += item.left - left;
+    else if (item.right > right)
+        nav.scrollLeft += item.right - right;
 }
 function GameHud({ club, seasonLabel, menuItems, careerItems, saveStatus }) {
+    const navRef = React.useRef(null);
+    const selectedKey = careerItems.find(item => item.selected)?.key;
+    React.useLayoutEffect(() => { revealActiveCareerTab(navRef.current); }, [selectedKey]);
     return React.createElement(React.Fragment, null,
         React.createElement("div", { className: "g8hudclub" },
             React.createElement(HudButton, { action: "home", args: [], className: "g8brand", label: "Global Champions Cricket home" },
@@ -1501,7 +1517,7 @@ function GameHud({ club, seasonLabel, menuItems, careerItems, saveStatus }) {
             React.createElement("details", { className: "gccUtilityMenu" },
                 React.createElement("summary", null, "Menu"),
                 React.createElement("div", null, menuItems.map(item => React.createElement(HudButton, { key: item.action, ...item }))))),
-        careerItems.length > 0 && React.createElement("nav", { className: "g8careernav", "aria-label": "Season navigation" }, careerItems.map(item => React.createElement(HudButton, { key: item.key, label: item.label, action: "careerSection", args: [item.key], className: `g8navitem ${item.selected ? 'selected' : ''}`, icon: item.icon, current: item.selected }))),
+        careerItems.length > 0 && React.createElement("nav", { ref: navRef, className: "g8careernav", "aria-label": "Season navigation" }, careerItems.map(item => React.createElement(HudButton, { key: item.key, label: item.label, action: "careerSection", args: [item.key], className: `g8navitem ${item.selected ? 'selected' : ''}`, icon: item.icon, current: item.selected }))),
         React.createElement(HudSaveStatus, { status: saveStatus }));
 }
 function DialogClose({ title }) {

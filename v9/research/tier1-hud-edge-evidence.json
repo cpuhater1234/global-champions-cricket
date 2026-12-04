@@ -1,0 +1,47 @@
+{
+  "source_commit": "c1641fea22dd7d6070792dbb5e9fd565fe84a3a5",
+  "status": "QA refinement; exact-game tests pending",
+  "fixture_scope": "Representative static HUD markup, owner CSS, revealActiveCareerTab helper and a coalesced ResizeObserver; no actual engine, React lifecycle or real save I/O",
+  "chromium": {
+    "widths": [
+      320,
+      390,
+      600,
+      768,
+      960,
+      1024,
+      1280,
+      1440
+    ],
+    "active_route_checks": 32,
+    "save_geometry_checks": 32,
+    "failures": 0,
+    "route_properties": [
+      "active tab within rail",
+      "document scroll unchanged",
+      "keyboard focus unchanged"
+    ],
+    "save_states": [
+      "fast",
+      "slow",
+      "warning",
+      "recovery"
+    ]
+  },
+  "unavailable": [
+    "Firefox executable",
+    "WebKit executable",
+    "GitHub DNS / full integrated source checkout"
+  ],
+  "source_findings": [
+    "Stage source specifies Barlow Condensed and Inter embedded font families; actual rendered font remains unverified.",
+    "Recovery message shared fast-save clipping selector; recovery class now excluded."
+  ],
+  "remaining": [
+    "Canonical TypeScript recompile of full bundle",
+    "Full playable build and check_react_hud.py including new route and typography assertions",
+    "Actual engine save/error/recovery flow and sticky clearance",
+    "Cross-browser certification"
+  ],
+  "bundle": "Matching localized emitted JavaScript anchors staged; full compiler equivalence unverified."
+}

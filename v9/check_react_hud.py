@@ -102,6 +102,21 @@ with sync_playwright() as p:
         reachable=season_nav.evaluate('e=>{const last=e.lastElementChild;if(e.scrollWidth>e.clientWidth+1)e.scrollLeft=e.scrollWidth;const r=last.getBoundingClientRect(),box=e.getBoundingClientRect();return r.left>=box.left-1&&r.right<=box.right+1}')
         assert reachable,width
     print('PASS live season HUD and navigation at six viewport widths',flush=True)
+
+    # Route changes must reveal the selected tab without a user click scrolling it first.
+    page.set_viewport_size({'width':390,'height':844})
+    for key in ('stats','matchday','fixtures','ladder'):
+        go('careerSection',key)
+        active=season_nav.locator('[aria-current=page]')
+        assert active.count()==1,key
+        assert active.evaluate("""e=>{const n=e.closest('nav'),a=e.getBoundingClientRect(),b=n.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1}"""),key
+    print('PASS active career route revealed at 390px',flush=True)
+    heading=page.locator('#g8stage h1:visible,#g8stage h2:visible').first
+    assert heading.count()==1
+    page.evaluate('document.fonts.ready')
+    font=heading.evaluate('e=>getComputedStyle(e).fontFamily')
+    assert any(name in font.lower() for name in ('barlow condensed','inter','system-ui','oswald','roboto condensed','arial','sans-serif')),font
+    print('PASS stage heading font stack:',font,flush=True)
     page.evaluate("()=>window.dispatchEvent(new Event('gcc-save-status'))")
     assert hud.locator('.g8hudclub').count()==1
     assert page.locator('#g8stage [data-v9-draft=react]').count()==0
