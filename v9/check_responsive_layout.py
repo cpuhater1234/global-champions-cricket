@@ -112,7 +112,8 @@ def assert_review_squad_control(page, stage):
             page.keyboard.press('Tab')
             review.focus()
             bounds = review.bounding_box()
-            assert bounds and bounds['width'] >= 44 and bounds['height'] >= 44, (width, bounds)
+            # Subtracting fractional edges can leave floating-point noise in DOMRect.
+            assert bounds and all(round(bounds[axis], 3) >= 44 for axis in ('width', 'height')), (width, bounds)
             focus = review.evaluate("""button => {
                 const style = getComputedStyle(button);
                 return [button.matches('.gccOffseasonControl:focus-visible'), style.outlineWidth,
