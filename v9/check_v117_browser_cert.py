@@ -7,7 +7,7 @@ from threading import Thread
 from urllib.parse import quote
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from check_responsive_layout import measure, write_report, resize_viewport
+from check_responsive_layout import assert_review_squad_control, measure, write_report, resize_viewport
 parser = ArgumentParser(description="Run the GCC release browser journey.")
 parser.add_argument("playable", type=Path)
 parser.add_argument("--sha256", required=True)
@@ -1116,6 +1116,7 @@ with sync_playwright() as w:
             return heading.left - box.left >= 12 && box.right - heading.right >= 12;
         }""")
     audit('Offseason overview')
+    assert_review_squad_control(p, stage)
     overview = stage.locator('[data-v9-offseason=react]')
     assert overview.locator('.g8metrics > div').count() == 3
     assert stage.locator('[data-v9-offseason-steps] [aria-current=step]').count() == 1
@@ -1123,6 +1124,7 @@ with sync_playwright() as w:
     assert stage.locator('.g8manageworkspace').is_visible()
     assert stage.get_attribute('data-v9-owner') == 'react'
     audit('Manage players')
+    assert_review_squad_control(p, stage)
     managed = stage.locator('[data-v9-managed-players=react]')
     count = managed.locator('.g8managerow').count()
     assert count > 0

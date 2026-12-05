@@ -93,3 +93,34 @@ def write_report(path, rows):
     Path(path).write_text(json.dumps({"measurements": len(rows), "issues": failures, "tight_panel_candidates": spacing, "rows": rows},
                                     ensure_ascii=False, indent=2) + "\n")
     print(f"Responsive audit: {len(rows)} measurements and {len(failures)} flagged", flush=True)
+
+
+def assert_review_squad_control(page, stage):
+    """Check the real control inside the offseason scouting disclosure."""
+    viewport = page.viewport_size
+    brief = stage.locator('details.gccuiScoutingBrief')
+    summary = brief.locator(':scope > summary')
+    review = brief.get_by_role('button', name='Review squad', exact=True)
+    was_open = brief.get_attribute('open') is not None
+    if not was_open:
+        summary.press('Enter')
+    try:
+        assert review.is_visible()
+        for width in (320, 390, 768, 1280):
+            resize_viewport(page, {**viewport, 'width': width})
+            summary.focus()
+            page.keyboard.press('Tab')
+            review.focus()
+            bounds = review.bounding_box()
+            assert bounds and bounds['width'] >= 44 and bounds['height'] >= 44, (width, bounds)
+            focus = review.evaluate("""button => {
+                const style = getComputedStyle(button);
+                return [button.matches('.gccOffseasonControl:focus-visible'), style.outlineWidth,
+                    style.outlineColor, document.documentElement.scrollWidth - innerWidth];
+            }""")
+            assert focus == [True, '3px', 'rgb(241, 192, 107)', 0], (width, focus)
+            print('PASS Review squad target and keyboard focus', width, flush=True)
+    finally:
+        resize_viewport(page, viewport)
+        if not was_open:
+            summary.press('Enter')

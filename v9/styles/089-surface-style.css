@@ -1005,7 +1005,7 @@ select.gccDraftField { color-scheme:dark; cursor:pointer; }
 
 /* Tier 3 Slice 6: trade and offseason controls. Native trade selects stay on data-input. */
 :is(#g8dialog, #g8app) .gccTradeControl,
-:is(#g8app .g8actions, #g8app .g8manageactions, #g8app .gccuiManageContinue, #g8app .gccOffseasonRoles, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl {
+:is(#g8app .g8actions, #g8app .g8manageactions, #g8app .gccuiManageContinue, #g8app .gccOffseasonRoles, #g8app .gccuiSeasonBrief, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   box-sizing:border-box; min-width:44px; min-height:44px; padding:10px 12px;
   border:2px solid var(--gcc-primitive-frame); border-radius:6px;
@@ -1014,7 +1014,7 @@ select.gccDraftField { color-scheme:dark; cursor:pointer; }
   cursor:pointer; box-shadow:none; transform:none;
 }
 :is(#g8dialog, #g8app) .gccTradeControl:enabled:hover,
-:is(#g8app .g8actions, #g8app .g8manageactions, #g8app .gccOffseasonRoles, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl:enabled:hover { background:#354364; }
+:is(#g8app .g8actions, #g8app .g8manageactions, #g8app .gccOffseasonRoles, #g8app .gccuiSeasonBrief, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl:enabled:hover { background:#354364; }
 :is(#g8dialog, #g8app) .gccTradePrimary:enabled,
 :is(#g8app .g8actions, #g8app .gccuiManageContinue, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonPrimary:enabled {
   background:#b8eed0; color:#102c20; border-color:#d7f9e6; font-weight:800;
@@ -1022,7 +1022,7 @@ select.gccDraftField { color-scheme:dark; cursor:pointer; }
 :is(#g8dialog, #g8app) .gccTradePrimary:enabled:hover,
 :is(#g8app .g8actions, #g8app .gccuiManageContinue, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonPrimary:enabled:hover { background:#d7f9e6; }
 :is(#g8dialog, #g8app) .gccTradeControl:disabled,
-:is(#g8app .g8actions, #g8app .g8manageactions, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl:disabled {
+:is(#g8app .g8actions, #g8app .g8manageactions, #g8app .gccuiSeasonBrief, #g8app [data-v9-final-squad], #g8dialog .g8actions) .gccOffseasonControl:disabled {
   background:#262e36; color:#bac6d6; border-color:#52617d; border-style:dashed; opacity:1; cursor:default;
 }
 #g8app .g8manageactions .gccOffseasonDanger:enabled {

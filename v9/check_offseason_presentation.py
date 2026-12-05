@@ -3,12 +3,12 @@ import argparse,json
 from pathlib import Path
 from hashlib import sha256
 from playwright.sync_api import sync_playwright
-from check_responsive_layout import resize_viewport
-p=argparse.ArgumentParser();p.add_argument('playable',type=Path);p.add_argument('--sha256',required=True);p.add_argument('--browser',default='chromium');p.add_argument('--evidence',type=Path,required=True);a=p.parse_args();a.evidence.mkdir(parents=True,exist_ok=True)
+from check_responsive_layout import assert_review_squad_control, resize_viewport
+p=argparse.ArgumentParser();p.add_argument('playable',type=Path);p.add_argument('--sha256',required=True);p.add_argument('--browser',default='chromium');p.add_argument('--executable');p.add_argument('--evidence',type=Path,required=True);a=p.parse_args();a.evidence.mkdir(parents=True,exist_ok=True)
 assert sha256(a.playable.read_bytes()).hexdigest()==a.sha256
 rows=[]
 with sync_playwright() as w:
- b=getattr(w,a.browser).launch()
+ b=getattr(w,a.browser).launch(executable_path=a.executable)
  page=b.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce');page.set_default_timeout(8000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.set_content(a.playable.read_text(),wait_until='domcontentloaded');page.wait_for_function('GCC8.read.storageReady()===true');page.evaluate('document.fonts.ready')
  def go(action,*args):assert page.evaluate('([a,args])=>GCC8.dispatch(a,args)',[action,list(args)]),(action,page.locator('#g8feedback').text_content())
@@ -27,7 +27,8 @@ with sync_playwright() as w:
  for i in range(14):
   go('watchNext')
   if page.locator('#g8dialog [data-action=tossBat]:visible').count():go('tossBat')
-  go('matchSkip');go('matchday')
+  if stage.locator('[data-action=matchSkip]:visible').count():go('matchSkip')
+  go('matchday')
   if stage.get_attribute('data-view')=='team':go('lodge')
  go('postSeason')
  if stage.get_attribute('data-view')=='team':go('lodge');go('postSeason')
@@ -50,8 +51,10 @@ with sync_playwright() as w:
    print('PASS',label,width,flush=True);rows.append({'label':label,'width':width,**g})
    if width in (320,390,1440):page.screenshot(path=str(a.evidence/f'{label}-{width}.png'),full_page=label not in ('trade','review'),animations='disabled')
  audit('overview',stage)
+ assert_review_squad_control(page,stage)
  go('offseasonPane','players');managed=stage.locator('[data-v9-managed-players]');count=managed.locator('.g8managerow').count();assert count>0
  audit('players',stage)
+ assert_review_squad_control(page,stage)
  release=managed.locator('[data-action=release]:enabled').first;release.click();page.locator('[data-v9-release=react]').get_by_role('button',name='Keep player').click();assert managed.locator('.g8managerow').count()==count
  managed.locator('[data-action=trade]').first.click();dialog=page.locator('#g8dialog');builder=dialog.locator('[data-v9-trade-builder=react]');assert builder.is_visible();assert builder.locator('[data-action=propose]').is_disabled()
  target=builder.locator('[data-input=tradeTarget]');incoming=target.locator('option[value]:not([value=""]):not([disabled])').first.get_attribute('value');target.select_option(incoming);assert builder.locator('[data-action=propose]').is_enabled()
