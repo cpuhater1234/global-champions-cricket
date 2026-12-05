@@ -35,7 +35,7 @@ with zipfile.ZipFile(archive) as source:
 # Resolved v9 style owners replace the corresponding pinned segments in place.
 # The manifest is a source-ownership register, not an additional stylesheet layer.
 style_dir = root / 'styles'
-style_names = json.loads((style_dir / 'manifest.json').read_text())
+style_names = json.loads((style_dir / 'manifest.json').read_text(encoding='utf-8'))
 assert len(style_names) == len(set(style_names))
 assert set(style_names) == {p.name for p in style_dir.glob('*.css')}
 style_indices = {row['file']: i for i, row in enumerate(manifest['segments'])}
@@ -55,7 +55,7 @@ script = ordered[view].decode()
 # Migrate the inherited HUD observer to a frame-coalesced, change-only update.
 old_hud_measure = " const hud=document.getElementById('g8hud');\n if(hud){\n  const measureHeader=()=>document.documentElement.style.setProperty('--gcc-hud-height',Math.ceil(hud.getBoundingClientRect().height)+'px');\n  measureHeader();\n  if(typeof ResizeObserver!=='undefined')new ResizeObserver(measureHeader).observe(hud);\n  else window.addEventListener('resize',measureHeader,{passive:true});\n }"
 assert script.count(old_hud_measure) == 1, 'Unexpected inherited HUD observer'
-script = script.replace(old_hud_measure, (root / 'runtime' / 'hud-clearance.js').read_text().rstrip('\n'), 1)
+script = script.replace(old_hud_measure, (root / 'runtime' / 'hud-clearance.js').read_text(encoding='utf-8').rstrip('\n'), 1)
 script=script.replace(' X.arrivalCard=p=>card(p,true,true);', """ X.arrivalCard=p=>card(p,true,true);
  X.arrivalData=p=>{const attrs=R.isKeeper(p)?[['Batting',p.bat],['Keeping',p.keeping]]:p.role==='BOWL'?[['Bowling',p.bowl],['Accuracy',p.bowlControl],['Fielding',p.fielding]]:p.role==='AR'?[['Batting',p.bat],['Bowling',p.bowl],['Fielding',p.fielding]]:[['Batting',p.bat],['Power',p.power],['Fielding',p.fielding]];return {id:p.id,name:p.name,age:s.year-p.birthYear,role:p.role,roleLabel:roleName(p),roleIcon:icon(roleGlyph(p)),searchIcon:icon('search'),country:p.country,code:countryCodes[p.country]||p.country,monogram:p.name.split(/\\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join(''),rating:pilotRating(p.overall),skills:attrs.map(([label,value])=>({label,rating:pilotRating(value)}))};};""",1)
 anchor = ' X.poolBoard=(annual=false)=>{'
@@ -1310,7 +1310,7 @@ assert b'</script' not in viewport_compat.lower()
 ordered[behavior] += b'\n;\n' + viewport_compat + b'\n'
 # Player-facing terminology only; preserve internal codes and numerical behavior.
 # Each replacement is verified against the pinned JS owners before applying.
-terminology = json.loads((root / 'runtime' / 'terminology.json').read_text())
+terminology = json.loads((root / 'runtime' / 'terminology.json').read_text(encoding='utf-8'))
 js_owners = [i for i,row in enumerate(manifest['segments']) if row['file'].endswith('.js')]
 for before, after, expected in terminology:
     a,b = before.encode(),after.encode()
@@ -1330,18 +1330,18 @@ if '--without-shortened-research' not in sys.argv:
     start = ordered[idx].index(marker)
     stop = ordered[idx].index(b' function scorecard(', start)
     delivery = ordered[idx][start:stop]
-    for before, after, expected in json.loads((root / 'runtime' / 'shortened-delivery.json').read_text()):
+    for before, after, expected in json.loads((root / 'runtime' / 'shortened-delivery.json').read_text(encoding='utf-8')):
         a,b = before.encode(),after.encode()
         assert delivery.count(a) == expected, ('Shortened delivery anchor changed',before)
         delivery = delivery.replace(a,b)
     # Research only: scripted rain events are absent from normal career calls.
     if '--without-rain-interruptions' not in sys.argv:
-        for before, after, expected in json.loads((root / 'runtime' / 'rain-interruption-patches.json').read_text()):
+        for before, after, expected in json.loads((root / 'runtime' / 'rain-interruption-patches.json').read_text(encoding='utf-8')):
             a,b = before.encode(),after.encode()
             assert delivery.count(a) == expected, ('Rain interruption anchor changed',before)
             delivery = delivery.replace(a,b)
     if '--without-rain-interruptions' not in sys.argv and '--without-rain-reduction' not in sys.argv:
-        for before, after, expected in json.loads((root / 'runtime' / 'rain-reduction-patches.json').read_text()):
+        for before, after, expected in json.loads((root / 'runtime' / 'rain-reduction-patches.json').read_text(encoding='utf-8')):
             a,b = before.encode(),after.encode()
             assert delivery.count(a) == expected, ('Rain reduction anchor changed',before)
             delivery = delivery.replace(a,b)
@@ -1385,7 +1385,7 @@ if not any(flag in sys.argv for flag in ('--without-shortened-research','--witho
     ordered[idx] = ordered[idx][:start] + section + ordered[idx][stop:]
 
 # Presentation bridge: expose only the rain event known at the current playback frame.
-for before, after, expected in json.loads((root / 'runtime' / 'rain-broadcast-patches.json').read_text()):
+for before, after, expected in json.loads((root / 'runtime' / 'rain-broadcast-patches.json').read_text(encoding='utf-8')):
     a,b = before.encode(),after.encode()
     assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Rain broadcast anchor changed',before)
     for i in js_owners:
@@ -1393,7 +1393,7 @@ for before, after, expected in json.loads((root / 'runtime' / 'rain-broadcast-pa
             ordered[i] = ordered[i].replace(a,b)
 
 # Keep the revised allocation and target visible until the innings finishes.
-for before, after, expected in json.loads((root / 'runtime' / 'broadcast-continuity-patches.json').read_text()):
+for before, after, expected in json.loads((root / 'runtime' / 'broadcast-continuity-patches.json').read_text(encoding='utf-8')):
     a,b = before.encode(),after.encode()
     assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Broadcast continuity anchor changed',before)
     for i in js_owners:
@@ -1402,7 +1402,7 @@ for before, after, expected in json.loads((root / 'runtime' / 'broadcast-continu
 
 # Live short delays, no loss of overs or changed cricket RNG.
 if '--without-live-rain' not in sys.argv:
-    for before, after, expected in json.loads((root / 'runtime' / 'live-rain-patches.json').read_text()):
+    for before, after, expected in json.loads((root / 'runtime' / 'live-rain-patches.json').read_text(encoding='utf-8')):
         a,b = before.encode(),after.encode()
         assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Live rain anchor changed',before)
         for i in js_owners:
@@ -1411,7 +1411,7 @@ if '--without-live-rain' not in sys.argv:
 
 # Equal allocation research: prepare the saved result and broadcast consumers.
 if '--without-equal-short' not in sys.argv:
-    for before, after, expected in json.loads((root / 'runtime' / 'equal-short-patches.json').read_text()):
+    for before, after, expected in json.loads((root / 'runtime' / 'equal-short-patches.json').read_text(encoding='utf-8')):
         a,b = before.encode(),after.encode()
         assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Equal allocation anchor changed',before)
         for i in js_owners:
@@ -1420,7 +1420,7 @@ if '--without-equal-short' not in sys.argv:
 
 # The preview and toss share the same known allocation as the innings-pair caller.
 if '--without-live-rain' not in sys.argv and '--without-equal-short' not in sys.argv:
-    for before, after, expected in json.loads((root / 'runtime' / 'short-preview-patches.json').read_text()):
+    for before, after, expected in json.loads((root / 'runtime' / 'short-preview-patches.json').read_text(encoding='utf-8')):
         a,b = before.encode(),after.encode()
         assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Short preview anchor changed',before)
         for i in js_owners:
@@ -1429,7 +1429,7 @@ if '--without-live-rain' not in sys.argv and '--without-equal-short' not in sys.
 
 # Activate deterministic, known pre-toss league allocations only.
 if '--without-live-rain' not in sys.argv and '--without-equal-short' not in sys.argv and '--without-automatic-short' not in sys.argv:
-    for before, after, expected in json.loads((root / 'runtime' / 'automatic-short-patches.json').read_text()):
+    for before, after, expected in json.loads((root / 'runtime' / 'automatic-short-patches.json').read_text(encoding='utf-8')):
         a,b = before.encode(),after.encode()
         assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Automatic short anchor changed',before)
         for i in js_owners:
@@ -1437,7 +1437,7 @@ if '--without-live-rain' not in sys.argv and '--without-equal-short' not in sys.
                 ordered[i] = ordered[i].replace(a,b)
 
 # Outcome-aware ladder adapter; retain legacy validator on ablation builds.
-for before, after, expected in json.loads((root / 'runtime' / 'outcome-ladder-patches.json').read_text()):
+for before, after, expected in json.loads((root / 'runtime' / 'outcome-ladder-patches.json').read_text(encoding='utf-8')):
     if '--without-rain-accounting' in sys.argv and 'validLadderRow' in after:
         continue
     a,b = before.encode(),after.encode()
@@ -1447,7 +1447,7 @@ for before, after, expected in json.loads((root / 'runtime' / 'outcome-ladder-pa
             ordered[i] = ordered[i].replace(a,b)
 
 # The strict pre-toss record and neutral result presentation are not yet enabled by a normal career caller.
-for before, after, expected in json.loads((root / 'runtime' / 'washout-result-patches.json').read_text()):
+for before, after, expected in json.loads((root / 'runtime' / 'washout-result-patches.json').read_text(encoding='utf-8')):
     a,b = before.encode(),after.encode()
     assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Washout result anchor changed',before)
     for i in js_owners:
@@ -1455,7 +1455,7 @@ for before, after, expected in json.loads((root / 'runtime' / 'washout-result-pa
             ordered[i] = ordered[i].replace(a,b)
 
 # No-result aware React fixture/form adapter and played-innings analytics.
-for before, after, expected in json.loads((root / 'runtime' / 'washout-consumer-patches.json').read_text()):
+for before, after, expected in json.loads((root / 'runtime' / 'washout-consumer-patches.json').read_text(encoding='utf-8')):
     a,b = before.encode(),after.encode()
     assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Washout consumer anchor changed',before)
     for i in js_owners:
@@ -1531,7 +1531,7 @@ if '--rain-shadow' in sys.argv:
     with zipfile.ZipFile(archive) as src:
         archived_native = src.read(prefix + '047-cricket-engine.js').decode()
     resolved_native = ordered[native_idx].decode()
-    hook = (root / 'runtime' / 'rain-shadow-hook.js').read_text()
+    hook = (root / 'runtime' / 'rain-shadow-hook.js').read_text(encoding='utf-8')
     # The preceding washout-result patches CREATE playLeagueFixture and route
     # both native round callers through it. The archived engine alone is not
     # the input to this transformation. Preserve the pre-toss washout guard.
@@ -1566,7 +1566,7 @@ if '--rain-shadow' in sys.argv:
     # A round contains multiple fixtures. Roll back earlier match commits if
     # a later fixture fails before the round itself is committed.
     if '--rain-user-pilot' in sys.argv or '--rain-cpu-pilot' in sys.argv:
-        transaction = (root / 'runtime' / 'rain-round-transaction.js').read_text()
+        transaction = (root / 'runtime' / 'rain-round-transaction.js').read_text(encoding='utf-8')
         start = resolved_native.index(round_seam)
         stop = resolved_native.index('  function simulateSeason()', start)
         round_source = resolved_native[start:stop]
@@ -1595,17 +1595,17 @@ if '--rain-shadow' in sys.argv:
     assert dispatch.count(anchor) == 1
     dispatch = dispatch.replace(anchor, anchor + "\n bind('rainPreview',['result'],()=>{const preview=window.GCC8_RAIN_SHADOW.previewFor(ui.result);assert(preview,'No rain preview for this match.');modal('Experimental rain preview',{kind:'rainPreview',preview},'rainPreview');});")
     # Committed-record routes are installed before enabling user fixture commits.
-    dispatch_hook = (root / 'runtime' / 'rain-committed-dispatch.js').read_text()
+    dispatch_hook = (root / 'runtime' / 'rain-committed-dispatch.js').read_text(encoding='utf-8')
     marker = ' function beginMatch('
     assert dispatch.count(marker) == 1
     dispatch = dispatch.replace(marker, dispatch_hook+'\n'+marker)
-    for before, after in json.loads((root / 'runtime' / 'rain-committed-dispatch-patches.json').read_text()):
+    for before, after in json.loads((root / 'runtime' / 'rain-committed-dispatch-patches.json').read_text(encoding='utf-8')):
         assert dispatch.count(before) == 1, ('Rain committed dispatch anchor changed',before)
         dispatch = dispatch.replace(before,after)
     ordered[dispatch_idx] = dispatch.encode()
     # Rain-aware management and comparative analysis are experimental only.
     ordered[delivery_idx] += (root / 'runtime' / 'rain-evidence.js').read_bytes()
-    for before, after, expected in json.loads((root / 'runtime' / 'rain-evidence-patches.json').read_text()):
+    for before, after, expected in json.loads((root / 'runtime' / 'rain-evidence-patches.json').read_text(encoding='utf-8')):
         a,b = before.encode(),after.encode()
         assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Rain evidence anchor changed',before)
         for i in js_owners:
@@ -1615,14 +1615,14 @@ if '--rain-shadow' in sys.argv:
     # Explicit shadow builds validate and archive exceptional records.
     # User fixture activation remains gated pending browser certification.
     dynasty_source = ordered[engine].decode()
-    for before, after in json.loads((root / 'runtime' / 'rain-save-patches.json').read_text()):
+    for before, after in json.loads((root / 'runtime' / 'rain-save-patches.json').read_text(encoding='utf-8')):
         assert dynasty_source.count(before) == 1, ('Rain save anchor changed',before)
         dynasty_source = dynasty_source.replace(before,after)
     ordered[engine] = dynasty_source.encode()
 
     # Read-only season display migration. No consequential user matches yet.
     ordered[delivery_idx] += (root / 'runtime' / 'rain-season.js').read_bytes()
-    for before, after, expected in json.loads((root / 'runtime' / 'rain-season-patches.json').read_text()):
+    for before, after, expected in json.loads((root / 'runtime' / 'rain-season-patches.json').read_text(encoding='utf-8')):
         a,b = before.encode(),after.encode()
         assert sum(ordered[i].count(a) for i in js_owners) == expected, ('Rain season anchor changed',before)
         for i in js_owners:
