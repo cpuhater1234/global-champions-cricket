@@ -7,7 +7,7 @@ function TitleScreen({saved, resumeNote, colour, ink, stadium, icon}) {
       <span className="g8panelart" aria-hidden="true" dangerouslySetInnerHTML={{__html:icon}}/>
       <span className="g8eyebrow">Build a T20 dynasty · 2008–2026</span>
       <h1 className="gccBrandTitle">
-        <button type="button" className="gccBrandStart" data-action="play" data-args="[]"
+        <button type="button" id="gccTitleCrestStart" className="gccBrandStart gccShellControl" aria-haspopup={saved ? 'dialog' : undefined} aria-expanded={saved ? false : undefined} data-action="play" data-args="[]"
           aria-label="Start a Global Champions Cricket career">
           <svg className="gccBrandHero" viewBox="0 0 1222 1287" role="img" aria-label="Global Champions Cricket"><use href="#gcc-brand-crest"/></svg>
         </button>
@@ -25,12 +25,12 @@ function TitleScreen({saved, resumeNote, colour, ink, stadium, icon}) {
         </span></span>
       </p>
       <div className="g8actions g8welcomeactions">
-        {saved && <button type="button" className="g8button g8primary g8continueclub" data-action="continue"
+        {saved && <button type="button" className="gccShellControl gccShellAction gccShellControlPrimary g8continueclub" data-action="continue"
           style={{'--resumeclub':colour,'--resumetext':ink,'--gcc-accent':'var(--resumeclub)',
             '--gcc-accent-ink':'var(--resumetext)','--club-ink':'var(--resumetext)'}}>
           <span className="g8continuelabel">Continue career</span><span className="g8resumemeta">{resumeNote}</span>
         </button>}
-        <button type="button" className={`g8button ${saved ? 'g8ghost' : 'g8primary'}`} data-action="play" data-args="[]">
+        <button type="button" id="gccTitleStartCareer" className={`gccShellControl gccShellAction ${saved ? 'gccShellControlSecondary' : 'gccShellControlPrimary'}`} aria-haspopup={saved ? 'dialog' : undefined} aria-expanded={saved ? false : undefined} data-action="play" data-args="[]">
           <span className="g8continuelabel">Start new career</span>
           <span className="g8resumemeta">Choose your club · 2008</span>
         </button>
@@ -88,7 +88,7 @@ function SelectionDesk({kicker, count, rating, returnLabel, problem, openQuestio
 // The existing game owns events, focus reconciliation and saves during this pilot.
 
 function HudButton({label, action, args = [], className = 'gccMenuItem', icon, current, children}) {
-  return <button type="button" className={className} data-action={action}
+  return <button type="button" className={`gccShellControl ${className}`} data-action={action}
     data-args={JSON.stringify(args)} aria-current={current ? 'page' : undefined} aria-label={label}>
     {icon && <span aria-hidden="true" dangerouslySetInnerHTML={{__html:icon}}/>}
     {children || <span>{label}</span>}
@@ -134,7 +134,7 @@ function GameHud({club, seasonLabel, menuItems, careerItems, saveStatus}) {
     </div>
     <p className="g8headerslogan">BUILD YOUR XI. <span>LEAVE A LEGACY.</span></p>
     <nav aria-label="Game menu"><details className="gccUtilityMenu">
-      <summary>Menu</summary>
+      <summary className="gccShellControl">Menu</summary>
       <div>{menuItems.map(item => <HudButton key={item.action} {...item}/>)}</div>
     </details></nav>
     {careerItems.length > 0 && <nav ref={navRef} className="g8careernav" aria-label="Season navigation">

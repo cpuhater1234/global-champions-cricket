@@ -234,32 +234,6 @@
   color: var(--clubtext) !important;
 }
 
-/* Narrow screens show the five season destinations in one aligned row. */
-@media (max-width: 600px) {
-  #g8app #g8hud#g8hud#g8hud > .g8careernav {
-    display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 3px;
-    overflow: visible;
-  }
-  #g8app #g8hud#g8hud#g8hud .g8careernav .g8navitem {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    min-width: 0;
-    padding: 4px 1px !important;
-    font-size: clamp(10px, 3vw, 11px) !important;
-    line-height: 1.15;
-    letter-spacing: 0;
-  }
-  #g8app #g8hud .g8careernav .g8navitem svg {
-    width: 16px;
-    height: 16px;
-  }
-}
-
 /* The nested offseason development card retains an inset inside its frame. */
 #g8stage#g8stage .g8annualdevelopment [data-v9-development] {
   padding: var(--gcc-v9-panel-inset) !important;

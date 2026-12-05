@@ -33,7 +33,7 @@ function FoundationClub({club, index, choosing}) {
       <div className="gccuiClubMeta">{club.league} · {club.region}</div>
       <div className="g8clubground" title={club.ground}><div><ClubMark markup={club.groundIcon}/><strong>{club.shortGround}</strong></div></div>
       <div className="g8clubcardaction">{choosing ?
-        <button type="button" id={`g8club-${index}`} className={`g8button${club.selected ? ' g8primary' : ''}`}
+        <button type="button" id={`g8club-${index}`} className="gccShellControl gccShellAction gccShellControlSecondary" aria-haspopup="dialog" aria-expanded={false}
           data-action="club" data-args={JSON.stringify([index])} aria-pressed={club.selected}
           aria-label={club.selected ? `Selected club: ${club.name}. Open club guide` : `Open club guide for ${club.name}`}>
           <span>Club guide</span>

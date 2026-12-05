@@ -1,5 +1,5 @@
 function DialogClose({title}) {
-  return <button type="button" className="g8dialogclose" data-action="close" data-args="[]"
+  return <button type="button" className="g8dialogclose gccShellControl gccShellAction" data-action="close" data-args="[]"
     aria-label={`Close ${title}`}>×</button>;
 }
 

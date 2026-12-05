@@ -37,7 +37,7 @@
 
 #g8app .gccui .g8button:disabled{opacity:.45!important;cursor:not-allowed}
 #g8app .gccui .g8button:hover:not(:disabled){transform:none!important;filter:brightness(1.12);border-color:var(--gcc-text)!important}
-#g8app .gccui :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible{outline:3px solid #f1c06b!important;outline-offset:3px}
+#g8app .gccui :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl, .gccShellControl)):focus-visible{outline:3px solid #f1c06b!important;outline-offset:3px}
 #g8app .gccui .gccuiRating{display:block;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--rating-color,#f3f5f5)!important;text-align:center}
 #g8app .gccui .gccuiTurn{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--ui-panel);border:2px solid var(--ui-line);border-left:6px solid var(--ui-team);border-radius:8px;padding:18px 20px;margin-bottom:20px}
 #g8app .gccui .gccuiTurnMark .g8badge{width:52px;height:52px;min-width:52px;font-size:15px}
@@ -314,7 +314,7 @@
 #g8app .g8welcomepanel .g8gccsignature,#g8app .g8welcomepanel .g8panelart{display:none!important}
 #g8app .gccBrandStart{display:block;margin:0 auto;width:min(100%,300px);padding:0;border:0;background:transparent;cursor:pointer;transition:transform .15s ease}
 #g8app .gccBrandStart:hover{transform:scale(1.025)}
-#g8app .gccBrandStart:focus-visible{outline:3px solid #edb65b;outline-offset:5px;border-radius:8px}
+#g8app .gccBrandStart:where(:not(.gccShellControl)):focus-visible{outline:3px solid #edb65b;outline-offset:5px;border-radius:8px}
 #g8app .gccBrandHero{display:block;width:100%;height:auto;aspect-ratio:1222/1287}
 
 
@@ -775,9 +775,9 @@
 #g8dialog .gccProfileStat>strong{font-size:24px;font-variant-numeric:tabular-nums;color:inherit}
 #g8dialog .g8guidefooter{display:grid;gap:10px;min-width:0;margin:16px 0 0;padding:0;border:0}
 #g8dialog .g8guidefooter>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
-#g8dialog .gccGuideNav{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:9px 10px;border:1px solid #647568;border-radius:4px;background:#243229;color:#f2efe4;font:700 14px/1.3 var(--vx-body,Arial,sans-serif);text-align:center;white-space:normal;cursor:pointer}
-#g8dialog .gccGuideNav:hover:enabled{background:#34483a;border-color:#a5c6ad}
-#g8dialog .gccGuideNav[aria-current=page]{background:#b6d89d;color:#172619;border-color:#b6d89d;opacity:1;cursor:default}
+#g8dialog .gccGuideNav:where(:not(.gccShellControl)){display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:9px 10px;border:1px solid #647568;border-radius:4px;background:#243229;color:#f2efe4;font:700 14px/1.3 var(--vx-body,Arial,sans-serif);text-align:center;white-space:normal;cursor:pointer}
+#g8dialog .gccGuideNav:where(:not(.gccShellControl)):hover:enabled{background:#34483a;border-color:#a5c6ad}
+#g8dialog .gccGuideNav:where(:not(.gccShellControl))[aria-current=page]{background:#b6d89d;color:#172619;border-color:#b6d89d;opacity:1;cursor:default}
 #g8dialog .gccGuideNav>span{color:inherit;min-width:0;overflow-wrap:anywhere}
 #g8dialog .g8guidefooter>.g8primary{width:100%;min-height:44px}
 @media(max-width:650px){

@@ -28,7 +28,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .g8button[aria-pressed=true]{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--gcc-accent)!important}
 #g8app .g8button:hover:not(:disabled),#g8dialog .g8button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px);outline:1px solid #d7ddc6;outline-offset:1px}
 #g8app .g8button:disabled,#g8dialog .g8button:disabled{opacity:.5;filter:none;transform:none}
-#g8app :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible,#g8dialog :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible{outline:3px solid #ffd27b!important;outline-offset:3px}
+#g8app :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl, .gccShellControl)):focus-visible,#g8dialog :is(button,input,select,summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl, .gccShellControl)):focus-visible{outline:3px solid #ffd27b!important;outline-offset:3px}
 #g8app input:where(:not(.gccDraftField)),#g8dialog input{background:var(--gcc-inset)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important}
 
 #g8app .g8table th,#g8dialog .g8table th{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
@@ -56,7 +56,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .g8heroart>p{background:var(--gcc-panel)!important;color:#e8e5dc!important}
 #g8app .g8button[aria-current=page]{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;border-color:var(--gcc-accent)!important;box-shadow:none!important}
 #g8dialog .g8modalbody{background:var(--gcc-inset)!important;color:var(--gcc-text)!important}
-#g8dialog :is(.g8modalclose,.g8dialogclose){background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important}
+#g8dialog :is(.g8modalclose,.g8dialogclose):where(:not(.gccShellControl)){background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important}
 #g8dialog .g8teamrating{border-color:var(--gcc-line)!important}
 #g8app .g8seasoncomplete{background:var(--gcc-panel)!important;border:2px solid var(--gcc-line)!important;border-top:4px solid var(--gcc-accent)!important}
 #g8app :is(.g8sectionhead,.g8xicommand,.g8selectioncount,.g8xirating),#g8dialog :is(.g8analysisoverall,.g8developmentbadge){background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}

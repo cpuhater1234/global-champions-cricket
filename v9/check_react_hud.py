@@ -1,21 +1,60 @@
-import hashlib, os, sys
+import argparse, hashlib, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-html=Path(sys.argv[1])
-expected=sys.argv[2].lower()
+parser=argparse.ArgumentParser(description="Verify the React shell on the exact canonical build.")
+parser.add_argument('html',type=Path)
+parser.add_argument('sha256')
+parser.add_argument('--browser',choices=('chromium','firefox','webkit'),default='chromium')
+parser.add_argument('--executable')
+args=parser.parse_args()
+html=args.html
+expected=args.sha256.lower()
 actual=hashlib.sha256(html.read_bytes()).hexdigest()
 assert actual==expected,(actual,expected)
+widths=(320,390,768,1280)
 
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ.get('GCC_CHROMIUM'),headless=True,args=['--no-sandbox'])
-    page=browser.new_page(viewport={'width':1280,'height':850})
+    executable=args.executable or (os.environ.get('GCC_CHROMIUM') if args.browser=='chromium' else None)
+    browser=getattr(p,args.browser).launch(executable_path=executable,headless=True)
+    page=browser.new_page(viewport={'width':1280,'height':850},reduced_motion='reduce')
     page.add_init_script("""
       (()=>{const m=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),clear:()=>m.clear()}});})();
       Math.random=(()=>{let n=0x13579bdf;return()=>((n=(1664525*n+1013904223)>>>0)/4294967296)})();
     """)
     page.set_content(html.read_text(),wait_until='domcontentloaded')
     page.wait_for_function("window.GCC8 && GCC8_ENGINE_READ.storageReady?.() !== false")
+    page.evaluate('document.fonts.ready')
+    dialog=page.locator('#g8dialog')
+    stage=page.locator('#g8stage')
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+
+    def audit_controls(root,width):
+        sizes=root.locator('.gccShellControl:visible').evaluate_all("""nodes=>nodes.map(e=>{
+            const r=e.getBoundingClientRect();
+            return [e.textContent.trim(),r.width,r.height];
+        })""")
+        assert sizes and all(w>=43.99 and h>=43.99 for _,w,h in sizes),(width,sizes)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+        for rail in root.locator('.g8welcomeactions,.gccV9CareerChoice .g8actions,.g8guidefooter>nav,.gccUtilityMenu[open]>div,.g8careernav').all():
+            assert rail.evaluate("""rail=>{
+                const bounds=[...rail.querySelectorAll('.gccShellControl')].map(e=>e.getBoundingClientRect());
+                return bounds.every((a,i)=>bounds.slice(i+1).every(b=>
+                    Math.max(a.left-b.right,b.left-a.right,a.top-b.bottom,b.top-a.bottom)>=7.99));
+            }"""),(width,rail)
+
+    def restored(control,offset):
+        assert control.evaluate("""e=>e===document.activeElement&&e.matches(':focus-visible')&&
+            getComputedStyle(e).outlineWidth==='3px'&&getComputedStyle(e).outlineColor==='rgb(241, 192, 107)'"""),(
+            control.evaluate("e=>[e===document.activeElement,e.matches(':focus-visible'),getComputedStyle(e).outline]"))
+        assert abs(page.evaluate('scrollY')-offset)<=1
+
+    def key_activate(control):
+        control.focus()
+        offset=page.evaluate('scrollY')
+        page.keyboard.press('Enter')
+        return offset
     hud=page.locator('#g8hud')
     assert hud.get_attribute('data-v9-shell')=='react-root'
     page.evaluate("""() => {
@@ -59,8 +98,48 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Reveal the eight clubs',exact=True).click()
     for action in ('revealAll','clubs'):
         page.evaluate("a=>GCC8.dispatch(a,[])",action)
-    page.locator('#g8stage [data-action=club]').first.click()
-    page.evaluate("()=>GCC8.dispatch('confirmClub',[])")
+    summary=menu.locator('summary')
+    for width in widths:
+        page.set_viewport_size({'width':width,'height':850})
+        club=stage.locator('[data-action=club]').last
+        club.scroll_into_view_if_needed()
+        pressed=club.get_attribute('aria-pressed')
+        selected_before=page.evaluate('GCC8.G.state.selectedClub')
+        assert club.get_attribute('aria-haspopup')=='dialog'
+        assert club.get_attribute('aria-expanded')=='false'
+        offset=key_activate(club)
+        assert dialog.is_visible() and club.get_attribute('aria-expanded')=='true'
+        assert club.get_attribute('aria-pressed')==pressed
+        assert page.evaluate('GCC8.G.state.selectedClub')==selected_before
+        audit_controls(dialog,width)
+        page.keyboard.press('Escape')
+        assert not dialog.is_visible() and club.get_attribute('aria-expanded')=='false'
+        assert club.get_attribute('aria-pressed')==pressed
+        restored(club,offset)
+
+        offset=key_activate(summary)
+        assert menu.get_attribute('open') is not None
+        audit_controls(hud,width)
+        page.keyboard.press('Escape')
+        assert menu.get_attribute('open') is None
+        restored(summary,offset)
+        offset=key_activate(summary)
+        menu.get_by_role('button',name='How to play',exact=True).press('Enter')
+        assert dialog.is_visible()
+        audit_controls(dialog,width)
+        current=dialog.locator('.gccGuideNav[aria-current=page]')
+        assert current.count()==1 and current.is_disabled()
+        close=dialog.get_by_role('button',name='Close How to play')
+        close.focus()
+        assert close.evaluate("""e=>e.matches(':focus-visible')&&
+            getComputedStyle(e).outlineWidth==='3px'&&getComputedStyle(e).outlineColor==='rgb(241, 192, 107)'""")
+        page.keyboard.press('Escape')
+        assert not dialog.is_visible()
+        restored(summary,offset)
+        print('PASS shell menu and club return focus at',width,flush=True)
+
+    stage.locator('[data-action=club]').first.click()
+    dialog.get_by_role('button',name='Select club',exact=True).press('Enter')
     assert hud.locator('.g8hudclub strong').count()==1
     selected=hud.locator('.g8hudclub strong').inner_text()
     assert selected
@@ -99,8 +178,16 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':width,'height':850})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
         assert hud.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),width
-        reachable=season_nav.evaluate('e=>{const last=e.lastElementChild;if(e.scrollWidth>e.clientWidth+1)e.scrollLeft=e.scrollWidth;const r=last.getBoundingClientRect(),box=e.getBoundingClientRect();return r.left>=box.left-1&&r.right<=box.right+1}')
-        assert reachable,width
+        if width in widths:audit_controls(hud,width)
+        assert season_nav.evaluate("""e=>{
+            const origin=[window.scrollX,window.scrollY];
+            const max=e.scrollWidth-e.clientWidth;
+            e.scrollLeft=0;
+            if(max>1)e.scrollLeft=max;
+            const last=e.lastElementChild.getBoundingClientRect(), box=e.getBoundingClientRect();
+            return last.left>=box.left-1 && last.right<=box.right+1 &&
+                (max<=1 || e.scrollLeft>0) && window.scrollX===origin[0] && window.scrollY===origin[1];
+        }"""),width
         assert season_nav.locator('button').evaluate_all('ns=>ns.every(n=>n.getBoundingClientRect().height>=44&&n.scrollWidth<=n.clientWidth+1)'),width
     print('PASS live season HUD and navigation at six viewport widths',flush=True)
 
@@ -122,4 +209,19 @@ with sync_playwright() as p:
     assert hud.locator('.g8hudclub').count()==1
     assert page.locator('#g8stage [data-v9-draft=react]').count()==0
     print('PASS asynchronous save-status refresh leaves active season view intact',flush=True)
+    go('home')
+    start=stage.get_by_role('button',name='Start new career',exact=False)
+    assert stage.get_by_role('button',name='Continue career',exact=False).is_visible()
+    for width in widths:
+        page.set_viewport_size({'width':width,'height':850})
+        audit_controls(stage,width)
+        offset=key_activate(start)
+        assert dialog.locator('[data-v9-career-choice]').is_visible()
+        assert start.get_attribute('aria-expanded')=='true'
+        audit_controls(dialog,width)
+        dialog.get_by_role('button',name='Keep career',exact=True).press('Enter')
+        assert not dialog.is_visible() and start.get_attribute('aria-expanded')=='false'
+        restored(start,offset)
+        print('PASS restart cancellation and title geometry at',width,flush=True)
+    assert not errors,errors
     browser.close()

@@ -1,3 +1,9 @@
+function ShellDialogAction({action,label,primary=false,danger=false}) {
+  const variant=danger ? 'Danger' : primary ? 'Primary' : 'Secondary';
+  return <button type="button" className={`gccShellControl gccShellAction gccShellControl${variant}`}
+    data-action={action} data-args="[]"><span>{label}</span></button>;
+}
+
 const guideLinks = [['how','How to play'],['howItWorks','How it works'],
   ['breakawayStory','The breakaway story'],['nerdGuide','Stuff for nerds']];
 
@@ -18,7 +24,7 @@ function ProfileBody({clubName,stats}) {
         <section className="g8guidecard gccProfileStat" key={label}><h3>{label}</h3><strong>{value}</strong></section>)}
       </div>}
     </article>
-    <footer className="g8guidefooter"><MatchAction action="close" label="Back to game" primary/></footer>
+    <footer className="g8guidefooter"><ShellDialogAction action="close" label="Back to game" primary/></footer>
   </>;
 }
 
@@ -49,12 +55,12 @@ function GuideBody({active,sectionClass,gridClass,intro,cards,rules,icons}) {
     </article>
     <footer className="g8guidefooter">
       <nav aria-label="Game guides">{guideLinks.map(([key,label]) =>
-        <button key={key} type="button" className={`gccGuideNav ${key===active?'g8guidecurrent':''}`}
+        <button key={key} type="button" className={`gccGuideNav gccShellControl gccShellAction ${key===active?'g8guidecurrent':''}`}
           data-action={key} data-args="[]" aria-label={label} aria-current={key===active?'page':undefined} disabled={key===active}>
           <ClubMark markup={icons[key]}/><span>{label}</span>
         </button>)}
       </nav>
-      <MatchAction action="close" label="Back to game" primary/>
+      <ShellDialogAction action="close" label="Back to game" primary/>
     </footer>
   </>;
 }
@@ -66,13 +72,13 @@ function CareerChoice({resume}) {
       <p>{resume ? 'Starting again replaces the saved career.' : 'Starting again replaces your saved dynasty.'}</p>
     </div>
     <div className="g8actions">
-      <MatchAction action={resume ? 'continueSaved' : 'close'} label={resume ? 'Open saved career' : 'Keep career'}/>
-      <MatchAction action="fresh" label="Start again" primary/>
+      <ShellDialogAction action={resume ? 'continueSaved' : 'close'} label={resume ? 'Open saved career' : 'Keep career'}/>
+      <ShellDialogAction action="fresh" label="Start again" danger/>
     </div>
   </div>;
 }
 function ClubConfirm({name,colour,ink,badge,meta,identity,ground,trait,groundRead,plan,bands}) {
-  return <div data-v9-club-confirm="react" style={{'--club-accent':colour}}><section className="g8clubidentity g8clubidentitypanel" aria-label={`${name} club identity`}><div className="g8clubmark"><ClubMark markup={badge}/></div><div className="g8clubmetastrip">{meta.map((text,i)=><span key={i}>{text}</span>)}</div>{identity&&<p className="g8clubidentitytext">{identity}</p>}</section><div className="g8clubbrief"><section className="g8sheet"><header className="g8briefhead"><span className="g8eyebrow">HOME GROUND</span><h3>{ground}</h3></header><div className="g8briefbody"><span className="g8groundtrait">{trait}</span><p>{groundRead}</p><div className="g8groundbands">{bands.map(b=><div className="g8conditionread" key={b.label}><div><b>{b.label}</b><strong>{b.band}</strong></div><div className="g8conditiongauge" role="img" aria-label={`${b.label}: ${b.band}`}><span style={{'--position':`${b.position}%`}}/></div><div className="g8conditionends">{b.ends.map((e,i)=><span key={i}>{e}</span>)}</div></div>)}</div></div></section><section className="g8sheet g8clubplan"><header className="g8briefhead"><span className="g8eyebrow">BUILD YOUR SIDE</span><h3>{plan.title}</h3></header><div className="g8briefbody"><ol className="g8clubpriorities">{plan.priorities.map(([title,note],i)=><li key={i}><span className="g8prioritynumber" aria-hidden="true">{i+1}</span><div><strong>{title}</strong><p>{note}</p></div></li>)}</ol></div></section></div><div className="g8actions g8clubconfirm" style={{'--gcc-accent':colour,'--gcc-accent-ink':ink}}><MatchAction action="confirmClub" label="Select club" primary/></div></div>;
+  return <div data-v9-club-confirm="react" style={{'--club-accent':colour}}><section className="g8clubidentity g8clubidentitypanel" aria-label={`${name} club identity`}><div className="g8clubmark"><ClubMark markup={badge}/></div><div className="g8clubmetastrip">{meta.map((text,i)=><span key={i}>{text}</span>)}</div>{identity&&<p className="g8clubidentitytext">{identity}</p>}</section><div className="g8clubbrief"><section className="g8sheet"><header className="g8briefhead"><span className="g8eyebrow">HOME GROUND</span><h3>{ground}</h3></header><div className="g8briefbody"><span className="g8groundtrait">{trait}</span><p>{groundRead}</p><div className="g8groundbands">{bands.map(b=><div className="g8conditionread" key={b.label}><div><b>{b.label}</b><strong>{b.band}</strong></div><div className="g8conditiongauge" role="img" aria-label={`${b.label}: ${b.band}`}><span style={{'--position':`${b.position}%`}}/></div><div className="g8conditionends">{b.ends.map((e,i)=><span key={i}>{e}</span>)}</div></div>)}</div></div></section><section className="g8sheet g8clubplan"><header className="g8briefhead"><span className="g8eyebrow">BUILD YOUR SIDE</span><h3>{plan.title}</h3></header><div className="g8briefbody"><ol className="g8clubpriorities">{plan.priorities.map(([title,note],i)=><li key={i}><span className="g8prioritynumber" aria-hidden="true">{i+1}</span><div><strong>{title}</strong><p>{note}</p></div></li>)}</ol></div></section></div><div className="g8actions g8clubconfirm" style={{'--gcc-accent':colour,'--gcc-accent-ink':ink}}><ShellDialogAction action="confirmClub" label="Select club" primary/></div></div>;
 }
 function RatingDetail({value,explanation,overall,roles,keeping,options}) {
   return <div data-v9-rating-detail="react"><p>{value}/99 · {explanation}</p><p>XI ability {overall}/99 · Roles {roles}/99 · Keeping {keeping}/99</p>{options&&<div className="g8phaseoptions"><span className="g8eyebrow">LEADING OPTIONS · {options.squad?'SQUAD':'XI'}</span>{options.options.map(o=><div className="g8statrow" key={o.id}><b>{o.name}</b><AbilityMeter {...o.ability}/></div>)}<p className="g8fine">Available options, including managed-fitness effects. Team roles, conditions and workload still affect the match.</p></div>}</div>;

@@ -1395,7 +1395,7 @@ function TitleScreen({ saved, resumeNote, colour, ink, stadium, icon }) {
             React.createElement("span", { className: "g8panelart", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: icon } }),
             React.createElement("span", { className: "g8eyebrow" }, "Build a T20 dynasty \u00B7 2008\u20132026"),
             React.createElement("h1", { className: "gccBrandTitle" },
-                React.createElement("button", { type: "button", className: "gccBrandStart", "data-action": "play", "data-args": "[]", "aria-label": "Start a Global Champions Cricket career" },
+                React.createElement("button", { type: "button", id: "gccTitleCrestStart", className: "gccBrandStart gccShellControl", "aria-haspopup": saved ? 'dialog' : undefined, "aria-expanded": saved ? false : undefined, "data-action": "play", "data-args": "[]", "aria-label": "Start a Global Champions Cricket career" },
                     React.createElement("svg", { className: "gccBrandHero", viewBox: "0 0 1222 1287", role: "img", "aria-label": "Global Champions Cricket" },
                         React.createElement("use", { href: "#gcc-brand-crest" }))),
                 React.createElement("span", { className: "gccBrandWordmark" },
@@ -1410,11 +1410,11 @@ function TitleScreen({ saved, resumeNote, colour, ink, stadium, icon }) {
                         React.createElement("span", null, label),
                         React.createElement("span", { className: "gccFormatDot" })))))))),
             React.createElement("div", { className: "g8actions g8welcomeactions" },
-                saved && React.createElement("button", { type: "button", className: "g8button g8primary g8continueclub", "data-action": "continue", style: { '--resumeclub': colour, '--resumetext': ink, '--gcc-accent': 'var(--resumeclub)',
+                saved && React.createElement("button", { type: "button", className: "gccShellControl gccShellAction gccShellControlPrimary g8continueclub", "data-action": "continue", style: { '--resumeclub': colour, '--resumetext': ink, '--gcc-accent': 'var(--resumeclub)',
                         '--gcc-accent-ink': 'var(--resumetext)', '--club-ink': 'var(--resumetext)' } },
                     React.createElement("span", { className: "g8continuelabel" }, "Continue career"),
                     React.createElement("span", { className: "g8resumemeta" }, resumeNote)),
-                React.createElement("button", { type: "button", className: `g8button ${saved ? 'g8ghost' : 'g8primary'}`, "data-action": "play", "data-args": "[]" },
+                React.createElement("button", { type: "button", id: "gccTitleStartCareer", className: `gccShellControl gccShellAction ${saved ? 'gccShellControlSecondary' : 'gccShellControlPrimary'}`, "aria-haspopup": saved ? 'dialog' : undefined, "aria-expanded": saved ? false : undefined, "data-action": "play", "data-args": "[]" },
                     React.createElement("span", { className: "g8continuelabel" }, "Start new career"),
                     React.createElement("span", { className: "g8resumemeta" }, "Choose your club \u00B7 2008")))),
         React.createElement("div", { className: "g8heroart" },
@@ -1464,7 +1464,7 @@ function SelectionDesk({ kicker, count, rating, returnLabel, problem, openQuesti
                     React.createElement("span", null, returnLabel))) })));
 }
 function HudButton({ label, action, args = [], className = 'gccMenuItem', icon, current, children }) {
-    return React.createElement("button", { type: "button", className: className, "data-action": action, "data-args": JSON.stringify(args), "aria-current": current ? 'page' : undefined, "aria-label": label },
+    return React.createElement("button", { type: "button", className: `gccShellControl ${className}`, "data-action": action, "data-args": JSON.stringify(args), "aria-current": current ? 'page' : undefined, "aria-label": label },
         icon && React.createElement("span", { "aria-hidden": "true", dangerouslySetInnerHTML: { __html: icon } }),
         children || React.createElement("span", null, label));
 }
@@ -1509,13 +1509,13 @@ function GameHud({ club, seasonLabel, menuItems, careerItems, saveStatus }) {
             React.createElement("span", null, "LEAVE A LEGACY.")),
         React.createElement("nav", { "aria-label": "Game menu" },
             React.createElement("details", { className: "gccUtilityMenu" },
-                React.createElement("summary", null, "Menu"),
+                React.createElement("summary", { className: "gccShellControl" }, "Menu"),
                 React.createElement("div", null, menuItems.map(item => React.createElement(HudButton, { key: item.action, ...item }))))),
         careerItems.length > 0 && React.createElement("nav", { ref: navRef, className: "g8careernav", "aria-label": "Season navigation" }, careerItems.map(item => React.createElement(HudButton, { key: item.key, label: item.label, action: "careerSection", args: [item.key], className: `g8navitem ${item.selected ? 'selected' : ''}`, icon: item.icon, current: item.selected }))),
         React.createElement(HudSaveStatus, { status: saveStatus }));
 }
 function DialogClose({ title }) {
-    return React.createElement("button", { type: "button", className: "g8dialogclose", "data-action": "close", "data-args": "[]", "aria-label": `Close ${title}` }, "\u00D7");
+    return React.createElement("button", { type: "button", className: "g8dialogclose gccShellControl gccShellAction", "data-action": "close", "data-args": "[]", "aria-label": `Close ${title}` }, "\u00D7");
 }
 function PlayerButton({ label, action, args = [], className = '', disabled = false, id, pressed, icon, ariaLabel }) {
     return React.createElement("button", { type: "button", id: id, className: `g8button ${className}`, "data-action": action, "data-args": JSON.stringify(args), disabled: disabled, "aria-pressed": pressed, "aria-label": ariaLabel },
@@ -1770,6 +1770,11 @@ function RecentPicks({ picks }) {
         React.createElement("b", null, p.name),
         p.badge ? React.createElement(ClubMark, { markup: p.badge }) : React.createElement("span", null, p.abbr))) : React.createElement("p", null, "No selections yet. Each club\u2019s picks will appear here."));
 }
+function ShellDialogAction({ action, label, primary = false, danger = false }) {
+    const variant = danger ? 'Danger' : primary ? 'Primary' : 'Secondary';
+    return React.createElement("button", { type: "button", className: `gccShellControl gccShellAction gccShellControl${variant}`, "data-action": action, "data-args": "[]" },
+        React.createElement("span", null, label));
+}
 const guideLinks = [['how', 'How to play'], ['howItWorks', 'How it works'],
     ['breakawayStory', 'The breakaway story'], ['nerdGuide', 'Stuff for nerds']];
 function GuideIntro({ kicker, heading, copy, opening }) {
@@ -1789,7 +1794,7 @@ function ProfileBody({ clubName, stats }) {
                 React.createElement("h3", null, label),
                 React.createElement("strong", null, value))))),
         React.createElement("footer", { className: "g8guidefooter" },
-            React.createElement(MatchAction, { action: "close", label: "Back to game", primary: true })));
+            React.createElement(ShellDialogAction, { action: "close", label: "Back to game", primary: true })));
 }
 function GuideCards({ cards }) {
     return cards.map(({ heading, copy, icon, number }) => React.createElement("section", { className: "g8guidecard", key: heading },
@@ -1811,10 +1816,10 @@ function GuideBody({ active, sectionClass, gridClass, intro, cards, rules, icons
                     React.createElement("div", { className: "g8rulegrid" },
                         React.createElement(GuideCards, { cards: rule.cards }))))))),
         React.createElement("footer", { className: "g8guidefooter" },
-            React.createElement("nav", { "aria-label": "Game guides" }, guideLinks.map(([key, label]) => React.createElement("button", { key: key, type: "button", className: `gccGuideNav ${key === active ? 'g8guidecurrent' : ''}`, "data-action": key, "data-args": "[]", "aria-label": label, "aria-current": key === active ? 'page' : undefined, disabled: key === active },
+            React.createElement("nav", { "aria-label": "Game guides" }, guideLinks.map(([key, label]) => React.createElement("button", { key: key, type: "button", className: `gccGuideNav gccShellControl gccShellAction ${key === active ? 'g8guidecurrent' : ''}`, "data-action": key, "data-args": "[]", "aria-label": label, "aria-current": key === active ? 'page' : undefined, disabled: key === active },
                 React.createElement(ClubMark, { markup: icons[key] }),
                 React.createElement("span", null, label)))),
-            React.createElement(MatchAction, { action: "close", label: "Back to game", primary: true })));
+            React.createElement(ShellDialogAction, { action: "close", label: "Back to game", primary: true })));
 }
 function CareerChoice({ resume }) {
     return React.createElement("div", { className: "gccV9CareerChoice", "data-v9-career-choice": "react" },
@@ -1822,8 +1827,8 @@ function CareerChoice({ resume }) {
             resume && React.createElement("p", null, "A saved career is available. Open it, or start again with a new club."),
             React.createElement("p", null, resume ? 'Starting again replaces the saved career.' : 'Starting again replaces your saved dynasty.')),
         React.createElement("div", { className: "g8actions" },
-            React.createElement(MatchAction, { action: resume ? 'continueSaved' : 'close', label: resume ? 'Open saved career' : 'Keep career' }),
-            React.createElement(MatchAction, { action: "fresh", label: "Start again", primary: true })));
+            React.createElement(ShellDialogAction, { action: resume ? 'continueSaved' : 'close', label: resume ? 'Open saved career' : 'Keep career' }),
+            React.createElement(ShellDialogAction, { action: "fresh", label: "Start again", danger: true })));
 }
 function ClubConfirm({ name, colour, ink, badge, meta, identity, ground, trait, groundRead, plan, bands }) {
     return React.createElement("div", { "data-v9-club-confirm": "react", style: { '--club-accent': colour } },
@@ -1858,7 +1863,7 @@ function ClubConfirm({ name, colour, ink, badge, meta, identity, ground, trait, 
                             React.createElement("strong", null, title),
                             React.createElement("p", null, note)))))))),
         React.createElement("div", { className: "g8actions g8clubconfirm", style: { '--gcc-accent': colour, '--gcc-accent-ink': ink } },
-            React.createElement(MatchAction, { action: "confirmClub", label: "Select club", primary: true })));
+            React.createElement(ShellDialogAction, { action: "confirmClub", label: "Select club", primary: true })));
 }
 function RatingDetail({ value, explanation, overall, roles, keeping, options }) {
     return React.createElement("div", { "data-v9-rating-detail": "react" },
@@ -1995,7 +2000,7 @@ function FoundationClub({ club, index, choosing }) {
                     React.createElement(ClubMark, { markup: club.groundIcon }),
                     React.createElement("strong", null, club.shortGround))),
             React.createElement("div", { className: "g8clubcardaction" }, choosing ?
-                React.createElement("button", { type: "button", id: `g8club-${index}`, className: `g8button${club.selected ? ' g8primary' : ''}`, "data-action": "club", "data-args": JSON.stringify([index]), "aria-pressed": club.selected, "aria-label": club.selected ? `Selected club: ${club.name}. Open club guide` : `Open club guide for ${club.name}` },
+                React.createElement("button", { type: "button", id: `g8club-${index}`, className: "gccShellControl gccShellAction gccShellControlSecondary", "aria-haspopup": "dialog", "aria-expanded": false, "data-action": "club", "data-args": JSON.stringify([index]), "aria-pressed": club.selected, "aria-label": club.selected ? `Selected club: ${club.name}. Open club guide` : `Open club guide for ${club.name}` },
                     React.createElement("span", null, "Club guide")) : React.createElement("div", { className: "g8clubcommit" },
                 React.createElement(ClubMark, { markup: club.commitIcon }),
                 React.createElement("span", null, "COMMITTED TO GCC")))));

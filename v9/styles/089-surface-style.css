@@ -46,7 +46,7 @@
 }
 #g8app#g8app#g8app .g8primary,
 #g8dialog#g8dialog#g8dialog .g8primary,
-#g8app#g8app#g8app .g8continueclub,
+#g8app#g8app#g8app .g8continueclub:where(:not(.gccShellControl)),
 #g8app#g8app#g8app .g8hero .g8welcomeactions>.g8button.g8primary,
 #g8app#g8app#g8app .gccuiPreMatchActions .g8button.g8primary{
   background:#1d7a46!important;
@@ -65,11 +65,11 @@
   color:#f2efe4!important;
 }
 #g8app#g8app#g8app .g8primary :is(.g8continuelabel,.g8resumemeta),
-#g8app#g8app#g8app .g8continueclub :is(.g8continuelabel,.g8resumemeta),
+#g8app#g8app#g8app .g8continueclub:where(:not(.gccShellControl)) :is(.g8continuelabel,.g8resumemeta),
 #g8app#g8app#g8app .g8welcomepanel .g8primary *{color:#f2efe4!important}
 #g8app#g8app#g8app .g8continueclub .g8resumemeta{opacity:1!important}
 #g8app#g8app#g8app .g8club.selected{outline:3px solid #1d7a46!important;outline-offset:1px}
-#g8app#g8app#g8app :is(button,summary,a):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+#g8app#g8app#g8app :is(button,summary,a):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl, .gccShellControl)):focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 #g8app#g8app#g8app .g8button.g8small{min-height:40px!important}
 #g8app#g8app#g8app#g8app :is(h1,h2,h3),#g8dialog#g8dialog#g8dialog#g8dialog :is(h1,h2,h3){font-style:normal!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:none!important;text-shadow:none!important}
 #g8app#g8app#g8app :is(.g8hero h1,.g8welcomepanel h1,.g8heading h1,.gccuiHeading:where(:not(.gccPrimitiveScreenHeader)) h1){color:#f2efe4!important;-webkit-text-fill-color:#f2efe4!important}
@@ -666,8 +666,8 @@ html body, #g8app, #g8dialog {
   border-radius: 6px !important;
   font-variant-numeric: tabular-nums !important;
 }
-#g8app :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible,
-#g8dialog :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible {
+#g8app :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl, .gccShellControl)):focus-visible,
+#g8dialog :is(button, input, select, summary):where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl, .gccShellControl)):focus-visible {
   outline: 2px solid var(--club-accent, #f1c06b) !important;
   outline-offset: 2px !important;
 }
@@ -724,7 +724,7 @@ html body, #g8app, #g8dialog {
 #g8hud > .g8headerslogan span { color:var(--club-accent,#ed7547); }
 #g8hud:has(> .g8careernav) > .g8headerslogan { display:none; }
 #g8hud > nav[aria-label="Game menu"] { grid-column:3; grid-row:1; justify-self:end; min-width:0; position:relative; z-index:2; }
-#g8hud > .g8careernav { grid-column:2; grid-row:1; display:flex; gap:4px; align-items:center; min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin; padding:2px; }
+#g8hud > .g8careernav { grid-column:2; grid-row:1; display:flex; gap:8px; align-items:center; min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin; padding:2px; }
 #g8hud .g8navitem, #g8hud .gccUtilityMenu > summary {
   box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:6px;
   flex:0 0 auto; min-height:44px; padding:0 12px; margin:0;
@@ -744,7 +744,7 @@ html body, #g8app, #g8dialog {
 #g8hud .gccUtilityMenu:not([open]) > div { display:none; }
 #g8hud .gccUtilityMenu > div {
   position:absolute; inset:calc(100% + 8px) 0 auto auto; z-index:3;
-  display:grid; gap:4px; box-sizing:border-box; width:min(18rem,calc(100vw - 24px));
+  display:grid; gap:8px; box-sizing:border-box; width:min(18rem,calc(100vw - 24px));
   max-height:65vh; overflow:auto; padding:8px; background:#151a24;
   border:2px solid #414a59; border-radius:6px; box-shadow:0 8px 20px #0008;
 }
@@ -771,7 +771,9 @@ html body, #g8app, #g8dialog {
   #g8hud .g8hudclub > .g8badge { width:32px; height:32px; min-width:32px; flex-basis:32px; font-size:11px; }
   #g8hud .g8hudclub strong { font-size:13px; }
   #g8hud .g8hudclub small { font-size:11px; }
-  #g8hud .g8navitem { padding-inline:10px; }
+  #g8hud > .g8careernav { display:grid; grid-template-columns:repeat(5,minmax(max-content,1fr)); }
+  #g8hud .g8navitem { flex-direction:column; gap:3px; padding:4px 1px; font-size:11px; line-height:1.15; }
+  #g8hud .g8navitem svg { width:16px; height:16px; }
 }
 @media (max-height:500px) { #g8hud { position:static; } }
 @media (forced-colors:active) {
@@ -796,7 +798,7 @@ html body, #g8app, #g8dialog {
 .gccPrimitiveSectionHeader > span { font-size:12px; color:#bac6d6; font-weight:700; font-variant-numeric:tabular-nums; }
 .gccPrimitiveActionBar { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; min-width:0; }
 .gccPrimitiveActionBar > button { min-height:44px; min-width:44px; box-sizing:border-box; white-space:normal; }
-.gccPrimitiveActionBar > button:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl)):focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
+.gccPrimitiveActionBar > button:where(:not(.gccDraftControl, .gccDraftField, .gccXIControl, .gccMatchControl, .gccResultControl, .gccTradeControl, .gccOffseasonControl, .gccShellControl)):focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
 .gccDecisionRail { box-sizing:border-box; min-width:0; background:transparent; border:0; border-left:3px solid var(--club-accent,#ed7547); padding:10px 14px; margin:12px 0; font-variant-numeric:tabular-nums; }
 .gccDecisionRail-warn { border-left-color:#f1c06b; }
 .gccDecisionRail-positive { border-left-color:#6bd490; }
@@ -1045,3 +1047,40 @@ select.gccDraftField { color-scheme:dark; cursor:pointer; }
 }
 
 
+
+/* Shell, title, club chooser and shared dialog actions. */
+.gccShellControl { min-width:44px; min-height:44px; }
+.gccShellControl:focus-visible { outline:3px solid #f1c06b; outline-offset:2px; }
+.gccShellAction {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  box-sizing:border-box; max-width:100%; padding:10px 12px; margin:0;
+  border:2px solid var(--gcc-primitive-frame); border-radius:6px;
+  background:var(--gcc-primitive-surface); color:var(--gcc-primitive-ink);
+  font:700 13px/1.25 var(--vx-body,system-ui,sans-serif); text-align:center;
+  white-space:normal; overflow-wrap:anywhere; cursor:pointer; box-shadow:none;
+}
+.gccShellAction:not(:disabled):hover { background:#354364; }
+.gccShellControlPrimary { background:#b8eed0; color:#102c20; border-color:#d7f9e6; }
+.gccShellControlPrimary:not(:disabled):hover { background:#d7f9e6; }
+.gccShellControlDanger { background:#582d30; border-color:#be7778; color:#fff0ed; }
+.gccShellControlDanger:not(:disabled):hover { background:#753b40; }
+.gccShellAction:disabled { cursor:default; opacity:1; }
+.gccShellAction:is([aria-current="page"],[aria-pressed="true"]) {
+  background:#b8eed0; color:#102c20; border-color:#d7f9e6;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.gccShellAction[aria-expanded="true"] { border-color:#f1c06b; }
+.g8welcomeactions > .gccShellAction { width:100%; min-height:64px; flex-direction:column; gap:4px; }
+.g8welcomeactions > .gccShellAction > :is(.g8continuelabel,.g8resumemeta) { color:inherit; }
+.g8welcomeactions > .gccShellAction > .g8continuelabel { font-size:1.1rem; }
+.g8welcomeactions > .gccShellAction > .g8resumemeta { font-size:.95rem; font-weight:500; }
+.g8welcomeactions > .gccShellAction.g8continueclub {
+  background:var(--resumeclub,var(--gcc-primitive-surface));
+  color:var(--resumetext,var(--gcc-primitive-ink));
+}
+.g8welcomeactions > .gccShellAction.g8continueclub:hover { filter:brightness(1.08); }
+.g8clubcardaction > .gccShellAction { width:100%; }
+.g8dialogclose.gccShellAction { width:44px; height:44px; padding:0; flex-shrink:0; font-size:24px; }
+.g8guidefooter .gccShellAction { width:100%; }
+.gccGuideNav.gccShellAction svg { width:18px; height:18px; flex:0 0 18px; }
+.gccV9CareerChoice .g8actions { gap:8px; }

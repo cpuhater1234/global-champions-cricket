@@ -438,12 +438,13 @@ commands = commands.replace(
  """ function dialogMark(node){
   const menu=node?.closest?.('.gccUtilityMenu');
   const el=menu?menu.querySelector('summary'):node?.closest?.('button[data-action]');
-  return {action:el?.dataset?.action||'',args:el?.dataset?.args??'',scout:el?.getAttribute?.('data-trade-scout')||'',summary:!!menu,page:window.scrollY,dialog:dialog.open?dialog.scrollTop:0};
+  return {shellId:el?.matches('.gccShellControl')?el.id:'',action:el?.dataset?.action||'',args:el?.dataset?.args??'',scout:el?.getAttribute?.('data-trade-scout')||'',summary:!!menu,page:window.scrollY,dialog:dialog.open?dialog.scrollTop:0};
  }
  function resolveDialogMark(mark){
   if(!mark)return null;
   if(mark.summary){const summary=document.querySelector('.gccUtilityMenu summary');if(summary)return summary;}
   if(mark.scout){const scout=document.querySelector('[data-trade-scout="'+String(mark.scout).replace(/[^0-9]/g,'')+'"]');if(scout&&!scout.disabled&&scout.getClientRects().length)return scout;}
+  if(mark.shellId){const control=document.getElementById(mark.shellId);if(control&&!control.disabled&&control.getClientRects().length)return control;}
   if(!mark.action)return null;
   return [...document.querySelectorAll('button[data-action]')].find(b=>b.dataset.action===mark.action&&(b.dataset.args||'')===(mark.args||'')&&!b.disabled&&b.getClientRects().length)||null;
  }
@@ -480,6 +481,31 @@ for old, new in (
 ):
     assert commands.count(old) == 1, old
     commands = commands.replace(old, new)
+# Synchronize shell dialog disclosure through the rollout opener stack.
+for old, new in (
+    (" function closeDialog(){", """ function setShellDialogExpanded(expanded){
+  resolveDialogMark(openerStack[0])?.closest('.gccShellControl[aria-haspopup=dialog]')
+   ?.setAttribute('aria-expanded',String(expanded));
+ }
+ function closeDialog(){setShellDialogExpanded(false);"""),
+    ("X.accessibleTables(content);if(replacing)", "setShellDialogExpanded(true);X.accessibleTables(content);if(replacing)"),
+    ("  stage.dataset.v9Owner='react';", "  stage.dataset.v9Owner='react';if(dialog.open)setShellDialogExpanded(true);"),
+    ("if(b.matches('.g8candidate'))b.focus", "if(b.matches('.g8candidate,.gccShellControl[aria-haspopup=dialog]'))b.focus"),
+):
+    assert commands.count(old) == 1, old
+    commands = commands.replace(old, new)
+
+# Keep a pending club guide separate from the confirmed selection.
+for old, new in (
+    ("menu.querySelector('summary')?.focus();", "menu.querySelector('summary')?.focus({preventScroll:true});"),
+    ("if(ui.modal==='club'&&!s.userClub)s.selectedClub=null;", "if(ui.modal==='club')ui.clubGuideIndex=null;"),
+    ("G.selectClub(i);const c=s.league[i];modal", "ui.clubGuideIndex=i;const c=s.league[i];modal"),
+    ("assert(s.selectedClub!==null,'Choose a club.');G.confirmClub();",
+     "assert(ui.modal==='club'&&Number.isInteger(ui.clubGuideIndex),'Choose a club.');G.selectClub(ui.clubGuideIndex);ui.clubGuideIndex=null;G.confirmClub();"),
+):
+    assert commands.count(old) == 1, old
+    commands = commands.replace(old,new)
+
 ordered[dispatch] = commands.encode()
 
 # Season navigation is a typed view model rendered by the React HUD component.
