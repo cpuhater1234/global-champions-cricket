@@ -1151,9 +1151,14 @@ with sync_playwright() as w:
     assert target.evaluate('element=>element===document.activeElement')
     assert builder.locator('[data-action=propose]').is_enabled()
     offer = trade.locator('[data-input=tradeOffer]').input_value()
+    live_status = builder.locator('#gccuiTradeStatus').text_content()
     trade.locator('[data-action=propose]').click()
     exchange = trade.locator('[data-v9-trade-review=react]')
     assert exchange.evaluate("e=>Object.keys(e).some(k=>k.startsWith('__reactFiber$'))")
+    if exchange.locator('[data-action=confirmTrade]').is_disabled():
+        reason = exchange.locator('.g8decisionwarning').first.inner_text()
+        assert reason in live_status and 'cannot send' in live_status
+
     audit('Trade review')
     assert exchange.locator('.g8exchangereview > section > .g8eyebrow').all_text_contents() == ['You give', 'You receive']
     assert exchange.locator('.gccTradeEffects,.g8tradeeffects,.gccTradeBudget').count() == 0
@@ -1184,12 +1189,11 @@ with sync_playwright() as w:
     assert managed.locator('.g8managerow').count() == count
     print('PASS React trade review and editing preserves the offer and roster', flush=True)
     if options.require_annual_draft and count == 15:
-        if options.full_career:
-            release = managed.locator('[data-action=release]:enabled').filter(visible=True)
-            safe_id = release.evaluate_all("""buttons => buttons.map(button => JSON.parse(button.dataset.args)[0])
-                .find(id => !GCC8.R.isKeeper(GCC8.G.byId(id)))""")
-            assert safe_id, "Release a non-keeper for the endurance career"
-            release = managed.locator(f'[data-action=release][data-args="[{safe_id}]"]')
+        release = managed.locator('[data-action=release]:enabled').filter(visible=True)
+        safe_id = release.evaluate_all("""buttons => buttons.map(button => JSON.parse(button.dataset.args)[0])
+            .find(id => !GCC8.R.isKeeper(GCC8.G.byId(id)))""")
+        assert safe_id, "Release a non-keeper for the endurance career"
+        release = managed.locator(f'[data-action=release][data-args="[{safe_id}]"]')
         release.click()
         p.locator('#g8dialog [data-v9-release] [data-action=confirmRelease]').click()
         assert managed.locator('.g8managerow').count() == 14
@@ -1250,12 +1254,12 @@ with sync_playwright() as w:
         print('PASS live annual draft speed selection, repeated selection and focus', flush=True)
         picks = 0
         for _ in range(15):
-            if stage.get_attribute('data-view') == 'team':
+            if stage.locator('[data-v9-final-squad]').count():
                 break
             go('skipPick')
-            if stage.get_attribute('data-view') == 'team':
+            if stage.locator('[data-v9-final-squad]').count():
                 break
-            if options.full_career and not p.evaluate("GCC8.roster().some(GCC8.R.isKeeper)"):
+            if not p.evaluate("GCC8.roster().some(GCC8.R.isKeeper)"):
                 keeper = p.evaluate("GCC8.read.freeAgents().map(GCC8.G.byId).find(GCC8.R.isKeeper)?.id")
                 assert keeper, "A keeper must be available to fill the vacancy"
                 go('draftPlayer', keeper)
@@ -1265,6 +1269,22 @@ with sync_playwright() as w:
         assert picks > 0
         assert p.evaluate('GCC8.G.state.teams[GCC8.G.state.userClub.abbr].length') == 15
         print(f'PASS live annual draft: {picks} user picks and a 15-player squad', flush=True)
+        recap = stage.locator('[data-v9-final-squad]')
+        assert recap.is_visible()
+        assert recap.locator('ol > li').count() == 15
+        summary = recap.get_by_role('region', name='Squad changes')
+        assert summary.is_visible()
+        delta = summary.locator('dd').all_text_contents()
+        assert len(delta) == 2 and all(value and value != 'None' for value in delta), delta
+        if options.native_storage:
+            p.wait_for_function("!GCC8.read.savePending() && GCC8.read.saveSucceeded()")
+            p.reload(wait_until="domcontentloaded")
+            p.wait_for_function("GCC8.read.storageReady()")
+            go("continue")
+            assert recap.is_visible() and recap.locator('ol > li').count() == 15
+            assert summary.locator('dd').all_text_contents() == delta
+        recap.get_by_role('button', name='Name 2009 XI', exact=True).click()
+        print('PASS annual roster recap, squad changes and opening XI handoff', flush=True)
     else:
         overview.get_by_role('button',name='Keep squad · review XI').click()
     assert stage.get_attribute('data-view') == 'team'

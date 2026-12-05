@@ -6,7 +6,7 @@
   ],
   [
     "played:entry.p,wins:entry.w,losses:entry.l,points:entry.pts,rate:entry.nrr.toFixed(2),",
-    "played:entry.p,wins:entry.w,losses:entry.l,ties:entry.t??0,noResults:entry.nr??0,points:entry.pts,rate:entry.nrr.toFixed(3),",
+    "played:entry.p,wins:entry.w,losses:entry.l,ties:entry.t??window.GCC8_MATCH_OUTCOME?.numTies(entry)??0,noResults:entry.nr??0,points:entry.pts,rate:entry.nrr.toFixed(3),",
     1
   ],
   [

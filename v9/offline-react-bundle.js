@@ -781,7 +781,7 @@ function AbandonedMatchCard({ context, sides }) {
                     React.createElement("span", null, "League point")))))),
         React.createElement("p", { className: "gccAbandonedFoot" }, "No play was possible. Net run rate and player statistics are unchanged."));
 }
-function ResultScoreCard({ outcome, status, glyph, context, winner, margin, sides, tieBreak, decision, noResult }) {
+function ResultScoreCard({ outcome, status, glyph, context, winner, margin, sides, tieBreak, decision, noResult, tied }) {
     if (noResult)
         return React.createElement(AbandonedMatchCard, { context: context, sides: sides });
     return React.createElement("section", { className: `gccui gccuiScorecard${outcome ? ' ' + outcome : ''}`, "data-v9-result-score": "react" },
@@ -790,13 +790,13 @@ function ResultScoreCard({ outcome, status, glyph, context, winner, margin, side
                 React.createElement("span", { className: "gccV9RoleIcon", dangerouslySetInnerHTML: { __html: glyph } }),
                 status),
             React.createElement("span", null, context)),
-        React.createElement("h2", { className: "gccuiResultHeadline" },
+        React.createElement("h2", { className: "gccuiResultHeadline" }, tied ? 'Match tied' : React.createElement(React.Fragment, null,
             React.createElement("span", null,
                 winner,
                 " won"),
             " ",
-            React.createElement("span", { className: "gccuiResultMargin" }, margin)),
-        React.createElement(DecisionRail, { state: `${status} · ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
+            React.createElement("span", { className: "gccuiResultMargin" }, margin))),
+        React.createElement(DecisionRail, { state: tied ? status : `${status} · ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
         decision && React.createElement(ManagementConsequences, { data: decision }),
         React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge, score, overs, note }, index) => React.createElement(React.Fragment, { key: name },
             index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
@@ -1121,7 +1121,7 @@ function TradeBuilder({ context, rules, partner, status, sides, impact, blocked 
             fields.map(field => React.createElement(TradeField, { key: field.input, ...field })),
             note && React.createElement("p", { className: "g8fine" }, note)))),
         React.createElement(TradeRestrictions, { ...impact }),
-        React.createElement(DecisionRail, { state: blocked ? 'Deal incomplete or blocked' : 'Deal ready for review', evidence: status, consequence: "Outgoing players use your four-departure allowance; incoming players do not restore it.", nextAction: blocked ? 'Adjust players or picks to form a valid deal' : 'Select Review trade to inspect the full impact', tone: blocked ? 'warn' : 'positive' }),
+        React.createElement(DecisionRail, { state: blocked ? 'Deal incomplete or blocked' : impact.problem ? 'Review only · offer blocked' : 'Deal ready for review', evidence: status, consequence: "Outgoing players use your four-departure allowance; incoming players do not restore it.", nextAction: blocked ? 'Adjust players or picks to form a valid deal' : 'Select Review trade to inspect the full impact', tone: blocked ? 'warn' : 'positive' }),
         React.createElement("div", { className: "g8actions" },
             React.createElement(TradeControl, { label: "Review trade", action: "propose", primary: true, disabled: blocked }),
             React.createElement(TradeControl, { label: "Keep my squad", action: "close" })));
@@ -1211,9 +1211,18 @@ function DraftOrder({ cards, trade }) {
         trade && React.createElement("div", { className: "g8actions" },
             React.createElement(LineupAction, { action: "trade", args: [false] }, "Trade after the draw")));
 }
-function FinalSquad({ players, ready }) {
+function FinalSquad({ players, ready, year, additions, departures }) {
     const cutting = !ready && players.length > 15;
     return React.createElement("section", { className: "g8sheet", "data-v9-final-squad": "react" },
+        additions && React.createElement("section", { "aria-label": "Squad changes" },
+            React.createElement("h2", null, "Squad changes"),
+            React.createElement("dl", null,
+                React.createElement("div", null,
+                    React.createElement("dt", null, "Joined"),
+                    React.createElement("dd", null, additions.join(', ') || 'None')),
+                React.createElement("div", null,
+                    React.createElement("dt", null, "Departed"),
+                    React.createElement("dd", null, departures.join(', ') || 'None')))),
         React.createElement("h2", null,
             players.length,
             "/15 players"),
@@ -1226,7 +1235,7 @@ function FinalSquad({ players, ready }) {
                 React.createElement("small", null, role)),
             React.createElement(OffseasonControl, { action: cutting ? 'finalCut' : 'inspect', args: [id], ariaLabel: cutting ? `Release ${name}` : `Scout ${name}`, label: cutting ? 'Release' : 'Scout' })))),
         React.createElement("div", { className: "g8actions" },
-            React.createElement(OffseasonControl, { action: ready ? 'annualTeam' : 'lodgeList', primary: true, disabled: !ready && players.length !== 15, label: ready ? 'Name the opening XI' : 'Lodge the final fifteen' })));
+            React.createElement(OffseasonControl, { action: ready ? 'annualTeam' : 'lodgeList', primary: true, disabled: !ready && players.length !== 15, label: ready ? `Name ${year} XI` : 'Lodge the final fifteen' })));
 }
 function FinalCut({ id, count }) {
     return React.createElement("div", { "data-v9-final-cut": "react" },
@@ -2401,7 +2410,7 @@ function SeasonAnalysisDisclosure({ analysis }) {
         React.createElement("div", { className: "gccGuideDisclosureBody" },
             React.createElement(SeasonAnalysis, { ...analysis })));
 }
-function CampaignOverview({ played, position, race, wins, losses, noResults = 0, nrr, recent }) {
+function CampaignOverview({ played, position, race, wins, losses, ties = 0, noResults = 0, nrr, recent }) {
     return React.createElement("section", { className: "gccuiCampaignRibbon", "aria-label": "Campaign overview", "data-v9-campaign": "react" },
         React.createElement("div", null,
             React.createElement("span", null, "League position"),
@@ -2416,6 +2425,7 @@ function CampaignOverview({ played, position, race, wins, losses, noResults = 0,
             React.createElement("small", null,
                 played,
                 " of 14 fixtures",
+                ties > 0 && ` · ${ties} T`,
                 noResults > 0 && ` · ${noResults} NR`)),
         React.createElement("div", null,
             React.createElement("span", null, "Net run rate"),
@@ -2423,7 +2433,7 @@ function CampaignOverview({ played, position, race, wins, losses, noResults = 0,
             React.createElement("small", null, "Runs per over difference")),
         React.createElement("div", null,
             React.createElement("span", null, "Recent form"),
-            React.createElement("div", { className: "gccuiCampaignForm", "aria-label": "Recent form, oldest to newest" }, recent.length ? recent.map(({ round, won, margin, noResult }) => React.createElement("span", { key: round, className: noResult ? 'is-no-result' : won ? 'is-won' : 'is-lost', "aria-label": `Round ${round}: ${noResult ? 'no result' : won ? 'won' : 'lost'}`, title: noResult ? `Round ${round} · No result` : `Round ${round} · ${won ? 'Won' : 'Lost'} ${margin}` }, noResult ? 'NR' : won ? 'W' : 'L')) : React.createElement("small", null, "First match ahead")),
+            React.createElement("div", { className: "gccuiCampaignForm", "aria-label": "Recent form, oldest to newest" }, recent.length ? recent.map(({ round, won, margin, noResult, tied, status }) => React.createElement("span", { key: round, className: noResult || tied ? 'is-no-result' : won ? 'is-won' : 'is-lost', "aria-label": `Round ${round}: ${status}`, title: `Round ${round} · ${status}` }, noResult ? 'NR' : tied ? 'T' : won ? 'W' : 'L')) : React.createElement("small", null, "First match ahead")),
             React.createElement("small", null,
                 "Last ",
                 recent.length || 'five',
@@ -2562,7 +2572,7 @@ function MatchdayHub({ overview, trade, fixture, last, information, analysis, ic
             last && React.createElement(Panel, { className: "gccuiLatestMatch", "aria-label": "Latest match" },
                 React.createElement(SectionHeader, { title: "Last match", icon: icons.last, meta: "Round " + last.round }),
                 React.createElement("div", null,
-                    React.createElement("strong", { className: last.noResult ? 'is-no-result' : last.won ? 'is-won' : 'is-lost' }, last.noResult ? 'No result · Rain' : `${last.won ? 'Won' : 'Lost'} ${last.margin}`),
+                    React.createElement("strong", { className: (last.noResult || last.tied) ? 'is-no-result' : last.won ? 'is-won' : 'is-lost' }, last.status),
                     !last.noResult && React.createElement("dl", { className: "gccuiLatestScores" }, last.scores.map(({ name, score }) => React.createElement("div", { key: name },
                         React.createElement("dt", null, name),
                         React.createElement("dd", null, score)))),
@@ -2591,7 +2601,7 @@ function FixturesScreen({ club, year, round, fixtures, icon }) {
                     React.createElement("strong", null, score),
                     overs && React.createElement("small", null, overs)))),
             React.createElement("footer", null,
-                React.createElement("span", { className: fixture.noResult ? 'is-no-result' : fixture.result ? fixture.won ? 'won' : 'lost' : undefined }, fixture.status),
+                React.createElement("span", { className: (fixture.noResult || fixture.tied) ? 'is-no-result' : fixture.result ? fixture.won ? 'won' : 'lost' : undefined }, fixture.status),
                 fixture.result ? React.createElement("button", { className: "g8button g8ghost g8small", type: "button", "data-action": fixture.noResult ? "result" : "scorecard", "data-args": JSON.stringify([fixture.round]) },
                     React.createElement("span", null, fixture.noResult ? "View result" : "Scorebook")) :
                     fixture.next && React.createElement("button", { className: "g8button g8primary", type: "button", "data-action": "seasonTab", "data-args": '["matchday"]' },

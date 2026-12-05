@@ -506,6 +506,18 @@ for old, new in (
     assert commands.count(old) == 1, old
     commands = commands.replace(old,new)
 
+# Keep the annual final list in the persisted dynasty view until the player opens the XI.
+for before, after in (
+    ('function completeDraft(){', 'function completeDraft(skipRecap=false){'),
+    ("if(o.phase==='cuts')D.finishOffseason();if(o.phase!=='ready')return false;D.enterTeamRoom();",
+     "const lodging=o.phase==='cuts';if(lodging)D.finishOffseason();if(o.phase!=='ready')return false;\n    if(!skipRecap){if(lodging)render(true);return lodging;}D.enterTeamRoom();"),
+    ("'The league draft is not complete.');completeDraft();", "'The league draft is not complete.');completeDraft(true);"),
+    ("status:tradeStatus(),sides:[side(true),side(false)],impact:tradeImpact(),blocked:!tradeValid()||!tradeFitsBudget(),",
+     "status:impact.problem?(tradeFitsBudget()?'Can review, but cannot send: ':'Cannot send: ')+impact.problem:tradeStatus(),sides:[side(true),side(false)],impact,blocked:!tradeValid()||!tradeFitsBudget(),"),
+    ("  modal('Build a trade',{kind:'tradeBuilder',", "  const impact=tradeImpact();\n  modal('Build a trade',{kind:'tradeBuilder',"),
+):
+    assert commands.count(before)==1,before
+    commands=commands.replace(before,after)
 ordered[dispatch] = commands.encode()
 
 # Season navigation is a typed view model rendered by the React HUD component.
@@ -1119,11 +1131,19 @@ career_js = career_js[:start] + """ v.dynasty=()=>{
   const phase=s.dynasty.offseason.phase;
   if(phase==='draft')return {phase,steps:X.offseasonStepsData(),draft:X.draftRoomData(true)};
   if(phase==='lottery')return {phase,steps:X.offseasonStepsData(),draw:X.draftDrawData(true)};
-  if(phase==='cuts'||phase==='ready')return {phase,
+  if(phase==='cuts'||phase==='ready'){
+   const offseason=s.dynasty.offseason,current=roster(),ids=new Set(current.map(p=>p.id));
+   const returning=offseason.returningIds,previous=returning&&new Set([
+    ...returning,...offseason.retirements.filter(p=>p.owner===s.userClub.abbr).map(p=>p.id),
+   ]);
+   return {phase,
    heading:{kicker:`${s.year} · THE FINAL LIST`,title:'Confirm your squad',description:'Fifteen players for a new campaign.',
     art:X.icon('shirt-sport'),icon:X.icon('shirt-sport')},
-   squad:{ready:phase==='ready',players:roster().map(p=>({id:p.id,name:p.name,overall:p.overall,role:X.roleLine(p)}))},
-  };
+   squad:{ready:phase==='ready',year:s.year,players:current.map(p=>({id:p.id,name:p.name,overall:p.overall,role:X.roleLine(p)})),
+    additions:previous&&current.filter(p=>!previous.has(p.id)).map(p=>p.name),
+    departures:previous&&[...previous].filter(id=>!ids.has(id)).map(id=>G.byId(id)?.name).filter(Boolean)},
+  };}
+
   return {phase,market:X.offseasonMarket()};
  };
 """ + career_js[end:]
@@ -1486,6 +1506,19 @@ for before, after in history_patches:
     source = source.replace(before, after)
 ordered[engine] = source.encode()
 
+# Normalize only ladder rows whose saved points and appearances already reconcile.
+if '--without-rain-accounting' not in sys.argv:
+    source = ordered[engine].decode()
+    marker = 'save=migrateLoadedSave(save);checkpointRecovery=null;'
+    assert source.count(marker)==1
+    source=source.replace(marker,"""save=migrateLoadedSave(save);
+    for(const row of Object.values(save.state.table||{})){
+      const ties=window.GCC8_MATCH_OUTCOME.numTies(row);
+      if(row.t===undefined&&ties>0)row.t=ties;
+    }
+    checkpointRecovery=null;""")
+    ordered[engine]=source.encode()
+
 # Explicit pilot modes. The normal build remains unchanged.
 if any(flag in sys.argv for flag in ('--rain-cpu-pilot','--rain-user-pilot')) and '--rain-shadow' not in sys.argv:
     raise SystemExit('Rain pilots require --rain-shadow')
@@ -1618,6 +1651,49 @@ if '--rain-shadow' in sys.argv:
                 ordered[i] = ordered[i].replace(key.encode(),(key+'-rain-pilot').encode())
     ordered[delivery_idx] += install(root, resolved_native, archived_native).encode()
     assert ordered[delivery_idx].count(b'window.GCC8_RAIN_SHADOW=Object.freeze(') == 1, 'Rain registry must be installed exactly once'
+
+# The shipping career uses the same outcome reader as the experimental views.
+if '--rain-shadow' not in sys.argv:
+    ordered[engine] += (root / 'runtime' / 'rain-season.js').read_bytes()
+    for before, after in (
+        ("const recent=s.results.slice(-5).map(r=>({round:r.round,noResult:r.status==='noResult',won:r.winner?.abbr===s.userClub.abbr,margin:r.marginText||''}));",
+         "const recent=s.results.slice(-5).map(r=>window.GCC8_RAIN_SEASON.describe(r,s.userClub.abbr));"),
+        ("race,wins:t.w||0,losses:t.l||0,noResults:t.nr||0,nrr:played?",
+         "race,wins:t.w||0,losses:t.l||0,ties:t.t??window.GCC8_MATCH_OUTCOME?.numTies(t)??0,noResults:t.nr||0,nrr:played?"),
+        ("const latest=s.results.at(-1),won=latest?.winner?.abbr===s.userClub.abbr;",
+         "const latest=s.results.at(-1);"),
+        ("const last=latest?{round:latest.round,noResult:latest.status==='noResult',won,margin:latest.marginText||'',",
+         "const last=latest?{...window.GCC8_RAIN_SEASON.describe(latest,s.userClub.abbr),"),
+        ("next=!r&&f.round===s.round+1,won=r?.winner?.abbr===s.userClub.abbr,noResult=r?.status==='noResult';",
+         "next=!r&&f.round===s.round+1,read=window.GCC8_RAIN_SEASON.describe(r,s.userClub.abbr);"),
+        ("return {round:f.round,ground:f.home.ground,next,won,noResult,result:!!r,\n    status:noResult?'No result · Rain':r?(won?'Won':'Lost')+' '+r.marginText:next?'Up next':'Still to play',",
+         "return {round:f.round,ground:f.home.ground,next,...read,result:!!r,\n    status:read?.status??(next?'Up next':'Still to play'),"),
+        ("latest:latest?{round:latest.round,result:latest.status==='noResult'?'No result · Rain':(latest.winner.abbr===s.userClub.abbr?'Won':'Lost')+' '+latest.marginText}:null,",
+         "latest:latest?{round:latest.round,result:window.GCC8_RAIN_SEASON.describe(latest,s.userClub.abbr).status}:null,"),
+        ("return res.map(r=>r.status==='noResult'?'NR':r.winner.abbr===abbr?'W':'L')",
+         "return res.map(r=>{const result=window.GCC8_RAIN_SEASON.describe(r,abbr);return result.noResult?'NR':result.tied?'T':result.won?'W':'L';})"),
+        (" : !match(r)||!club(r.winner)||!record(r.homeInnings)",
+         " : !match(r)||(!club(r.winner)&&!window.GCC8_RAIN_SEASON.isTie(r))||!record(r.homeInnings)"),
+        ("const won = res ? res.winner.abbr === state.userClub.abbr : null;",
+         "const won = res ? res.winner?.abbr === state.userClub.abbr : null;"),
+        ("const won = res.winner.abbr === state.userClub.abbr;",
+         "const won = res.winner?.abbr === state.userClub.abbr;"),
+        ("const won=res.winner.abbr===state.userClub.abbr;",
+         "const won=res.winner?.abbr===state.userClub.abbr;"),
+        ("if(!involved)return `${r.winner.name} take the honours.`;",
+         "if(window.GCC8_RAIN_SEASON.isTie(r))return 'The scores finish level.';\n  if(!involved)return `${r.winner.name} take the honours.`;"),
+        ("won=r.winner.abbr===s.userClub?.abbr,status=involved?(won?'Match won':'Match lost'):'Final score';",
+         "won=r.winner?.abbr===s.userClub?.abbr,tied=window.GCC8_RAIN_SEASON.isTie(r),status=tied?'Tied':involved?(won?'Match won':'Match lost'):'Final score';"),
+        ("outcome:involved?(won?'gccuiWon':'gccuiLost'):'',status,glyph:",
+         "tied,outcome:involved&&!tied?(won?'gccuiWon':'gccuiLost'):'',status,glyph:"),
+        ("winner:r.winner.name,\n   margin:r.marginText",
+         "winner:r.winner?.name,\n   margin:r.marginText"),
+    ):
+        a,b=before.encode(),after.encode()
+        assert any(a in ordered[i] for i in js_owners), ('Career outcome anchor changed',before)
+        for i in js_owners:
+            if a in ordered[i]:
+                ordered[i]=ordered[i].replace(a,b)
 
 output = Path(sys.argv[1])
 data = b''.join(ordered)

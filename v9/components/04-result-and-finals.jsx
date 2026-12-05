@@ -66,16 +66,16 @@ function AbandonedMatchCard({context, sides}) {
     <p className="gccAbandonedFoot">No play was possible. Net run rate and player statistics are unchanged.</p>
   </section>;
 }
-function ResultScoreCard({outcome, status, glyph, context, winner, margin, sides, tieBreak, decision, noResult}) {
+function ResultScoreCard({outcome, status, glyph, context, winner, margin, sides, tieBreak, decision, noResult, tied}) {
   if(noResult)return <AbandonedMatchCard context={context} sides={sides}/>;
   return <section className={`gccui gccuiScorecard${outcome ? ' ' + outcome : ''}`} data-v9-result-score="react">
     <div className="gccuiScoreContext">
       <strong><span className="gccV9RoleIcon" dangerouslySetInnerHTML={{__html:glyph}}/>{status}</strong>
       <span>{context}</span>
     </div>
-    <h2 className="gccuiResultHeadline"><span>{winner} won</span> <span className="gccuiResultMargin">{margin}</span></h2>
+    <h2 className="gccuiResultHeadline">{tied ? 'Match tied' : <><span>{winner} won</span> <span className="gccuiResultMargin">{margin}</span></>}</h2>
     <DecisionRail
-      state={`${status} · ${winner} won ${margin}`}
+      state={tied ? status : `${status} · ${winner} won ${margin}`}
       evidence={context}
       consequence={decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.'}
       nextAction="Review scorecard or continue to the next match"

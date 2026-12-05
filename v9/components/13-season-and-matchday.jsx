@@ -12,12 +12,12 @@ function SeasonAnalysisDisclosure({analysis}) {
     <div className="gccGuideDisclosureBody"><SeasonAnalysis {...analysis}/></div></details>;
 }
 
-function CampaignOverview({played,position,race,wins,losses,noResults=0,nrr,recent}) {
+function CampaignOverview({played,position,race,wins,losses,ties=0,noResults=0,nrr,recent}) {
   return <section className="gccuiCampaignRibbon" aria-label="Campaign overview" data-v9-campaign="react">
     <div><span>League position</span><strong>{position}</strong><small>{race}</small></div>
-    <div><span>Season record</span><strong>{wins}-{losses}</strong><small>{played} of 14 fixtures{noResults>0&&` · ${noResults} NR`}</small></div>
+    <div><span>Season record</span><strong>{wins}-{losses}</strong><small>{played} of 14 fixtures{ties>0&&` · ${ties} T`}{noResults>0&&` · ${noResults} NR`}</small></div>
     <div><span>Net run rate</span><strong>{nrr}</strong><small>Runs per over difference</small></div>
-    <div><span>Recent form</span><div className="gccuiCampaignForm" aria-label="Recent form, oldest to newest">{recent.length?recent.map(({round,won,margin,noResult})=><span key={round} className={noResult?'is-no-result':won?'is-won':'is-lost'} aria-label={`Round ${round}: ${noResult?'no result':won?'won':'lost'}`} title={noResult?`Round ${round} · No result`:`Round ${round} · ${won?'Won':'Lost'} ${margin}`}>{noResult?'NR':won?'W':'L'}</span>):<small>First match ahead</small>}</div><small>Last {recent.length||'five'} league {recent.length===1?'match':'matches'}</small></div>
+    <div><span>Recent form</span><div className="gccuiCampaignForm" aria-label="Recent form, oldest to newest">{recent.length?recent.map(({round,won,margin,noResult,tied,status})=><span key={round} className={noResult||tied?'is-no-result':won?'is-won':'is-lost'} aria-label={`Round ${round}: ${status}`} title={`Round ${round} · ${status}`}>{noResult?'NR':tied?'T':won?'W':'L'}</span>):<small>First match ahead</small>}</div><small>Last {recent.length||'five'} league {recent.length===1?'match':'matches'}</small></div>
   </section>;
 }
 function FixtureClub({name,site,own,colour,ink,badge}) {
@@ -86,7 +86,7 @@ function MatchdayHub({overview,trade,fixture,last,information,analysis,icons}) {
     <div className="gccuiMatchdayLower">
       {last && <Panel className="gccuiLatestMatch" aria-label="Latest match">
         <SectionHeader title="Last match" icon={icons.last} meta={"Round " + last.round}/>
-        <div><strong className={last.noResult?'is-no-result':last.won?'is-won':'is-lost'}>{last.noResult?'No result · Rain':`${last.won?'Won':'Lost'} ${last.margin}`}</strong>
+        <div><strong className={(last.noResult||last.tied)?'is-no-result':last.won?'is-won':'is-lost'}>{last.status}</strong>
           {!last.noResult&&<dl className="gccuiLatestScores">{last.scores.map(({name,score}) =>
             <div key={name}><dt>{name}</dt><dd>{score}</dd></div>)}</dl>}
           <LineupAction action="result" args={[last.round]}>View result</LineupAction>
@@ -116,7 +116,7 @@ function FixturesScreen({club,year,round,fixtures,icon}) {
             <span><b>{name}</b><small>{site}</small></span>
             {!fixture.noResult&&<span className="gccFixtureScore"><strong>{score}</strong>{overs && <small>{overs}</small>}</span>}
           </div>)}
-        <footer><span className={fixture.noResult?'is-no-result':fixture.result ? fixture.won ? 'won' : 'lost' : undefined}>{fixture.status}</span>
+        <footer><span className={(fixture.noResult||fixture.tied)?'is-no-result':fixture.result ? fixture.won ? 'won' : 'lost' : undefined}>{fixture.status}</span>
           {fixture.result ? <button className="g8button g8ghost g8small" type="button"
             data-action={fixture.noResult?"result":"scorecard"} data-args={JSON.stringify([fixture.round])}><span>{fixture.noResult?"View result":"Scorebook"}</span></button> :
             fixture.next && <button className="g8button g8primary" type="button" data-action="seasonTab"

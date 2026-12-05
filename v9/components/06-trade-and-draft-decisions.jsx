@@ -77,7 +77,7 @@ function TradeBuilder({context,rules,partner,status,sides,impact,blocked}) {
     </div>
     <TradeRestrictions {...impact}/>
     <DecisionRail
-      state={blocked ? 'Deal incomplete or blocked' : 'Deal ready for review'}
+      state={blocked ? 'Deal incomplete or blocked' : impact.problem ? 'Review only · offer blocked' : 'Deal ready for review'}
       evidence={status}
       consequence="Outgoing players use your four-departure allowance; incoming players do not restore it."
       nextAction={blocked ? 'Adjust players or picks to form a valid deal' : 'Select Review trade to inspect the full impact'}
@@ -153,9 +153,16 @@ function DraftOrder({cards, trade}) {
   </>;
 }
 
-function FinalSquad({players, ready}) {
+function FinalSquad({players, ready, year, additions, departures}) {
   const cutting = !ready && players.length > 15;
   return <section className="g8sheet" data-v9-final-squad="react">
+    {additions && <section aria-label="Squad changes">
+      <h2>Squad changes</h2>
+      <dl>
+        <div><dt>Joined</dt><dd>{additions.join(', ') || 'None'}</dd></div>
+        <div><dt>Departed</dt><dd>{departures.join(', ') || 'None'}</dd></div>
+      </dl>
+    </section>}
     <h2>{players.length}/15 players</h2>
     <ol className="g8roster">{players.map(({id,name,overall,role}) => <li key={id}>
       <div><b>{name} <span className="g8rowrating" aria-label={`Current player rating ${overall}`}>{overall}</span></b>
@@ -166,7 +173,7 @@ function FinalSquad({players, ready}) {
     <div className="g8actions">
       <OffseasonControl action={ready ? 'annualTeam' : 'lodgeList'} primary
         disabled={!ready && players.length !== 15}
-        label={ready ? 'Name the opening XI' : 'Lodge the final fifteen'}/>
+        label={ready ? `Name ${year} XI` : 'Lodge the final fifteen'}/>
     </div>
   </section>;
 }

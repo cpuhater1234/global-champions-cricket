@@ -44,13 +44,14 @@ window.GCC8_MATCH_OUTCOME=(()=>{
   const label=tied?(winner?'Won in a Super Over':'Match tied'):margin.unit==='runs'?`Won by ${margin.value} ${margin.value===1?'run':'runs'}`:`Won by ${margin.value} ${margin.value===1?'wicket':'wickets'}`;
   return {status,winner,method,margin,nrr:{[firstClub]:nrrA,[secondClub]:nrrB},label:label+(method?` (${method==='DLS'?'DLS':'D/L Standard'})`:'')};
  }
+ const numTies=row=>row.t===undefined?row.p-row.w-row.l-(row.nr??0):row.t;
  function update(table,teamGames,home,away,outcome){
   require(home!==away&&table[home]&&table[away]&&['win','tie','noResult'].includes(outcome?.status),'Invalid table result');
   const codes=[home,away],win=outcome.status==='win';
   require(win?codes.includes(outcome.winner):outcome.winner===null,'Invalid result winner');
   require(outcome.status==='noResult'?outcome.nrr===null:outcome.nrr&&codes.every(c=>int(outcome.nrr[c]?.runs,0,10000)&&int(outcome.nrr[c]?.balls,1,120)),'Invalid NRR contribution');
   const rows=codes.map(c=>{
-   const r=table[c],t=r.t??0,nr=r.nr??0;
+   const r=table[c],t=numTies(r),nr=r.nr??0;
    require(['p','w','l','pts','runsFor','runsAgainst','ballsFor','ballsAgainst'].every(k=>int(r[k],0,Number.MAX_SAFE_INTEGER))&&int(t,0,r.p)&&int(nr,0,r.p)&&r.p===r.w+r.l+t+nr&&r.pts===2*r.w+t+nr&&int(teamGames[c],0,Number.MAX_SAFE_INTEGER)&&teamGames[c]===r.p,'Invalid existing ladder row');
    return {...r,t,nr};
   });
@@ -66,8 +67,8 @@ window.GCC8_MATCH_OUTCOME=(()=>{
  }
  function validLadderRow(t){
   if(!t||typeof t!=='object'||Array.isArray(t)||!Number.isFinite(t.nrr))return false;
-  const ties=t.t===undefined?0:t.t,noResults=t.nr===undefined?0:t.nr;
+  const ties=numTies(t),noResults=t.nr===undefined?0:t.nr;
   return ['p','w','l','pts','runsFor','runsAgainst','ballsFor','ballsAgainst'].every(k=>Number.isSafeInteger(t[k])&&t[k]>=0)&&Number.isInteger(ties)&&ties>=0&&Number.isInteger(noResults)&&noResults>=0&&t.p<=14&&t.w<=14&&t.l<=14&&t.pts<=28&&t.p===t.w+t.l+ties+noResults&&t.pts===2*t.w+ties+noResults;
  }
- return {decide,update,validLadderRow};
+ return {decide,update,validLadderRow,numTies};
 })();
