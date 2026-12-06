@@ -784,3 +784,106 @@ html body, #g8app, #g8dialog {
     padding-top: 14px !important;
   }
 }
+/* 11. Club Chooser & Signing Window — Flat Surface & Type Hierarchy */
+#g8app .g8club.g8franchise {
+  background: var(--gcc-panel) !important;
+  border: 2px solid var(--gcc-line-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+#g8app .g8club.g8franchise:hover {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: none !important;
+}
+#g8app .g8club.g8franchise .g8clubbody {
+  background: var(--gcc-panel) !important;
+  padding: 14px 16px 16px !important;
+  gap: 5px !important;
+}
+#g8app .g8club.g8franchise .g8clublocation {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--gcc-muted) !important;
+  line-height: 1.3 !important;
+}
+#g8app .g8club.g8franchise .g8clubbody h3 {
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--gcc-text) !important;
+  margin: 2px 0 0 !important;
+}
+#g8app .g8club.g8franchise .gccuiClubMeta {
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  color: var(--gcc-muted) !important;
+}
+#g8app .g8club.g8franchise .g8clubground {
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--gcc-text) !important;
+  padding-top: 8px !important;
+  margin-top: 4px !important;
+  border-top: 1px solid var(--gcc-line) !important;
+}
+#g8app .g8club.g8franchise .g8clubcardaction {
+  padding-top: 10px !important;
+  margin-top: auto !important;
+}
+#g8app .g8club.g8franchise .g8clubcardaction .g8button {
+  min-height: 48px !important;
+}
+
+#g8app :is(.g8windowpanel, .g8wirepanel) {
+  background: var(--gcc-panel) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+#g8app .g8wireline {
+  background: var(--gcc-inset) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+#g8app .g8days > span {
+  background: var(--gcc-inset) !important;
+  border: 1px solid var(--gcc-line) !important;
+  box-shadow: none !important;
+}
+
+/* 12. Draft Desk — Flat Surface Alignment */
+#g8app .gccV9Draft .gccuiPanel {
+  box-shadow: none !important;
+}
+#g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
+  background: var(--gcc-raised) !important;
+  border-bottom: 1px solid var(--gcc-line) !important;
+}
+#g8app .gccV9Draft .gccDraftScroll {
+  background: var(--gcc-inset) !important;
+  border: 1px solid var(--gcc-line-strong) !important;
+  border-radius: 8px !important;
+}
+#g8app .gccV9Draft .gccDraftColumns {
+  background: var(--gcc-raised) !important;
+  border-bottom: 1px solid var(--gcc-line-strong) !important;
+  color: var(--gcc-muted) !important;
+}
+#g8app .gccV9Draft .gccuiPlayers .gccuiPlayer {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--gcc-line) !important;
+  border-radius: 0 !important;
+}
+#g8app .gccV9Draft .gccuiPlayers .gccuiPlayer:nth-child(even) {
+  background: rgba(255, 255, 255, 0.018) !important;
+}
+#g8app .gccV9Draft .gccuiPlayers .gccuiPlayer:hover {
+  background: var(--gcc-raised) !important;
+}
