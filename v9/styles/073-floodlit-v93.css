@@ -8,64 +8,64 @@
    ========================================================================== */
 
 /* 1 ─ Manage squad */
-#g8app#g8app#g8app .g8manageworkspace{
+#g8app .g8manageworkspace{
   background:#202b24!important;color:#edf3ed!important;
   border:2px solid #566459!important;border-radius:8px;box-shadow:none!important}
-#g8app#g8app#g8app .g8managementlist{display:grid;gap:.55rem}
-#g8app#g8app#g8app .g8role-BAT{--rc:#e2b368}
-#g8app#g8app#g8app .g8role-BOWL{--rc:#b79aff}
-#g8app#g8app#g8app .g8role-AR{--rc:#f09a7a}
-#g8app#g8app#g8app .g8role-WK-BAT{--rc:#6fd0e0}
-#g8app#g8app#g8app .g8managerow{
+#g8app .g8managementlist{display:grid;gap:.55rem}
+#g8app .g8role-BAT{--rc:#e2b368}
+#g8app .g8role-BOWL{--rc:#b79aff}
+#g8app .g8role-AR{--rc:#f09a7a}
+#g8app .g8role-WK-BAT{--rc:#6fd0e0}
+#g8app .g8managerow{
   background:#18231c!important;
   border:2px solid #566459!important;border-left:4px solid var(--rc,#8ab4d8)!important;
   border-radius:6px;padding:10px 12px!important;align-items:center}
-#g8app#g8app#g8app .g8managerow:focus-within{border-color:var(--rc,#8ab4d8)!important}
-#g8app#g8app#g8app .g8managerow .g8nameandrating b{font-family:var(--vx-display)!important;font-size:1.45rem;
+#g8app .g8managerow:focus-within{border-color:var(--rc,#8ab4d8)!important}
+#g8app .g8managerow .g8nameandrating b{font-family:var(--vx-display)!important;font-size:1.45rem;
   font-weight:700;letter-spacing:.01em;line-height:1.05}
-#g8app#g8app#g8app .g8managerow .g8rowrating{
+#g8app .g8managerow .g8rowrating{
   font-family:var(--vx-display)!important;font-size:1.55rem;font-weight:800;line-height:1;min-width:2.7rem;text-align:center;
   padding:.25rem .45rem;border-radius:8px!important;border:1px solid var(--rc,#8ab4d8)!important;
   background:#26382d!important;font-variant-numeric:tabular-nums}
-#g8app#g8app#g8app .g8managerow small{color:var(--gcc-muted)!important}
-#g8app#g8app#g8app .g8managerow .g8squadpulse span{
+#g8app .g8managerow small{color:var(--gcc-muted)!important}
+#g8app .g8managerow .g8squadpulse span{
   background:rgba(255,255,255,.05)!important;border:1px solid var(--gcc-line)!important;color:var(--gcc-muted)!important;
   border-radius:99px;padding:.1rem .55rem;font-weight:700;letter-spacing:.04em}
-#g8app#g8app#g8app .g8managerow .g8squadpulse>.g8pulsealert{
+#g8app .g8managerow .g8squadpulse>.g8pulsealert{
   background:#4a3210!important;border:1px solid #e2b368!important;color:#ffe0a8!important}
-#g8app#g8app#g8app .g8managerow .g8squadpulse>.g8pulsepromise{
+#g8app .g8managerow .g8squadpulse>.g8pulsepromise{
   background:#33301b!important;border:1px solid #d4b66c!important;color:#f6e4ad!important}
-#g8app#g8app#g8app .g8managerow .g8managescoutcue{color:var(--vx-ink)!important;font-weight:600}
+#g8app .g8managerow .g8managescoutcue{color:var(--vx-ink)!important;font-weight:600}
 /* actions: trade is a normal secondary; release review is deliberately quiet until you reach for it */
-#g8app#g8app#g8app .g8manageactions .g8button{min-height:44px!important}
-#g8app#g8app#g8app .g8manageactions .g8danger{
+#g8app .g8manageactions .g8button{min-height:44px!important}
+#g8app .g8manageactions .g8danger{
   background:transparent!important;color:#ffb3bd!important;border:1px solid rgba(255,120,140,.38)!important;box-shadow:none!important}
-#g8app#g8app#g8app .g8manageactions .g8danger:hover:enabled,
-#g8app#g8app#g8app .g8manageactions .g8danger:focus-visible{
+#g8app .g8manageactions .g8danger:hover:enabled,
+#g8app .g8manageactions .g8danger:focus-visible{
   background:#8c2438!important;color:#fff!important;border-color:#ff7b92!important}
 
 
 /* 2 ─ Short screens (landscape phones): the header must not eat the screen */
 @media (max-height:520px){
-  #g8hud#g8hud#g8hud{padding:4px 12px!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px!important}
-  #g8hud#g8hud#g8hud>.g8hudclub{display:contents!important}
-  #g8hud#g8hud#g8hud .g8brand{grid-column:1;grid-row:1}
-  #g8hud#g8hud#g8hud>.g8hudclub>div{grid-column:2;grid-row:1;min-width:0}
-  #g8hud#g8hud#g8hud>nav[aria-label="Game menu"]{grid-column:3;grid-row:1}
-  #g8hud#g8hud#g8hud>.g8careernav{grid-column:1/-1;grid-row:2}
-  #g8hud#g8hud#g8hud .g8headerslogan{display:none!important}
-  #g8hud#g8hud#g8hud nav{min-height:0!important;margin:0}
-  #g8app#g8app#g8app .g8careernav{padding:.15rem 0 0!important}
-  #g8app#g8app#g8app .g8careernav .g8navitem{padding:.3rem .8rem!important;font-size:.95rem!important;min-height:44px!important}
-  #g8app#g8app#g8app .g8careernav .g8navitem.selected::after,
-  #g8app#g8app#g8app .g8careernav .g8navitem[aria-current="page"]::after{bottom:-2px}
+  #g8hud{padding:4px 12px!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px!important}
+  #g8hud>.g8hudclub{display:contents!important}
+  #g8hud .g8brand{grid-column:1;grid-row:1}
+  #g8hud>.g8hudclub>div{grid-column:2;grid-row:1;min-width:0}
+  #g8hud>nav[aria-label="Game menu"]{grid-column:3;grid-row:1}
+  #g8hud>.g8careernav{grid-column:1/-1;grid-row:2}
+  #g8hud .g8headerslogan{display:none!important}
+  #g8hud nav{min-height:0!important;margin:0}
+  #g8app .g8careernav{padding:.15rem 0 0!important}
+  #g8app .g8careernav .g8navitem{padding:.3rem .8rem!important;font-size:.95rem!important;min-height:44px!important}
+  #g8app .g8careernav .g8navitem.selected::after,
+  #g8app .g8careernav .g8navitem[aria-current="page"]::after{bottom:-2px}
 }
 
 /* Respect reduced motion after all preceding visual rules, including hover lift. */
 @media (prefers-reduced-motion:reduce){
-  #g8app#g8app#g8app *,#g8app#g8app#g8app *::before,#g8app#g8app#g8app *::after,
-  #g8dialog#g8dialog#g8dialog *,#g8dialog#g8dialog#g8dialog *::before,#g8dialog#g8dialog#g8dialog *::after{
+  #g8app *,#g8app *::before,#g8app *::after,
+  #g8dialog *,#g8dialog *::before,#g8dialog *::after{
     animation:none!important;transition:none!important}
-  #g8app#g8app#g8app .g8managerow:hover{transform:none!important}
+  #g8app .g8managerow:hover{transform:none!important}
 }
 

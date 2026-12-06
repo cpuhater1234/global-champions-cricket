@@ -12,26 +12,26 @@
   grid-column:1/-1;min-width:0;line-height:1.3;overflow-wrap:break-word;
   color:#f2efe4;font-size:16px;font-weight:750;
 }
-#g8app #g8dialog#g8dialog .gccScorebookJump .g8button.g8small,
-#g8dialog#g8dialog .gccScorebookJump .g8button.g8small{
+#g8app #g8dialog .gccScorebookJump .g8button.g8small,
+#g8dialog .gccScorebookJump .g8button.g8small{
   display:flex;align-items:center;justify-content:center;
   min-height:48px!important;min-width:0;padding-inline:8px!important;margin:0;
   white-space:nowrap;text-align:center;
   background:#304337!important;color:#f2efe4!important;border:1px solid #708276!important;
   border-radius:5px!important;font:650 14px/1.25 var(--vx-body,Arial,sans-serif)!important;
 }
-#g8dialog#g8dialog .gccScorebookJump .g8button.g8small:hover:enabled{background:#405b49!important}
-#g8dialog#g8dialog .gccScorebookJump .g8button.g8small:focus-visible{outline:3px solid #e6c17b;outline-offset:2px}
+#g8dialog .gccScorebookJump .g8button.g8small:hover:enabled{background:#405b49!important}
+#g8dialog .gccScorebookJump .g8button.g8small:focus-visible{outline:3px solid #e6c17b;outline-offset:2px}
 #g8dialog .gcc-scoreinnings caption:focus-visible{outline:2px solid #efb47e;outline-offset:-3px}
 #g8dialog .gccDismissalRow{display:none}
 @media(max-width:480px){
  #g8dialog .gccDismissalInline{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  #g8dialog .gccDismissalRow{display:table-row}
- #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gccDismissalRow>td{text-align:left;padding:3px 10px 9px!important;color:#d9e2db;font-size:12px!important}
+ #g8dialog .gcc-scoreinnings .gccDismissalRow>td{text-align:left;padding:3px 10px 9px!important;color:#d9e2db;font-size:12px!important}
 }
 @media(max-width:360px){
   #g8dialog .gcc-batting{table-layout:fixed;width:100%}
-  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:2px!important}
-  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):last-child{width:42px}
+  #g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:2px!important}
+  #g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):last-child{width:42px}
   #g8dialog .gcc-batting tbody th{overflow-wrap:anywhere}
 }
