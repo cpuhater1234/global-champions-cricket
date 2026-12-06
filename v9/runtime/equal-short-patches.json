@@ -1,0 +1,82 @@
+[
+  [
+    "   for(const [inn,club]of pair){\n    const card=",
+    "   const allocation=pair[0][0].allocatedOvers??20;\n   if(!Number.isInteger(allocation)||allocation<5||allocation>20||pair.some(([i])=>(i.allocatedOvers??20)!==allocation||i.initialAllocation!==undefined||i.revisedTarget!==undefined))return false;\n   const rules=window.GCC8_SHORTENED.rules(allocation),limit=allocation*6;\n   for(const [inn,club]of pair){\n    if(allocation<20&&inn.openingPowerplay!==rules.opening)return false;\n    const card=",
+    1
+  ],
+  [
+    "const surge=inn.surge?.startOver;if(surge!=null&&(!Number.isInteger(surge)||surge<11||surge>19))return false;",
+    "const surge=inn.surge?.startOver;if(surge!=null&&(!rules.surgeOvers||!Number.isInteger(surge)||surge<rules.surgeEarliest||surge>rules.surgeLatest))return false;",
+    1
+  ],
+  [
+    "if(wickets===10||balls===120||d.over!==Math.floor(balls/6)+1",
+    "if(wickets===10||balls===limit||d.over!==Math.floor(balls/6)+1",
+    1
+  ],
+  [
+    "const restricted=d.over<=4||(surge!=null&&d.over>=surge&&d.over<surge+2),phase=restricted?'pp':d.over<=15?'mid':'death';",
+    "const restricted=d.over<=rules.opening||(surge!=null&&d.over>=surge&&d.over<surge+rules.surgeOvers),phase=restricted?'pp':d.over<rules.deathStart?'mid':'death';",
+    1
+  ],
+  [
+    "d.surge!==!!(surge!=null&&d.over>=surge&&d.over<surge+2)",
+    "d.surge!==!!(surge!=null&&d.over>=surge&&d.over<surge+rules.surgeOvers)",
+    1
+  ],
+  [
+    "if(d.legal){balls++;bo.balls++;pb[phase]++;freeHit=false;}",
+    "if(d.legal){if(bo.balls%6===0&&!window.GCC8_SHORTENED.canBowl(rules,[...bowls.values()].map(b=>b.balls),bo.balls))return false;balls++;bo.balls++;pb[phase]++;freeHit=false;}",
+    1
+  ],
+  [
+    "||bo.balls>24)return false;previous=d;",
+    "||bo.balls>(rules.base+(rules.extra>0?1:0))*6)return false;previous=d;",
+    1
+  ],
+  [
+    "||balls!==120&&wickets!==10&&!(target&&total>=target))return false;",
+    "||balls!==limit&&wickets!==10&&!(target&&total>=target))return false;",
+    1
+  ],
+  [
+    "function nrrBalls(inn){ return inn.wickets === 10 ? 120 : Math.max(1,inn.balls??120); }",
+    "function nrrBalls(inn){ const limit=(inn.allocatedOvers??20)*6;return inn.wickets === 10 ? limit : Math.max(1,inn.balls??limit); }",
+    1
+  ],
+  [
+    "balls=Math.max(0,120-(secondInnings.balls??120));",
+    "balls=Math.max(0,(secondInnings.allocatedOvers??20)*6-(secondInnings.balls??120));",
+    1
+  ],
+  [
+    "const requiredRate=target ? target/20 : 0;",
+    "const requiredRate=target ? target/(context.inningsOvers??20) : 0;",
+    1
+  ],
+  [
+    "const limit=innings.scheduledOvers??(chasing?match.chaseOvers:undefined)??match.scheduledOvers??20;",
+    "const actual=innings.club?.abbr===match.home.abbr?match.homeInnings:match.awayInnings;\n  const limit=innings.allocatedOvers??actual?.allocatedOvers??innings.scheduledOvers??(chasing?match.chaseOvers:undefined)??match.scheduledOvers??20;",
+    1
+  ],
+  [
+    "const userPlan=normalizeCaptaincyPlan(captaincy);\n    const rain=",
+    "const userPlan=normalizeCaptaincyPlan(captaincy);\n    const inningsOvers=window.GCC8_LIVE_RAIN.equalAllocation?.(state.weatherSeed,state.year,round,home,away,matchGround.weather)??20;\n    const rain=",
+    1
+  ],
+  [
+    "captaincy:userPlan,...(rain?.innings===1?{rainEvents:[rain.event]}:{})",
+    "captaincy:userPlan,...(inningsOvers!==20?{inningsOvers}:rain?.innings===1?{rainEvents:[rain.event]}:{})",
+    1
+  ],
+  [
+    "captaincy:userPlan,...(rain?.innings===2?{rainEvents:[rain.event]}:{})",
+    "captaincy:userPlan,...(inningsOvers!==20?{inningsOvers}:rain?.innings===2?{rainEvents:[rain.event]}:{})",
+    1
+  ],
+  [
+    "context:`${r.round?'Round '+r.round:'Finals'} · ${r.home.ground}${window.GCC8_LIVE_RAIN.minutes(r)?' · Rain delay '+window.GCC8_LIVE_RAIN.minutes(r)+' min, no overs lost':''}`,winner:r.winner.name,",
+    "context:`${r.round?'Round '+r.round:'Finals'} · ${r.home.ground}${r.homeInnings.allocatedOvers<20?' · Reduced to '+r.homeInnings.allocatedOvers+' overs per side':window.GCC8_LIVE_RAIN.minutes(r)?' · Rain delay '+window.GCC8_LIVE_RAIN.minutes(r)+' min, no overs lost':''}`,winner:r.winner.name,",
+    1
+  ]
+]

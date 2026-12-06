@@ -1,0 +1,175 @@
+{
+  "source_commit": "e3f372b57ece20a3ebabe17fc44f2410a330ed19",
+  "playable_sha256": "b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693",
+  "repeat_sha256": "b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693",
+  "reproducible": true,
+  "bundle_recompiled_with_typescript": "5.8.3",
+  "release_suite": "16-check local matrix, reconciled from batch and targeted reruns",
+  "webkit_environment": "Headless WebKit on Linux",
+  "exit_codes": {
+    "career-chromium-101": 0,
+    "career-firefox-101": 0,
+    "career-webkit-101": 0,
+    "career-webkit-202": 0,
+    "saves-chromium": 0,
+    "automatic-washout-chromium": 0,
+    "washout-screens-chromium": 0,
+    "shortened-match-chromium": 0,
+    "saves-firefox": 0,
+    "automatic-washout-firefox": 0,
+    "washout-screens-firefox": 0,
+    "shortened-match-firefox": 0,
+    "saves-webkit": 0,
+    "automatic-washout-webkit": 0,
+    "washout-screens-webkit": 0,
+    "shortened-match-webkit": 0
+  },
+  "checks": {
+    "career-chromium-101": {
+      "exit_code": 0,
+      "log_sha256": "bdc3551ccf4fab87805641aa978b0b5a4f6a7307c86d414adafb70f0e8d9a2f1",
+      "observations": [
+        "PASS native career reload after 2012",
+        "PASS native career reload after 2019",
+        "PASS native career reload after 2026",
+        "PASS completed career archive, last season scorebook and return navigation",
+        "Responsive audit: 190 measurements and 0 flagged"
+      ],
+      "initial_batch_exit_code": 1,
+      "initial_batch_failure": "Browser target crashed during parallel batch"
+    },
+    "career-firefox-101": {
+      "exit_code": 0,
+      "log_sha256": "f47a49042d7cd788b83a29dceedff9a7a9902a21da130082c48f5ada7ef12512",
+      "observations": [
+        "PASS native career reload after 2012",
+        "PASS native career reload after 2019",
+        "PASS native career reload after 2026",
+        "PASS completed career archive, last season scorebook and return navigation",
+        "Responsive audit: 190 measurements and 0 flagged"
+      ]
+    },
+    "career-webkit-101": {
+      "exit_code": 0,
+      "log_sha256": "85258f619070348c0c3d8407f094dfae2a9c39a5aea0ff60aa4ab2ae67850208",
+      "observations": [
+        "PASS native career reload after 2012",
+        "PASS native career reload after 2019",
+        "PASS native career reload after 2026",
+        "PASS completed career archive, last season scorebook and return navigation",
+        "Responsive audit: 195 measurements and 0 flagged"
+      ],
+      "initial_batch_exit_code": 1,
+      "initial_batch_failure": "Obsolete full-name assertion at 320 px"
+    },
+    "career-webkit-202": {
+      "exit_code": 0,
+      "log_sha256": "cdf96251eeb6fa29e2cf8c7f1aafb752a64d62fe40fc9b6a702b37ecae4961d4",
+      "observations": [
+        "PASS native career reload after 2012",
+        "PASS native career reload after 2019",
+        "PASS native career reload after 2026",
+        "PASS completed career archive, last season scorebook and return navigation",
+        "Responsive audit: 195 measurements and 0 flagged"
+      ],
+      "initial_batch_exit_code": 1,
+      "initial_batch_failure": "Browser target crashed during parallel batch"
+    },
+    "saves-chromium": {
+      "exit_code": 0,
+      "log_sha256": "10c71439bd00d71b067d6fd9a310674a82b5a5a317ecca06563cae05b198c397",
+      "observations": [
+        "PASS live restart warning centered at four widths and Keep career preserves the save",
+        "PASS stale tab cannot overwrite newer progress",
+        "PASS recovery from a corrupt browser copy using the native checkpoint",
+        "PASS native foundation autosave, reload and fresh-tab resume"
+      ]
+    },
+    "automatic-washout-chromium": {
+      "exit_code": 0,
+      "log_sha256": "dd0afeeaccf079dec5c24e522ea25f67df1409f93166d19766d3fbf7ef11d7c9",
+      "observations": [
+        "PASS automatic washouts, season review, archive and scorebook after native resume 41278 2-10 \u00b7 2 NR"
+      ]
+    },
+    "washout-screens-chromium": {
+      "exit_code": 0,
+      "log_sha256": "b3cb77147c600348ab1c06995d0d54582c0b4e1c8b7d57270d4c0a2a4bcc9518",
+      "observations": [
+        "PASS 12 layouts, actual result navigation, unchanged batting and bowling averages"
+      ]
+    },
+    "shortened-match-chromium": {
+      "exit_code": 0,
+      "log_sha256": "aef04e9de2225af0b4e72ceb6235ff70fc4384ba9ac4cfdd5fc97779236d7cb8",
+      "observations": [
+        "PASS 13 ['Overs 1\u20133', 'Overs 4\u201310', 'Overs 11\u201313'] {'overs': [13, 13], 'captaincy': {'powerplay': 'attack', 'middle': 'control', 'death': 'matchup'}, 'toss': {'winner': 'MI', 'decision': 'bat'}}",
+        "PASS 20 ['Overs 1\u20134', 'Overs 5\u201315', 'Overs 16\u201320'] {'overs': [20, 20], 'captaincy': {'powerplay': 'attack', 'middle': 'control', 'death': 'matchup'}, 'toss': {'winner': 'MI', 'decision': 'bat'}}"
+      ]
+    },
+    "saves-firefox": {
+      "exit_code": 0,
+      "log_sha256": "5235b6127490c55c752d22dd6ac3772ac6ec2ae8270f9f99641ff87a6136f56a",
+      "observations": [
+        "PASS live restart warning centered at four widths and Keep career preserves the save",
+        "PASS stale tab cannot overwrite newer progress",
+        "PASS recovery from a corrupt browser copy using the native checkpoint",
+        "PASS native foundation autosave, reload and fresh-tab resume"
+      ]
+    },
+    "automatic-washout-firefox": {
+      "exit_code": 0,
+      "log_sha256": "8017a2df109594824de6df7102b8aa69c92ca8fdad7cd4aadff9221c84fb7817",
+      "observations": [
+        "PASS automatic washouts, season review, archive and scorebook after native resume 41278 2-10 \u00b7 2 NR"
+      ]
+    },
+    "washout-screens-firefox": {
+      "exit_code": 0,
+      "log_sha256": "7d2e989991fb227bfabb004248d49fa074464ed470153ea218deaede8e04d60e",
+      "observations": [
+        "PASS 12 layouts, actual result navigation, unchanged batting and bowling averages"
+      ]
+    },
+    "shortened-match-firefox": {
+      "exit_code": 0,
+      "log_sha256": "8015d3c73a4eccdfabaa7d8fc43d80a461a43c5f7e6c968540d656343dd34480",
+      "observations": [
+        "PASS 13 ['Overs 1\u20133', 'Overs 4\u201310', 'Overs 11\u201313'] {'overs': [13, 13], 'captaincy': {'powerplay': 'attack', 'middle': 'control', 'death': 'matchup'}, 'toss': {'winner': 'MI', 'decision': 'bat'}}",
+        "PASS 20 ['Overs 1\u20134', 'Overs 5\u201315', 'Overs 16\u201320'] {'overs': [20, 20], 'captaincy': {'powerplay': 'attack', 'middle': 'control', 'death': 'matchup'}, 'toss': {'winner': 'MI', 'decision': 'bat'}}"
+      ]
+    },
+    "saves-webkit": {
+      "exit_code": 0,
+      "log_sha256": "35225642eec2b30f496c14d28e6f983903618d1d7ed2e53cb46a604a4a911d72",
+      "observations": [
+        "PASS live restart warning centered at four widths and Keep career preserves the save",
+        "PASS stale tab cannot overwrite newer progress",
+        "PASS recovery from a corrupt browser copy using the native checkpoint",
+        "PASS native foundation autosave, reload and fresh-tab resume"
+      ]
+    },
+    "automatic-washout-webkit": {
+      "exit_code": 0,
+      "log_sha256": "8017a2df109594824de6df7102b8aa69c92ca8fdad7cd4aadff9221c84fb7817",
+      "observations": [
+        "PASS automatic washouts, season review, archive and scorebook after native resume 41278 2-10 \u00b7 2 NR"
+      ]
+    },
+    "washout-screens-webkit": {
+      "exit_code": 0,
+      "log_sha256": "7d2e989991fb227bfabb004248d49fa074464ed470153ea218deaede8e04d60e",
+      "observations": [
+        "PASS 12 layouts, actual result navigation, unchanged batting and bowling averages"
+      ]
+    },
+    "shortened-match-webkit": {
+      "exit_code": 0,
+      "log_sha256": "8015d3c73a4eccdfabaa7d8fc43d80a461a43c5f7e6c968540d656343dd34480",
+      "observations": [
+        "PASS 13 ['Overs 1\u20133', 'Overs 4\u201310', 'Overs 11\u201313'] {'overs': [13, 13], 'captaincy': {'powerplay': 'attack', 'middle': 'control', 'death': 'matchup'}, 'toss': {'winner': 'MI', 'decision': 'bat'}}",
+        "PASS 20 ['Overs 1\u20134', 'Overs 5\u201315', 'Overs 16\u201320'] {'overs': [20, 20], 'captaincy': {'powerplay': 'attack', 'middle': 'control', 'death': 'matchup'}, 'toss': {'winner': 'MI', 'decision': 'bat'}}"
+      ]
+    }
+  }
+}

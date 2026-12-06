@@ -1,0 +1,47 @@
+[
+  [
+    "const data=card.club.abbr===r.home.abbr?r.homeInnings:r.awayInnings,target=n?r.scorecard.innings[0].total+1:null;",
+    "const data=card.club.abbr===r.home.abbr?r.homeInnings:r.awayInnings;\n   let allocation=data.initialAllocation??data.allocatedOvers??20,target=n?(data.initialTarget??r.scorecard.innings[0].total+1):null;\n   const weatherAware=!!data.rain||allocation!==20;\n   const state=()=>weatherAware?{allocation}:{};",
+    1
+  ],
+  [
+    "text:n?`${card.club.name} need ${target}.`:`${card.club.name} begin their innings. Four overs of opening powerplay.`,innings:n,logIndex:-1,target,club:card.club",
+    "text:n?`${card.club.name} need ${target}.`:weatherAware?`${card.club.name} begin their innings. ${allocation} overs allocated.`:`${card.club.name} begin their innings. Four overs of opening powerplay.`,innings:n,logIndex:-1,target,club:card.club,...state()",
+    1
+  ],
+  [
+    "const notices=data.notices||[],addNotices=after=>{for(const notice of notices.filter(v=>v.after===after))frames.push({...notice,kind:'notice',innings:n,logIndex:after-1,target,club:card.club});};",
+    "const notices=data.notices||[],addNotices=after=>{for(const notice of notices.filter(v=>v.after===after)){\n    const event=['rainDelay','rainResume','rainStop'].includes(notice.type)?data.rain?.events.find(e=>e.after===after):null;\n    if(event&&notice.type==='rainResume'&&event.action==='reduce'){allocation=event.newOvers;if(n)target=event.newTarget;}\n    const rain=event?{kind:notice.type==='rainDelay'?'delay':notice.type==='rainStop'?'stop':event.action==='reduce'?'reduce':'resume',...(notice.type==='rainResume'?{minutes:event.minutes}:{}),allocation,target:notice.type==='rainResume'&&event.action==='reduce'&&n?target:null}:null;\n    frames.push({...notice,kind:'notice',innings:n,logIndex:after-1,target,club:card.club,...state(),...(rain?{rain}:{})});\n   }};",
+    1
+  ],
+  [
+    "frames.push({kind:'ball',event,innings:n,logIndex:index,target,club:card.club});",
+    "frames.push({kind:'ball',event,innings:n,logIndex:index,target,club:card.club,...state()});",
+    1
+  ],
+  [
+    "const target=f?.target,required=target?Math.max(0,target-total):null,remaining=Math.max(0,(f?.tie?6:120)-balls),inningsComplete=f?.type==='inningsEnd'||wickets>=(f?.tie?2:10)||remaining===0||target&&required===0;",
+    "const target=f?.target,required=target?Math.max(0,target-total):null,remaining=Math.max(0,(f?.tie?6:(f?.allocation??20)*6)-balls),inningsComplete=f?.type==='inningsEnd'||f?.rain?.kind==='stop'||wickets>=(f?.tie?2:10)||remaining===0||target&&required===0;",
+    1
+  ],
+  [
+    "const scoreContext=target?required===0?'Target reached.':inningsComplete?(required===1?'Scores level.':'Short of the target.'):`${required} needed from ${remaining} balls${remaining?' · '+(required*6/remaining).toFixed(2)+' an over':''}`:inningsComplete?'Innings closed.':'Batting first.';",
+    "const scoreContext=f?.rain?.kind==='stop'?'No further play.':target?required===0?'Target reached.':inningsComplete?(required===1?'Scores level.':'Short of the target.'):`${required} needed from ${remaining} balls${remaining?' · '+(required*6/remaining).toFixed(2)+' an over':''}`:inningsComplete?'Innings closed.':'Batting first.';",
+    1
+  ],
+  [
+    "scoreboard:X.liveScoreboard(r,batClub,fixtureScore,phase,overText,balls,total,scoreContext),",
+    "scoreboard:X.liveScoreboard(r,batClub,fixtureScore,f?.rain?f.rain.kind==='delay'?'Rain delay':f.rain.kind==='stop'?'Play abandoned':'Play resumes':phase,overText,balls,total,scoreContext),",
+    1
+  ],
+  [
+    "deliveryKey:`delivery-${n}-${count}`,tone,tag,",
+    "deliveryKey:`delivery-${n}-${count}`,tone,tag,...(f?.rain?{rain:f.rain}:{}),",
+    1
+  ],
+  [
+    "   weather:w,\n  };\n };\n X.groundDetail=",
+    "   weather:w?{...w,roofProtected:c.ground==='Docklands Stadium'}:null,\n  };\n };\n X.groundDetail=",
+    1
+  ]
+]

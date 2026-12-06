@@ -1,0 +1,32 @@
+[
+  [
+    "  const batting=order.map",
+    "  // Experimental, deterministic interruptions. No new RNG draws for a rain event.\n  const schedule=context.rainEvents===undefined?[]:context.rainEvents;\n  if(!Array.isArray(schedule))throw Error('Rain events must be an array.');\n  let previous=-1,terminal=false;\n  for(const event of schedule){\n   if(!event||!Number.isInteger(event.atBall)||event.atBall<0||event.atBall>=limit||event.atBall<=previous||terminal||!['resume','stop'].includes(event.action)||!Number.isInteger(event.minutes)||event.minutes<1||event.minutes>1440)throw Error('Invalid rain interruption schedule.');\n   previous=event.atBall;terminal=event.action==='stop';\n  }\n  const rain=[];let rainIndex=0,rainStopped=false;\n  const batting=order.map",
+    1
+  ],
+  [
+    "  batting[0].dnb=batting[1].dnb=false;\n  const note=(type,text)=>notices.push({after:deliveries.length,type,text,total,wickets,balls});",
+    "  const note=(type,text)=>notices.push({after:deliveries.length,type,text,total,wickets,balls});\n  const rainBoundary=()=>{\n   const event=schedule[rainIndex];if(!event||event.atBall!==balls)return false;\n   rainIndex++;\n   const record={atBall:balls,after:deliveries.length,total,wickets,minutes:event.minutes,action:event.action};rain.push(record);\n   note('rainDelay',`Rain stops play at ${total}/${wickets} (${overs(balls)} overs).`);\n   if(event.action==='stop'){rainStopped=true;note('rainStop','No further play is possible.');return true;}\n   note('rainResume',`Play resumes after ${event.minutes} ${event.minutes===1?'minute':'minutes'}. No overs lost.`);\n   return false;\n  };\n  if(!rainBoundary())batting[0].dnb=batting[1].dnb=false;",
+    1
+  ],
+  [
+    "for(let over=1;over<=allocation&&wickets<10&&(!target||total<target);over++){",
+    "for(let over=1;over<=allocation&&wickets<10&&(!target||total<target)&&!rainStopped;over++){\n   if(rainBoundary())break;",
+    1
+  ],
+  [
+    "while(legal<6&&wickets<10&&(!target||total<target)){",
+    "while(legal<6&&wickets<10&&(!target||total<target)){\n    if(rainBoundary())break;",
+    1
+  ],
+  [
+    "  note('inningsEnd',target&&total>=target?",
+    "  if(!rainStopped)note('inningsEnd',target&&total>=target?",
+    1
+  ],
+  [
+    "return {...(short?{allocatedOvers:allocation,openingPowerplay:rules.opening}:{}),total,wickets,balls,pp:phases.pp",
+    "return {...(rain.length?{rain:{events:rain,stopped:rainStopped}}:{}),...(short?{allocatedOvers:allocation,openingPowerplay:rules.opening}:{}),total,wickets,balls,pp:phases.pp",
+    1
+  ]
+]

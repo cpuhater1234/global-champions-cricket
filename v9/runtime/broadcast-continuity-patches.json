@@ -1,0 +1,22 @@
+[
+  [
+    "const state=()=>weatherAware?{allocation}:{};",
+    "let revised=false;const state=()=>weatherAware?{allocation,...(revised?{revised:true}:{})}:{};",
+    1
+  ],
+  [
+    "if(event&&notice.type==='rainResume'&&event.action==='reduce'){allocation=event.newOvers;if(n)target=event.newTarget;}",
+    "if(event&&notice.type==='rainResume'&&event.action==='reduce'){allocation=event.newOvers;revised=true;if(n)target=event.newTarget;}",
+    1
+  ],
+  [
+    "scoreboard:X.liveScoreboard(r,batClub,fixtureScore,f?.rain?f.rain.kind==='delay'?'Rain delay':f.rain.kind==='stop'?'Play abandoned':'Play resumes':phase,overText,balls,total,scoreContext),",
+    "scoreboard:{...X.liveScoreboard(r,batClub,fixtureScore,f?.rain?f.rain.kind==='delay'?'Rain delay':f.rain.kind==='stop'?'Play abandoned':'Play resumes':phase,overText,balls,total,scoreContext),...(f?.allocation<20&&!f.tie?{reduced:{allocation:f.allocation,target:f.target??null,revised:!!f.revised}}:{})},",
+    1
+  ],
+  [
+    "if(next?.kind==='notice')weight=1.8;else if(next?.event){const e=next.event,ballsLeft=next.target==null?null:Math.max(0,120-(Number(e.balls)||0)),runsLeft=next.target==null?null:Math.max(0,next.target-(Number(e.total)||0)),close=ballsLeft!=null&&runsLeft!=null&&ballsLeft<=12&&runsLeft<=18,death=e.phase==='death'||Number(e.over)>=16,",
+    "if(next?.kind==='notice')weight=next.rain?next.rain.kind==='reduce'?4:3.4:1.8;else if(next?.event){const e=next.event,ballsLeft=next.target==null?null:Math.max(0,(next.tie?6:(next.allocation??20)*6)-(Number(e.balls)||0)),runsLeft=next.target==null?null:Math.max(0,next.target-(Number(e.total)||0)),close=ballsLeft!=null&&runsLeft!=null&&ballsLeft<=12&&runsLeft<=18,death=e.phase==='death'||Number(e.over)>=16,",
+    1
+  ]
+]

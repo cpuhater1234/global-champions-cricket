@@ -1,0 +1,117 @@
+[
+  [
+    "  const batting=order.map",
+    "  const allocation=context.inningsOvers===undefined?20:context.inningsOvers;\n  const rules=window.GCC8_SHORTENED.rules(allocation),short=allocation!==20,limit=allocation*6;\n  const batting=order.map",
+    1
+  ],
+  [
+    "surge={startOver:null,overs:2}",
+    "surge={startOver:null,overs:rules.surgeOvers}",
+    1
+  ],
+  [
+    "bowlers.filter(p=>p.id!==lastBowler&&bowling.get(p.id).balls<24)",
+    "bowlers.filter(p=>p.id!==lastBowler&&(short?window.GCC8_SHORTENED.canBowl(rules,[...bowling.values()].map(b=>b.balls),bowling.get(p.id).balls):bowling.get(p.id).balls<24))",
+    1
+  ],
+  [
+    "if(plannedPlayer&&!restricted)",
+    "if(plannedPlayer&&!restricted&&!short)",
+    1
+  ],
+  [
+    "const phase=over<=4?'newBall':over>=16||restricted?'death':'middle'",
+    "const phase=over<=rules.opening?'newBall':over>=rules.deathStart||restricted?'death':'middle'",
+    1
+  ],
+  [
+    "over<=20&&wickets",
+    "over<=allocation&&wickets",
+    1
+  ],
+  [
+    "if(!surge.startOver&&over>=11)",
+    "if(rules.surgeOvers&&!surge.startOver&&over>=rules.surgeEarliest)",
+    1
+  ],
+  [
+    "Math.max(1,120-balls)",
+    "Math.max(1,limit-balls)",
+    2
+  ],
+  [
+    "(over-11)*.045",
+    "(over-rules.surgeEarliest)*.045",
+    1
+  ],
+  [
+    "if(over===19||random()<chance){surge.startOver=over;surgeEnd=over+1;note('surgeStart',`${batClub.name} call the Power Surge. Two overs with the field up.`);}",
+    "if(over===rules.surgeLatest||random()<chance){surge.startOver=over;surgeEnd=over+rules.surgeOvers-1;note('surgeStart',short?`${batClub.name} call the Power Surge. ${rules.surgeOvers} ${rules.surgeOvers===1?'over':'overs'} with the field up.`:`${batClub.name} call the Power Surge. Two overs with the field up.`);}",
+    1
+  ],
+  [
+    "over<=4||(surge.startOver",
+    "over<=rules.opening||(surge.startOver",
+    1
+  ],
+  [
+    "phase=restricted?'pp':over<=15?'mid':'death'",
+    "phase=restricted?'pp':over<rules.deathStart?'mid':'death'",
+    1
+  ],
+  [
+    "batKey=restricted?'powerplay':over>=16?'death':'middle',bowlKey=over<=4?'newBall':over>=16?'death':'middle'",
+    "batKey=restricted?'powerplay':over>=rules.deathStart?'death':'middle',bowlKey=over<=rules.opening?'newBall':over>=rules.deathStart?'death':'middle'",
+    1
+  ],
+  [
+    "teamBat=restricted?batProfile.powerplayBat:over>=16?batProfile.finishing:batProfile.middleBat,teamBowl=over<=4?bowlProfile.newBall:over>=16?bowlProfile.death:bowlProfile.middleBowl",
+    "teamBat=restricted?batProfile.powerplayBat:over>=rules.deathStart?batProfile.finishing:batProfile.middleBat,teamBowl=over<=rules.opening?bowlProfile.newBall:over>=rules.deathStart?bowlProfile.death:bowlProfile.middleBowl",
+    1
+  ],
+  [
+    "baseline=over<=4?estimate.pp/36:over>=16?estimate.death/30:estimate.mid/54",
+    "baseline=over<=rules.opening?estimate.pp/36:over>=rules.deathStart?estimate.death/30:estimate.mid/54",
+    1
+  ],
+  [
+    "restricted&&over>4?.18:0",
+    "restricted&&over>rules.opening?.18:0",
+    1
+  ],
+  [
+    "wickets>=8&&over>=16?0.90:1",
+    "wickets>=8&&over>=rules.deathStart?0.90:1",
+    1
+  ],
+  [
+    "&&balls<120){striker=next++",
+    "&&balls<limit){striker=next++",
+    1
+  ],
+  [
+    "wickets<10&&balls<120&&(!target||total<target)?order[",
+    "wickets<10&&balls<limit&&(!target||total<target)?order[",
+    2
+  ],
+  [
+    "if(over===4)note('powerplayEnd',`Opening powerplay complete. ${batClub.abbr} ${total}/${wickets} after four overs.`);",
+    "if(over===rules.opening)note('powerplayEnd',short?`Opening powerplay complete. ${batClub.abbr} ${total}/${wickets} after ${rules.opening} overs.`:`Opening powerplay complete. ${batClub.abbr} ${total}/${wickets} after four overs.`);",
+    1
+  ],
+  [
+    "else if(over<20&&wickets",
+    "else if(over<allocation&&wickets",
+    1
+  ],
+  [
+    "requiredRate:target?target/20:0",
+    "requiredRate:target?target/allocation:0",
+    1
+  ],
+  [
+    "return {total,wickets,balls,pp:phases.pp",
+    "return {...(short?{allocatedOvers:allocation,openingPowerplay:rules.opening}:{}),total,wickets,balls,pp:phases.pp",
+    1
+  ]
+]

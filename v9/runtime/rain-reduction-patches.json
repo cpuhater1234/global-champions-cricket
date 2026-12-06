@@ -1,0 +1,67 @@
+[
+  [
+    "const allocation=context.inningsOvers===undefined?20:context.inningsOvers;\n  const rules=window.GCC8_SHORTENED.rules(allocation),short=allocation!==20,limit=allocation*6;",
+    "let allocation=context.inningsOvers===undefined?20:context.inningsOvers;\n  let rules=window.GCC8_SHORTENED.rules(allocation),short=allocation!==20,limit=allocation*6;\n  const initialAllocation=allocation;let revised=false;",
+    1
+  ],
+  [
+    "!['resume','stop'].includes(event.action)",
+    "!['resume','stop','reduce'].includes(event.action)",
+    1
+  ],
+  [
+    "let previous=-1,terminal=false;",
+    "let previous=-1,terminal=false,scheduledLimit=limit;",
+    1
+  ],
+  [
+    "   previous=event.atBall;terminal=event.action==='stop';",
+    "   if(event.atBall>=scheduledLimit)throw Error('Rain event outside revised allocation.');\n   if(event.action==='reduce'){\n    if(!Number.isInteger(event.overs)||event.overs<5||event.overs*6>=scheduledLimit||event.overs*6<=event.atBall)throw Error('Invalid reduced allocation.');\n    if(context.chasing&&(!Number.isInteger(event.target)||event.target<1||event.target>10001))throw Error('Verified revised target required.');\n    if(!context.chasing&&event.target!==undefined)throw Error('First innings cannot have a chase target.');\n    scheduledLimit=event.overs*6;\n   }\n   previous=event.atBall;terminal=event.action==='stop';",
+    1
+  ],
+  [
+    "const deliveries=[],notices=[],plan=[],surge={startOver:null,overs:rules.surgeOvers},target=context.chasing?Number(context.target||0):0;",
+    "const deliveries=[],notices=[],plan=[],surge={startOver:null,overs:rules.surgeOvers};let target=context.chasing?Number(context.target||0):0;\n  const initialTarget=target;let restrictionBudget=Infinity,revisedSurgeStart=null,revisedSurgeEnd=null;",
+    1
+  ],
+  [
+    "   note('rainResume',`Play resumes after ${event.minutes} ${event.minutes===1?'minute':'minutes'}. No overs lost.`);",
+    "   if(event.action==='reduce'){\n    record.oldOvers=allocation;record.oldTarget=target||null;\n    allocation=event.overs;limit=allocation*6;rules=window.GCC8_SHORTENED.rules(allocation);short=true;revised=true;\n    if(context.chasing){if(event.target<=total)throw Error('Revised target already reached: match adjudication required.');target=event.target;}\n    record.newOvers=allocation;record.newTarget=target||null;\n    // Retain restricted balls already bowled; never retroactively alter deliveries.\n    restrictionBudget=Math.max(phaseBalls.pp,(rules.opening+rules.surgeOvers)*6);\n    const openingRemaining=Math.max(0,rules.opening*6-balls),available=Math.max(0,restrictionBudget-phaseBalls.pp-openingRemaining);\n    const nextWhole=Math.floor(balls/6)+1+(balls%6?1:0);\n    const inSurge=surge.startOver!==null&&Math.floor(balls/6)+1<=surgeEnd;\n    if(inSurge){revisedSurgeStart=surge.startOver;revisedSurgeEnd=Math.min(allocation,surgeEnd,Math.ceil((balls+available)/6));}\n    else if(surge.startOver===null&&available>=6){const count=Math.min(Math.floor(available/6),Math.max(0,allocation-nextWhole+1));revisedSurgeStart=count?Math.max(nextWhole,Math.min(allocation-count+1,rules.surgeEarliest||nextWhole)):null;revisedSurgeEnd=count?revisedSurgeStart+count-1:null;}\n    else {revisedSurgeStart=null;revisedSurgeEnd=null;}\n    record.restrictedBallsAlreadyBowled=phaseBalls.pp;record.restrictionBudget=restrictionBudget;record.surgeStart=revisedSurgeStart;record.surgeEnd=revisedSurgeEnd;\n    note('rainResume',`Play resumes. Innings reduced to ${allocation} overs.${target?` Revised target: ${target}.`:''}`);\n   }else note('rainResume',`Play resumes after ${event.minutes} ${event.minutes===1?'minute':'minutes'}. No overs lost.`);",
+    1
+  ],
+  [
+    "if(rules.surgeOvers&&!surge.startOver&&over>=rules.surgeEarliest){",
+    "if(revised&&revisedSurgeStart===over&&surge.startOver===null){surge.startOver=over;surgeEnd=revisedSurgeEnd;surge.overs=surgeEnd-over+1;note('surgeStart',`${batClub.name} take the Power Surge.`);}\n   if(!revised&&rules.surgeOvers&&!surge.startOver&&over>=rules.surgeEarliest){",
+    1
+  ],
+  [
+    "const restricted=over<=rules.opening||(surge.startOver&&over>=surge.startOver&&over<=surgeEnd),phase=restricted?'pp':over<rules.deathStart?'mid':'death';",
+    "const surgeActive=over=>revised?revisedSurgeStart!==null&&over>=revisedSurgeStart&&over<=revisedSurgeEnd:!!(surge.startOver&&over>=surge.startOver&&over<=surgeEnd);\n   const restrictedNow=()=>phaseBalls.pp<restrictionBudget&&(over<=rules.opening||surgeActive(over));",
+    1
+  ],
+  [
+    "chooseBowler(over,!!(surge.startOver&&over>=surge.startOver&&over<=surgeEnd))",
+    "chooseBowler(over,surgeActive(over)&&restrictedNow())",
+    1
+  ],
+  [
+    "    if(++attempts>40)",
+    "    const restricted=restrictedNow(),phase=restricted?'pp':over<rules.deathStart?'mid':'death';\n    if(++attempts>40)",
+    1
+  ],
+  [
+    "surge:!!(surge.startOver&&over>=surge.startOver&&over<=surgeEnd),freeHit",
+    "surge:!!(surgeActive(over)&&restricted&&over>rules.opening),freeHit",
+    1
+  ],
+  [
+    "return {...(rain.length?{rain:{events:rain,stopped:rainStopped}}:{}),",
+    "return {...(revised?{initialAllocation,initialTarget:initialTarget||null,revisedTarget:target||null,restrictedBalls:phaseBalls.pp,surgeBalls:deliveries.filter(d=>d.legal&&d.surge).length}:{}),...(rain.length?{rain:{events:rain,stopped:rainStopped}}:{}),",
+    1
+  ],
+  [
+    "else if(surgeEnd===over)note('surgeEnd'",
+    "else if((revised?revisedSurgeEnd:surgeEnd)===over)note('surgeEnd'",
+    1
+  ]
+]

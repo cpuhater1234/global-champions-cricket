@@ -1,0 +1,27 @@
+[
+  [
+    " return {plan,minutes};\n})();\nwindow.GCC8_DELIVERY=",
+    " function allocationFor(seed,year,round,home,away,weather){\n  const overs=window.GCC8_LIVE_RAIN.equalAllocation?.(seed,year,round,home,away,weather)??20;\n  if(!Number.isInteger(overs)||overs<5||overs>20)throw RangeError('Invalid match allocation');\n  return overs;\n }\n function describe(overs){\n  if(overs===20)return null;\n  const r=window.GCC8_SHORTENED.rules(overs),range=(a,b)=>a===b?String(a):a+'–'+b;\n  return {overs,opening:r.opening,surge:r.surgeOvers,bowling:r.extra?`${r.base+1} overs for up to ${r.extra} ${r.extra===1?'bowler':'bowlers'}; ${r.base} for others`:`${r.base} overs per bowler`,phases:[['powerplay','Powerplay',range(1,r.opening)],['middle','Middle',range(r.opening+1,r.deathStart-1)],['death','Death',range(r.deathStart,overs)]]};\n }\n return {plan,minutes,allocationFor,describe};\n})();\nwindow.GCC8_DELIVERY=",
+    1
+  ],
+  [
+    "const inningsOvers=window.GCC8_LIVE_RAIN.equalAllocation?.(state.weatherSeed,state.year,round,home,away,matchGround.weather)??20;",
+    "const inningsOvers=window.GCC8_LIVE_RAIN.allocationFor(state.weatherSeed,state.year,round,home,away,matchGround.weather);",
+    1
+  ],
+  [
+    "   ground:fx.home.ground,trait:c?.trait||fx.home.trait,weather:weather?.label||weather?.name||'',",
+    "   ground:fx.home.ground,trait:c?.trait||fx.home.trait,weather:weather?.label||weather?.name||'',conditions:window.GCC8_LIVE_RAIN.describe(window.GCC8_LIVE_RAIN.allocationFor(s.weatherSeed,s.year,fx.round,fx.home,fx.away,weather)),",
+    1
+  ],
+  [
+    "modal('You won the toss',{kind:'tossChoice',pitch:pitchLine(home,round)});",
+    "const fx=G.nextUserFixture(round),conditions=fx?window.GCC8_LIVE_RAIN.describe(window.GCC8_LIVE_RAIN.allocationFor(s.weatherSeed,s.year,round,fx.home,fx.away,G.matchWeather(fx.home,round,s.year))):null;\n  modal('You won the toss',{kind:'tossChoice',pitch:pitchLine(home,round),conditions});",
+    1
+  ],
+  [
+    "toss:!!r.toss,headline:X.battingOrderNote(r),venue:r.home.ground,selection:X.thisSelection?.()||''}};",
+    "toss:!!r.toss,headline:X.battingOrderNote(r),venue:r.home.ground,selection:X.thisSelection?.()||'',conditions:window.GCC8_LIVE_RAIN.describe(r.homeInnings.allocatedOvers??20)}};",
+    1
+  ]
+]
