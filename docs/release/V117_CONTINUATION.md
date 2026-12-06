@@ -86,6 +86,7 @@ node qa/scratch_build_final.mjs
 The script starts from the frozen release and fails if an anchor is missing. Copy and wording patches are applied at the end, then the candidate and `qa/candidates/CANDIDATE_SHA256.txt` are rewritten. Edit the script and the candidate together. An HTML-only edit is reverted by the next build.
 
 After a rebuild, the new SHA must be written into this file before anyone treats it as current.
+qa/candidates/CANDIDATE_SHA256.txt records the SHA-256 of the LF-normalised candidate bytes, not the raw on-disk file. Verify against the normalised hash (for example 21bea12a… for the v116 authenticity candidate); hashing the raw bytes instead yields 8d8af5de… and is not the pin. This is distinct from the v9 playable pin in 9/playable.sha256, which is a raw-byte SHA-256 of 9/GCC_v9.html.
 
 ## Check before calling it done
 

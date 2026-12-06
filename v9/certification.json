@@ -1,7 +1,7 @@
 {
-  "source_commit": "e3f372b57ece20a3ebabe17fc44f2410a330ed19",
-  "playable_sha256": "b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693",
-  "repeat_sha256": "b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693",
+  "source_commit": "c468570ec58d4ed4162d9d73d3e0506444aad35e",
+  "playable_sha256": "12d29deadb0faa0d2d8ede29177148fd4bc2d05125d5e2ac90d5936e26e9c1e8",
+  "repeat_sha256": "12d29deadb0faa0d2d8ede29177148fd4bc2d05125d5e2ac90d5936e26e9c1e8",
   "reproducible": true,
   "bundle_recompiled_with_typescript": "5.8.3",
   "release_suite": "16-check local matrix, reconciled from batch and targeted reruns",
@@ -171,5 +171,13 @@
         "PASS 20 ['Overs 1\u20134', 'Overs 5\u201315', 'Overs 16\u201320'] {'overs': [20, 20], 'captaincy': {'powerplay': 'attack', 'middle': 'control', 'death': 'matchup'}, 'toss': {'winner': 'MI', 'decision': 'bat'}}"
       ]
     }
-  }
+  },
+  "supersedes": {
+    "source_commit": "e3f372b57ece20a3ebabe17fc44f2410a330ed19",
+    "playable_sha256": "b265070ef33f734ea8a5ae6c7dded4df289b165f50d6249e8bbcc1528022b693",
+    "reason": "Certified build predates the locale-independent build fix; the canonical playable was rebuilt twice and repinned in commit c468570e."
+  },
+  "playable_artifact": "v9/GCC_v9.html",
+  "build_command": "python v9/build.py <output.html> --compile-react",
+  "build_environment_note": "v9/build.py reads all runtime patch JSON with encoding='utf-8' as of c468570e; no PYTHONUTF8 override is required on any platform."
 }
