@@ -1,5 +1,5 @@
 """One-time, pinned draft readability change; update direct-source hashes."""
-import json,sys
+import json,shutil,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
@@ -33,4 +33,6 @@ builder.write_text(s.replace(PIN,pin).replace("SIZE=6602349","SIZE="+str(len(htm
 for name in ("PLAY_v117.html","qa/candidates/v116-authenticity-candidate.html"):
     (ROOT/name).write_bytes(html)
 (ROOT/"qa/candidates/CANDIDATE_SHA256.txt").write_text(pin+"\n")
+cache=ROOT/"tools"/"__pycache__"
+if cache.exists():shutil.rmtree(cache)
 print(json.dumps({"baseline":PIN,"candidate":pin,"bytes":len(html),"changedModules":[module.name]},indent=2))

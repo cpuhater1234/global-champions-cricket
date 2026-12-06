@@ -1,7 +1,9 @@
 """Apply visible late-draft guidance after the exact rating-context migration."""
-import json,sys,re
+import json,shutil,sys,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+cache=ROOT/"tools"/"__pycache__"
+if cache.exists():shutil.rmtree(cache)
 sys.path.insert(0,str(ROOT/"tools"))
 from build_v117_modules import load,require,sha
 base=load()
@@ -36,4 +38,5 @@ manifest.update(reviewSha256=pin,reviewBytes=len(html))
 for name in ("PLAY_v117.html","qa/candidates/v116-authenticity-candidate.html"):
     (ROOT/name).write_bytes(html)
 (ROOT/"qa/candidates/CANDIDATE_SHA256.txt").write_text(pin+"\n")
+if cache.exists():shutil.rmtree(cache)
 print(json.dumps({"candidate":pin,"bytes":len(html),"changedModule":module.name},indent=2))

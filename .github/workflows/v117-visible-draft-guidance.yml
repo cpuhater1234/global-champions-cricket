@@ -17,7 +17,9 @@ jobs:
       - name: Rebuild with rating context and visible keeper guidance
         run: |
           python tools/stage_v117_rating_context.py
+          rm -rf tools/__pycache__
           python tools/stage_v117_visible_draft_guidance.py
+          rm -rf tools/__pycache__
           python tools/build_v117_modules.py --output /tmp/gcc-guidance.html
           cmp /tmp/gcc-guidance.html PLAY_v117.html
       - name: Exercise actual late-draft warning at five widths
