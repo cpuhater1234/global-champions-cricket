@@ -753,28 +753,28 @@ html body, #g8app, #g8dialog {
   min-height: 0 !important;
 }
 #g8dialog .g8clubpriorities {
-  gap: 0 !important;
+  gap: 0;
 }
 #g8dialog .g8clubpriorities > li {
   background: transparent !important;
   border: 0 !important;
   border-bottom: 1px solid var(--gcc-line) !important;
-  border-radius: 0 !important;
-  padding: 10px 0 !important;
+  border-radius: 0;
+  padding: 10px 0;
 }
 #g8dialog .g8clubpriorities > li:first-child {
   border-top: 1px solid var(--gcc-line) !important;
-  padding-top: 10px !important;
+  padding-top: 10px;
 }
 #g8dialog .g8clubpriorities > li:last-child {
   border-bottom: 0 !important;
-  padding-bottom: 4px !important;
+  padding-bottom: 4px;
 }
 #g8dialog .g8clubconfirm {
   background: var(--gcc-panel) !important;
   border-top: 1px solid var(--gcc-line-strong) !important;
   box-shadow: none !important;
-  padding: 12px 0 14px !important;
+  padding: 12px 0 14px;
 }
 @media (max-width: 719px) {
   #g8dialog .g8clubbrief > .g8clubplan {
@@ -784,11 +784,12 @@ html body, #g8app, #g8dialog {
     padding-top: 14px !important;
   }
 }
+
 /* 11. Club Chooser & Signing Window — Flat Surface & Type Hierarchy */
 #g8app .g8club.g8franchise {
   background: var(--gcc-panel) !important;
   border: 2px solid var(--gcc-line-strong) !important;
-  border-radius: 8px !important;
+  border-radius: 8px;
   box-shadow: none !important;
 }
 #g8app .g8club.g8franchise:hover {
@@ -797,43 +798,43 @@ html body, #g8app, #g8dialog {
 }
 #g8app .g8club.g8franchise .g8clubbody {
   background: var(--gcc-panel) !important;
-  padding: 14px 16px 16px !important;
-  gap: 5px !important;
+  padding: 14px 16px 16px;
+  gap: 5px;
 }
 #g8app .g8club.g8franchise .g8clublocation {
-  font-size: 0.75rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
-  color: var(--gcc-muted) !important;
-  line-height: 1.3 !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gcc-muted);
+  line-height: 1.3;
 }
 #g8app .g8club.g8franchise .g8clubbody h3 {
-  font-size: 1.35rem !important;
-  font-weight: 800 !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.015em !important;
-  color: var(--gcc-text) !important;
-  margin: 2px 0 0 !important;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--gcc-text);
+  margin: 2px 0 0;
 }
 #g8app .g8club.g8franchise .gccuiClubMeta {
-  font-size: 0.85rem !important;
-  font-weight: 500 !important;
-  line-height: 1.35 !important;
-  color: var(--gcc-muted) !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--gcc-muted);
 }
 #g8app .g8club.g8franchise .g8clubground {
-  font-size: 0.9rem !important;
-  font-weight: 600 !important;
-  line-height: 1.35 !important;
-  color: var(--gcc-text) !important;
-  padding-top: 8px !important;
-  margin-top: 4px !important;
-  border-top: 1px solid var(--gcc-line) !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--gcc-text);
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid var(--gcc-line);
 }
 #g8app .g8club.g8franchise .g8clubcardaction {
-  padding-top: 10px !important;
-  margin-top: auto !important;
+  padding-top: 10px;
+  margin-top: auto;
 }
 #g8app .g8club.g8franchise .g8clubcardaction .g8button {
   min-height: 48px !important;
@@ -842,13 +843,13 @@ html body, #g8app, #g8dialog {
 #g8app :is(.g8windowpanel, .g8wirepanel) {
   background: var(--gcc-panel) !important;
   border: 1px solid var(--gcc-line) !important;
-  border-radius: 8px !important;
+  border-radius: 8px;
   box-shadow: none !important;
 }
 #g8app .g8wireline {
   background: var(--gcc-inset) !important;
   border: 1px solid var(--gcc-line) !important;
-  border-radius: 6px !important;
+  border-radius: 6px;
   box-shadow: none !important;
 }
 #g8app .g8days > span {
@@ -868,7 +869,7 @@ html body, #g8app, #g8dialog {
 #g8app .gccV9Draft .gccDraftScroll {
   background: var(--gcc-inset) !important;
   border: 1px solid var(--gcc-line-strong) !important;
-  border-radius: 8px !important;
+  border-radius: 8px;
 }
 #g8app .gccV9Draft .gccDraftColumns {
   background: var(--gcc-raised) !important;
@@ -887,6 +888,7 @@ html body, #g8app, #g8dialog {
 #g8app .gccV9Draft .gccuiPlayers .gccuiPlayer:hover {
   background: var(--gcc-raised) !important;
 }
+
 /* 13. XI Selection, Matchday, Fixtures & Offseason — Flat Surface & Shadow Cleanup */
 #g8app :is(.g8selectionground, .g8rulenote, .gccKeeperNotice, .gccuiScheduleCard) {
   background: var(--gcc-panel) !important;
@@ -902,4 +904,40 @@ html body, #g8app, #g8dialog {
 }
 #g8app :is(.gccuiPanel, .gccDecisionRail, .gccuiFixture, .gccuiMatchdayInfo, .g8annualhero, .g8seasonplan, .g8dressingroom) {
   box-shadow: none !important;
+}
+
+/* 14. Scorecard Dialog — Flat Nested Sections & Table Surface */
+#g8dialog .gccScorebookJump > div {
+  background: var(--gcc-inset) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 8px;
+}
+#g8dialog .gccScorebookJump > div > button.g8button.g8small {
+  background: var(--gcc-raised) !important;
+  border: 1px solid var(--gcc-line-strong) !important;
+  color: var(--gcc-text) !important;
+  font-size: 14px !important;
+  min-height: 48px !important;
+}
+#g8dialog .gccScorebookJump > div > button.g8button.g8small:hover:not(:disabled) {
+  background: #252c3d !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+#g8dialog .gcc-scoreinnings {
+  background: var(--gcc-inset) !important;
+  border: 1px solid var(--gcc-line) !important;
+  box-shadow: none !important;
+}
+#g8dialog .g8table {
+  background: transparent !important;
+}
+#g8dialog .gcc-scoreinnings .g8tablewrap table.g8table thead th,
+#g8dialog .g8tablewrap table.g8table th {
+  background: var(--gcc-raised) !important;
+  color: var(--gcc-muted) !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--gcc-line-strong) !important;
 }
