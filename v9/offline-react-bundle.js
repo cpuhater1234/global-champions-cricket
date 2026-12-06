@@ -1815,6 +1815,8 @@ function CareerChoice({ resume }) {
             React.createElement(MatchAction, { action: "fresh", label: "Start again", primary: true })));
 }
 function ClubConfirm({ name, colour, ink, badge, meta, identity, ground, trait, groundRead, plan, bands }) {
+    const groundParts = (String(groundRead || '').trim().match(/[^.!?]+[.!?]*/g) || []).map(s => s.trim()).filter(Boolean);
+    const readText = groundParts.length >= 2 ? groundParts.filter(s => !/\bspin\b/i.test(s)).join(' ') || groundRead : groundRead;
     return React.createElement("div", { "data-v9-club-confirm": "react", style: { '--club-accent': colour } },
         React.createElement("section", { className: "g8clubidentity g8clubidentitypanel", "aria-label": `${name} club identity` },
             React.createElement("div", { className: "g8clubmark" },
@@ -1828,7 +1830,7 @@ function ClubConfirm({ name, colour, ink, badge, meta, identity, ground, trait, 
                     React.createElement("h3", null, ground)),
                 React.createElement("div", { className: "g8briefbody" },
                     React.createElement("span", { className: "g8groundtrait" }, trait),
-                    React.createElement("p", null, groundRead),
+                    React.createElement("p", null, readText),
                     React.createElement("div", { className: "g8groundbands" }, bands.map(b => React.createElement("div", { className: "g8conditionread", key: b.label },
                         React.createElement("div", null,
                             React.createElement("b", null, b.label),
