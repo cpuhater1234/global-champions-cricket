@@ -2099,8 +2099,7 @@ html,body{background:#191c1a}
 #g8app .g8careernav .g8navitem{background:#1b243d;border-color:#485e9f}
 #g8app .g8careernav .g8navitem.selected{background:var(--g8-paper);color:var(--g8-paper-ink)}
 #g8dialog,#g8dialog .g8modalbody{background:#182036;border-color:#758778}
-/* Later paper rules paint every .g8sheet with var(--paper)/var(--ink). Pin both on the dark guide so that declaration stays light-on-dark. */
-#g8dialog .g8clubbrief>.g8sheet{--paper:#1a223a;--ink:#eaf1ff;background:#1a223a;color:#eaf1ff;border-color:#71816e}
+#g8dialog .g8clubbrief>.g8sheet{background:#1a223a;color:#eaf1ff;border-color:#71816e}
 #g8dialog .g8briefhead{background:#212b49;border-color:#71816e}
 
 /* Traits are labels, not full-width section bars. Long labels still wrap safely. */
@@ -2566,12 +2565,12 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app :is(.g8startingxi,.g8bench)>header,#g8app :is(.g8startingxi,.g8bench)>h2,#g8dialog .g8modalhead{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app :is(.g8startingxi,.g8bench)>header h2,#g8dialog .g8modalhead h2{color:var(--gcc-text)!important}
 #g8app :is(.g8draftaside,.g8relationship) :is(small,dt,.g8fine,.g8eyebrow),#g8dialog :is(small,dt,.g8fine,.g8eyebrow){color:var(--gcc-muted)!important}
-#g8app :is(.g8sheet,.g8dressingroom) :is(small,dt,.g8fine,.g8eyebrow),#g8dialog .g8sheet :is(small,dt,.g8fine,.g8eyebrow){color:#3a463c!important}
+#g8app :is(.g8sheet,.g8dressingroom) :is(small,dt,.g8fine,.g8eyebrow),#g8dialog .g8sheet :is(small,dt,.g8fine,.g8eyebrow){color:var(--gcc-muted)!important}
 #g8app :is(.g8draftaside,.g8relationship) p,#g8dialog p:not(.g8sheet>p,.g8guide p){color:var(--gcc-muted)!important}
-#g8app :is(.g8sheet:where(:not(.g8wirepanel)),.g8dressingroom) p,#g8dialog .g8sheet:not(.g8clubbrief>.g8sheet) p{color:var(--gcc-panel-copy,#1d2a22)!important}
+#g8app :is(.g8sheet:where(:not(.g8wirepanel)),.g8dressingroom) p,#g8dialog .g8sheet:not(.g8clubbrief>.g8sheet) p{color:var(--gcc-text)!important}
 #g8app :is(.g8phasecontest,.g8rulenote,.gccuiSeasonBrief .g8moredata){--gcc-panel-copy:#e7ede6}
 #g8app .g8relationship :is(h2,h3,strong,b,dd),#g8dialog :is(h2,h3,dd){color:var(--gcc-text)!important}
-#g8app .g8dressingroom :is(h2,h3,strong,b,dd,p,small,.g8eyebrow){color:#1d2a22!important}
+#g8app .g8dressingroom :is(h2,h3,strong,b,dd,p,small,.g8eyebrow){color:var(--gcc-text)!important}
 
 #g8app .g8button,#g8dialog .g8button,#g8app .g8utilitymenu summary{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border:2px solid var(--gcc-line)!important;border-radius:4px;box-shadow:none!important;font-weight:700}
 #g8app .g8button.g8primary,#g8dialog .g8button.g8primary{background:var(--gcc-accent)!important;color:var(--gcc-accent-ink)!important;}
@@ -3462,7 +3461,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .gccuiCommandCentre .gccuiMatchConditions{align-items:flex-start;padding:12px 16px;background:var(--gcc-panel);border-bottom:1px solid #555;border-top:0}
 #g8app .gccuiCommandCentre .gccuiMatchConditions>div{min-width:0}
 #g8app .gccuiCommandCentre .gccuiMatchConditions strong{display:block;font-size:12px;line-height:1.4}
-#g8app .gccuiCommandCentre .gccuiMatchConditions p{margin:6px 0 0!important;font-size:13px;line-height:1.5;color:#1d2a22}
+#g8app .gccuiCommandCentre .gccuiMatchConditions p{margin:6px 0 0!important;font-size:13px;line-height:1.5;color:var(--gcc-text)}
 #g8app .gccuiCommandCentre .gccuiMatchDecisions .g8dressingroom{padding:16px!important;background:var(--gcc-panel)!important}
 #g8app .gccuiCommandCentre .gccuiMatchDecisions .g8decisionline{padding:12px 0!important;gap:10px!important}
 #g8app .gccuiCommandCentre .gccuiMatchDecisions .g8decisionline strong{font-size:15px!important}
@@ -3491,7 +3490,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 /* Build 21 browser findings: readable decisions, compact chrome, early tactics. */
 #g8app .gccuiCommandCentre .gccuiFixtureActions>p>span{display:flex;flex-direction:column;gap:4px;min-width:0}
 #g8app .gccuiNextOpponent{font-size:14px;line-height:1.3;overflow-wrap:normal}
-#g8app .gccuiXIReady{font-size:12px;line-height:1.4;font-weight:700;color:#1d2a22}
+#g8app .gccuiXIReady{font-size:12px;line-height:1.4;font-weight:700;color:var(--gcc-text)}
 #g8app .gccuiCommandCentre .gccuiMatchDecisions .g8dressingroom>header{padding-bottom:10px!important;margin:0!important}
 #g8app .gccuiCommandCentre .gccuiMatchDecisions .g8dressingroom .g8eyebrow{margin:0 0 6px!important;font-size:12px!important;line-height:1.4}
 #g8app .gccuiCommandCentre .gccuiMatchDecisions .g8dressingroom h2{font-size:19px!important;line-height:1.3!important;margin:0!important}
@@ -3974,7 +3973,7 @@ html:has(#g8dialog[open]){overflow:hidden}
 /* Panel46: contest, decision and lineup hierarchy. */
 #g8app .gccuiAccessibleTitle{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
 #g8app .gccuiContest{padding:16px 16px 0}
-#g8app .gccuiContest>.gccuiKicker{display:block;margin-bottom:10px;--vx-ink:#1d2a22}
+#g8app .gccuiContest>.gccuiKicker{display:block;margin-bottom:10px;--vx-ink:var(--gcc-muted,#cfc6b4)}
 #g8app .gccui .gccuiContest .gccuiFixtureTeams{padding:0 0 16px;gap:10px}
 #g8app .gccui .gccuiFixtureClub{box-shadow:none;padding:14px 12px;flex-direction:row;align-items:center}
 #g8app .gccui .gccuiFixtureClub b{display:block;color:inherit;font-size:24px;line-height:1.2;font-weight:700;overflow-wrap:normal}
@@ -4215,8 +4214,8 @@ html:has(#g8dialog[open]){overflow:hidden}
 }
 #g8app .gccuiPreMatch .gccuiPreMatchPanel {
   padding:clamp(24px,4vw,44px); text-align:left;
-  background:#f4f1e3; color:#1d2a22;
-  border:1px solid #b9b4a0; border-top:4px solid #c66a2e; border-radius:4px;
+  background:var(--gcc-panel); color:var(--gcc-text);
+  border:1px solid var(--gcc-line); border-top:3px solid var(--clay,#c66a2e); border-radius:8px;
 }
 #g8app#g8app#g8app .gccuiPreMatch .gccuiPreMatchPanel>h1 {
   margin:12px 0!important; font-size:clamp(1.5rem,3vw,2.5rem)!important; line-height:1.2!important;
@@ -16741,8 +16740,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #g8app#g8app#g8app .g8button{max-width:100%;min-width:0;white-space:normal!important}
 #g8app#g8app#g8app .g8primary:focus-visible,#g8dialog#g8dialog#g8dialog .g8primary:focus-visible{clip-path:none!important;outline:3px solid #c66a2e!important;outline-offset:3px}
 #g8stage#g8stage#g8stage :is(.g8heading,.gccuiTurn):focus-within{clip-path:none!important}
-/* Retain semantic success/medical/warning colours and the authored club fills. */
-#g8stage#g8stage#g8stage :is(.g8sheet:not(.gccuiTableView .g8tablewrap):not(.g8manageworkspace),.gccuiFixture,.gccuiMatchPreparation,.gccuiLatestResult,.gccuiMatchLinks,.gccuiSummary,.g8dressingroom,.g8reviewsummary,.g8development,.g8teamread){background:#f4f1e3!important;color:#1d2a22!important;border:1px solid #b9b4a0!important;border-top:4px solid #c66a2e!important;border-radius:4px!important;box-shadow:none!important}
 /* Squad update: the decision surface owns club identity; supporting detail is inset. */
 #g8stage#g8stage#g8stage .g8annualhero{background:#202b24!important;border:2px solid #566459!important;border-top:4px solid var(--club-accent,#e1bb76)!important;border-radius:8px!important;box-shadow:none!important}
 #g8stage#g8stage#g8stage .g8annualdevelopment{background:var(--gcc-inset)!important;border-color:var(--gcc-line)!important}
@@ -16902,9 +16899,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #g8app#g8app #g8stage .gccuiVersus{align-self:center;display:grid;place-items:center;width:46px;height:46px;border-radius:4px;
   background:#202c25;border:0;font-family:var(--vx-display)!important;font-weight:800;
   text-transform:uppercase;font-size:1.05rem;color:#f4f1e3;box-shadow:none}
-#g8app#g8app #g8stage .gccuiFixtureActions{background:#f4f1e3!important;color:#1d2a22!important;border-bottom:0!important}
+#g8app#g8app #g8stage .gccuiFixtureActions{border-bottom:0!important}
 #g8app#g8app #g8stage .gccuiNextOpponent{font-family:var(--vx-display)!important;font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em}
-#g8app#g8app #g8stage .gccuiMatchConditions{background:#f4f1e3!important;color:#1d2a22!important;border-top:0!important;
+#g8app#g8app #g8stage .gccuiMatchConditions{border-top:0!important;
   border-left:0!important}
 #g8app#g8app #g8stage .gccuiVenue{border-top:1px solid var(--gcc-line)!important}
 #g8app#g8app #g8stage .gccuiVenuePhoto img{border-radius:8px}
@@ -16912,9 +16909,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #g8app#g8app #g8stage .g8relationship{
   background:#171f1b!important;color:#f2efe4!important;
   border:1px solid #3a463c!important;border-left:4px solid #c66a2e!important;border-radius:4px!important}
-#g8app#g8app #g8stage .g8dressingroom{
-  background:#f4f1e3!important;color:#1d2a22!important;
-  border:1px solid #b9b4a0!important;border-top:4px solid #c66a2e!important;border-radius:4px!important}
 #g8app#g8app #g8stage .g8nextstep{background:linear-gradient(100deg,var(--gcc-raised),var(--gcc-panel))!important;
   border:1px solid var(--gcc-line)!important;border-left:5px solid var(--vx-glow)!important;border-radius:6px}
 #g8app#g8app #g8stage .g8nextstep h2{font-size:1.6rem}
@@ -18707,7 +18701,7 @@ function unusedDraftNeeds(root){
 #g8app .gccuiPlayers .gccuiPlayer::before{display:none!important}
 #g8app .gccuiPlayers .gccuiPlayer{border-top-color:var(--role-edge)!important}
 
-#g8dialog .g8analysissection{background:#f4f1e3!important;color:#1d2a22!important;border:1px solid #b9b4a0!important;border-radius:4px!important}
+#g8dialog .g8analysissection{background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border:1px solid var(--gcc-line)!important;border-radius:8px!important}
 #g8dialog .g8scoutability>*{border-radius:8px!important}
 #g8dialog[data-prompt="player"] .g8skillgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))!important;gap:12px!important}
 
@@ -18772,10 +18766,10 @@ function unusedDraftNeeds(root){
 </style>
 <style id="gcc-surface">
 /* One surface on the verified career. No glow, no glass, no gradient type.
-   Paper keeps ink. Small controls stay small. The XI and the ball ledger are untouched. */
+   The dark panels keep light ink. Small controls stay small. The XI and the ball ledger are untouched. */
 #g8app,#g8dialog{
   --felt:#1d7a46;--felt-hi:#246d49;--felt-dk:#0c4227;
-  --clay:#c66a2e;--cream:#f2efe4;--paper:#f4f1e3;--ink:#1d2a22;--hairline:#3a463c;
+  --clay:#c66a2e;--cream:#f2efe4;--paper:#151a24;--ink:#f2efe4;--hairline:#3a463c;
 }
 #g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog{text-shadow:none}
 #g8hud,#g8dialog,#g8dialog::backdrop{backdrop-filter:none!important}
@@ -18783,15 +18777,6 @@ function unusedDraftNeeds(root){
   background:#0d130f!important;
 }
 #g8hud{background:#171f1b!important;border-bottom:1px solid #3a463c!important}
-#g8app#g8app#g8app :is(.g8sheet:not(.g8manageworkspace),.g8result),
-#g8dialog#g8dialog#g8dialog .g8sheet{
-  background:var(--paper)!important;
-  color:var(--ink)!important;
-  border:1px solid #b9b4a0!important;
-  border-top:4px solid var(--accent,var(--clay))!important;
-  border-radius:4px!important;
-  box-shadow:0 2px 0 rgba(9,20,16,.55)!important;
-}
 #g8app#g8app#g8app .g8sheet :is(h1,h2,h3),
 #g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){
   background:none!important;
@@ -18852,12 +18837,12 @@ function unusedDraftNeeds(root){
 #g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
 #g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
 #g8app#g8app#g8app .g8player h3{min-height:0!important}
-#g8app .g8sheet :is(.g8statrow,.g8statrow span,.g8statrow b){color:#1d2a22}
+#g8app .g8sheet :is(.g8statrow,.g8statrow span,.g8statrow b){color:var(--gcc-text,#f2efe4)}
 
 /* Paper and dark-surface ownership: final acceptance contrast defects.
    Keep championship celebrations and dark dialog development cards unchanged. */
 #g8stage#g8stage#g8stage:is([data-view=finals],[data-view=dynasty]) .g8dressingroom .g8decisionline>div>span {
-  color:#3a463c!important;
+  color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8dressingroom .g8decisionline>button.g8ghost {
   background:var(--ink)!important; color:var(--cream)!important; border-color:var(--hairline)!important;
@@ -18869,16 +18854,16 @@ function unusedDraftNeeds(root){
   background:#34483a!important;
 }
 #g8stage#g8stage#g8stage .g8reviewsummary:not(.g8titlewon) :is(h2,p,.g8metrics strong,.g8metrics span) {
-  color:var(--ink)!important;
+  color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8archiveyears .g8seasonbook p {
   color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8development>h3 {
-  color:var(--ink)!important;
+  color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8development>p {
-  color:#3a463c!important;
+  color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8dressingroom>.g8disclosure>summary {
   background:#1d2a22!important; color:#f2efe4!important; border-color:#3a463c!important;

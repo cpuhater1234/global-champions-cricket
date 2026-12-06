@@ -4,8 +4,8 @@
 }
 #g8app .gccuiPreMatch .gccuiPreMatchPanel {
   padding:clamp(24px,4vw,44px); text-align:left;
-  background:#f4f1e3; color:#1d2a22;
-  border:1px solid #b9b4a0; border-top:4px solid #c66a2e; border-radius:4px;
+  background:var(--gcc-panel); color:var(--gcc-text);
+  border:1px solid var(--gcc-line); border-top:3px solid var(--clay,#c66a2e); border-radius:8px;
 }
 #g8app#g8app#g8app .gccuiPreMatch .gccuiPreMatchPanel>h1 {
   margin:12px 0!important; font-size:clamp(1.5rem,3vw,2.5rem)!important; line-height:1.2!important;

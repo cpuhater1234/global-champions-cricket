@@ -2099,8 +2099,7 @@ html,body{background:#191c1a}
 #g8app .g8careernav .g8navitem{background:#1b243d;border-color:#485e9f}
 #g8app .g8careernav .g8navitem.selected{background:var(--g8-paper);color:var(--g8-paper-ink)}
 #g8dialog,#g8dialog .g8modalbody{background:#182036;border-color:#758778}
-/* Later paper rules paint every .g8sheet with var(--paper)/var(--ink). Pin both on the dark guide so that declaration stays light-on-dark. */
-#g8dialog .g8clubbrief>.g8sheet{--paper:#1a223a;--ink:#eaf1ff;background:#1a223a;color:#eaf1ff;border-color:#71816e}
+#g8dialog .g8clubbrief>.g8sheet{background:#1a223a;color:#eaf1ff;border-color:#71816e}
 #g8dialog .g8briefhead{background:#212b49;border-color:#71816e}
 
 /* Traits are labels, not full-width section bars. Long labels still wrap safely. */

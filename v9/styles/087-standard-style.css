@@ -28,7 +28,7 @@
 #g8app .gccuiPlayers .gccuiPlayer::before{display:none!important}
 #g8app .gccuiPlayers .gccuiPlayer{border-top-color:var(--role-edge)!important}
 
-#g8dialog .g8analysissection{background:#f4f1e3!important;color:#1d2a22!important;border:1px solid #b9b4a0!important;border-radius:4px!important}
+#g8dialog .g8analysissection{background:var(--gcc-panel)!important;color:var(--gcc-text)!important;border:1px solid var(--gcc-line)!important;border-radius:8px!important}
 #g8dialog .g8scoutability>*{border-radius:8px!important}
 #g8dialog[data-prompt="player"] .g8skillgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))!important;gap:12px!important}
 

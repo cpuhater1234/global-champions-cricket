@@ -1,9 +1,9 @@
 
 /* One surface on the verified career. No glow, no glass, no gradient type.
-   Paper keeps ink. Small controls stay small. The XI and the ball ledger are untouched. */
+   The dark panels keep light ink. Small controls stay small. The XI and the ball ledger are untouched. */
 #g8app,#g8dialog{
   --felt:#1d7a46;--felt-hi:#246d49;--felt-dk:#0c4227;
-  --clay:#c66a2e;--cream:#f2efe4;--paper:#f4f1e3;--ink:#1d2a22;--hairline:#3a463c;
+  --clay:#c66a2e;--cream:#f2efe4;--paper:#151a24;--ink:#f2efe4;--hairline:#3a463c;
 }
 #g8app#g8app#g8app,#g8dialog#g8dialog#g8dialog{text-shadow:none}
 #g8hud,#g8dialog,#g8dialog::backdrop{backdrop-filter:none!important}
@@ -11,15 +11,6 @@
   background:#0d130f!important;
 }
 #g8hud{background:#171f1b!important;border-bottom:1px solid #3a463c!important}
-#g8app#g8app#g8app :is(.g8sheet:not(.g8manageworkspace),.g8result),
-#g8dialog#g8dialog#g8dialog .g8sheet{
-  background:var(--paper)!important;
-  color:var(--ink)!important;
-  border:1px solid #b9b4a0!important;
-  border-top:4px solid var(--accent,var(--clay))!important;
-  border-radius:4px!important;
-  box-shadow:0 2px 0 rgba(9,20,16,.55)!important;
-}
 #g8app#g8app#g8app .g8sheet :is(h1,h2,h3),
 #g8dialog#g8dialog#g8dialog .g8sheet :is(h1,h2,h3){
   background:none!important;
@@ -80,12 +71,12 @@
 #g8app#g8app#g8app .g8player,#g8dialog#g8dialog#g8dialog .g8player{min-height:0!important}
 #g8app#g8app#g8app .g8playerhead,#g8dialog#g8dialog#g8dialog .g8playerhead{min-height:0!important}
 #g8app#g8app#g8app .g8player h3{min-height:0!important}
-#g8app .g8sheet :is(.g8statrow,.g8statrow span,.g8statrow b){color:#1d2a22}
+#g8app .g8sheet :is(.g8statrow,.g8statrow span,.g8statrow b){color:var(--gcc-text,#f2efe4)}
 
 /* Paper and dark-surface ownership: final acceptance contrast defects.
    Keep championship celebrations and dark dialog development cards unchanged. */
 #g8stage#g8stage#g8stage:is([data-view=finals],[data-view=dynasty]) .g8dressingroom .g8decisionline>div>span {
-  color:#3a463c!important;
+  color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8dressingroom .g8decisionline>button.g8ghost {
   background:var(--ink)!important; color:var(--cream)!important; border-color:var(--hairline)!important;
@@ -97,16 +88,16 @@
   background:#34483a!important;
 }
 #g8stage#g8stage#g8stage .g8reviewsummary:not(.g8titlewon) :is(h2,p,.g8metrics strong,.g8metrics span) {
-  color:var(--ink)!important;
+  color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8archiveyears .g8seasonbook p {
   color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8development>h3 {
-  color:var(--ink)!important;
+  color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8development>p {
-  color:#3a463c!important;
+  color:var(--cream)!important;
 }
 #g8stage#g8stage#g8stage .g8dressingroom>.g8disclosure>summary {
   background:#1d2a22!important; color:#f2efe4!important; border-color:#3a463c!important;
