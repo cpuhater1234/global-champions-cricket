@@ -107,8 +107,6 @@ function OffseasonOverview({club, year, vacancies, staying, retired, need, issue
         <MatchAction label={nextLabel} action={vacancies ? 'reviewList' : 'keepSquad'} primary/>
         <LineupAction action="offseasonPane" args={['players']}>Manage players</LineupAction>
       </div>
-      <span className="g8fine">{vacancies ? 'Trading and releasing are optional.' :
-        'Keeping this squad closes trading and releases for this preseason.'}</span>
     </div>
   </section>;
 }

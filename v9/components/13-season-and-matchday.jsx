@@ -25,19 +25,21 @@ function FixtureClub({name,site,own,colour,ink,badge}) {
 }
 function NextFixture({year,round,home,away,problem,overall,emergency,conditions,trait,ground,stadium,brief,icons}) {
   const decisions=!!brief?.decisions?.length;
+  const named=!problem;
+  const exception=problem||(emergency?`Emergency keeper: ${emergency.name} (keeping ${emergency.keeping}). No specialist in squad.`:'');
   return <div className="gccui gccuiMatchday" data-v9-next-fixture="react"><div className={`gccuiMatchGrid${decisions?'':' gccuiMatchGridSingle'}`}>
     <section className="gccuiPanel gccuiFixture" aria-label="Next cricket match">
-      <div className="gccuiFixtureActions" role="group" aria-label="Match controls"><p className={problem?'gccuiBlocked':undefined}><ClubMark markup={icons.selection}/><span><b className="gccuiNextOpponent">{problem?'Selection needed':`XI named · ${overall} overall`}</b>{problem?<small className="gccuiXIReady">{problem}</small>:emergency?<small className="gccuiXIReady">Emergency keeper: {emergency.name} (keeping {emergency.keeping}). No specialist in squad.</small>:null}</span></p>
-      <div>{!problem&&<MatchAction action="editXI" label="Review XI"/>}<button type="button" className="g8button g8ghost g8small" data-action="prepare" data-args="[]"><span>Match preview</span></button><MatchAction action={problem?'editXI':'watchNext'} label={problem?'Choose XI':'Watch match'} primary/></div></div>
+      <div className="gccuiFixtureActions" role="group" aria-label="Match controls">{exception&&<p className={problem?'gccuiBlocked':undefined}><ClubMark markup={icons.selection}/><span>{problem&&<b className="gccuiNextOpponent">Selection needed</b>}<small className="gccuiXIReady">{exception}</small></span></p>}
+      <div style={{marginInlineStart:'auto'}}>{!problem&&<MatchAction action="editXI" label="Review XI"/>}<button type="button" className="g8button g8ghost g8small" data-action="prepare" data-args="[]"><span>Match preview</span></button><MatchAction action={problem?'editXI':'watchNext'} label={problem?'Choose XI':'Watch match'} primary/></div></div>
       <div className="gccuiContest" aria-label="Matchup"><span className="gccuiKicker">{year} · Round {round}</span><h1 className="gccuiContestHeading gccuiAccessibleTitle">{home.name} <span>v</span> {away.name}</h1><div className="gccuiFixtureTeams"><FixtureClub {...home}/><span className="gccuiVersus">v</span><FixtureClub {...away}/></div></div>
       <div className="gccuiMatchConditions" aria-label="Conditions and selection"><ClubMark markup={icons.conditions}/><div><strong>{trait}</strong>{conditions&&<p>{conditions}</p>}</div></div>
       <div className="gccuiVenue"><div className="gccuiVenuePhoto"><ClubMark markup={stadium}/></div><div><span className="gccuiKicker">{home.own?'Home ground':'Away ground'}</span><p className="gccuiVenueName">{ground}</p></div></div>
       <DecisionRail
-        state={problem ? 'Selection needed' : `XI named · ${overall} overall`}
-        evidence={conditions ? `${trait} · ${conditions}` : trait}
-        consequence={problem ? problem : emergency ? `Emergency keeper ${emergency.name} (keeping ${emergency.keeping}) covers the gloves.` : 'Your named XI is ready for the toss.'}
-        nextAction={problem ? 'Choose XI' : 'Watch match or check Match preview'}
-        tone={problem ? 'warn' : 'positive'}
+        state={named?`XI named · ${overall} overall`:null}
+        evidence={null}
+        consequence={named?'Your named XI is ready for the toss.':null}
+        nextAction={problem?'Choose XI':'Watch match or check Match preview'}
+        tone={named?'positive':'warn'}
       />
     </section>{decisions&&<aside className="gccuiMatchDecisions" aria-label="Your match preparation"><ManagementBrief {...brief}/></aside>}
   </div></div>;

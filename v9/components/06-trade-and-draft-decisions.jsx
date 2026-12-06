@@ -32,6 +32,7 @@ function TradeReview({give, take, impact, mid, blocked}) {
       <TradeAssets label="You receive" {...take}/>
     </div>
     <TradeRestrictions {...impact}/>
+    {!blocked && <p>The offer can be sent.</p>}
     <p className="g8dialogcontext">If accepted, {mid ?
       'review your XI before the next match.' : 'the listed assets change clubs immediately.'}</p>
     <div className="g8actions">
@@ -66,11 +67,11 @@ function TradeBuilder({context,rules,partner,status,sides,impact,blocked}) {
     </div>
     <TradeRestrictions {...impact}/>
     <DecisionRail
-      state={blocked ? 'Deal incomplete or blocked' : 'Deal ready for review'}
+      state={blocked ? 'Deal incomplete or blocked' : 'This package can be reviewed, and the offer is not sent yet.'}
       evidence={status}
       consequence="Outgoing players use your four-departure allowance; incoming players do not restore it."
-      nextAction={blocked ? 'Adjust players or picks to form a valid deal' : 'Select Review trade to inspect the full impact'}
-      tone={blocked ? 'warn' : 'positive'}
+      nextAction={blocked ? 'Adjust players or picks to form a valid deal' : 'Review trade'}
+      tone={blocked ? 'warn' : 'neutral'}
     />
     <div className="g8actions">
       <button className="g8button g8primary" type="button" data-action="propose" data-args="[]" disabled={blocked}>
