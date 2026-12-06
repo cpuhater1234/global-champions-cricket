@@ -518,7 +518,7 @@ html body, #g8app, #g8dialog {
 }
 
 /* 2. Replace Heavy 2px/3px Borders with 1px Hairlines */
-#g8app :is(.gccuiPanel, .g8sheet, .g8preflight, .gccScorecard, .gcc-scoreinnings, .gccuiLiveScoreboard, .gcc-delivery, .gcc-crease, .g8overrow, .g8disclosure, .gccPreviewSection, .gccDecisionRail),
+#g8app :is(.gccuiPanel, .g8sheet, .g8preflight, .gccScorecard, .gcc-scoreinnings, .gccuiLiveScoreboard, .g8overrow, .g8disclosure, .gccPreviewSection, .gccDecisionRail),
 #g8dialog {
   background: var(--gcc-panel) !important;
   border: 1px solid var(--gcc-line) !important;
@@ -821,7 +821,7 @@ html body, #g8app, #g8dialog {
 }
 #g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
   background: var(--gcc-raised) !important;
-  border-bottom: 1px solid var(--gcc-line) !important;
+  border-bottom: 0 !important;
 }
 #g8app .gccV9Draft .gccDraftScroll {
   background: var(--gcc-inset) !important;
@@ -897,4 +897,14 @@ html body, #g8app, #g8dialog {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   border-bottom: 1px solid var(--gcc-line-strong) !important;
+}
+/* Protected Match Presentation (Live Broadcast & Result Summary) */
+#g8app .gcc-livegrid > *,
+#g8app [data-v9-result-score="react"],
+#g8app .gcc-worm {
+  background: rgb(32, 43, 36) !important;
+  border: 2px solid #566459 !important;
+}
+#g8app .gccuiScoreSide {
+  background: rgb(24, 35, 28) !important;
 }
