@@ -2,7 +2,7 @@
 #g8app .g8careerintro .g8introcopy {
   text-align: center;
 }
-#g8app#g8app#g8app .g8careerintro .g8introbrief .g8introcopy > p {
+#g8app .g8careerintro .g8introbrief .g8introcopy > p {
   max-width: 58ch;
   margin-inline: auto !important;
 }
@@ -26,7 +26,7 @@
   overflow: hidden;
   background: var(--draft-turf);
 }
-#g8app#g8app#g8app#g8app .gccV9Desk > .gccuiHeading {
+#g8app .gccV9Desk > .gccuiHeading {
   display: flex;
   align-items: center;
   margin: 0;
@@ -35,14 +35,14 @@
   padding: clamp(16px, 2vw, 28px);
   background: var(--draft-paper);
 }
-#g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading :is(h1, p) {
+#g8app .gccV9Desk .gccuiHeading :is(h1, p) {
   color: var(--draft-ink) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-#g8app#g8app#g8app#g8app .gccV9Desk .gccuiHeading .gccuiKicker {
+#g8app .gccV9Desk .gccuiHeading .gccuiKicker {
   color: #77501f !important;
 }
-#g8app#g8app#g8app .gccV9Desk > .gccuiTurn {
+#g8app .gccV9Desk > .gccuiTurn {
   grid-template-columns: 44px minmax(0, 1fr);
   align-content: center;
   align-items: center;
@@ -53,19 +53,19 @@
   border-radius: 0;
   background: var(--draft-turf);
 }
-#g8app#g8app#g8app .gccV9Desk > .gccuiTurn[data-v9-turn="user"] {
+#g8app .gccV9Desk > .gccuiTurn[data-v9-turn="user"] {
   background: #294438;
 }
-#g8app#g8app#g8app#g8app .gccV9Desk .gccuiTurn .gccuiKicker {
+#g8app .gccV9Desk .gccuiTurn .gccuiKicker {
   color: var(--draft-gold) !important;
 }
-#g8app#g8app#g8app .gccV9Desk .gccuiTurn h2 {
+#g8app .gccV9Desk .gccuiTurn h2 {
   font-size: clamp(1.45rem, 2.7vw, 2.25rem) !important;
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
-#g8app#g8app .gccV9Desk .gccuiTurn p:empty { display: none; }
-#g8app#g8app#g8app .gccV9Desk .gccuiTurnActions {
+#g8app .gccV9Desk .gccuiTurn p:empty { display: none; }
+#g8app .gccV9Desk .gccuiTurnActions {
   grid-column: 1 / -1;
   justify-content: flex-start;
   min-width: 0;
@@ -76,59 +76,121 @@
   border-color: #74937c;
 }
 @media (max-width: 760px) {
-  #g8app .gccV9Desk { grid-template-columns: minmax(0, 1fr); }
-  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions > .g8button > span:last-child {
-    white-space: nowrap;
+  #g8app .gccV9Desk {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-end: 8px;
   }
-  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions svg {
-    display: none;
+  #g8app .gccV9Desk > .gccuiHeading { padding: 10px 12px; }
+  #g8app #g8stage .gccV9Desk .gccuiHeading h1 {
+    font-size: 1.35rem !important;
+    line-height: 1.15;
+  }
+  #g8app .gccV9Desk > .gccuiTurn {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  #g8app .gccV9Desk .gccuiTurn h2 { font-size: 1.2rem !important; }
+  #g8app .gccV9Desk .gccuiTurnActions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  #g8app .gccV9Desk .gccuiTurnActions > .g8button {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 6px;
+    justify-content: center;
+  }
+  #g8app .gccV9Desk .gccuiTurnActions > .g8button:only-child { grid-column: 1 / -1; }
+  #g8app .gccV9Desk .gccuiTurnActions > .g8button > span:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #g8app .gccV9Desk .gccuiTurnActions svg { display: none; }
+  #g8app .gccV9Draft .gccuiFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 8px;
+  }
+  #g8app .gccV9Draft .gccuiFilters > label:first-child { grid-column: 1 / -1; }
+  #g8app .gccV9Draft .gccuiFilters label {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  #g8app .gccV9Draft .gccuiFilters label > span { flex: none; }
+  #g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
+    min-height: 0;
+    padding: 8px 12px;
   }
 }
-@media (max-width: 420px) {
-  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions {
-    grid-auto-flow: row;
+@media (max-width: 360px) {
+  #g8app .gccV9Draft .gccV9Desk .gccuiTurnActions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+  }
+  #g8app .gccV9Draft .gccV9Desk .gccuiTurnActions > [data-action="skipPick"]:enabled {
+    grid-column: auto;
+  }
+  #g8app .gccV9Draft .gccuiFilters:has(#g8sort) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions > [data-action="skipPick"]:enabled,
-  #g8app#g8app#g8app .gccV9Desk .gccuiTurnActions > :is([data-action="team"], [data-action="annualList"]) {
-    grid-column: 1 / -1;
+}
+#g8app .gccV9Draft .gccuiFilters :is(#g8search, select) {
+  font-size: 16px !important;
+}
+@container (max-width: 34rem) {
+  #g8app .gccV9Draft .gccuiFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #g8app .gccV9Draft .gccuiFilters > label:first-child { grid-column: 1 / -1; }
+  #g8app .gccV9Draft .gccuiFilters label {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
   }
 }
-#g8app#g8app#g8app#g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
+
+#g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
   background: #2a3f33;
   border-bottom: 0;
 }
-#g8app#g8app#g8app#g8app .gccV9Draft :is(.gccuiPool,.gccuiCompanion) {
+#g8app .gccV9Draft :is(.gccuiPool,.gccuiCompanion) {
   border-top: 1px solid var(--draft-frame) !important;
 }
 
-#g8app#g8app#g8app .gccV9Draft .gccuiDraftHint {
+#g8app .gccV9Draft .gccuiDraftHint {
   margin-block: 0;
   padding-block: 12px;
 }
 
-#g8app#g8app .gccV9Draft .gccDraftScroll {
+#g8app .gccV9Draft .gccDraftScroll {
   border-color: var(--draft-frame);
   background: #17231d;
 }
-#g8app#g8app .gccV9Draft .gccDraftColumns {
+#g8app .gccV9Draft .gccDraftColumns {
   background: #31483b;
   color: #efe7d6;
   font-size: 12px;
 }
 .gccV9RoleIcon { display: inline-flex; flex: none; }
 .gccV9Draft [data-v9-draft] .gccuiPlayerOverall { font-variant-numeric: tabular-nums; }
-#g8app#g8app#g8app .gccV9Draft [data-v9-draft] [data-action=draftPlayer]:enabled {
+#g8app .gccV9Draft [data-v9-draft] [data-action=draftPlayer]:enabled {
   background: #214c36 !important;
   border-color: #72977e !important;
   box-shadow: inset 0 1px #ffffff19 !important;
 }
-#g8app#g8app#g8app .gccV9Draft [data-v9-draft] [data-action=draftPlayer]:enabled:is(:hover, :focus-visible) {
+#g8app .gccV9Draft [data-v9-draft] [data-action=draftPlayer]:enabled:is(:hover, :focus-visible) {
   background: #327653 !important;
   border-color: #bdd2b9 !important;
 }
 
-#g8dialog#g8dialog[data-prompt="player"] [data-v9-scout] > .g8nameandrating {
+#g8dialog[data-prompt="player"] [data-v9-scout] > .g8nameandrating {
   background: var(--draft-paper);
   border: 1px solid #c8ae81;
   border-left: 4px solid #b68143;
@@ -136,25 +198,20 @@
   padding: 12px !important;
   align-items: center;
 }
-#g8dialog#g8dialog#g8dialog[data-prompt="player"] [data-v9-scout] :is(#g8dialogTitle, h3, .g8scoutmeta, .g8scoutmeta span, .gccuiDossierRating small, .gccRatingValue) {
+#g8dialog[data-prompt="player"] [data-v9-scout] :is(#g8dialogTitle, h3, .g8scoutmeta, .g8scoutmeta span, .gccuiDossierRating small, .gccRatingValue) {
   color: var(--draft-ink) !important;
   -webkit-text-fill-color: currentColor !important;
 }
 
-@media (min-width: 361px) and (max-width: 600px) {
-  #g8app#g8app .gccV9Draft .gccuiFilters:has(#g8sort) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 600px) {
-  #g8dialog#g8dialog[data-prompt="player"] [data-v9-scout] > .g8nameandrating {
+  #g8dialog[data-prompt="player"] [data-v9-scout] > .g8nameandrating {
     grid-template-columns: minmax(0, 1fr) 54px !important;
     padding: 10px !important;
   }
 }
 
 /* XI selection shares the draft's compact paper-and-turf desk. */
-#g8app#g8app#g8app .gccV9SelectionDesk {
+#g8app .gccV9SelectionDesk {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
   align-items: stretch;
@@ -176,7 +233,7 @@
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-#g8app#g8app#g8app .gccV9SelectionTitle h1 {
+#g8app .gccV9SelectionTitle h1 {
   margin: 5px 0 0;
   color: #26382c !important;
   -webkit-text-fill-color: currentColor !important;
@@ -186,7 +243,7 @@
   margin: 8px 0 0;
   color: #26382c;
 }
-#g8app#g8app#g8app .gccV9SelectionDesk > .gccuiSelectionStatus {
+#g8app .gccV9SelectionDesk > .gccuiSelectionStatus {
   align-self: stretch;
   align-content: center;
   margin: 0;
@@ -195,7 +252,7 @@
   background: #294438;
 }
 @media (max-width: 760px) {
-  #g8app#g8app#g8app .gccV9SelectionDesk { grid-template-columns: minmax(0, 1fr); }
+  #g8app .gccV9SelectionDesk { grid-template-columns: minmax(0, 1fr); }
 }
 
 .gccV9OrderActions {
@@ -227,20 +284,20 @@
 }
 
 /* A club mark carries its own contrast-checked ink across all surfaces. */
-#g8app#g8app .g8badge[style*="--clubtext"]:not(.g8hubclub .g8badge),
-#g8dialog#g8dialog .g8badge[style*="--clubtext"]:not(.g8hubclub .g8badge) {
+#g8app .g8badge[style*="--clubtext"]:not(.g8hubclub .g8badge),
+#g8dialog .g8badge[style*="--clubtext"]:not(.g8hubclub .g8badge) {
   color: var(--clubtext) !important;
 }
 
 /* Narrow screens show the five season destinations in one aligned row. */
 @media (max-width: 600px) {
-  #g8app #g8hud#g8hud#g8hud > .g8careernav {
+  #g8app #g8hud > .g8careernav {
     display: grid !important;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 3px;
     overflow: visible;
   }
-  #g8app #g8hud#g8hud#g8hud .g8careernav .g8navitem {
+  #g8app #g8hud .g8careernav .g8navitem {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -259,7 +316,7 @@
 }
 
 /* The nested offseason development card retains an inset inside its frame. */
-#g8stage#g8stage .g8annualdevelopment [data-v9-development] {
+#g8stage .g8annualdevelopment [data-v9-development] {
   padding: var(--gcc-v9-panel-inset) !important;
 }
 
@@ -277,7 +334,7 @@
   min-width: 0;
 }
 
-#g8app#g8app .gccV9HeadingCopy > h1 {
+#g8app .gccV9HeadingCopy > h1 {
   text-wrap: balance;
   line-height: 1.08;
 }
@@ -299,14 +356,14 @@
 }
 
 /* The postseason transition uses dark ink on its scorebook-paper surface. */
-#g8stage#g8stage#g8stage .g8seasoncomplete {
+#g8stage .g8seasoncomplete {
   margin-block-end: var(--gcc-v9-panel-inset);
 }
-#g8app#g8app #g8stage#g8stage .g8seasoncomplete h2 {
+#g8app #g8stage .g8seasoncomplete h2 {
   color: #1d3025 !important;
   -webkit-text-fill-color: currentColor !important;
 }
-#g8app#g8app #g8stage#g8stage .g8seasoncomplete .g8eyebrow {
+#g8app #g8stage .g8seasoncomplete .g8eyebrow {
   color: #765120 !important;
   -webkit-text-fill-color: currentColor !important;
 }
@@ -348,22 +405,22 @@
 
 /* Matchday and playback use dedicated action layouts at phone widths. */
 @media (max-width: 600px) {
-  #g8app#g8app#g8app .gccuiCommandCentre .gccuiFixtureActions > div {
+  #g8app .gccuiCommandCentre .gccuiFixtureActions > div {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
     gap: 8px;
   }
-  #g8app#g8app#g8app .gccuiCommandCentre .gccuiFixtureActions > div > button {
+  #g8app .gccuiCommandCentre .gccuiFixtureActions > div > button {
     width: 100%;
     min-width: 0;
     justify-content: center;
   }
-  #g8app#g8app#g8app .gccuiCommandCentre .gccuiFixtureActions > div > [data-action="watchNext"] {
+  #g8app .gccuiCommandCentre .gccuiFixtureActions > div > [data-action="watchNext"] {
     grid-column: 1 / -1;
   }
 
-  #g8app#g8app#g8app .gcc-broadcast [data-v9-playback] {
+  #g8app .gcc-broadcast [data-v9-playback] {
     padding-inline: 0;
   }
   #g8app .gcc-broadcast [data-v9-playback] > .g8actions {
@@ -371,7 +428,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
     gap: 6px;
   }
-  #g8app#g8app#g8app .gcc-broadcast [data-v9-playback] button {
+  #g8app .gcc-broadcast [data-v9-playback] button {
     min-width: 0;
     min-height: 44px;
     padding-inline: 4px !important;
@@ -445,11 +502,11 @@
     table-layout: fixed;
     width: 100%;
   }
-  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-bowling :is(th, td):not(:first-child) {
+  #g8dialog .gcc-scoreinnings .gcc-bowling :is(th, td):not(:first-child) {
     width: 32px;
     padding-inline: 2px !important;
   }
-  #g8dialog#g8dialog#g8dialog .gcc-scoreinnings .gcc-bowling :is(th, td):last-child {
+  #g8dialog .gcc-scoreinnings .gcc-bowling :is(th, td):last-child {
     width: 42px;
   }
 }
