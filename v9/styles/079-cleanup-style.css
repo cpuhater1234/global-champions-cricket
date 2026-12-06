@@ -1,0 +1,49 @@
+
+/* GCC v114 cleanup — preserve-mode evolution. */
+:root{--gcc-action:#1d7a46;--gcc-action-ink:#f2efe4;--gcc-brand:#c66a2e;--gcc-panel:#171f1b;--gcc-rule:#3a463c}
+/* One action language: club colour identifies a side; felt means press this. */
+#g8app .g8button.g8primary,
+#g8dialog .g8button.g8primary,
+#g8app .g8hero .g8button.g8primary,
+#g8app .gccuiPreMatchActions .g8button.g8primary,
+#g8app [data-action="watchMatch"]{
+  background:var(--gcc-action)!important;border-color:var(--gcc-action)!important;color:var(--gcc-action-ink)!important;
+  box-shadow:0 3px 0 #0c4227!important
+}
+#g8app .g8button.g8primary:hover:enabled,
+#g8dialog .g8button.g8primary:hover:enabled,
+#g8app .gccuiPreMatchActions .g8button.g8primary:hover:enabled{background:#246d49;border-color:#0c4227;color:#f2efe4}
+#g8app :is(.g8hero,.gccuiPreMatch) .g8eyebrow{color:var(--gcc-brand)!important}
+#g8app [data-view=legacy] .g8hero .g8eyebrow{color:var(--gcc-text)!important}
+/* Keep orange as a brand signal, not a competing action signal. */
+#g8app .g8hero,.gccuiPreMatch{--club-accent:var(--gcc-brand)}
+/* The broadcast header and toss are a composed matchday surface, not a floating sentence. */
+#g8app .gccuiPreMatch{max-width:1180px;margin:0 auto;padding-bottom:2rem}
+
+
+/* Signing window: active day is unmistakable and empty wire is an intentional queue. */
+#g8app .g8days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin:0 0 1rem}
+#g8app .g8days>span{min-width:0;padding-inline:.2rem;white-space:nowrap;font-size:clamp(.7rem,2.6vw,.9rem)}
+#g8app .g8days>span{flex:1;text-align:center;background:#171f1b!important;border-color:#3a463c!important;color:#f2efe4!important}
+#g8app .g8days>span.active{background:var(--gcc-action)!important;border-color:var(--gcc-action)!important;color:var(--gcc-action-ink)!important;box-shadow:0 3px 0 #0c4227!important}
+#g8app .g8wirepanel{min-height:0!important}
+#g8app .g8wirepanel .g8wire{min-height:210px;align-content:start}
+#g8app .g8wirepanel .g8wire:focus-visible{outline:2px solid #efb47e;outline-offset:3px}
+#g8app .g8wirepanel .g8wire:empty:before{content:"THE WIRE IS QUIET";display:block;padding:2rem 1rem;text-align:center;color:#cfc6b4;font:700 .8rem/1.4 var(--vx-body,Arial,sans-serif);letter-spacing:.14em}
+#g8app .g8signingfocus{background:#171f1b!important;border-color:#3a463c!important}
+/* Draft: a visible legality cue prevents the keeper dead end at the XI gate. */
+#g8app .gccKeeperNotice{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:0 0 1rem;padding:.75rem .9rem;border:1px solid #3a463c;border-left:4px solid #c66a2e;border-radius:4px;background:#171f1b;color:#f2efe4}
+#g8app .gccKeeperNotice.is-ready{border-left-color:#7ad69b}
+#g8app .gccKeeperNotice strong{display:block;font-size:.95rem}
+#g8app .gccKeeperNotice span{display:block;color:#9ec1c9;font-size:.8rem;margin-top:.15rem}
+#g8app .gccKeeperNotice button{flex:none;min-height:38px;padding:.45rem .65rem;border:1px solid #0c4227;border-radius:4px;background:#1d7a46;color:#f2efe4;font:700 .8rem/1 var(--vx-body,Arial,sans-serif);cursor:pointer}
+#g8app .gccKeeperNotice button:hover{background:#246d49;color:#f2efe4}
+/* Dialog typography stays in the product system. */
+#g8dialog :is(input,select,button,textarea){font-family:var(--vx-body,Arial,sans-serif)!important}
+/* Quiet, readable credits: legal text stays present but stops competing with the hero. */
+#g8app .g8photocredit{font-size:.72rem!important;color:#9ab2bb!important;opacity:.88}
+/* Mobile: preserve the broadcast composition without squeezing the toss into a banner. */
+@media(max-width:700px){
+ #g8app .gccKeeperNotice{align-items:flex-start;flex-direction:column}
+ #g8app .gccKeeperNotice button{width:100%}
+}

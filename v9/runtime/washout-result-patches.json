@@ -1,0 +1,57 @@
+[
+  [
+    "window.GCC8_DELIVERY=(()=>",
+    "/* A pre-toss no-result record deliberately has no winner, innings or scorecard. */\nwindow.GCC8_WASHOUT=(()=>{\n const keys=new Set(['status','reason','round','home','away','winner','toss','homeInnings','awayInnings','scorecard','ladderBefore','ladderAfter']);\n const club=c=>c&&typeof c==='object'&&!Array.isArray(c)&&typeof c.abbr==='string'&&/^[A-Z]{2,4}$/.test(c.abbr)&&typeof c.name==='string'&&c.name.length>0&&typeof c.ground==='string'&&c.ground.length>0;\n function valid(r,fixture=null){\n  if(!r||typeof r!=='object'||Array.isArray(r)||Object.keys(r).some(k=>!keys.has(k))||r.status!=='noResult'||r.reason!=='rainBeforeToss'||!Number.isInteger(r.round)||r.round<1||r.round>14||!club(r.home)||!club(r.away)||r.home.abbr===r.away.abbr||r.home.ground==='Docklands Stadium')return false;\n  if(['winner','toss','homeInnings','awayInnings','scorecard'].some(k=>r[k]!==null))return false;\n  if(['ladderBefore','ladderAfter'].some(k=>r[k]!==undefined&&(!Number.isInteger(r[k])||r[k]<1||r[k]>8)))return false;\n  if(fixture&&(fixture.round!==r.round||['home','away'].some(k=>['abbr','name','ground'].some(p=>fixture[k]?.[p]!==r[k][p]))))return false;\n  return true;\n }\n function create(fixture){\n  const r={status:'noResult',reason:'rainBeforeToss',round:fixture?.round,home:fixture?.home,away:fixture?.away,winner:null,toss:null,homeInnings:null,awayInnings:null,scorecard:null};\n  if(!valid(r,fixture))throw Error('Invalid pre-toss washout fixture');return r;\n }\n return {create,valid};\n})();\nwindow.GCC8_DELIVERY=(()=>",
+    1
+  ],
+  [
+    "X.designResultCardData=r=>{\n  if(!r)return '';",
+    "X.designResultCardData=r=>{\n  if(!r)return '';\n  if(r.status==='noResult'){if(!window.GCC8_WASHOUT.valid(r))throw Error('Invalid no-result record');const side=c=>({name:c.name,colour:c.c,ink:X.clubInk(c),badge:badge(c)});return {noResult:true,context:`Round ${r.round} · ${r.home.ground}`,sides:[side(r.home),side(r.away)]};}",
+    1
+  ],
+  [
+    "X.views.result=()=>{\n  const r=ui.result,regular=s.results.includes(r),next=regular?G.nextUserFixture():null;",
+    "X.views.result=()=>{\n  const r=ui.result,regular=s.results.includes(r),next=regular?G.nextUserFixture():null;\n  if(r?.status==='noResult'){const upcoming=(s.fullSchedule[r.round]||[]).find(f=>[f.home.abbr,f.away.abbr].includes(s.userClub.abbr));const opponent=upcoming?(upcoming.home.abbr===s.userClub.abbr?upcoming.away:upcoming.home):null;return {top:{year:s.year,nextAction:'matchday',nextLabel:upcoming?'Next match':'League wrap-up',noScorebook:true},body:{score:X.designResultCardData(r),continuation:{kicker:upcoming?'UP NEXT · ROUND '+(r.round+1):'LEAGUE COMPLETE',headline:upcoming?`${opponent.name} · ${upcoming.home.abbr===s.userClub.abbr?'Home':'Away'}`:'Fourteen fixtures complete'},ladder:r.ladderAfter}};}",
+    1
+  ],
+  [
+    " return {create,valid};",
+    " function scheduled(seed,year,fixture,weather){\n  const {home,away,round}=fixture;\n  if(!Number.isFinite(seed)||!Number.isInteger(round)||round<1||round>14||home.ground==='Docklands Stadium')return false;\n  // Provisional gameplay probabilities, independent of the match and rain-delay RNGs.\n  const chance=weather?.code==='COOL_DAMP'?.035:weather?.code==='OVERCAST'?.020:0;\n  if(!chance)return false;\n  const key=JSON.stringify(['gcc-pre-toss-washout-v1',seed,year,round,home.abbr,away.abbr]);\n  let hash=2166136261;\n  for(let i=0;i<key.length;i++)hash=Math.imul(hash^key.charCodeAt(i),16777619);\n  hash=Math.imul(hash^(hash>>>16),0x85ebca6b);\n  hash=Math.imul(hash^(hash>>>13),0xc2b2ae35);\n  return ((hash^(hash>>>16))>>>0)/4294967296<chance;\n }\n return {create,valid,scheduled};",
+    1
+  ],
+  [
+    "  function playNextRound(fromAuto = false, scheduleNext = true, captaincy = null, tossPlan = null) {",
+    "  function playLeagueFixture(fixture, captaincy = null, tossPlan = null) {\n    const {home,away,round}=fixture;\n    const tossStarted=tossPlan || (state.pendingToss?.kind==='league' && state.pendingToss.round===round &&\n      [home.abbr,away.abbr].includes(state.userClub.abbr));\n    if(!tossStarted && window.GCC8_MATCH_OUTCOME &&\n       window.GCC8_WASHOUT.scheduled(state.weatherSeed,state.year,fixture,matchWeather(home,round,state.year))){\n      const result=window.GCC8_WASHOUT.create(fixture);\n      window.GCC8_MATCH_OUTCOME.update(state.table,state.teamGames,home.abbr,away.abbr,\n        {status:'noResult',winner:null,nrr:null});\n      return result;\n    }\n    return simulateMatch(home,away,round,captaincy,tossPlan);\n  }\n\n  function playNextRound(fromAuto = false, scheduleNext = true, captaincy = null, tossPlan = null) {",
+    1
+  ],
+  [
+    "const userRes = simulateMatch(fx.home, fx.away, fx.round, captaincy, tossPlan);",
+    "const userRes = playLeagueFixture(fx, captaincy, tossPlan);",
+    1
+  ],
+  [
+    ".forEach(f => simulateMatch(f.home, f.away, f.round));",
+    ".forEach(f => playLeagueFixture(f));",
+    1
+  ],
+  [
+    "    renderMatchStory(userRes);",
+    "    if(userRes.status!=='noResult')renderMatchStory(userRes);",
+    1
+  ],
+  [
+    "    const meetings=state.results.filter(res=>{",
+    "    const meetings=state.results.filter(res=>{\n      if(res.status==='noResult')return false;",
+    1
+  ],
+  [
+    " bind('prepare',['season'],()=>{\n  const fx=G.nextUserFixture();assert(fx,'The regular season is finished.');const problem=read.xiProblem();",
+    " function preTossWashout(fixture){\n  return window.GCC8_MATCH_OUTCOME && !(s.pendingToss?.kind==='league' && s.pendingToss.round===fixture.round) &&\n   window.GCC8_WASHOUT.scheduled(s.weatherSeed,s.year,fixture,G.matchWeather(fixture.home,fixture.round,s.year));\n }\n bind('prepare',['season'],()=>{\n  const fx=G.nextUserFixture();assert(fx,'The regular season is finished.');\n  if(preTossWashout(fx)){playRound(fx.round);return;}\n  const problem=read.xiProblem();",
+    1
+  ],
+  [
+    "function playRound(round,captaincy=null,tossDecision=null){assert(!read.xiProblem(),read.xiProblem());const fx=G.nextUserFixture();assert(fx&&round===s.round+1,'The regular season is finished.');const id='league-'+round;",
+    "function playRound(round,captaincy=null,tossDecision=null){\n  const fx=G.nextUserFixture();assert(fx&&round===s.round+1,'The regular season is finished.');\n  if(preTossWashout(fx)){\n   closeDialog();G.playNextRound(false,true);\n   assert(s.round===round && s.results.at(-1)?.status==='noResult','The washout could not be recorded.');\n   ui.result=s.results.at(-1);setView('result');return;\n  }\n  assert(!read.xiProblem(),read.xiProblem());const id='league-'+round;",
+    1
+  ]
+]

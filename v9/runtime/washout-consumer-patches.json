@@ -1,0 +1,67 @@
+[
+  [
+    "const recent=s.results.slice(-5).map(r=>({round:r.round,won:r.winner.abbr===s.userClub.abbr,margin:r.marginText||''}));",
+    "const recent=s.results.slice(-5).map(r=>({round:r.round,noResult:r.status==='noResult',won:r.winner?.abbr===s.userClub.abbr,margin:r.marginText||''}));",
+    1
+  ],
+  [
+    "race,wins:t.w||0,losses:t.l||0,nrr:played?",
+    "race,wins:t.w||0,losses:t.l||0,noResults:t.nr||0,nrr:played?",
+    1
+  ],
+  [
+    "const latest=s.results.at(-1),won=latest?.winner.abbr===s.userClub.abbr;\n  const last=latest?{round:latest.round,won,margin:latest.marginText||'',",
+    "const latest=s.results.at(-1),won=latest?.winner?.abbr===s.userClub.abbr;\n  const last=latest?{round:latest.round,noResult:latest.status==='noResult',won,margin:latest.marginText||'',",
+    1
+  ],
+  [
+    "scores:[[latest.home,latest.homeInnings],[latest.away,latest.awayInnings]].map",
+    "scores:latest.status==='noResult'?[]:[[latest.home,latest.homeInnings],[latest.away,latest.awayInnings]].map",
+    1
+  ],
+  [
+    "next=!r&&f.round===s.round+1,won=r?.winner.abbr===s.userClub.abbr;",
+    "next=!r&&f.round===s.round+1,won=r?.winner?.abbr===s.userClub.abbr,noResult=r?.status==='noResult';",
+    1
+  ],
+  [
+    "return {round:f.round,ground:f.home.ground,next,won,result:!!r,\n    status:r?(won?'Won':'Lost')+' '+r.marginText:next?'Up next':'Still to play',",
+    "return {round:f.round,ground:f.home.ground,next,won,noResult,result:!!r,\n    status:noResult?'No result · Rain':r?(won?'Won':'Lost')+' '+r.marginText:next?'Up next':'Still to play',",
+    1
+  ],
+  [
+    "latest:latest?{round:latest.round,result:(latest.winner.abbr===s.userClub.abbr?'Won':'Lost')+' '+latest.marginText}:null,",
+    "latest:latest?{round:latest.round,result:latest.status==='noResult'?'No result · Rain':(latest.winner.abbr===s.userClub.abbr?'Won':'Lost')+' '+latest.marginText}:null,",
+    1
+  ],
+  [
+    "return res.map(r=>r.winner.abbr===abbr?'W':'L')",
+    "return res.map(r=>r.status==='noResult'?'NR':r.winner.abbr===abbr?'W':'L')",
+    1
+  ],
+  [
+    "const matches = completedUserMatches(includeFinals);\n    if (!matches.length) return null;",
+    "const matches = completedUserMatches(includeFinals).filter(r=>r.status!=='noResult');\n    if (!matches.length) return null;",
+    1
+  ],
+  [
+    "const diffs = { pp:0, mid:0, death:0 };\n    state.results.forEach(res => {",
+    "const diffs = { pp:0, mid:0, death:0 };\n    const played=state.results.filter(r=>r.status!=='noResult');\n    played.forEach(res => {",
+    1
+  ],
+  [
+    "const games = Math.max(1, state.results.length);\n    const sample = seasonEvidenceStage(state.results.length);",
+    "const games = Math.max(1, played.length);\n    const sample = seasonEvidenceStage(played.length);",
+    1
+  ],
+  [
+    "    const won = res ? res.winner.abbr === state.userClub.abbr : null;",
+    "    if (res?.status === 'noResult') {\n      const label = `R${f.round} · ${home ? 'vs' : '@'} ${opp.name}`;\n      const result = 'No result · Rain';\n      if (mode === 'overview') return `<div class=\"season-run-row\"><span class=\"season-run-round\">R${f.round}</span><div class=\"season-run-opponent\"><b>${home ? 'vs' : '@'} ${opp.name}</b><span>${result}</span></div><strong class=\"season-run-status\">NR</strong></div>`;\n      return `<div class=\"fixture\"><div><b>${label}</b><small>${f.home.ground}</small></div><div class=\"fixture-result\"><div class=\"result\">${result}</div></div></div>`;\n    }\n    const won = res ? res.winner.abbr === state.userClub.abbr : null;",
+    1
+  ],
+  [
+    "const matches=completedUserMatches(true);",
+    "const matches=completedUserMatches(true).filter(res=>res.status!=='noResult');",
+    2
+  ]
+]

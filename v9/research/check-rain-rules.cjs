@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const R=require('./rain-rules.cjs');
+// Selected factual reference points; missing production resources fail closed.
+const values=new Map([['120:0',566],['60:0',321],['60:4',283],['30:4',161],['30:0',172]]);
+const lookup=(b,w)=>{const key=`${b}:${w}`;if(!values.has(key))throw Error(`Unverified resource ${key}`);return values.get(key);};
+let count=0;
+function test(name,fn){fn();count++;console.log('PASS',name);}
+const first={runs:180,balls:120,wickets:6,limit:120};
+const inning=(runs,balls,wickets,limit=120)=>({runs,balls,wickets,limit});
+test('equal resources preserve target',()=>assert.equal(R.standardTarget(180,566,566,245),181));
+test('shortened chase uses resource ratio',()=>assert.equal(R.standardTarget(180,566,321,245),103));
+test('extra resources use G50',()=>assert.equal(R.standardTarget(100,321,566,245),161));
+test('multiple interruptions conserve resources',()=>{const start=R.beginInnings(lookup,120),a=R.interrupt(lookup,start,60,4,90),b=R.interrupt(lookup,a,60,4,60);assert.equal(a.resource,444);assert.equal(b.resource,283);assert.equal(start.limit,120);assert.equal(R.standardTarget(180,566,a.resource,245),142);assert.equal(R.standardTarget(180,566,b.resource,245),91);});
+test('missing mid-over resources fail closed',()=>assert.throws(()=>R.resource(lookup,61,4),/Unverified/));
+test('cannot restore overs or remove completed balls',()=>{const a=R.beginInnings(lookup,120);assert.throws(()=>R.interrupt(lookup,a,60,4,121));assert.throws(()=>R.interrupt(lookup,a,60,4,59));});
+test('pre-match abandonment',()=>assert.deepEqual(R.result({first:null,second:null,target:181,terminated:true}),{kind:'noResult',winner:null}));
+test('rain before five overs',()=>assert.equal(R.result({first,second:inning(50,29,1),target:60,terminated:true,revised:true}).kind,'noResult'));
+test('no result shares points and excludes NRR',()=>{const o={kind:'noResult',winner:null};assert.deepEqual(R.leaguePoints(o),[1,1]);assert.equal(R.nrrContribution(first,inning(50,29,1),o),null);});
+test('five-over rain termination',()=>assert.deepEqual(R.result({first,second:inning(56,30,2),target:55,terminated:true,revised:true}),{kind:'win',winner:'second',par:54,margin:2,marginUnit:'runs',method:'standardDL'}));
+test('equal par ties',()=>assert.equal(R.result({first,second:inning(54,30,2),target:55,terminated:true,revised:true}).kind,'tie'));
+test('below par loses by runs',()=>assert.equal(R.result({first,second:inning(50,30,2),target:55,terminated:true,revised:true}).margin,4));
+test('completed revised chase wins by wickets',()=>{const o=R.result({first,second:inning(103,55,3,60),target:103,revised:true});assert.equal(o.margin,7);assert.equal(o.marginUnit,'wickets');});
+test('early completed chase',()=>assert.equal(R.result({first:{runs:12,balls:15,wickets:10,limit:120},second:inning(13,8,0),target:13}).winner,'second'));
+test('early all-out chase',()=>assert.equal(R.result({first,second:inning(20,25,10),target:181}).winner,'first'));
+test('unfinished innings not a loss',()=>assert.equal(R.result({first,second:inning(50,30,2),target:181}).kind,'inProgress'));
+test('unverified par rejected',()=>assert.throws(()=>R.result({first,second:inning(50,30,2),target:181,terminated:true})));
+test('above par before finals minimum not a chase win',()=>assert.equal(R.result({first,second:inning(60,54,2),target:59,terminated:true,revised:true,minimumBalls:60}).kind,'noResult'));
+test('same distinction at 4.5 overs',()=>assert.equal(R.result({first,second:inning(70,29,1),target:60,terminated:true,revised:true}).kind,'noResult'));
+test('incomplete first innings cannot create result',()=>assert.equal(R.result({first:inning(100,40,2),second:inning(65,30,1),target:61,terminated:true,revised:true}).kind,'noResult'));
+test('finals below configured minimum',()=>assert.equal(R.result({first,second:inning(58,54,2),target:59,terminated:true,revised:true,minimumBalls:60}).kind,'noResult'));
+test('all-out NRR uses quota',()=>assert.deepEqual(R.nrrContribution(first,inning(100,75,10),{kind:'win'}).second,{runs:100,balls:120}));
+test('rain-stop NRR uses par and same balls',()=>assert.deepEqual(R.nrrContribution(first,inning(56,30,2),{kind:'win'},{terminated:true,revised:true,target:55}),{first:{runs:54,balls:30},second:{runs:56,balls:30}}));
+test('revised completed chase NRR',()=>assert.deepEqual(R.nrrContribution(first,inning(103,55,3,60),{kind:'win'},{revised:true,target:103}),{first:{runs:102,balls:60},second:{runs:103,balls:55}}));
+test('reduced bowler caps',()=>assert.deepEqual([5,9,10,11,20].map(R.maximumBowlerOvers),[2,2,2,3,4]));
+console.log(`${count} checks passed`);
