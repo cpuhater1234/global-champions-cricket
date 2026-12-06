@@ -19343,7 +19343,7 @@ function unusedDraftNeeds(root){
 @media(max-width:620px){.gccHistorySeasonGrid{grid-template-columns:minmax(0,1fr)}.gccHistoryRecordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gccHistoryRecord{padding:10px}.gccHistoryRecord>b{font-size:.8125rem}}
 @media(max-width:420px){.gccHistoryMetrics{gap:5px}.gccHistoryMetrics>div{padding-inline:4px}.gccHistoryMetrics dt{font-size:.75rem}.gccHistorySeason{padding:12px}.gccHistoryList li{grid-template-columns:1fr;gap:3px}.gccHistoryList li>span{text-align:left}.gccHistoryRecordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gccHistoryRecord{padding:8px}}
 /* 091-premium-skin.css — Unified 4-tier surface system, 1px hairlines, and broadcast typography */
-:root {
+:root, #g8app, #g8dialog {
   --gcc-ground: #0b0e14;
   --gcc-inset: #10141d;
   --gcc-panel: #151a24;
@@ -19711,5 +19711,22 @@ html body, #g8app, #g8dialog {
 }
 #g8app .gccV9Draft .gccuiPlayers .gccuiPlayer:hover {
   background: var(--gcc-raised) !important;
-}</style>
+}
+/* 13. XI Selection, Matchday, Fixtures & Offseason — Flat Surface & Shadow Cleanup */
+#g8app :is(.g8selectionground, .g8rulenote, .gccKeeperNotice, .gccuiScheduleCard) {
+  background: var(--gcc-panel) !important;
+  border: 1px solid var(--gcc-line) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+#g8app :is(.g8rulenote, .gccKeeperNotice) {
+  border-left: 3px solid var(--club-accent, #ed7547) !important;
+}
+#g8app .gccuiScheduleCard.is-next {
+  border-top: 3px solid var(--club-accent, #ed7547) !important;
+}
+#g8app :is(.gccuiPanel, .gccDecisionRail, .gccuiFixture, .gccuiMatchdayInfo, .g8annualhero, .g8seasonplan, .g8dressingroom) {
+  box-shadow: none !important;
+}
+</style>
 </body></html>
