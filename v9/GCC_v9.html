@@ -19524,5 +19524,88 @@ html body, #g8app, #g8dialog {
   color: var(--club-ink, #0b0e14) !important;
   border-color: transparent !important;
 }
+
+/* 10. Club Guide (ClubConfirm) — Flat Dialog Framing */
+#g8dialog:has(.g8clubbrief) .g8modalbody {
+  gap: 12px !important;
+  padding: 14px 18px 0 !important;
+}
+#g8dialog .g8clubidentitypanel {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--gcc-line-strong) !important;
+  border-radius: 0 !important;
+  padding: 0 0 12px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+#g8dialog .g8clubbrief {
+  gap: 20px !important;
+}
+#g8dialog .g8clubbrief > .g8sheet {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#g8dialog .g8clubbrief > .g8clubplan {
+  border-left: 1px solid var(--gcc-line) !important;
+  padding-left: 20px !important;
+}
+#g8dialog .g8clubbrief .g8briefhead {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 0 8px !important;
+}
+#g8dialog .g8clubbrief .g8briefbody {
+  padding: 0 !important;
+  gap: 10px !important;
+}
+#g8dialog .g8clubbrief .g8groundbands {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+#g8dialog .g8clubbrief .g8groundbands > .g8conditionread {
+  border: 0 !important;
+  border-top: 1px solid var(--gcc-line) !important;
+  border-left: 0 !important;
+  padding: 8px 0 !important;
+  min-height: 0 !important;
+}
+#g8dialog .g8clubpriorities {
+  gap: 0 !important;
+}
+#g8dialog .g8clubpriorities > li {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--gcc-line) !important;
+  border-radius: 0 !important;
+  padding: 10px 0 !important;
+}
+#g8dialog .g8clubpriorities > li:first-child {
+  border-top: 1px solid var(--gcc-line) !important;
+  padding-top: 10px !important;
+}
+#g8dialog .g8clubpriorities > li:last-child {
+  border-bottom: 0 !important;
+  padding-bottom: 4px !important;
+}
+#g8dialog .g8clubconfirm {
+  background: var(--gcc-panel) !important;
+  border-top: 1px solid var(--gcc-line-strong) !important;
+  box-shadow: none !important;
+  padding: 12px 0 14px !important;
+}
+@media (max-width: 719px) {
+  #g8dialog .g8clubbrief > .g8clubplan {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    border-top: 1px solid var(--gcc-line) !important;
+    padding-top: 14px !important;
+  }
+}
 </style>
 </body></html>
