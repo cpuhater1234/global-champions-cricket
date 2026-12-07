@@ -50,7 +50,7 @@ SCAN_CONTRAST = r"""(root) => {
     };
     const out = [];
     for (const node of [root, ...root.querySelectorAll('*')]) {
-        if (node.closest('script,style,noscript,[aria-hidden="true"]')) continue;
+        if (node.closest('script,style,noscript')) continue;
         const directText = [...node.childNodes]
             .filter(child => child.nodeType === Node.TEXT_NODE)
             .map(child => child.textContent).join('').trim();

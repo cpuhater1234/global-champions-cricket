@@ -15,7 +15,13 @@ def main():
         page.set_content("""
             <main id="g8stage" data-view="fixture" style="background: white">
                 <div style="color: #999">Direct text <span style="color: black">child</span></div>
-                <div aria-hidden="true" style="color: #999">Hidden text</div>
+                <style>
+                    .gccDismissalRow { display: none; }
+                    @media (max-width: 480px) { .gccDismissalRow { display: table-row; } }
+                </style>
+                <table><tbody><tr class="gccDismissalRow" aria-hidden="true">
+                    <td style="color: #999">Phone dismissal</td>
+                </tr></tbody></table>
                 <div style="position: absolute; width: 1px; height: 1px;
                             clip-path: inset(50%); color: #999">Screen reader text</div>
                 <svg width="100" height="50" viewBox="0 0 200 100">
@@ -26,7 +32,7 @@ def main():
         """)
         row = {"screen": "fixture", "width": 320, **page.evaluate(MEASURE)}
         failures = {item["text"]: item for item in row["contrast"]}
-        assert set(failures) == {"Direct text", "SVG label"}, failures
+        assert set(failures) == {"Direct text", "SVG label", "Phone dismissal"}, failures
         svg = failures["SVG label"]
         assert svg["size"] == 15 and svg["need"] == 4.5 and 3 < svg["cr"] < 4.5, svg
         target, = row["hitTargets"]
@@ -36,6 +42,8 @@ def main():
             write_report(report, [row])
             saved, = json.loads(report.read_text())["hit_target_failures"]
             assert saved["width"] == 320 and saved["targetWidth"] == 32, saved
+        page.set_viewport_size({"width": 481, "height": 480})
+        assert "Phone dismissal" not in {item["text"] for item in page.evaluate(MEASURE)["contrast"]}
         browser.close()
     print("PASS layout scanner regressions")
 
