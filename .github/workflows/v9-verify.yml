@@ -1,0 +1,41 @@
+name: v9 Verify
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          npm --prefix v9 install --no-save
+          python -m pip install --upgrade pip
+          pip install playwright
+          playwright install chromium
+
+      - name: Build v9 playable
+        run: python -X utf8 v9/build.py v9/GCC_v9.html --compile-react
+
+      - name: Verify playable SHA-256
+        run: |
+          cd v9
+          sha256sum -c playable.sha256
+
+      - name: Run Playwright browser certification
+        run: |
+          expected=$(awk '{print $1}' v9/playable.sha256)
+          python v9/check_v117_browser_cert.py v9/GCC_v9.html --sha256 "$expected"

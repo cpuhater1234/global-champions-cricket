@@ -1,6 +1,8 @@
 
 /* GCC v114 cleanup — preserve-mode evolution. */
-:root{--gcc-action:#1d7a46;--gcc-action-ink:#f2efe4;--gcc-brand:#c66a2e;--gcc-panel:#171f1b;--gcc-rule:#3a463c}
+/* Surface tokens are owned by 019-charcoal-tokens.css; only the action
+   language is declared here. */
+:root{--gcc-action:#1d7a46;--gcc-action-ink:#f2efe4;--gcc-brand:#c66a2e;--gcc-rule:var(--gcc-line)}
 /* One action language: club colour identifies a side; felt means press this. */
 #g8app .g8button.g8primary,
 #g8dialog .g8button.g8primary,

@@ -27,7 +27,9 @@ On this isolated integration branch, the version-controlled `v117-source/` works
 - **Captaincy browser test:** [captaincy_layer_v116.py](https://github.com/cpuhater1234/global-champions-cricket/blob/v116/captaincy_layer_v116.py). Run `python captaincy_layer_v116.py --html "GCC_v116_release (1).html"` after installing Playwright/Chromium. The default uses disposable local HTTP browser storage; `--mode isolated` is a non-native fallback.
 - **GitHub organization guide:** [REPOSITORY_GUIDE.md](https://github.com/cpuhater1234/global-champions-cricket/blob/v116/docs/REPOSITORY_GUIDE.md).
 
-The [v116 source reconciliation audit](docs/release/V116_SOURCE_RECONCILIATION.md) records the verified 17-style/22-script frozen release inventory, an exact extraction round trip, and the unresolved maintained-builder parity.\n\nThe older v101 and v112 handoffs are historical references, not alternative release instructions. Keep the playable binary frozen and record any future gameplay or source change as a separate, explicitly tested release candidate.
+The [v116 source reconciliation audit](docs/release/V116_SOURCE_RECONCILIATION.md) records the verified 17-style/22-script frozen release inventory, an exact extraction round trip, and the unresolved maintained-builder parity.
+
+The older v101 and v112 handoffs are historical references, not alternative release instructions. Keep the playable binary frozen and record any future gameplay or source change as a separate, explicitly tested release candidate.
 
 ## Current scope
 
