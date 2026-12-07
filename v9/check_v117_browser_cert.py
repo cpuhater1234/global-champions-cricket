@@ -248,13 +248,29 @@ with sync_playwright() as w:
     p.locator('#g8search').fill('')
     assert p.evaluate("window.gccDraftSearch===document.querySelector('#g8search')")
     control_viewport = p.viewport_size
-    for width in (320, 390, 600):
+    for width in (320, 390, 480, 600):
         resize_viewport(p, {**control_viewport, "width": width})
         assert p.locator(".gccuiTurnActions").evaluate("""group => {
             const buttons = [...group.querySelectorAll('button')].filter(button => button.offsetWidth);
             return buttons.length >= 2 && group.scrollWidth <= group.clientWidth + 1 &&
                 buttons.every(button => button.offsetHeight >= 44 && button.scrollWidth <= button.clientWidth + 1);
         }"""), width
+        if width <= 480:
+            assert p.locator(".gccuiFilters").evaluate("""filters => {
+                const labels = [...filters.querySelectorAll('label')];
+                return labels.length >= 3 && labels.every(label =>
+                    Math.abs(label.getBoundingClientRect().width - filters.clientWidth) <= 1
+                );
+            }"""), width
+            assert p.locator(".gccuiTurnActions").evaluate("""group => {
+                const skip = group.querySelector('[data-action=skipPick]');
+                if (!skip) return false;
+                if (skip.disabled) return true;
+                if (!skip.getClientRects().length) return false;
+                const label = skip.lastElementChild;
+                return Math.abs(skip.getBoundingClientRect().width - group.clientWidth) <= 1 &&
+                    label.scrollWidth <= label.clientWidth + 1;
+            }"""), width
     resize_viewport(p, control_viewport)
     audit('Draft room')
     print('PASS persistent React draft room and filter input identity', flush=True)
@@ -1097,6 +1113,17 @@ with sync_playwright() as w:
     stage.get_by_text('What to take into next season', exact=True).click()
     assert review_analysis.is_visible()
     audit('Season review')
+    compare_cards = stage.locator('[data-v9-season-plan=react] .g8compare')
+    assert compare_cards.count() > 0
+    assert compare_cards.evaluate_all("""cards => cards.every(card => {
+        const css = getComputedStyle(card);
+        return parseFloat(css.paddingInlineStart) >= 8 && parseFloat(css.paddingInlineEnd) >= 8;
+    })""")
+    assert not any(
+        panel["panel"].split().count("g8compare")
+        for row in layout_rows if row["screen"] == "Season review"
+        for panel in row["tightPanels"]
+    )
     print('PASS persistent React Season Analysis in review', flush=True)
     contributors=stage.locator('[data-v9-season-contributors=react]')
     assert contributors.evaluate("e=>Object.keys(e).some(k=>k.startsWith('__reactFiber$'))")

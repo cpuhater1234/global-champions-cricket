@@ -17,8 +17,9 @@
   function selectXI() {
     if (!X.read.xiProblem()) return;
     const fit = player => s.dynasty.injuries[player.id]?.status !== 'OUT';
+    const needsSpecialist = X.roster().some(X.R.isKeeper);
     let eligible = X.roster().filter(fit);
-    if (!eligible.some(X.R.isKeeper) || eligible.length < 11) {
+    if ((needsSpecialist && !eligible.some(X.R.isKeeper)) || eligible.length < 11) {
       for (const player of X.roster().filter(player => !fit(player))) {
         const replacement = X.read.replacements(player.id).map(G.byId).find(candidate =>
           candidate && (!X.R.isKeeper(player) || X.R.isKeeper(candidate)));
@@ -27,8 +28,10 @@
       eligible = X.roster().filter(fit);
     }
     const keeper = eligible.find(X.R.isKeeper);
-    check(keeper && eligible.length >= 11, 'fit keeper and XI available');
-    const ids = [keeper, ...eligible.filter(player => player !== keeper).slice(0, 10)].map(player => player.id);
+    check(eligible.length >= 11 && (!needsSpecialist || keeper), 'eligible XI available');
+    // The match engine assigns an emergency keeper when the roster has no specialist.
+    const ordered = keeper ? [keeper, ...eligible.filter(player => player !== keeper)] : eligible;
+    const ids = ordered.slice(0, 11).map(player => player.id);
     for (const id of s.xi.slice()) if (!ids.includes(id)) G.toggleXI(id);
     for (const id of ids) if (!s.xi.includes(id)) G.toggleXI(id);
     check(!X.read.xiProblem(), 'valid XI');

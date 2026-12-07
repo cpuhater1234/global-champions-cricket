@@ -28,6 +28,6 @@ with sync_playwright() as w:
     for width in (320,390,600,768,1024,1440):
      page.set_viewport_size({'width':width,'height':900});page.wait_for_function('(w)=>innerWidth===w',arg=width);page.evaluate('async()=>{for(let i=0;i<4;i++)await new Promise(requestAnimationFrame)}');assert loc.evaluate('e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().right<=innerWidth+1')
      if width in (390,1440):page.screenshot(path=str(a.evidence/f"live-{frame['kind']}-{width}.png"),animations='disabled')
-   page.evaluate('()=>{GCC8.ui.match.running=false}');go('matchSkip');assert page.locator('[data-v9-result-score]').get_by_text('no overs lost',exact=False).is_visible()
+   page.evaluate('()=>{GCC8.ui.match.running=false}');go('matchSkip');assert page.locator('[data-v9-result-score] span').filter(has_text='no overs lost').is_visible()
   assert not errors,errors;page.close();print('PASS', 'dry control' if dry else 'naturally scheduled rain',fixture,data['events'],flush=True);return fixture,data
  f,wet=run(False);f2,dry=run(True);assert f==f2;assert wet['comparison']==dry['comparison'],'Rain changed cricket outcomes, RNG, table or stats';print('PASS identical result, RNG, points, NRR and player statistics',flush=True);(a.evidence/'report.json').write_text(json.dumps(dict(fixture=f,events=wet['events'],validatorRejections=wet['bad'],viewportChecks=12,cricketOutcomesIdentical=True),indent=2));b.close()

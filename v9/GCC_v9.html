@@ -18315,29 +18315,21 @@ p,li{text-wrap:pretty}
     padding-top: 8px;
   }
   #g8app .gccV9Draft .gccuiFilters > label:first-child { grid-column: 1 / -1; }
-  #g8app .gccV9Draft .gccuiFilters label {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-  }
-  #g8app .gccV9Draft .gccuiFilters label > span { flex: none; }
   #g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
     min-height: 0;
     padding: 8px 12px;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   #g8app .gccV9Draft .gccV9Desk .gccuiTurnActions {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-template-columns: none;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   #g8app .gccV9Draft .gccV9Desk .gccuiTurnActions > [data-action="skipPick"]:enabled {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
   #g8app .gccV9Draft .gccuiFilters:has(#g8sort) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 #g8app .gccV9Draft .gccuiFilters :is(#g8search, select) {
@@ -18349,11 +18341,6 @@ p,li{text-wrap:pretty}
     gap: 8px;
   }
   #g8app .gccV9Draft .gccuiFilters > label:first-child { grid-column: 1 / -1; }
-  #g8app .gccV9Draft .gccuiFilters label {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-  }
 }
 
 #g8app .gccV9Draft .gccuiPool > .gccuiPanelHead {
@@ -19504,6 +19491,9 @@ html body, #g8app, #g8dialog {
   background: var(--gcc-panel) !important;
   border: 1px solid var(--gcc-line) !important;
   border-radius: 8px !important;
+}
+#g8app .g8compare {
+  padding-inline: 12px;
 }
 #g8app :is(.g8offseasonsteps li, .g8pickhistory article) {
   background: var(--gcc-inset) !important;
