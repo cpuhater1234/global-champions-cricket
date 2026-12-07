@@ -70,7 +70,7 @@ function ResultScoreCard({outcome, status, glyph, context, winner, margin, sides
     </div>
     <h2 className="gccuiResultHeadline"><span>{winner} won</span> <span className="gccuiResultMargin">{margin}</span></h2>
     <DecisionRail
-      state={`${status} Â· ${winner} won ${margin}`}
+      state={`${status} · ${winner} won ${margin}`}
       evidence={context}
       consequence={decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.'}
       nextAction="Review scorecard or continue to the next match"
@@ -82,7 +82,7 @@ function ResultScoreCard({outcome, status, glyph, context, winner, margin, sides
         {index === 1 && <span className="gccuiVersus">v</span>}
         <article className="gccuiScoreSide">
           <header style={{'--side':colour,'--side-ink':legibleInk(colour, ink)}}><ClubMark markup={badge}/><h3>{name}</h3></header>
-          <div className="gccInningsRead"><strong>{score}</strong><span>{overs} Â· {note}</span></div>
+          <div className="gccInningsRead"><strong>{score}</strong><span>{overs} · {note}</span></div>
         </article>
       </React.Fragment>
     )}</div>
@@ -92,7 +92,7 @@ function ResultScoreCard({outcome, status, glyph, context, winner, margin, sides
 
 function FinalsHeader({year, name, consequences, actions}) {
   return <div className="gccuiCampaignTop" data-v9-finals-header="react">
-    <ScreenHeading kicker={year + " Â· Finals"} title={name}/>
+    <ScreenHeading kicker={year + " · Finals"} title={name}/>
     {consequences && <section className="gccuiFinalDecision" aria-label="Knockout management consequences"
       >{<ManagementConsequences data={consequences}/>} </section>}
     <div className="gccuiFinalActions">{actions.map(({label, action, args, primary}) =>
@@ -113,7 +113,7 @@ function FinalsBracket({stage, fixtures, scores, stadium, ground}) {
   return <div className="g8finals" data-v9-finals-bracket="react">
     {stage === 'ready' ? fixtures.map(({home, away, venue}, index) =>
       <section className="g8sheet" key={home.name}>
-        <span className="g8eyebrow">Semi-final {index + 1} Â· {venue}</span>
+        <span className="g8eyebrow">Semi-final {index + 1} · {venue}</span>
         <KnockoutFixture home={home} away={away}/>
         <p>Winner advances to the Grand Final.</p>
       </section>) : scores.map((score, index) => <ResultScoreCard key={index} {...score}/>)}
@@ -138,7 +138,7 @@ function MatchAwards({awards}) {
         <span className="g8eyebrow"><ClubMark markup={icon}/>{label}</span>
         <h2>{name || 'Not available'}</h2>
         <strong>{figures.map(({value, detail}, i) => <React.Fragment key={i}>
-          {i > 0 && ' Â· '}{value} <small>{detail}</small>
+          {i > 0 && ' · '}{value} <small>{detail}</small>
         </React.Fragment>)}</strong>
       </article>)}
   </section>;

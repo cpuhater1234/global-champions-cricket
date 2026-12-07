@@ -6,7 +6,7 @@ WIDTHS = (320, 390, 768, 1024, 1440)
 
 # Canvas-normalised WCAG contrast for every leaf text node (any colour space â†’ sRGB),
 # plus undersized interactive hit targets. Both scan the same root the audit measures.
-SCAN_CONTRAST = """(root) => {
+SCAN_CONTRAST = r"""(root) => {
     const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
     const ctx = canvas.getContext('2d');
     const toRgba = colour => {
@@ -49,7 +49,7 @@ SCAN_CONTRAST = """(root) => {
         return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0.01;
     };
     const out = [];
-    const textish = 'h1,h2,h3,h4,h5,h6,p,strong,b,small,dt,dd,li,span,label,th,td,summary,button,a,em,time,figcaption,caption,option';
+    const textish = 'h1,h2,h3,h4,h5,h6,p,strong,b,small,dt,dd,li,span,label,th,td,summary,button,a,em,time,figcaption,caption,option,text,tspan';
     for (const node of root.querySelectorAll(textish)) {
         if (!visible(node)) continue;
         if (node.closest('details:not([open])') && !node.closest('summary')) continue;
@@ -57,7 +57,10 @@ SCAN_CONTRAST = """(root) => {
         if (node.disabled || node.closest('[disabled],[aria-disabled=true]')) continue;
         if (![...node.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) continue;
         const cs = getComputedStyle(node);
-        const fg = toRgba(cs.color);
+        // SVG text is painted with fill, not color.
+        const isSvg = node instanceof SVGElement;
+        const paint = isSvg && cs.fill && cs.fill !== 'none' ? cs.fill : cs.color;
+        const fg = toRgba(paint);
         if (fg[3] < 0.05) continue;
         const bgs = background(node);
         // Text must be legible against every gradient stop; grade on the worst one.
@@ -91,8 +94,8 @@ SCAN_HIT_TARGETS = """(root) => {
         if (node.closest('details:not([open])') && !node.closest('summary')) continue;
         const r = node.getBoundingClientRect();
         if (!r.width || !r.height || node.closest('[inert]')) continue;
-        if (r.height < 44) out.push({text: (node.getAttribute('aria-label') || node.textContent).trim().slice(0, 40),
-            tag: node.tagName.toLowerCase(), height: Math.round(r.height)});
+        if (r.height < 44 || r.width < 44) out.push({text: (node.getAttribute('aria-label') || node.textContent).trim().slice(0, 40),
+            tag: node.tagName.toLowerCase(), width: Math.round(r.width), height: Math.round(r.height)});
     }
     return out;
 }"""
@@ -190,7 +193,7 @@ def write_report(path, rows):
                  "fg": item.get("fg"), "bg": item.get("bg"), "disabled": item.get("disabled")}
                 for row in rows for item in row.get("contrast", [])]
     targets = [{"screen": row["screen"], "width": row["width"], "text": item["text"],
-                "height": item["height"]}
+                "targetWidth": item["width"], "height": item["height"]}
                for row in rows for item in row.get("hitTargets", [])]
     Path(path).write_text(json.dumps({"measurements": len(rows), "issues": failures,
         "contrast_failures": contrast, "hit_target_failures": targets,

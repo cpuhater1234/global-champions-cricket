@@ -62,12 +62,20 @@ with sync_playwright() as w:
             layout_rows.extend(rows)
             # Preserve completed measurements even when a long journey is interrupted.
             write_report(options.layout_report, layout_rows)
-            # Contrast and hit-target regressions fail the release, but are recorded here and
-            # asserted once at the end so a single run reports every offending screen.
+            # Layout (overflow/controls/headings), contrast and hit-target regressions fail the
+            # release, but are recorded here and asserted once at the end so a single run reports
+            # every offending screen rather than stopping at the first.
             layout_problems.extend(
                 {'screen': row['screen'], 'width': row['width'], **item}
                 for row in rows
                 for item in [*row.get('contrast', []), *row.get('hitTargets', [])]
+            )
+            layout_problems.extend(
+                {'screen': row['screen'], 'width': row['width'],
+                 'kind': 'layout', 'overflow': row['overflow'], 'surfaceOverflow': row['surfaceOverflow'],
+                 'controls': row['controls'], 'headings': row['headings']}
+                for row in rows
+                if row['overflow'] > 1 or row['surfaceOverflow'] > 1 or row['controls'] or row['headings']
             )
     def go(action,*args):
         assert p.evaluate('([a,args])=>GCC8.dispatch(a,args)',[action,list(args)]), (action,p.locator('#g8feedback').text_content())
