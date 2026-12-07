@@ -520,7 +520,7 @@ html body, #g8app, #g8dialog {
 /* 2. Replace Heavy 2px/3px Borders with 1px Hairlines */
 #g8app :is(.gccuiPanel, .g8sheet, .g8preflight, .gccScorecard, .gcc-scoreinnings, .gccuiLiveScoreboard, .g8overrow, .g8disclosure, .gccPreviewSection, .gccDecisionRail),
 #g8dialog {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border: 1px solid var(--gcc-line) !important;
   border-radius: 8px !important;
   box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45) !important;
@@ -582,7 +582,7 @@ html body, #g8app, #g8dialog {
 
 /* 5. Draft Player Cards */
 #g8app .gccuiPlayer {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border: 1px solid var(--gcc-line) !important;
   border-top: 3px solid var(--role-edge, #64748b) !important;
   border-radius: 8px !important;
@@ -643,7 +643,7 @@ html body, #g8app, #g8dialog {
 
 /* 8. Remaining Screens: Hub, Offseason, Trade, Finals, History & Interactive Polish */
 #g8hud, #g8app :is(.g8clubcard, .g8annualhero, .g8seasonplan, .g8compare, .g8dressingroom, .gccDevPanel, .gccTradeSide, .g8drawcard, .g8draftsummary, .g8bracket, .g8awards, .g8history) {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border: 1px solid var(--gcc-line) !important;
   border-radius: 8px !important;
 }
@@ -728,7 +728,7 @@ html body, #g8app, #g8dialog {
   padding-bottom: 4px;
 }
 #g8dialog .g8clubconfirm {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border-top: 1px solid var(--gcc-line-strong) !important;
   box-shadow: none !important;
   padding: 12px 0 14px;
@@ -744,7 +744,7 @@ html body, #g8app, #g8dialog {
 
 /* 11. Club Chooser & Signing Window — Flat Surface & Type Hierarchy */
 #g8app .g8club.g8franchise {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border: 2px solid var(--gcc-line-strong) !important;
   border-radius: 8px;
   box-shadow: none !important;
@@ -754,7 +754,7 @@ html body, #g8app, #g8dialog {
   box-shadow: none !important;
 }
 #g8app .g8club.g8franchise .g8clubbody {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   padding: 14px 16px 16px;
   gap: 5px;
 }
@@ -798,7 +798,7 @@ html body, #g8app, #g8dialog {
 }
 
 #g8app :is(.g8windowpanel, .g8wirepanel) {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border: 1px solid var(--gcc-line) !important;
   border-radius: 8px;
   box-shadow: none !important;
@@ -848,7 +848,7 @@ html body, #g8app, #g8dialog {
 
 /* 13. XI Selection, Matchday, Fixtures & Offseason — Flat Surface & Shadow Cleanup */
 #g8app :is(.g8selectionground, .g8rulenote, .gccKeeperNotice, .gccuiScheduleCard) {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border: 1px solid var(--gcc-line) !important;
   border-radius: 8px !important;
   box-shadow: none !important;
@@ -907,7 +907,7 @@ html body, #g8app, #g8dialog {
 #g8app .gcc-livegrid > *,
 #g8app [data-v9-result-score="react"],
 #g8app .gcc-worm {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border: 2px solid #566459 !important;
 }
 #g8app .gccuiScoreSide {
@@ -958,7 +958,7 @@ html body, #g8app, #g8dialog {
 #g8dialog .g8guideintro,
 #g8app .g8guidecard,
 #g8dialog .g8guidecard {
-  background: var(--gcc-panel);
+  background: #263a2e;
   border-color: var(--gcc-line);
   color: var(--gcc-text);
 }
@@ -1029,18 +1029,7 @@ html body, #g8app, #g8dialog {
   min-height: 56px;
 }
 
-/* Protected match presentation */
-#g8app .gcc-livegrid > *,
-#g8app [data-v9-result-score="react"],
-#g8app .gcc-worm {
-  background: rgb(32, 43, 36) !important;
-  border-width: 2px !important;
-}
 
-#g8app .gccuiScoreSide,
-#g8dialog .gccuiScoreSide {
-  background: rgb(24, 35, 28) !important;
-}
 
 #g8app .g8overrow {
   display: flex;
@@ -1052,7 +1041,7 @@ html body, #g8app, #g8dialog {
 
 #g8app .gccuiScoreSide > header,
 #g8dialog .gccuiScoreSide > header {
-  background: var(--gcc-panel) !important;
+  background: rgb(32, 43, 36) !important;
   border-left: 4px solid var(--club-accent, #e6c17b);
   min-height: 44px;
   padding: 10px 14px;
