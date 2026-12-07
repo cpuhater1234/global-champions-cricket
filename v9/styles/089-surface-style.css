@@ -641,6 +641,9 @@ html body, #g8app, #g8dialog {
   border: 1px solid var(--gcc-line) !important;
   border-radius: 8px !important;
 }
+#g8app .g8compare {
+  padding-inline: 12px;
+}
 #g8app :is(.g8offseasonsteps li, .g8pickhistory article) {
   background: var(--gcc-inset) !important;
   border: 1px solid var(--gcc-line) !important;

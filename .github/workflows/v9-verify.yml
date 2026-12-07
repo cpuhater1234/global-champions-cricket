@@ -22,7 +22,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          npm --prefix v9 install --no-save
+          npm --prefix v9 ci
           python -m pip install --upgrade pip
           pip install playwright
           playwright install chromium
@@ -34,6 +34,9 @@ jobs:
         run: |
           cd v9
           sha256sum -c playable.sha256
+
+      - name: Run layout scanner regressions
+        run: python v9/check_layout_scanners.py
 
       - name: Run Playwright browser certification
         run: |
