@@ -1029,9 +1029,17 @@ html body, #g8app, #g8dialog {
   min-height: 56px;
 }
 
-#g8app .gcc-livegrid > * {
-  background: var(--gcc-panel);
-  border: 1px solid var(--gcc-line);
+/* Protected match presentation */
+#g8app .gcc-livegrid > *,
+#g8app [data-v9-result-score="react"],
+#g8app .gcc-worm {
+  background: rgb(32, 43, 36) !important;
+  border-width: 2px !important;
+}
+
+#g8app .gccuiScoreSide,
+#g8dialog .gccuiScoreSide {
+  background: rgb(24, 35, 28) !important;
 }
 
 #g8app .g8overrow {

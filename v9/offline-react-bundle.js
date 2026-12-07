@@ -1704,10 +1704,10 @@ function ManagementConsequences({ data }) { if (!data)
                 e.player && React.createElement(ManagementAction, { label: `Review ${e.player.name}`, action: "manageInspect", args: [e.player.id], small: true })))))) : React.createElement("p", { className: "gccuiConsequenceQuiet" }, "No new management consequences recorded for this match.")); }
 function DecisionRail({ state, evidence, consequence, nextAction, tone = 'neutral' }) {
     const items = [
-        state && ['State', state],
-        evidence && ['Evidence', evidence],
-        consequence && ['Consequence', consequence],
-        nextAction && ['Next action', nextAction]
+        state && ['Status', state],
+        evidence && ['Read', evidence],
+        consequence && ['Impact', consequence],
+        nextAction && ['Next step', nextAction]
     ].filter(Boolean);
     if (!items.length)
         return null;
