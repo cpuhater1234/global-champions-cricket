@@ -788,7 +788,7 @@ function ResultScoreCard({ outcome, status, glyph, context, winner, margin, side
                 " won"),
             " ",
             React.createElement("span", { className: "gccuiResultMargin" }, margin)),
-        React.createElement(DecisionRail, { state: `${status} Â· ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
+        React.createElement(DecisionRail, { state: `${status} · ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
         decision && React.createElement(ManagementConsequences, { data: decision }),
         React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge, score, overs, note }, index) => React.createElement(React.Fragment, { key: name },
             index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
@@ -800,13 +800,13 @@ function ResultScoreCard({ outcome, status, glyph, context, winner, margin, side
                     React.createElement("strong", null, score),
                     React.createElement("span", null,
                         overs,
-                        " \u00C2\u00B7 ",
+                        " \u00B7 ",
                         note)))))),
         tieBreak && React.createElement(SuperOvers, { ...tieBreak }));
 }
 function FinalsHeader({ year, name, consequences, actions }) {
     return React.createElement("div", { className: "gccuiCampaignTop", "data-v9-finals-header": "react" },
-        React.createElement(ScreenHeading, { kicker: year + " Â· Finals", title: name }),
+        React.createElement(ScreenHeading, { kicker: year + " · Finals", title: name }),
         consequences && React.createElement("section", { className: "gccuiFinalDecision", "aria-label": "Knockout management consequences" },
             React.createElement(ManagementConsequences, { data: consequences }),
             " "),
@@ -829,7 +829,7 @@ function FinalsBracket({ stage, fixtures, scores, stadium, ground }) {
         React.createElement("span", { className: "g8eyebrow" },
             "Semi-final ",
             index + 1,
-            " \u00C2\u00B7 ",
+            " \u00B7 ",
             venue),
         React.createElement(KnockoutFixture, { home: home, away: away }),
         React.createElement("p", null, "Winner advances to the Grand Final."))) : scores.map((score, index) => React.createElement(ResultScoreCard, { key: index, ...score })));
@@ -852,7 +852,7 @@ function MatchAwards({ awards }) {
             label),
         React.createElement("h2", null, name || 'Not available'),
         React.createElement("strong", null, figures.map(({ value, detail }, i) => React.createElement(React.Fragment, { key: i },
-            i > 0 && ' Â· ',
+            i > 0 && ' · ',
             value,
             " ",
             React.createElement("small", null, detail)))))));
