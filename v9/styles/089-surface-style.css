@@ -134,7 +134,7 @@
 :is(#g8stage,#g8dialog) select {
   appearance:none; box-sizing:border-box; width:100%; min-width:0; min-height:48px;
   padding:10px 40px 10px 14px; border:1px solid #708276; border-radius:6px;
-  background:#243229 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23d3ddce' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px 16px no-repeat;
+  background:var(--gcc-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23d3ddce' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px 16px no-repeat;
   color:#f2efe4; color-scheme:dark; cursor:pointer;
   font:600 15px/1.4 var(--vx-body, Arial, sans-serif);
 }
@@ -155,16 +155,16 @@
   .gccAbilityTrack>i,.g8comparesecond .gccAbilityTrack>i{background:CanvasText}
 }
 .gccTeamAnalysis {
-  --gcc-analysis-inset:var(--gcc-v9-panel-inset,14px); display:grid; gap:16px; padding:var(--gcc-analysis-inset); background:#203028; border:0; border-radius:8px; color:#f2efe4;
+  --gcc-analysis-inset:var(--gcc-v9-panel-inset,14px); display:grid; gap:16px; padding:var(--gcc-analysis-inset); background:var(--gcc-panel); border:0; border-radius:8px; color:#f2efe4;
 }
 #g8dialog .gccSquadAnalysis { display:grid; gap:12px; min-width:0; }
 #g8dialog .gccSquadOverview {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
   padding:14px; border:1px solid #647568; border-left:4px solid var(--club-accent);
-  border-radius:5px; background:#243229; color:#f2efe4;
+  border-radius:5px; background:var(--gcc-panel); color:#f2efe4;
 }
 #g8dialog .gccSquadOverview h3,#g8dialog .gccSquadForm h3 { margin:0; color:inherit; }
-#g8dialog .gccSquadFigures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:12px 0; background:#1d2c24; border-radius:8px; }
+#g8dialog .gccSquadFigures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:12px 0; background:var(--gcc-inset); border-radius:8px; }
 #g8dialog .gccSquadFigures>div {
   min-width:0; display:grid; grid-template-rows:1fr auto; align-items:center; gap:4px; padding:8px 6px; text-align:center;
   border:0; border-radius:0; background:transparent; color:#f2efe4;
@@ -275,7 +275,7 @@
 .gccSeasonAnalysis{container-type:inline-size;color:#edf3ed;background:transparent;border:0;padding:0;margin-block:12px;min-width:0}
 #g8app .gccSeasonAnalysis>.gccSeasonSample{color:#b9cbbd!important;margin:0 0 10px;font-size:.875rem;font-weight:650}
 .gccSeasonMetrics{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
-.gccSeasonMetric{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.7fr));align-items:center;gap:8px 12px;padding:12px 14px;background:#263a2e;border:0;border-radius:6px;min-width:0}
+.gccSeasonMetric{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.7fr));align-items:center;gap:8px 12px;padding:12px 14px;background:var(--gcc-raised);border:0;border-radius:6px;min-width:0}
 .gccSeasonMetric h3{font-size:1rem;font-weight:750;color:#edf3ed;line-height:1.3;margin:0;min-width:0;overflow-wrap:break-word}
 .gccSeasonMetric dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;min-width:0;grid-column:2/-1}
 .gccSeasonMetric dl>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:4px;min-width:0}
@@ -300,14 +300,14 @@
 :is(#g8app,#g8dialog) .gccDevHeading h3{font:750 1.25rem/1.25 var(--vx-body,Arial,sans-serif)!important;color:#edf3ed!important;margin:0;text-transform:none!important;letter-spacing:normal!important;overflow-wrap:break-word}
 :is(#g8app,#g8dialog) .gccDevHeading p,:is(#g8app,#g8dialog) .gccDevNote{font-size:.85rem;line-height:1.45;color:#b9cbbd!important;margin:0}
 .gccDevSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
-.gccDevSummary>div{min-width:0;background:#263a2e;border-radius:6px;padding:10px 6px;text-align:center;display:grid;gap:4px}
+.gccDevSummary>div{min-width:0;background:var(--gcc-raised);border-radius:6px;padding:10px 6px;text-align:center;display:grid;gap:4px}
 .gccDevSummary dt{font-size:.8rem;line-height:1.3;overflow-wrap:break-word;color:#c0d1c2}
 .gccDevSummary dd{font-size:1.5rem;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;margin:0}
 :is(#g8app,#g8dialog) .gccDevPanel .gccDevUp{color:#a8dfa9!important}:is(#g8app,#g8dialog) .gccDevPanel .gccDevDown{color:#ffb5a5!important}:is(#g8app,#g8dialog) .gccDevPanel .gccDevSteady{color:#e4eae4!important}
 .gccDevGroup{display:grid;gap:8px;min-width:0}
 :is(#g8app,#g8dialog) .gccDevGroup h4{font-size:.95rem;color:#edf3ed!important;line-height:1.3;margin:0}
 .gccDevGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-items:start}
-.gccDevRow{display:grid;gap:4px;min-width:0;background:#263a2e;border-radius:6px;padding:10px 12px}
+.gccDevRow{display:grid;gap:4px;min-width:0;background:var(--gcc-raised);border-radius:6px;padding:10px 12px}
 .gccDevRow>header{display:grid;grid-template-columns:minmax(0,1fr) max-content 3ch;align-items:center;gap:8px;min-width:0}
 .gccDevName{font-size:.95rem;line-height:1.3;overflow-wrap:break-word;min-width:0;color:#edf3ed}
 .gccDevOverall{white-space:nowrap;font-size:.95rem;color:#edf3ed;font-variant-numeric:tabular-nums}
@@ -570,7 +570,7 @@ html body, #g8app, #g8dialog {
   transition: background-color 0.12s ease;
 }
 #g8app .gccuiOrderRow:nth-child(even), #g8app .gccuiBenchRow:nth-child(even) {
-  background: rgba(255, 255, 255, 0.015) !important;
+  background: transparent!important;
 }
 #g8app .gccuiOrderRow:hover, #g8app .gccuiBenchRow:hover {
   background: var(--gcc-raised) !important;
@@ -840,7 +840,7 @@ html body, #g8app, #g8dialog {
   border-radius: 0 !important;
 }
 #g8app .gccV9Draft .gccuiPlayers .gccuiPlayer:nth-child(even) {
-  background: rgba(255, 255, 255, 0.018) !important;
+  background: transparent!important;
 }
 #g8app .gccV9Draft .gccuiPlayers .gccuiPlayer:hover {
   background: var(--gcc-raised) !important;
@@ -907,7 +907,7 @@ html body, #g8app, #g8dialog {
 #g8app .gcc-livegrid > *,
 #g8app [data-v9-result-score="react"],
 #g8app .gcc-worm {
-  background: rgb(32, 43, 36) !important;
+  background: var(--gcc-panel) !important;
   border: 2px solid #566459 !important;
 }
 #g8app .gccuiScoreSide {
@@ -921,4 +921,131 @@ html body, #g8app, #g8dialog {
 #g8stage .g8seasoncomplete .g8eyebrow {
   color: var(--gcc-muted) !important;
   -webkit-text-fill-color: var(--gcc-muted) !important;
+}
+
+/* === Game-Wide Polish Pass (polish/game-wide-ui) === */
+#g8app .g8eyebrow, #g8dialog .g8eyebrow {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+#g8app details.gccGuideDisclosure,
+#g8dialog details.gccGuideDisclosure {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+#g8app details .g8rulenote,
+#g8dialog details .g8rulenote {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 8px 0 0 !important;
+  box-shadow: none !important;
+}
+
+/* XI Selection touch targets (>= 44x44) */
+#g8app button.gccuiRosterName {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Guides & Navigation */
+#g8app .g8guide,
+#g8dialog .g8guide,
+#g8app .g8guideintro,
+#g8dialog .g8guideintro,
+#g8app .g8guidecard,
+#g8dialog .g8guidecard {
+  background: var(--gcc-panel);
+  border-color: var(--gcc-line);
+  color: var(--gcc-text);
+}
+
+#g8app .g8guidenumber,
+#g8dialog .g8guidenumber {
+  background: var(--gcc-raised);
+  color: #e6c17b;
+  border-color: var(--gcc-line);
+}
+
+#g8app .gccGuideNav a,
+#g8app .gccGuideNav button,
+#g8dialog .gccGuideNav a,
+#g8dialog .gccGuideNav button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Draft sidebar & analysis */
+#g8app .gccTeamAnalysis,
+#g8app .gccSquadOverview,
+#g8app .gccSquadFigures {
+  background: var(--gcc-panel);
+  border-color: var(--gcc-line);
+  color: var(--gcc-text);
+}
+
+#g8app .g8pickhistory > li,
+#g8app .g8pickhistory > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+/* Player Dossier & Phases */
+#g8dialog[data-prompt="player"] .gccuiProfileHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#g8dialog .g8phasetile {
+  background: var(--gcc-inset);
+  border-color: var(--gcc-line);
+  color: var(--gcc-text);
+}
+
+/* Match Preview */
+#g8dialog[data-prompt="prepare"] .g8preflight,
+#g8dialog[data-prompt="prepare"] .g8previewxi {
+  background: var(--gcc-panel);
+  border-color: var(--gcc-line);
+  color: var(--gcc-text);
+}
+
+#g8dialog[data-prompt="prepare"] .g8previewteams {
+  gap: 8px;
+  align-items: center;
+}
+
+/* Live Broadcast & Scoreboard */
+#g8app .gcc-delivery,
+#g8app .gcc-moment {
+  min-height: 56px;
+}
+
+#g8app .gcc-livegrid > * {
+  background: var(--gcc-panel);
+  border: 1px solid var(--gcc-line);
+}
+
+#g8app .g8overrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+#g8app .gccuiScoreSide > header,
+#g8dialog .gccuiScoreSide > header {
+  background: var(--gcc-panel) !important;
+  border-left: 4px solid var(--club-accent, #e6c17b);
+  min-height: 44px;
+  padding: 10px 14px;
 }

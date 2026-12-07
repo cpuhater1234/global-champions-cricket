@@ -33,7 +33,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .g8utilitymenu>div{background:var(--gcc-panel)!important;border-color:var(--gcc-line)!important}
 #g8app .g8table th,#g8dialog .g8table th{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app .g8table td,#g8dialog .g8table td{color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
-#g8app .g8table tbody tr:nth-child(even),#g8dialog .g8table tbody tr:nth-child(even){background:var(--gcc-raised)!important}
+#g8app .g8table tbody tr:nth-child(even),#g8dialog .g8table tbody tr:nth-child(even){background:transparent!important}
 #g8app .g8squadpulse>span{background:var(--gcc-raised)!important;border-color:var(--gcc-line)!important;color:var(--gcc-text)!important}
 #g8app .g8squadpulse>.g8pulsealert{background:#78311f!important;border-color:#df9a77!important}
 #g8app .g8squadpulse>.g8pulsepromise{background:#53451f!important;border-color:#d4b66c!important}

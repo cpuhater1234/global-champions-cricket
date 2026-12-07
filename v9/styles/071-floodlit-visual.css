@@ -31,7 +31,7 @@
 #g8app{
   background-attachment:fixed!important}
 ::selection{background:var(--vx-glow);color:#0a0f14}
-*{scrollbar-width:thin;scrollbar-color:#52655a #151f19}
+*{scrollbar-width:thin;scrollbar-color:var(--gcc-line) #151f19}
 
 /* 3 ─ Top bar: the same flat pitch, no glass and no glow underline */
 #g8hud{
@@ -206,10 +206,10 @@
 #g8dialog .g8table thead th{background:var(--gcc-raised)!important;color:var(--gcc-text)!important;border-color:var(--gcc-line)!important}
 #g8app .gccuiTableView .g8table thead th{background:#34483a!important;color:#f5f2e7!important;border-bottom:2px solid #a99b78!important;font-family:var(--vx-body)!important;font-weight:800;letter-spacing:.04em;padding:12px 8px!important}
 #g8app .gccuiTableView .g8table tbody tr:nth-child(odd),#g8dialog .g8table tbody tr:nth-child(odd){background:var(--gcc-panel)!important}
-#g8app .gccuiTableView .g8table tbody tr:nth-child(even),#g8dialog .g8table tbody tr:nth-child(even){background:var(--gcc-raised)!important}
+#g8app .gccuiTableView .g8table tbody tr:nth-child(even),#g8dialog .g8table tbody tr:nth-child(even){background:transparent!important}
 #g8app .gccuiTableView .g8table tbody tr.mine{background:color-mix(in srgb,var(--vx-glow) 18%,var(--gcc-panel))!important}
 #g8app .gccuiPlayerStatsTable .g8table tbody tr:nth-child(odd)>:first-child{background:var(--gcc-panel)!important}
-#g8app .gccuiPlayerStatsTable .g8table tbody tr:nth-child(even)>:first-child{background:var(--gcc-raised)!important}
+#g8app .gccuiPlayerStatsTable .g8table tbody tr:nth-child(even)>:first-child{background:transparent!important}
 #g8app .gccuiPlayerStatsTable .g8table thead tr>:first-child{background:#34483a!important}
 #g8app .g8button.gccuiStatPlayer{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;letter-spacing:normal!important;padding:8px 0!important;font-family:var(--vx-body)!important}
 #g8dialog{background:var(--gcc-inset)!important;border-color:var(--gcc-line)!important;color:var(--gcc-text)!important}

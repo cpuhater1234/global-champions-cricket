@@ -63,10 +63,10 @@ function DevelopmentPanel({data}) {
 function ManagementConsequences({data}) {if(!data)return null;const {events,urgent,concerns,positive}=data,n=events.length;return <section className={`g8dressingroom gccuiConsequences ${urgent?'has-urgent':''}`} aria-label="Match management consequences" data-v9-consequences="react"><header><span className="g8eyebrow">BEYOND THE SCORE</span><h2>What this changes</h2></header>{n?<><p className="gccuiConsequenceCount"><strong>{n} management consequence{n===1?'':'s'}</strong>{urgent?` · ${urgent} urgent`:''}{concerns?` · ${concerns} role or selection concern${concerns===1?'':'s'}`:''}{positive?` · ${positive} positive`:''}</p>{urgent>0&&<p className="gccuiConsequenceAlert">A commitment was not met or a player requested a move. Review the changes before continuing.</p>}<details className="gccuiConsequenceList"><summary>{n===1?'Review this consequence and affected player':`Review all ${n} consequences and affected players`}</summary><ol>{events.map((e,i)=><li key={i}><div><strong>{e.label}</strong><p>{e.text}</p></div>{e.player&&<ManagementAction label={`Review ${e.player.name}`} action="manageInspect" args={[e.player.id]} small/>}</li>)}</ol></details></>:<p className="gccuiConsequenceQuiet">No new management consequences recorded for this match.</p>}</section>}
 function DecisionRail({state, evidence, consequence, nextAction, tone='neutral'}) {
   const items = [
-    state && ['State', state],
-    evidence && ['Evidence', evidence],
-    consequence && ['Consequence', consequence],
-    nextAction && ['Next action', nextAction]
+    state && ['Status', state],
+    evidence && ['Read', evidence],
+    consequence && ['Impact', consequence],
+    nextAction && ['Next step', nextAction]
   ].filter(Boolean);
   if (!items.length) return null;
   return <section className={`gccDecisionRail gccDecisionRail-${tone}`} aria-label="Decision summary" data-v9-decision-rail="react">
