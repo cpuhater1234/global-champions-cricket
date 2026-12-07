@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 path=Path(sys.argv[1]); assert hashlib.sha256(path.read_bytes()).hexdigest()==sys.argv[2]
 shots=Path(sys.argv[3]);shots.mkdir(exist_ok=True)
 with sync_playwright() as w:
- b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);p=b.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce');p.set_default_timeout(5000);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+ b=w.chromium.launch(args=['--no-sandbox']);p=b.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce');p.set_default_timeout(5000);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  p.set_content(path.read_text(),wait_until='domcontentloaded');p.wait_for_function('GCC8.read.storageReady()===true')
  menu=p.locator('#g8hud .gccUtilityMenu');dialog=p.locator('#g8dialog');rows=[]
  for label in ('Profile','How to play','How it works','The breakaway story','Stuff for nerds'):

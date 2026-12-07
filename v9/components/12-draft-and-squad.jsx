@@ -1,11 +1,12 @@
 function DraftCompanion({count,coverage,groups,summary}) {
+  const needsKeeper = count >= 13 && count < 15 && coverage.some(([label,value]) => /keeper/i.test(label) && value === 0);
   return <>
     <DecisionRail
       state={`${count}/15 selected`}
       evidence={summary ? `Best XI rating ${summary.rating}` : 'Building initial squad'}
       consequence="Balanced squads cover keeping, batting across phases, and 20 overs of bowling."
-      nextAction={count < 15 ? 'Pick a player from the pool' : 'Scout a player in this fifteen'}
-      tone="neutral"
+      nextAction={needsKeeper ? 'No keeper drafted yet — reserve a remaining pick for a wicketkeeper' : (count < 15 ? 'Pick a player from the pool' : 'Scout a player in this fifteen')}
+      tone={needsKeeper ? 'warning' : 'neutral'}
     />
     {summary && <DraftSummary {...summary}/>}
     <section className="gccuiRoleCoverage" aria-label="Squad skill coverage">

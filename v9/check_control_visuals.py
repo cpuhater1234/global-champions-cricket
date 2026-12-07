@@ -3,7 +3,7 @@ import argparse,hashlib,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from check_responsive_layout import measure,write_report
-p=argparse.ArgumentParser();p.add_argument('playable',type=Path);p.add_argument('--sha256',required=True);p.add_argument('--screenshots',type=Path,required=True);p.add_argument('--executable',default='/usr/bin/chromium');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('playable',type=Path);p.add_argument('--sha256',required=True);p.add_argument('--screenshots',type=Path,required=True);p.add_argument('--executable');a=p.parse_args()
 assert hashlib.sha256(a.playable.read_bytes()).hexdigest()==a.sha256
 a.screenshots.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as w:

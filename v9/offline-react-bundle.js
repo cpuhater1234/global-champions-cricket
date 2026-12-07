@@ -2077,8 +2077,9 @@ function SigningWeek({ heading, day, complete, running, started, speed, joined, 
                         React.createElement("em", null, "Start signings to open the feed")))))));
 }
 function DraftCompanion({ count, coverage, groups, summary }) {
+    const needsKeeper = count >= 13 && count < 15 && coverage.some(([label, value]) => /keeper/i.test(label) && value === 0);
     return React.createElement(React.Fragment, null,
-        React.createElement(DecisionRail, { state: `${count}/15 selected`, evidence: summary ? `Best XI rating ${summary.rating}` : 'Building initial squad', consequence: "Balanced squads cover keeping, batting across phases, and 20 overs of bowling.", nextAction: count < 15 ? 'Pick a player from the pool' : 'Scout a player in this fifteen', tone: "neutral" }),
+        React.createElement(DecisionRail, { state: `${count}/15 selected`, evidence: summary ? `Best XI rating ${summary.rating}` : 'Building initial squad', consequence: "Balanced squads cover keeping, batting across phases, and 20 overs of bowling.", nextAction: needsKeeper ? 'No keeper drafted yet — reserve a remaining pick for a wicketkeeper' : (count < 15 ? 'Pick a player from the pool' : 'Scout a player in this fifteen'), tone: needsKeeper ? 'warning' : 'neutral' }),
         summary && React.createElement(DraftSummary, { ...summary }),
         React.createElement("section", { className: "gccuiRoleCoverage", "aria-label": "Squad skill coverage" },
             React.createElement("header", null,
