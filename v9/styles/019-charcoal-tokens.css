@@ -1,6 +1,6 @@
 
 /* One final semantic palette. Club fills and numerical rating scales remain authored. */
-:root{--body:Arial,Helvetica,sans-serif;--display:Arial,Helvetica,sans-serif;--gcc-ground:#181818;--gcc-inset:#202020;--gcc-panel:#282828;--gcc-raised:#333333;--gcc-line:#666666;--gcc-text:#f1f1f1;--gcc-muted:#c6c6c6;--gcc-accent:#ed7547;--gcc-accent-ink:#171717;--gcc-space:20px;--ink:var(--gcc-text);--paper:var(--gcc-text);--forest:var(--gcc-panel);--navy:var(--gcc-ground);--muted:var(--gcc-muted);--gold:#edb65b;--cyan:#f1c571;--orange:#ed7547;color-scheme:dark}
+:root{--body:Arial,Helvetica,sans-serif;--display:Arial,Helvetica,sans-serif;--gcc-ground:#181818;--gcc-inset:#202020;--gcc-panel:#282828;--gcc-raised:#333333;--gcc-line:#666666;--gcc-text:#f1f1f1;--gcc-muted:#c6c6c6;--gcc-accent:#ed7547;--gcc-accent-ink:#171717;--gcc-space:20px;--ink:var(--gcc-text);--paper:var(--gcc-text);--forest:var(--gcc-panel);--navy:var(--gcc-ground);--muted:var(--gcc-muted);--gcc-line-strong:#8a8a8a;--gcc-gold:#e6c17b;--gold:var(--gcc-gold);--cyan:var(--gcc-gold);--orange:#ed7547;color-scheme:dark}
 /* Resolve identity at each rendering root, including the sibling dialog. */
 #g8app,#g8dialog,#g8hud{--gcc-accent:var(--club-accent,#ed7547);--gcc-accent-ink:var(--club-ink,#171717)}
 html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-text)!important}
