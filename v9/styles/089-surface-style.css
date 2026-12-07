@@ -493,16 +493,10 @@
 @media(max-width:960px){.gccHistorySeasonGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.gccHistorySeasonGrid{grid-template-columns:minmax(0,1fr)}.gccHistoryRecordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gccHistoryRecord{padding:10px}.gccHistoryRecord>b{font-size:.8125rem}}
 @media(max-width:420px){.gccHistoryMetrics{gap:5px}.gccHistoryMetrics>div{padding-inline:4px}.gccHistoryMetrics dt{font-size:.75rem}.gccHistorySeason{padding:12px}.gccHistoryList li{grid-template-columns:1fr;gap:3px}.gccHistoryList li>span{text-align:left}.gccHistoryRecordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gccHistoryRecord{padding:8px}}
-/* 091-premium-skin.css — Unified 4-tier surface system, 1px hairlines, and broadcast typography */
+/* Premium skin: layout and depth only.
+   Surface tokens are owned by 019-charcoal-tokens.css. Redefining them here
+   replaced the charcoal system with a blue-slate one, so they are not repeated. */
 :root, #g8app, #g8dialog {
-  --gcc-ground: #0b0e14;
-  --gcc-inset: #10141d;
-  --gcc-panel: #151a24;
-  --gcc-raised: #1c2230;
-  --gcc-line: rgba(255, 255, 255, 0.08);
-  --gcc-line-strong: rgba(255, 255, 255, 0.16);
-  --gcc-text: #f3f4f6;
-  --gcc-muted: #94a3b8;
   --gcc-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 

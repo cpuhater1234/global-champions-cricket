@@ -9,13 +9,8 @@
 
 /* 1 ─ Palette & type tokens (the game already themes through these) */
 :root,#g8app{
-  --gcc-ground:#0d130f;
-  --gcc-panel:#171f1b;
-  --gcc-raised:#1c2620;
-  --gcc-inset:#121a16;
-  --gcc-line:#3a463c;
-  --gcc-muted:#cfc6b4;
-  --gcc-text:#f2efe4;
+  /* Surface tokens are owned by 019-charcoal-tokens.css; this layer only
+     supplies the floodlit type and motion tokens below. */
   --vx-display:'Barlow Condensed','Oswald','Roboto Condensed','Arial Narrow',Impact,'Arial Black',sans-serif;
   --vx-body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --vx-glow:var(--gcc-accent,#ed7547);
