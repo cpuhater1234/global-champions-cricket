@@ -49,14 +49,19 @@ SCAN_CONTRAST = r"""(root) => {
         return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0.01;
     };
     const out = [];
-    const textish = 'h1,h2,h3,h4,h5,h6,p,strong,b,small,dt,dd,li,span,label,th,td,summary,button,a,em,time,figcaption,caption,option,text,tspan';
-    for (const node of root.querySelectorAll(textish)) {
-        if (!visible(node)) continue;
+    for (const node of [root, ...root.querySelectorAll('*')]) {
+        if (node.closest('script,style,noscript,[aria-hidden="true"]')) continue;
+        const directText = [...node.childNodes]
+            .filter(child => child.nodeType === Node.TEXT_NODE)
+            .map(child => child.textContent).join('').trim();
+        if (!directText || !visible(node)) continue;
         if (node.closest('details:not([open])') && !node.closest('summary')) continue;
         // Disabled controls are exempt from WCAG contrast requirements.
         if (node.disabled || node.closest('[disabled],[aria-disabled=true]')) continue;
-        if (![...node.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) continue;
         const cs = getComputedStyle(node);
+        const bounds = node.getBoundingClientRect();
+        if (bounds.width <= 1 && bounds.height <= 1 &&
+            (cs.clip !== 'auto' || cs.clipPath !== 'none')) continue;
         // SVG text is painted with fill, not color.
         const isSvg = node instanceof SVGElement;
         const paint = isSvg && cs.fill && cs.fill !== 'none' ? cs.fill : cs.color;
@@ -69,9 +74,12 @@ SCAN_CONTRAST = r"""(root) => {
             const value = ratio(over(fg, candidate), candidate);
             if (value < cr) { cr = value; bg = candidate; }
         }
-        const size = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 700;
+        const ctm = isSvg && typeof node.getScreenCTM === 'function' ? node.getScreenCTM() : null;
+        const scale = ctm ? Math.hypot(ctm.a, ctm.b) : 1;
+        const size = parseFloat(cs.fontSize) * scale;
+        const bold = +cs.fontWeight >= 700;
         const need = (size >= 24 || (size >= 18.66 && bold)) ? 3 : 4.5;
-        if (cr < need) out.push({text: node.textContent.trim().replace(/\\s+/g, ' ').slice(0, 40),
+        if (cr < need) out.push({text: directText.replace(/\s+/g, ' ').slice(0, 40),
             cls: (node.className || '').toString().slice(0, 48), tag: node.tagName.toLowerCase(),
             cr: +cr.toFixed(2), need, size: +size.toFixed(1),
             fg: 'rgb(' + fg.slice(0, 3).join(',') + ')', bg: 'rgb(' + bg.join(',') + ')',
@@ -95,7 +103,7 @@ SCAN_HIT_TARGETS = """(root) => {
         const r = node.getBoundingClientRect();
         if (!r.width || !r.height || node.closest('[inert]')) continue;
         if (r.height < 44 || r.width < 44) out.push({text: (node.getAttribute('aria-label') || node.textContent).trim().slice(0, 40),
-            tag: node.tagName.toLowerCase(), width: Math.round(r.width), height: Math.round(r.height)});
+            tag: node.tagName.toLowerCase(), targetWidth: Math.round(r.width), height: Math.round(r.height)});
     }
     return out;
 }"""
@@ -193,7 +201,7 @@ def write_report(path, rows):
                  "fg": item.get("fg"), "bg": item.get("bg"), "disabled": item.get("disabled")}
                 for row in rows for item in row.get("contrast", [])]
     targets = [{"screen": row["screen"], "width": row["width"], "text": item["text"],
-                "targetWidth": item["width"], "height": item["height"]}
+                "targetWidth": item.get("targetWidth"), "height": item["height"]}
                for row in rows for item in row.get("hitTargets", [])]
     Path(path).write_text(json.dumps({"measurements": len(rows), "issues": failures,
         "contrast_failures": contrast, "hit_target_failures": targets,
