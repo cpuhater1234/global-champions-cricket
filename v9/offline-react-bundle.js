@@ -405,7 +405,7 @@ function Matchup({ rows }) {
 function LiveScoreboard({ phase, sides, context, reduced }) {
     return React.createElement("header", { className: "gccui gccuiLiveScoreboard", "data-v9-scoreboard": "react" },
         React.createElement("h1", { className: "gccuiLivePhase" }, phase),
-        React.createElement("div", { className: "gccuiLiveSides" }, sides.map(({ site, name, active, waiting, score, detail, colour, ink, badge }) => React.createElement("section", { key: site, className: `gccuiLiveSide${active ? ' is-batting' : ''}`, style: { '--side': colour, '--side-ink': ink }, "aria-label": `${site} · ${name}` },
+        React.createElement("div", { className: "gccuiLiveSides" }, sides.map(({ site, name, active, waiting, score, detail, colour, ink, badge }) => React.createElement("section", { key: site, className: `gccuiLiveSide${active ? ' is-batting' : ''}`, style: { '--side': colour, '--side-ink': legibleInk(colour, ink) }, "aria-label": `${site} · ${name}` },
             React.createElement("header", null,
                 React.createElement(ClubMark, { markup: badge }),
                 React.createElement("div", null,
@@ -741,7 +741,7 @@ function NextMatch({ kicker, headline, deed, advice }) {
             advice && React.createElement("p", { className: "gccuiOpenQuestion" }, advice)));
 }
 function KnockoutSide({ club }) {
-    return React.createElement("div", { className: "gccuiKnockoutSide", style: { '--side': club.colour, '--side-ink': club.ink } },
+    return React.createElement("div", { className: "gccuiKnockoutSide", style: { '--side': club.colour, '--side-ink': legibleInk(club.colour, club.ink) } },
         React.createElement(ClubMark, { markup: club.badge }),
         React.createElement("div", null,
             React.createElement("small", null, club.label),
@@ -765,7 +765,7 @@ function AbandonedMatchCard({ context, sides }) {
         React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge }, index) => React.createElement(React.Fragment, { key: name },
             index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
             React.createElement("article", { className: "gccuiScoreSide" },
-                React.createElement("header", { style: { '--side': colour, '--side-ink': ink } },
+                React.createElement("header", { style: { '--side': colour, '--side-ink': legibleInk(colour, ink) } },
                     React.createElement(ClubMark, { markup: badge }),
                     React.createElement("h3", null, name)),
                 React.createElement("div", { className: "gccAbandonedPoints" },
@@ -788,25 +788,25 @@ function ResultScoreCard({ outcome, status, glyph, context, winner, margin, side
                 " won"),
             " ",
             React.createElement("span", { className: "gccuiResultMargin" }, margin)),
-        React.createElement(DecisionRail, { state: `${status} · ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
+        React.createElement(DecisionRail, { state: `${status} Â· ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
         decision && React.createElement(ManagementConsequences, { data: decision }),
         React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge, score, overs, note }, index) => React.createElement(React.Fragment, { key: name },
             index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
             React.createElement("article", { className: "gccuiScoreSide" },
-                React.createElement("header", { style: { '--side': colour, '--side-ink': ink } },
+                React.createElement("header", { style: { '--side': colour, '--side-ink': legibleInk(colour, ink) } },
                     React.createElement(ClubMark, { markup: badge }),
                     React.createElement("h3", null, name)),
                 React.createElement("div", { className: "gccInningsRead" },
                     React.createElement("strong", null, score),
                     React.createElement("span", null,
                         overs,
-                        " \u00B7 ",
+                        " \u00C2\u00B7 ",
                         note)))))),
         tieBreak && React.createElement(SuperOvers, { ...tieBreak }));
 }
 function FinalsHeader({ year, name, consequences, actions }) {
     return React.createElement("div", { className: "gccuiCampaignTop", "data-v9-finals-header": "react" },
-        React.createElement(ScreenHeading, { kicker: year + " · Finals", title: name }),
+        React.createElement(ScreenHeading, { kicker: year + " Â· Finals", title: name }),
         consequences && React.createElement("section", { className: "gccuiFinalDecision", "aria-label": "Knockout management consequences" },
             React.createElement(ManagementConsequences, { data: consequences }),
             " "),
@@ -829,7 +829,7 @@ function FinalsBracket({ stage, fixtures, scores, stadium, ground }) {
         React.createElement("span", { className: "g8eyebrow" },
             "Semi-final ",
             index + 1,
-            " \u00B7 ",
+            " \u00C2\u00B7 ",
             venue),
         React.createElement(KnockoutFixture, { home: home, away: away }),
         React.createElement("p", null, "Winner advances to the Grand Final."))) : scores.map((score, index) => React.createElement(ResultScoreCard, { key: index, ...score })));
@@ -852,7 +852,7 @@ function MatchAwards({ awards }) {
             label),
         React.createElement("h2", null, name || 'Not available'),
         React.createElement("strong", null, figures.map(({ value, detail }, i) => React.createElement(React.Fragment, { key: i },
-            i > 0 && ' · ',
+            i > 0 && ' Â· ',
             value,
             " ",
             React.createElement("small", null, detail)))))));
@@ -2415,8 +2415,35 @@ function CampaignOverview({ played, position, race, wins, losses, noResults = 0,
                 " league ",
                 recent.length === 1 ? 'match' : 'matches')));
 }
+function legibleInk(fill, preferred) {
+    const parse = value => {
+        const text = String(value || '').trim();
+        const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text);
+        if (hex) {
+            const digits = hex[1].length === 3 ? hex[1].split('').map(d => d + d).join('') : hex[1];
+            return [0, 2, 4].map(i => parseInt(digits.slice(i, i + 2), 16));
+        }
+        const rgb = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(text);
+        return rgb ? [rgb[1], rgb[2], rgb[3]].map(Number) : null;
+    };
+    const lum = value => {
+        const channels = parse(value);
+        if (!channels)
+            return null;
+        return channels.map(v => (v / 255) <= .04045 ? v / 255 / 12.92 : ((v / 255 + .055) / 1.055) ** 2.4)
+            .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+    };
+    const contrast = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    const base = lum(fill);
+    if (base === null)
+        return preferred;
+    const candidates = [preferred, '#050b12', '#ffffff'].filter(Boolean).map(c => ({ c, l: lum(c) })).filter(x => x.l !== null);
+    const passing = candidates.find(({ l, c }) => c === preferred && contrast(base, l) >= 4.6)
+        || candidates.filter(({ l }) => contrast(base, l) >= 4.5).sort((a, b) => contrast(base, b.l) - contrast(base, a.l))[0];
+    return (passing || candidates.sort((a, b) => contrast(base, b.l) - contrast(base, a.l))[0])?.c || preferred;
+}
 function FixtureClub({ name, site, own, colour, ink, badge }) {
-    return React.createElement("div", { className: "gccuiFixtureClub", style: { '--side': colour, '--side-ink': ink } },
+    return React.createElement("div", { className: "gccuiFixtureClub", style: { '--side': colour, '--side-ink': legibleInk(colour, ink) } },
         React.createElement(ClubMark, { markup: badge }),
         React.createElement("div", null,
             React.createElement("span", null,

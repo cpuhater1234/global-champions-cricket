@@ -30,7 +30,7 @@
 }
 @media(max-width:360px){
   #g8dialog .gcc-batting{table-layout:fixed;width:100%}
-  #g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:2px!important}
+  #g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:1px!important}
   #g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):last-child{width:42px}
   #g8dialog .gcc-batting tbody th{overflow-wrap:anywhere}
 }

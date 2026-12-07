@@ -38,4 +38,12 @@ jobs:
       - name: Run Playwright browser certification
         run: |
           expected=$(awk '{print $1}' v9/playable.sha256)
-          python v9/check_v117_browser_cert.py v9/GCC_v9.html --sha256 "$expected"
+          python v9/check_v117_browser_cert.py v9/GCC_v9.html --sha256 "$expected" --layout-report v9-layout-report.json
+
+      - name: Upload layout report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v9-layout-report
+          path: v9-layout-report.json
+          if-no-files-found: ignore

@@ -2,9 +2,11 @@
 /* GCC visual pass — cosmetics only. Append-only overrides; remove this block to revert. */
 :root{--focus:#f7b27c}
 :focus-visible{outline-color:#f1c06b;outline-offset:2px!important}
-/* 1. The home CTA carried cream text on orange at 2.6:1. Ink on accent instead. */
-.g8welcomepanel .g8primary,.g8welcomepanel .g8primary *{color:#1d1108!important}
-.g8welcomepanel .g8primary .g8resumemeta{color:rgba(29,17,8,.70)!important}
+/* 1. The home CTAs must keep fill and ink in agreement. Both the welcome CTA and the
+   resume button use the brand orange accent with its dark ink (≈8:1), so no leftover club
+   state can pair a dark ink with a dark fill. The id-scoped selector outranks the token layer. */
+#g8app .g8welcomepanel .g8primary,#g8app .g8welcomepanel .g8primary.g8continueclub{background:#ed7547!important;border-color:#ed7547!important}
+#g8app .g8welcomepanel .g8primary,#g8app .g8welcomepanel .g8primary *,#g8app .g8welcomepanel .g8primary .g8resumemeta{color:#1d1108!important}
 /* 2. Club watermark sat behind the CLUB n chip; quieten it so the chip wins. */
 .g8clubwatermark{opacity:.055!important;font-size:5rem!important;right:-.35rem!important;bottom:-1.05rem!important}
 /* 3. Disabled controls were dark-on-dark (1.6:1). Legible, visibly inert. */

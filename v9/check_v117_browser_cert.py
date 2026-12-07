@@ -55,11 +55,20 @@ with sync_playwright() as w:
     p.wait_for_function("window.GCC8?.read?.storageReady?.() === true")
     p.evaluate("document.fonts.ready")
     layout_rows = []
+    layout_problems = []
     def audit(label):
         if options.layout_report:
-            layout_rows.extend(measure(p, label))
+            rows = measure(p, label)
+            layout_rows.extend(rows)
             # Preserve completed measurements even when a long journey is interrupted.
             write_report(options.layout_report, layout_rows)
+            # Contrast and hit-target regressions fail the release, but are recorded here and
+            # asserted once at the end so a single run reports every offending screen.
+            layout_problems.extend(
+                {'screen': row['screen'], 'width': row['width'], **item}
+                for row in rows
+                for item in [*row.get('contrast', []), *row.get('hitTargets', [])]
+            )
     def go(action,*args):
         assert p.evaluate('([a,args])=>GCC8.dispatch(a,args)',[action,list(args)]), (action,p.locator('#g8feedback').text_content())
     title = p.locator('[data-v9-title=react]')
@@ -967,15 +976,23 @@ with sync_playwright() as w:
             if options.layout_report:
                 p.screenshot(path=str(options.layout_report.with_name('scorebook-extras-failure.png')))
         assert len(extras_geometry) == 2 and not any(row['failures'] for row in extras_geometry), (width, extras_geometry)
-        assert p.locator('#g8dialog .gcc-scoreinnings table').evaluate_all("""tables =>
-            tables.length === 4 && tables.every(table => {
-                const columns = [...table.querySelectorAll('thead th')].slice(1);
-                return columns.every(column =>
-                    getComputedStyle(column).fontVariantNumeric === 'tabular-nums' &&
-                    column.scrollWidth <= column.clientWidth + 1) &&
-                    [...table.querySelectorAll('tbody td:not(:first-child)')].every(cell =>
-                        cell.scrollWidth <= cell.clientWidth + 1);
-            })"""), width
+        scorebook_tables = p.locator('#g8dialog .gcc-scoreinnings table')
+        scorebook_probe = scorebook_tables.evaluate_all("""tables => tables.map(table => {
+            const columns = [...table.querySelectorAll('thead th')].slice(1);
+            return {
+                columns: columns.map(column => ({tab: getComputedStyle(column).fontVariantNumeric, overflow: column.scrollWidth - column.clientWidth})),
+                cells: [...table.querySelectorAll('tbody td:not(:first-child)')].map(cell => cell.scrollWidth - cell.clientWidth).filter(value => value > 1)
+            };
+        })""")
+        if len(scorebook_probe) != 4 or any(
+            column['tab'] != 'tabular-nums' or column['overflow'] > 1
+            for table in scorebook_probe for column in table['columns']
+        ) or any(table['cells'] for table in scorebook_probe):
+            print('SCOREBOOK_TABLE_DIAGNOSTIC', width, json.dumps(scorebook_probe, ensure_ascii=True), flush=True)
+        assert len(scorebook_probe) == 4 and all(
+            column['tab'] == 'tabular-nums' and column['overflow'] <= 1
+            for table in scorebook_probe for column in table['columns']
+        ) and not any(table['cells'] for table in scorebook_probe), width
     audit('Scorebook')
     print('PASS persistent React scorebook ownership',flush=True)
     resize_viewport(p, {'width':320,'height':850})
@@ -1325,6 +1342,7 @@ with sync_playwright() as w:
         print('PASS completed career archive, last season scorebook and return navigation',flush=True)
         if options.layout_report:
             write_report(options.layout_report, layout_rows)
+            assert not layout_problems, layout_problems
         b.close()
         raise SystemExit(0)
 
@@ -1364,4 +1382,5 @@ with sync_playwright() as w:
 
     if options.layout_report:
         write_report(options.layout_report, layout_rows)
+        assert not layout_problems, layout_problems
     b.close()

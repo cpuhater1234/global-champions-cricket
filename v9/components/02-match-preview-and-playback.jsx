@@ -122,7 +122,7 @@ function LiveScoreboard({phase, sides, context, reduced}) {
     <h1 className="gccuiLivePhase">{phase}</h1>
     <div className="gccuiLiveSides">{sides.map(({site, name, active, waiting, score, detail, colour, ink, badge}) =>
       <section key={site} className={`gccuiLiveSide${active ? ' is-batting' : ''}`}
-        style={{'--side':colour,'--side-ink':ink}} aria-label={`${site} · ${name}`}>
+        style={{'--side':colour,'--side-ink':legibleInk(colour, ink)}} aria-label={`${site} · ${name}`}>
         <header><ClubMark markup={badge}/><div><span>{site} · {active ? 'Batting' : 'Bowling'}</span><h2>{name}</h2></div></header>
         <div><strong className={waiting ? 'gccuiWaitingScore' : undefined}>{score}</strong> <span>{detail}</span></div>
       </section>)}</div>

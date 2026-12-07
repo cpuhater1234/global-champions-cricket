@@ -84,6 +84,16 @@
   line-height:1.2!important; text-transform:uppercase!important; letter-spacing:.06em!important;
 }
 #g8app .g8hero .g8welcomeactions .g8continuelabel { font:inherit!important; }
+/* Both home CTAs share one fixed, legible fill/ink pair (orange fill, dark ink ≈8:1) so a
+   leftover or saved club colour can never pair dark ink against a dark fill. */
+#g8app .g8hero .g8welcomeactions>.g8button.g8primary,
+#g8app .g8hero .g8welcomeactions>.g8button.g8primary.g8continueclub{
+  background:#ed7547!important; color:#1d1108!important; border-color:#ed7547!important;
+}
+#g8app .g8hero .g8welcomeactions>.g8button.g8primary .g8continuelabel,
+#g8app .g8hero .g8welcomeactions>.g8button.g8primary .g8resumemeta{
+  color:#1d1108!important;
+}
 #g8app .g8hero .g8welcomeactions .g8resumemeta {
   font:600 12px/1.4 var(--vx-body)!important; letter-spacing:.02em!important;
   text-transform:none!important; text-align:center;
