@@ -1681,7 +1681,7 @@ html,body{background:#191c1a}
 .g8ordergrid .g8club.g8ordercard .g8orderrank,.g8ordergrid .g8club.g8ordercard .g8orderidentity h3,.g8ordergrid .g8club.g8ordercard .g8orderstatus{color:var(--gcc-text,#eef5fa)}
 .g8ordergrid .g8ordermine{outline:3px solid #f1f5ff;outline-offset:3px}
 .g8ordercard>.g8badge{border:1px solid currentColor;box-shadow:none}
-.g8snakeintro{margin:0 0 1.25rem;padding:.25rem 0 .25rem .9rem;border-inline-start:3px solid var(--gcc-accent,#f1c06b);color:var(--gcc-text,#f2efe4);font-size:.95rem;line-height:1.55}.g8snakeintro strong{color:var(--gcc-accent,#f1c06b)}
+.g8snakeintro{margin:0 0 1.25rem;padding:.25rem 0 .25rem .9rem;border-inline-start:3px solid var(--gcc-accent,#f1c06b);color:var(--gcc-text,#f2efe4);font-size:.95rem;line-height:1.55}.g8snakeintro strong{color:var(--gcc-gold,#f1c06b)}
 .g8draftaside .g8draftverdict{display:block;box-sizing:border-box;min-width:0;background:#5b4731;border:1px solid #ab916d;border-radius:10px;padding:1rem;margin:1rem 0}
 .g8draftaside .g8draftverdict h3{font-size:1rem;line-height:1.5;text-align:center;margin:0 0 .85rem;color:#f1f5ff;overflow-wrap:anywhere}
 .g8draftaside .g8draftcoverage{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
@@ -3008,7 +3008,7 @@ html body,#g8app{background-color:var(--gcc-ground)!important;color:var(--gcc-te
 #g8app .gccui .gccuiOrderRow{display:grid;grid-template-columns:28px minmax(0,1fr) 36px auto;align-items:center;gap:12px;padding:14px 16px;border-bottom:0;background:var(--gcc-panel);min-height:90px}
 #g8app .gccui .gccuiOrderRow:nth-child(even),#g8app .gccui .gccuiBenchRow:nth-child(even){background:var(--gcc-raised)}
 #g8app .gccui .gccuiOrderNumber{font-size:15px;font-weight:700;text-align:center;color:var(--ui-muted);font-variant-numeric:tabular-nums}
-#g8app .gccui .gccuiRosterName{display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ui-text);background:transparent;border:0;padding:0;min-width:0;cursor:pointer;width:100%}
+#g8app .gccui .gccuiRosterName{display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left;color:var(--ui-text);background:transparent;border:0;padding:0;min-width:0;min-height:44px;cursor:pointer;width:100%}
 #g8app .gccui .gccuiRosterName b{font-size:15px;line-height:1.25;overflow-wrap:anywhere;font-weight:700}
 #g8app .gccui .gccuiRosterName small{font-size:12px;line-height:1.4;color:var(--ui-muted)}
 #g8app .gccui .gccuiRosterName .g8squadpulse{margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
@@ -4203,7 +4203,7 @@ html:has(#g8dialog[open]){overflow:hidden}
 }
 @media(max-width:360px){
   #g8dialog .gcc-batting{table-layout:fixed;width:100%}
-  #g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:2px!important}
+  #g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):not(:first-child){width:27px;padding-inline:1px!important}
   #g8dialog .gcc-scoreinnings .gcc-batting :is(th,td):last-child{width:42px}
   #g8dialog .gcc-batting tbody th{overflow-wrap:anywhere}
 }
@@ -11953,7 +11953,7 @@ function Matchup({ rows }) {
 function LiveScoreboard({ phase, sides, context, reduced }) {
     return React.createElement("header", { className: "gccui gccuiLiveScoreboard", "data-v9-scoreboard": "react" },
         React.createElement("h1", { className: "gccuiLivePhase" }, phase),
-        React.createElement("div", { className: "gccuiLiveSides" }, sides.map(({ site, name, active, waiting, score, detail, colour, ink, badge }) => React.createElement("section", { key: site, className: `gccuiLiveSide${active ? ' is-batting' : ''}`, style: { '--side': colour, '--side-ink': ink }, "aria-label": `${site} · ${name}` },
+        React.createElement("div", { className: "gccuiLiveSides" }, sides.map(({ site, name, active, waiting, score, detail, colour, ink, badge }) => React.createElement("section", { key: site, className: `gccuiLiveSide${active ? ' is-batting' : ''}`, style: { '--side': colour, '--side-ink': legibleInk(colour, ink) }, "aria-label": `${site} · ${name}` },
             React.createElement("header", null,
                 React.createElement(ClubMark, { markup: badge }),
                 React.createElement("div", null,
@@ -12289,7 +12289,7 @@ function NextMatch({ kicker, headline, deed, advice }) {
             advice && React.createElement("p", { className: "gccuiOpenQuestion" }, advice)));
 }
 function KnockoutSide({ club }) {
-    return React.createElement("div", { className: "gccuiKnockoutSide", style: { '--side': club.colour, '--side-ink': club.ink } },
+    return React.createElement("div", { className: "gccuiKnockoutSide", style: { '--side': club.colour, '--side-ink': legibleInk(club.colour, club.ink) } },
         React.createElement(ClubMark, { markup: club.badge }),
         React.createElement("div", null,
             React.createElement("small", null, club.label),
@@ -12313,7 +12313,7 @@ function AbandonedMatchCard({ context, sides }) {
         React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge }, index) => React.createElement(React.Fragment, { key: name },
             index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
             React.createElement("article", { className: "gccuiScoreSide" },
-                React.createElement("header", { style: { '--side': colour, '--side-ink': ink } },
+                React.createElement("header", { style: { '--side': colour, '--side-ink': legibleInk(colour, ink) } },
                     React.createElement(ClubMark, { markup: badge }),
                     React.createElement("h3", null, name)),
                 React.createElement("div", { className: "gccAbandonedPoints" },
@@ -12336,25 +12336,25 @@ function ResultScoreCard({ outcome, status, glyph, context, winner, margin, side
                 " won"),
             " ",
             React.createElement("span", { className: "gccuiResultMargin" }, margin)),
-        React.createElement(DecisionRail, { state: `${status} · ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
+        React.createElement(DecisionRail, { state: `${status} Â· ${winner} won ${margin}`, evidence: context, consequence: decision && decision.events && decision.events.length ? `${decision.events.length} management consequence${decision.events.length === 1 ? '' : 's'} recorded.` : 'No new management consequences recorded.', nextAction: "Review scorecard or continue to the next match", tone: decision && decision.urgent ? 'warn' : 'neutral' }),
         decision && React.createElement(ManagementConsequences, { data: decision }),
         React.createElement("div", { className: "gccuiScoreTeams" }, sides.map(({ name, colour, ink, badge, score, overs, note }, index) => React.createElement(React.Fragment, { key: name },
             index === 1 && React.createElement("span", { className: "gccuiVersus" }, "v"),
             React.createElement("article", { className: "gccuiScoreSide" },
-                React.createElement("header", { style: { '--side': colour, '--side-ink': ink } },
+                React.createElement("header", { style: { '--side': colour, '--side-ink': legibleInk(colour, ink) } },
                     React.createElement(ClubMark, { markup: badge }),
                     React.createElement("h3", null, name)),
                 React.createElement("div", { className: "gccInningsRead" },
                     React.createElement("strong", null, score),
                     React.createElement("span", null,
                         overs,
-                        " \u00B7 ",
+                        " \u00C2\u00B7 ",
                         note)))))),
         tieBreak && React.createElement(SuperOvers, { ...tieBreak }));
 }
 function FinalsHeader({ year, name, consequences, actions }) {
     return React.createElement("div", { className: "gccuiCampaignTop", "data-v9-finals-header": "react" },
-        React.createElement(ScreenHeading, { kicker: year + " · Finals", title: name }),
+        React.createElement(ScreenHeading, { kicker: year + " Â· Finals", title: name }),
         consequences && React.createElement("section", { className: "gccuiFinalDecision", "aria-label": "Knockout management consequences" },
             React.createElement(ManagementConsequences, { data: consequences }),
             " "),
@@ -12377,7 +12377,7 @@ function FinalsBracket({ stage, fixtures, scores, stadium, ground }) {
         React.createElement("span", { className: "g8eyebrow" },
             "Semi-final ",
             index + 1,
-            " \u00B7 ",
+            " \u00C2\u00B7 ",
             venue),
         React.createElement(KnockoutFixture, { home: home, away: away }),
         React.createElement("p", null, "Winner advances to the Grand Final."))) : scores.map((score, index) => React.createElement(ResultScoreCard, { key: index, ...score })));
@@ -12400,7 +12400,7 @@ function MatchAwards({ awards }) {
             label),
         React.createElement("h2", null, name || 'Not available'),
         React.createElement("strong", null, figures.map(({ value, detail }, i) => React.createElement(React.Fragment, { key: i },
-            i > 0 && ' · ',
+            i > 0 && ' Â· ',
             value,
             " ",
             React.createElement("small", null, detail)))))));
@@ -13963,8 +13963,35 @@ function CampaignOverview({ played, position, race, wins, losses, noResults = 0,
                 " league ",
                 recent.length === 1 ? 'match' : 'matches')));
 }
+function legibleInk(fill, preferred) {
+    const parse = value => {
+        const text = String(value || '').trim();
+        const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text);
+        if (hex) {
+            const digits = hex[1].length === 3 ? hex[1].split('').map(d => d + d).join('') : hex[1];
+            return [0, 2, 4].map(i => parseInt(digits.slice(i, i + 2), 16));
+        }
+        const rgb = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(text);
+        return rgb ? [rgb[1], rgb[2], rgb[3]].map(Number) : null;
+    };
+    const lum = value => {
+        const channels = parse(value);
+        if (!channels)
+            return null;
+        return channels.map(v => (v / 255) <= .04045 ? v / 255 / 12.92 : ((v / 255 + .055) / 1.055) ** 2.4)
+            .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+    };
+    const contrast = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    const base = lum(fill);
+    if (base === null)
+        return preferred;
+    const candidates = [preferred, '#050b12', '#ffffff'].filter(Boolean).map(c => ({ c, l: lum(c) })).filter(x => x.l !== null);
+    const passing = candidates.find(({ l, c }) => c === preferred && contrast(base, l) >= 4.6)
+        || candidates.filter(({ l }) => contrast(base, l) >= 4.5).sort((a, b) => contrast(base, b.l) - contrast(base, a.l))[0];
+    return (passing || candidates.sort((a, b) => contrast(base, b.l) - contrast(base, a.l))[0])?.c || preferred;
+}
 function FixtureClub({ name, site, own, colour, ink, badge }) {
-    return React.createElement("div", { className: "gccuiFixtureClub", style: { '--side': colour, '--side-ink': ink } },
+    return React.createElement("div", { className: "gccuiFixtureClub", style: { '--side': colour, '--side-ink': legibleInk(colour, ink) } },
         React.createElement(ClubMark, { markup: badge }),
         React.createElement("div", null,
             React.createElement("span", null,
@@ -16883,7 +16910,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #g8app #g8stage .gccuiFixture{overflow:hidden}
 #g8app #g8stage .gccuiFixtureTeams{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:.8rem}
 #g8app #g8stage .gccuiFixtureClub{
-  background:linear-gradient(120deg,var(--side),color-mix(in srgb,var(--side) 48%,#000))!important;
+  /* Keep the authored fill/ink pairing valid: only shade slightly so the darker stop
+     still meets contrast for either a light or a dark --side-ink. */
+  /* Flat club fill: keep --side exactly as computed so --side-ink (chosen for --side) stays
+     legible. Visual depth comes from the ::after sheen, not a darkened gradient end. */
+  background:var(--side)!important;
   color:var(--side-ink,#fff)!important;border:0!important;border-radius:6px!important;padding:1.4rem 1.2rem!important;
   position:relative;overflow:hidden;box-shadow:none}
 #g8app #g8stage .gccuiFixtureClub::after{content:"";position:absolute;right:-30px;top:-20px;bottom:-20px;width:90px;
@@ -16891,7 +16922,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #g8app #g8stage .gccuiFixtureClub>div{min-width:0}
 #g8app #g8stage .gccuiFixtureClub b{overflow-wrap:anywhere;white-space:normal;font-family:var(--vx-display)!important;font-size:1.9rem!important;font-weight:800;
   text-transform:uppercase;letter-spacing:.02em;line-height:1}
-#g8app #g8stage .gccuiFixtureClub span:not(.g8badge){font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.9}
+#g8app #g8stage .gccuiFixtureClub span:not(.g8badge){font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 #g8app #g8stage .gccuiVersus{align-self:center;display:grid;place-items:center;width:46px;height:46px;border-radius:4px;
   background:#202c25;border:0;font-family:var(--vx-display)!important;font-weight:800;
   text-transform:uppercase;font-size:1.05rem;color:#f2efe4;box-shadow:none}
@@ -17317,7 +17348,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(prefers-reduced-motion:reduce){#g8app *,#g8app *::before,#g8app *::after,#g8dialog{animation:none!important;transition:none!important}}
 @media(max-width:700px){#g8app .g8table thead th,#g8dialog .g8table thead th{font-family:var(--vx-body)!important;font-size:12px!important;letter-spacing:.04em!important;padding:10px 6px!important}}
 /* Keep each authored club fill/ink pairing readable across the whole header. */
-#g8app .gccuiFixtureClub{background:linear-gradient(110deg,rgba(255,255,255,.10),transparent 65%),var(--side)!important;color:var(--side-ink,#fff)!important}
+#g8app .gccuiFixtureClub{background:var(--side)!important;color:var(--side-ink,#fff)!important}
 /* Live names are identities, not column labels. */
 #g8app .gcc-crease table tbody th{font-family:var(--vx-body)!important;font-size:14px!important;line-height:1.4!important;font-weight:700!important;letter-spacing:normal!important;text-transform:none!important;color:var(--gcc-text)!important}
 /* A quiet match needs no alert-sized management panel. */
@@ -17523,6 +17554,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   line-height:1.2!important; text-transform:uppercase!important; letter-spacing:.06em!important;
 }
 #g8app .g8hero .g8welcomeactions .g8continuelabel { font:inherit!important; }
+/* Both home CTAs share one fixed, legible fill/ink pair (orange fill, dark ink ≈8:1) so a
+   leftover or saved club colour can never pair dark ink against a dark fill. */
+#g8app .g8hero .g8welcomeactions>.g8button.g8primary,
+#g8app .g8hero .g8welcomeactions>.g8button.g8primary.g8continueclub{
+  background:#ed7547!important; color:#1d1108!important; border-color:#ed7547!important;
+}
+#g8app .g8hero .g8welcomeactions>.g8button.g8primary .g8continuelabel,
+#g8app .g8hero .g8welcomeactions>.g8button.g8primary .g8resumemeta{
+  color:#1d1108!important;
+}
 #g8app .g8hero .g8welcomeactions .g8resumemeta {
   font:600 12px/1.4 var(--vx-body)!important; letter-spacing:.02em!important;
   text-transform:none!important; text-align:center;
@@ -17796,9 +17837,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* GCC visual pass — cosmetics only. Append-only overrides; remove this block to revert. */
 :root{--focus:#f7b27c}
 :focus-visible{outline-color:#f1c06b;outline-offset:2px!important}
-/* 1. The home CTA carried cream text on orange at 2.6:1. Ink on accent instead. */
-.g8welcomepanel .g8primary,.g8welcomepanel .g8primary *{color:#1d1108!important}
-.g8welcomepanel .g8primary .g8resumemeta{color:rgba(29,17,8,.70)!important}
+/* 1. The home CTAs must keep fill and ink in agreement. Both the welcome CTA and the
+   resume button use the brand orange accent with its dark ink (≈8:1), so no leftover club
+   state can pair a dark ink with a dark fill. The id-scoped selector outranks the token layer. */
+#g8app .g8welcomepanel .g8primary,#g8app .g8welcomepanel .g8primary.g8continueclub{background:#ed7547!important;border-color:#ed7547!important}
+#g8app .g8welcomepanel .g8primary,#g8app .g8welcomepanel .g8primary *,#g8app .g8welcomepanel .g8primary .g8resumemeta{color:#1d1108!important}
 /* 2. Club watermark sat behind the CLUB n chip; quieten it so the chip wins. */
 .g8clubwatermark{opacity:.055!important;font-size:5rem!important;right:-.35rem!important;bottom:-1.05rem!important}
 /* 3. Disabled controls were dark-on-dark (1.6:1). Legible, visibly inert. */
@@ -18876,7 +18919,7 @@ function unusedDraftNeeds(root){
   color:var(--cream)!important;
 }
 #g8stage .g8dressingroom .g8decisionline>button.g8ghost {
-  background:var(--ink)!important; color:var(--cream)!important; border-color:var(--hairline)!important;
+  background:#151a24!important; color:var(--cream)!important; border-color:var(--hairline)!important;
 }
 #g8stage .g8dressingroom .g8decisionline>button.g8ghost>span {
   color:var(--cream)!important;
@@ -18903,7 +18946,7 @@ function unusedDraftNeeds(root){
   color:#f2efe4!important;
 }
 #g8stage:is([data-view=finals],[data-view=dynasty],[data-view=season]) .g8dressingroom>header>.g8eyebrow {
-  color:#99481f!important;
+  color:var(--gcc-gold)!important;
 }
 
 
@@ -19090,8 +19133,8 @@ function unusedDraftNeeds(root){
 
 #g8dialog .gccuiProfileViews:not(:has(.g8button + .g8button)){display:none}
 
-/* Warm text on the light career cards. */
-#g8stage :is(.g8finals>.g8sheet,.g8seasonstars,.g8seasonstars .g8contributors>section,.g8annualdevelopment>.g8development,.g8resultread,.g8manageworkspace .g8seasonplan)>.g8eyebrow{color:#99481f!important}
+/* Warm eyebrow ink for dark career surfaces. */
+#g8stage :is(.g8finals>.g8sheet,.g8seasonstars,.g8seasonstars .g8contributors>section,.g8annualdevelopment>.g8development,.g8resultread,.g8manageworkspace .g8seasonplan)>.g8eyebrow{color:var(--gcc-gold)!important}
 /* League match averages, shared by Matchday and Season Review. */
 .gccSeasonAnalysis{container-type:inline-size;color:#edf3ed;background:transparent;border:0;padding:0;margin-block:12px;min-width:0}
 #g8app .gccSeasonAnalysis>.gccSeasonSample{color:#b9cbbd!important;margin:0 0 10px;font-size:.875rem;font-weight:650}
@@ -19371,7 +19414,7 @@ html body, #g8app, #g8dialog {
 }
 #g8app .g8button.g8primary, #g8dialog .g8button.g8primary {
   background: var(--club-accent, #ed7547) !important;
-  color: var(--club-ink, #0b0e14) !important;
+  color: var(--gcc-accent-ink, #0b0e14) !important;
   border-color: transparent !important;
   font-weight: 700 !important;
 }

@@ -20,8 +20,35 @@ function CampaignOverview({played,position,race,wins,losses,noResults=0,nrr,rece
     <div><span>Recent form</span><div className="gccuiCampaignForm" aria-label="Recent form, oldest to newest">{recent.length?recent.map(({round,won,margin,noResult})=><span key={round} className={noResult?'is-no-result':won?'is-won':'is-lost'} aria-label={`Round ${round}: ${noResult?'no result':won?'won':'lost'}`} title={noResult?`Round ${round} · No result`:`Round ${round} · ${won?'Won':'Lost'} ${margin}`}>{noResult?'NR':won?'W':'L'}</span>):<small>First match ahead</small>}</div><small>Last {recent.length||'five'} league {recent.length===1?'match':'matches'}</small></div>
   </section>;
 }
+// Guarantee a legible ink on a club fill for small labels. The authored ink is kept when it
+// clearly passes WCAG 4.5:1; otherwise the darker/lighter extreme wins so text never sinks.
+function legibleInk(fill, preferred) {
+  const parse = value => {
+    const text = String(value || '').trim();
+    const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text);
+    if (hex) {
+      const digits = hex[1].length === 3 ? hex[1].split('').map(d => d + d).join('') : hex[1];
+      return [0,2,4].map(i => parseInt(digits.slice(i,i+2),16));
+    }
+    const rgb = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(text);
+    return rgb ? [rgb[1],rgb[2],rgb[3]].map(Number) : null;
+  };
+  const lum = value => {
+    const channels = parse(value);
+    if (!channels) return null;
+    return channels.map(v => (v/255) <= .04045 ? v/255/12.92 : ((v/255+.055)/1.055)**2.4)
+      .reduce((sum,v,i) => sum + v*[.2126,.7152,.0722][i], 0);
+  };
+  const contrast = (a,b) => (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+  const base = lum(fill);
+  if (base === null) return preferred;
+  const candidates = [preferred, '#050b12', '#ffffff'].filter(Boolean).map(c => ({c, l: lum(c)})).filter(x => x.l !== null);
+  const passing = candidates.find(({l, c}) => c === preferred && contrast(base, l) >= 4.6)
+    || candidates.filter(({l}) => contrast(base, l) >= 4.5).sort((a,b) => contrast(base,b.l) - contrast(base,a.l))[0];
+  return (passing || candidates.sort((a,b) => contrast(base,b.l) - contrast(base,a.l))[0])?.c || preferred;
+}
 function FixtureClub({name,site,own,colour,ink,badge}) {
-  return <div className="gccuiFixtureClub" style={{'--side':colour,'--side-ink':ink}}><ClubMark markup={badge}/><div><span>{site}{own?' · Your club':''}</span><b>{name}</b></div></div>;
+  return <div className="gccuiFixtureClub" style={{'--side':colour,'--side-ink':legibleInk(colour, ink)}}><ClubMark markup={badge}/><div><span>{site}{own?' · Your club':''}</span><b>{name}</b></div></div>;
 }
 function NextFixture({year,round,home,away,problem,overall,emergency,conditions,trait,ground,stadium,brief,icons}) {
   const decisions=!!brief?.decisions?.length;

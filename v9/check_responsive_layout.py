@@ -1,8 +1,102 @@
-"""Measure live game screens without changing their interaction state."""
+﻿"""Measure live game screens without changing their interaction state."""
 from pathlib import Path
 import json
 
 WIDTHS = (320, 390, 768, 1024, 1440)
+
+# Canvas-normalised WCAG contrast for every leaf text node (any colour space â†’ sRGB),
+# plus undersized interactive hit targets. Both scan the same root the audit measures.
+SCAN_CONTRAST = """(root) => {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext('2d');
+    const toRgba = colour => {
+        ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = '#000'; ctx.fillStyle = colour;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+        return [r, g, b, a / 255];
+    };
+    const channel = v => (v = v / 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    const lum = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const over = (top, bottom) => {
+        const a = top[3];
+        return [0, 1, 2].map(i => Math.round(top[i] * a + bottom[i] * (1 - a)));
+    };
+    const background = node => {
+        // Build the stack of opaque layers behind the text, in paint order.
+        const layers = [];
+        let gradient = null;
+        for (let n = node; n; n = n.parentElement) {
+            const cs = getComputedStyle(n);
+            if (!gradient && cs.backgroundImage && cs.backgroundImage !== 'none' && cs.backgroundImage.includes('gradient')) {
+                // Sample every colour stop so text must be legible against the whole fill.
+                const stops = (cs.backgroundImage.match(/rgba?\([^)]*\)|color\([^)]*\)|#[0-9a-f]{3,8}/gi) || [])
+                    .map(stop => toRgba(stop));
+                if (stops.length) gradient = stops;
+            }
+            const rgba = toRgba(cs.backgroundColor);
+            if (rgba[3] > 0) layers.push(rgba);
+            if (rgba[3] >= 0.999) break;
+        }
+        let base = [24, 24, 24];
+        for (let i = layers.length - 1; i >= 0; i--) base = over(layers[i], base);
+        return gradient ? gradient.map(stop => over(stop, base)) : [base];
+    };
+    const visible = node => {
+        const r = node.getBoundingClientRect();
+        if (!r.width || !r.height) return false;
+        const cs = getComputedStyle(node);
+        return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0.01;
+    };
+    const out = [];
+    const textish = 'h1,h2,h3,h4,h5,h6,p,strong,b,small,dt,dd,li,span,label,th,td,summary,button,a,em,time,figcaption,caption,option';
+    for (const node of root.querySelectorAll(textish)) {
+        if (!visible(node)) continue;
+        if (node.closest('details:not([open])') && !node.closest('summary')) continue;
+        // Disabled controls are exempt from WCAG contrast requirements.
+        if (node.disabled || node.closest('[disabled],[aria-disabled=true]')) continue;
+        if (![...node.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) continue;
+        const cs = getComputedStyle(node);
+        const fg = toRgba(cs.color);
+        if (fg[3] < 0.05) continue;
+        const bgs = background(node);
+        // Text must be legible against every gradient stop; grade on the worst one.
+        let bg = bgs[0], cr = Infinity;
+        for (const candidate of bgs) {
+            const value = ratio(over(fg, candidate), candidate);
+            if (value < cr) { cr = value; bg = candidate; }
+        }
+        const size = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 700;
+        const need = (size >= 24 || (size >= 18.66 && bold)) ? 3 : 4.5;
+        if (cr < need) out.push({text: node.textContent.trim().replace(/\\s+/g, ' ').slice(0, 40),
+            cls: (node.className || '').toString().slice(0, 48), tag: node.tagName.toLowerCase(),
+            cr: +cr.toFixed(2), need, size: +size.toFixed(1),
+            fg: 'rgb(' + fg.slice(0, 3).join(',') + ')', bg: 'rgb(' + bg.join(',') + ')',
+            side: (node.closest('[style*="--side-ink"]') || node).getAttribute?.('style') || '',
+            parent: (node.parentElement?.className || '').toString().slice(0, 60),
+            disabled: !!(node.disabled || node.closest('[disabled],[aria-disabled=true]'))});
+    }
+    return out;
+}"""
+
+SCAN_HIT_TARGETS = """(root) => {
+    const out = [];
+    // Inline text links inside prose are exempt from WCAG target-size; only flag
+    // real interactive controls (buttons, summaries, inputs, selects, block links).
+    for (const node of root.querySelectorAll('button,summary,input,select,a[href]')) {
+        if (!node.getClientRects().length) continue;
+        const cs = getComputedStyle(node);
+        if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+        if (node.tagName === 'A' && cs.display === 'inline') continue;
+        if (node.closest('details:not([open])') && !node.closest('summary')) continue;
+        const r = node.getBoundingClientRect();
+        if (!r.width || !r.height || node.closest('[inert]')) continue;
+        if (r.height < 44) out.push({text: (node.getAttribute('aria-label') || node.textContent).trim().slice(0, 40),
+            tag: node.tagName.toLowerCase(), height: Math.round(r.height)});
+    }
+    return out;
+}"""
+
 MEASURE = """() => {
     const stage = document.querySelector('#g8stage');
     const dialog = document.querySelector('#g8dialog[open]');
@@ -44,9 +138,9 @@ MEASURE = """() => {
     });
     const box = root.getBoundingClientRect();
     return {view: stage.dataset.view, dialog: dialog?.querySelector('h2')?.textContent || '',
-        overflow, surfaceOverflow: Math.max(0, box.right-width, -box.left), controls, headings, tightPanels};
-}"""
-
+        overflow, surfaceOverflow: Math.max(0, box.right-width, -box.left), controls, headings, tightPanels,
+        contrast: CONTRAST_SCAN(root), hitTargets: HITTARGET_SCAN(root)};
+}""".replace('CONTRAST_SCAN', '(' + SCAN_CONTRAST + ')').replace('HITTARGET_SCAN', '(' + SCAN_HIT_TARGETS + ')')
 
 def resize_viewport(page, viewport):
     """Wait for actual browser media-query state and rendered frames after resize."""
@@ -90,6 +184,16 @@ def write_report(path, rows):
     failures = [row for row in rows
                 if row["overflow"] > 1 or row["surfaceOverflow"] > 1 or row["controls"] or row["headings"]]
     spacing = [row for row in rows if row["tightPanels"]]
-    Path(path).write_text(json.dumps({"measurements": len(rows), "issues": failures, "tight_panel_candidates": spacing, "rows": rows},
-                                    ensure_ascii=False, indent=2) + "\n")
-    print(f"Responsive audit: {len(rows)} measurements and {len(failures)} flagged", flush=True)
+    contrast = [{"screen": row["screen"], "width": row["width"], "text": item["text"],
+                 "cls": item.get("cls", ""), "tag": item.get("tag", ""),
+                 "ratio": item["cr"], "need": item["need"],
+                 "fg": item.get("fg"), "bg": item.get("bg"), "disabled": item.get("disabled")}
+                for row in rows for item in row.get("contrast", [])]
+    targets = [{"screen": row["screen"], "width": row["width"], "text": item["text"],
+                "height": item["height"]}
+               for row in rows for item in row.get("hitTargets", [])]
+    Path(path).write_text(json.dumps({"measurements": len(rows), "issues": failures,
+        "contrast_failures": contrast, "hit_target_failures": targets,
+        "tight_panel_candidates": spacing, "rows": rows}, ensure_ascii=False, indent=2) + "\n")
+    print(f"Responsive audit: {len(rows)} measurements, {len(failures)} layout, "
+          f"{len(contrast)} contrast and {len(targets)} hit-target issues", flush=True)

@@ -55,7 +55,7 @@
   color:var(--cream)!important;
 }
 #g8stage .g8dressingroom .g8decisionline>button.g8ghost {
-  background:var(--ink)!important; color:var(--cream)!important; border-color:var(--hairline)!important;
+  background:#151a24!important; color:var(--cream)!important; border-color:var(--hairline)!important;
 }
 #g8stage .g8dressingroom .g8decisionline>button.g8ghost>span {
   color:var(--cream)!important;
@@ -82,7 +82,7 @@
   color:#f2efe4!important;
 }
 #g8stage:is([data-view=finals],[data-view=dynasty],[data-view=season]) .g8dressingroom>header>.g8eyebrow {
-  color:#99481f!important;
+  color:var(--gcc-gold)!important;
 }
 
 
@@ -269,8 +269,8 @@
 
 #g8dialog .gccuiProfileViews:not(:has(.g8button + .g8button)){display:none}
 
-/* Warm text on the light career cards. */
-#g8stage :is(.g8finals>.g8sheet,.g8seasonstars,.g8seasonstars .g8contributors>section,.g8annualdevelopment>.g8development,.g8resultread,.g8manageworkspace .g8seasonplan)>.g8eyebrow{color:#99481f!important}
+/* Warm eyebrow ink for dark career surfaces. */
+#g8stage :is(.g8finals>.g8sheet,.g8seasonstars,.g8seasonstars .g8contributors>section,.g8annualdevelopment>.g8development,.g8resultread,.g8manageworkspace .g8seasonplan)>.g8eyebrow{color:var(--gcc-gold)!important}
 /* League match averages, shared by Matchday and Season Review. */
 .gccSeasonAnalysis{container-type:inline-size;color:#edf3ed;background:transparent;border:0;padding:0;margin-block:12px;min-width:0}
 #g8app .gccSeasonAnalysis>.gccSeasonSample{color:#b9cbbd!important;margin:0 0 10px;font-size:.875rem;font-weight:650}
@@ -550,7 +550,7 @@ html body, #g8app, #g8dialog {
 }
 #g8app .g8button.g8primary, #g8dialog .g8button.g8primary {
   background: var(--club-accent, #ed7547) !important;
-  color: var(--club-ink, #0b0e14) !important;
+  color: var(--gcc-accent-ink, #0b0e14) !important;
   border-color: transparent !important;
   font-weight: 700 !important;
 }
