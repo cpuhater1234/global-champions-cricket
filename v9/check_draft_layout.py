@@ -2,6 +2,7 @@
 import argparse, hashlib, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from draft_alignment import assert_draft_text_alignment
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('playable',type=Path);parser.add_argument('--sha256',required=True)
 parser.add_argument('--executable');parser.add_argument('--embedded-render',action='store_true')
@@ -23,21 +24,47 @@ with sync_playwright() as w:
     assert p.locator(".gccV9Desk > .gccuiHeading h1").evaluate("e=>getComputedStyle(e).webkitTextFillColor") == "rgb(38, 56, 44)"
     for width in (320,390,768,1024,1280,1440):
         p.set_viewport_size({'width':width,'height':900})
-        result=sc.evaluate('''sc=>{const r=e=>e.getBoundingClientRect(),row=sc.querySelector('article'),head=sc.querySelector('.gccDraftColumns'),labels=[...head.querySelectorAll('.gccDraftColumnLabels>span')].filter(e=>e.offsetWidth),cells=[row.querySelector('.gccuiPlayerIdentity>b'),...(labels.length===3?[row.querySelector('.gccuiPlayerRole')]:[]),row.querySelector('.gccuiPlayerOverall')];let aligned=labels.every((e,i)=>Math.abs(r(e).left-r(cells[i]).left)<1&&Math.abs(r(e).right-r(cells[i]).right)<1);sc.scrollTop=sc.scrollHeight;let last=sc.querySelector('article:last-child [data-action=draftPlayer]');return {aligned,viewport:document.documentElement.scrollWidth,scrollWidth:sc.scrollWidth,clientWidth:sc.clientWidth,sticky:Math.abs(r(head).top-r(sc).top-1)<1,lastVisible:r(last).bottom<=r(sc).bottom+1&&r(last).top>=r(head).bottom,animation:getComputedStyle(row).animationName};}''')
-        assert result['aligned'] and result['viewport']==width and result['scrollWidth']==result['clientWidth'] and result['sticky'] and result['lastVisible'] and result['animation']=='none',(width,result)
+        assert_draft_text_alignment(sc, width)
+        result = sc.evaluate("""scroller => {
+            const box = element => element.getBoundingClientRect();
+            const header = scroller.querySelector('.gccDraftColumns');
+            const first = scroller.querySelector('article');
+            scroller.scrollTop = scroller.scrollHeight;
+            const lastPick = scroller.querySelector('article:last-child [data-action=draftPlayer]');
+            return {
+                viewport: document.documentElement.scrollWidth,
+                scrollWidth: scroller.scrollWidth,
+                clientWidth: scroller.clientWidth,
+                sticky: Math.abs(box(header).top - box(scroller).top - 1) < 1,
+                lastVisible: box(lastPick).bottom <= box(scroller).bottom + 1 &&
+                    box(lastPick).top >= box(header).bottom,
+                animation: getComputedStyle(first).animationName,
+            };
+        }""")
+        assert (result['viewport'] == width and result['scrollWidth'] == result['clientWidth']
+                and result['sticky'] and result['lastVisible'] and result['animation'] == 'none'), (width, result)
         sc.evaluate('e=>e.scrollTop=0');print(width,json.dumps(result),flush=True)
         if a.screenshots:a.screenshots.mkdir(parents=True,exist_ok=True);p.screenshot(path=str(a.screenshots/f'draft-{width}.png'),full_page=True)
     p.set_viewport_size({'width':1280,'height':900});sc.evaluate('e=>e.scrollTop=600');p.locator('.gccuiPlayerScout').nth(10).click();p.locator('#g8dialog[open] [data-v9-scout=react]').wait_for();p.keyboard.press('Escape');assert sc.evaluate('e=>e.scrollTop')>0
     p.locator('#g8search').fill('zzzzzz');assert 'No players match' in sc.inner_text();p.locator('#g8search').fill('');assert sc.evaluate('e=>e.scrollTop')==0
     p.locator('#g8filter').select_option('WK-BAT');assert sc.locator('article').count()>0;assert sc.locator('article:not(.g8role-WK-BAT)').count()==0;p.locator('#g8filter').select_option('ALL')
     p.locator('#g8sort').select_option('keeping');assert 'Keeping' in p.locator('.gccuiDraftHint').inner_text();p.locator('#g8sort').select_option('overall')
-    for i in range(3):
-        go('skipPick');sc.evaluate('e=>e.scrollTop=300');p.locator('.gccuiPlayer [data-action=draftPlayer]:enabled').nth(6).click();assert sc.evaluate('e=>e.scrollTop')==300;go('skipPick');assert sc.evaluate('e=>e.scrollTop')==300
+    for turn in range(1, 4):
+        go('skipPick')
+        scroll_top = sc.evaluate('e => { e.scrollTop = 300; return e.scrollTop; }')
+        assert scroll_top == 300, (turn, scroll_top)
+        sc.locator('[data-action=draftPlayer]:enabled').nth(6).click()
+        after_pick = sc.evaluate('e => e.scrollTop')
+        assert after_pick == scroll_top, (turn, 'after pick', scroll_top, after_pick)
+        go('skipPick')
+        after_skip = sc.evaluate('e => e.scrollTop')
+        assert after_skip == scroll_top, (turn, 'after CPU picks', scroll_top, after_skip)
     print('PASS three picks, CPU turns, search, role, sort and scouting',flush=True)
     for i in range(12):
         go('skipPick');p.locator('.gccuiPlayer [data-action=draftPlayer]:enabled').first.click()
     # After the final user pick, CPU selections can still be pending.
     if p.locator('#g8stage [data-action=skipPick]:enabled').count():go('skipPick')
-    print('Final draft state:',p.locator('#g8stage').get_attribute('data-view'),p.locator('.gccuiClubHead p').all_text_contents(),flush=True)
+    p.locator('#g8stage[data-view="team"]').wait_for()
+    print('PASS completed draft and reached Playing XI', flush=True)
     assert not errors,errors
     b.close()

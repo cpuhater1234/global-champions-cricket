@@ -7,6 +7,7 @@ from threading import Thread
 from urllib.parse import quote
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from draft_alignment import assert_draft_text_alignment
 from check_responsive_layout import measure, write_report, resize_viewport
 parser = ArgumentParser(description="Run the GCC release browser journey.")
 parser.add_argument("playable", type=Path)
@@ -331,24 +332,13 @@ with sync_playwright() as w:
         getComputedStyle(row.nextElementSibling).backgroundColor""")
     columns = scroller.locator(".gccDraftColumns")
     assert columns.inner_text().split() == ["Player", "Role", "Rating"]
-    for header, cell, edge in ((".gccDraftColumnLabels>span:first-child",".gccuiPlayerIdentity>b","left"),
-        (".gccDraftColumnLabels>span:nth-child(2)",".gccuiPlayerRole","left"),
-        (".gccDraftColumnLabels>span:last-child",".gccuiPlayerOverall","center")):
-        x=columns.locator(header).evaluate("(e,k)=>{const r=e.getBoundingClientRect();return k==='center' ? r.left+r.width/2 : r[k]}",edge)
-        y=rows.first.locator(cell).evaluate("(e,k)=>{const r=e.getBoundingClientRect();return k==='center' ? r.left+r.width/2 : r[k]}",edge)
-        assert abs(x-y)<1.5,(header,x,y)
     assert columns.evaluate("e=>getComputedStyle(e).backgroundImage==='none'")
     assert rows.first.evaluate("e=>getComputedStyle(e).backgroundImage==='none' && getComputedStyle(e).animationName==='none'")
     for width in (320,390,768,1024,1280,1440):
         resize_viewport(p, {"width":width,"height":850})
-        assert scroller.evaluate("""e=>{
-            const header=e.querySelector('.gccDraftColumns');
-            const row=e.querySelector('.gccuiPlayer');
-            const labels=[...header.querySelectorAll('.gccDraftColumnLabels>span')].filter(x=>x.offsetWidth);
-            const cells=[row.querySelector('.gccuiPlayerIdentity>b'),...(labels.length===3?[row.querySelector('.gccuiPlayerRole')]:[]),row.querySelector('.gccuiPlayerOverall')];
-            const rect=x=>x.getBoundingClientRect();
-            return labels.every((x,i)=>Math.abs(rect(x).left-rect(cells[i]).left)<1 && Math.abs(rect(x).right-rect(cells[i]).right)<1) && e.scrollWidth===e.clientWidth;
-        }"""), width
+        assert_draft_text_alignment(scroller, width)
+        assert scroller.evaluate("e => e.scrollWidth === e.clientWidth"), width
+    print("PASS rendered Draft Room text alignment across six widths", flush=True)
     resize_viewport(p, {"width":1440,"height":850})
     for width in (320, 390, 768, 1024, 1440):
         resize_viewport(p, {"width":width,"height":850})
